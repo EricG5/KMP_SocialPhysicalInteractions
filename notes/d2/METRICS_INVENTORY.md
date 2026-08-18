@@ -269,7 +269,17 @@ and magnitudes, not pass/fail.
 | **identity-cliff residual span** | per-subject mean residual after removing the support-distance trend, vs within-subject scatter | **7.97 mm span < 10.18 mm scatter → NO CLIFF** | primary. *A body costs no more than its queries being off-support* |
 | per-subject covariate ρ | body geometry → fold performance | best **ρ = ±0.90, exact p = 0.083** | ⛔ **NOT IDENTIFIED at n = 5** — covariates are rank-collinear (max \|ρ\| = 0.90). Report as a hypothesis for subjects 6–10, never a finding |
 
-**Three rules specific to this family:**
+**⚑ CITE FROM THE SHEET, NOT FROM MEMORY: `notes/d2/D2_cross_user_tables.png` / `.pdf`** (T1
+unseen-body cost, T2 person curve **with the k-NN column**, T3 bodies-vs-takes, T4 mechanism +
+cliff test), plus the three-panel figure `notes/d2/D2_cross_user.png` / `.pdf`. Both render from
+the gated artifacts — regenerate, never hand-edit.
+
+**⚑ THE ACCURACY ROWS IN THIS FAMILY ARE A FRAMING RESULT, NOT A KMP RESULT (§89.5).** A k-NN at
+k = 100 tracks the KMP at every point on the person curve (−0.5 → +1.7 pts, McNemar p = 0.122).
+**The KMP-specific cross-user metric is `cov_ratio`** — eq.26 rises 2.63× / 5.31× on the stature
+extremes and never drops below amplification 1 on any fold, while both k-NN proxies do (§70).
+
+**Four rules specific to this family:**
 
 1. ⚑ **Draw the saturation null WITHIN fold.** The pooled spread across draws at k = 3 is
    **10.9 points** and is dominated by *which body is being tested* (D2_05 sits ~25 points below
@@ -281,6 +291,10 @@ and magnitudes, not pass/fail.
 3. ⚑ **The demonstration is the control.** It is not fitted, so a covariate that orders it is
    ordering the **corpus**, not the estimator. Head height orders the model at ρ = −0.90 but the
    de-tautologised target (model minus demonstration) only at −0.40, fragile.
+4. ⚑ **Never quote the saturation without D2_05 attached.** The curve is flat because four of five
+   subjects are at 93–100 % from a *single* training body and the fifth is never rescued
+   (64.2 → 71.8 → 70.3 → 67.2). *Absence of a stressor plus failure on the one real stressor is
+   not a generalization result.*
 
 ---
 

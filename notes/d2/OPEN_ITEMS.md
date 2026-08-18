@@ -523,3 +523,15 @@ plateau was a five-body artifact.** Either outcome is worth having; run the curv
   All 19 of its misses are **+29.0 mm high** on a ±25 mm face, and the demonstration's own misses
   are **+26.7 mm high**, so the loss points at **α's functional form** (D2-6) and is capture-side.
 * **Item 7 (calibration re-export) is upgraded** — see above.
+
+### ⚑ AND A FRAMING WARNING FOR THE WRITE-UP (§89.5)
+
+**The accuracy half of §89 is not a KMP result** — a k-NN at k = 100 tracks it at every point on
+the person curve. It is a result about the **commit-relative framing plus the derived commit**,
+which is the project's actual bet and a defensible contribution, but a **different claim**. The
+KMP-specific cross-user finding is the **covariance**. And **"saturates at two bodies" must never
+travel without D2_05 attached**, or it reads as "recruitment is done" when the data says the one
+body that mattered was not fixed by more bodies.
+
+**Cite from `notes/d2/D2_cross_user_tables.png` / `.pdf`** — the k-NN column is carried in T2 on
+purpose.

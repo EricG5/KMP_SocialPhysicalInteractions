@@ -224,6 +224,30 @@ Current as of **2026-08-13**.
 > ρ = −0.90 but the **de-tautologised** target (model minus demonstration) only at **−0.40,
 > fragile** — *the corpus cannot separate "the model is worse on tall bodies" from "this corpus is
 > harder on tall bodies".*
+> ⚑ **WHAT KIND OF CONTRIBUTION THIS IS (§89.5) — two mis-citations to head off.**
+> **(1) It is NOT "the KMP generalizes across bodies."** A **k-NN at k = 100 tracks the KMP at
+> every point on the curve** (−0.5 → +1.7 pts; McNemar p = 0.122). The accuracy half of §89 is a
+> result about the **commit-relative FRAMING plus the derived commit** — on-message for this
+> project (*bet on the framing, not the kernel*) but a **different claim**, and the k-NN column is
+> in this workspace's own tables. **The KMP-specific cross-user finding is the COVARIANCE:** eq.26
+> rises 2.63× / 5.31× on the stature extremes and (§70) **never drops below amplification 1** on
+> any fold while **both** k-NN proxies do. *On an unfamiliar body the accuracy is matched by a
+> simpler estimator; the self-knowledge is not.*
+> *One logged direction, not a separation:* the KMP leads at **every** k in the volume-matched arm
+> (+0.17/+0.86/+0.43/+1.72) — a **global** map beats a local averager on a thin but diverse
+> training set. Mirror of §86; ~5 takes at the widest point.
+> **(2) It is NOT "saturates at two bodies, so recruitment is done."** The curve is flat because
+> **four of five subjects are at 93–100 % from a SINGLE training body** and **the fifth is never
+> rescued.** The project's standing rule binds verbatim: *absence of a stressor plus failure on
+> the one real stressor is not a generalization result.* **Never quote the saturation without
+> D2_05 attached.**
+> **Quote instead, narrowly:** no identity cliff at take level across bodies (7.97 mm span <
+> 10.18 mm scatter); the recruitment axis measured rather than argued (bodies ≈ 19–31× takes);
+> calibrated competence transferring across bodies. **And run the curve again at n = 6** — if
+> accuracy moves, the plateau was a five-body artifact.
+> **Reference sheet: `notes/d2/D2_cross_user_tables.png` / `.pdf` (T1–T4) and
+> `notes/d2/D2_cross_user.png` / `.pdf`.** Both render from the gated artifacts — regenerate,
+> never hand-edit.
 > **CONSEQUENCES: (a) do NOT add a body measurement to the model** — D2-9 #7 is untouched and there
 > is nothing left for a covariate to explain; **(b) recruit to BREAK the stature/preferred-height
 > collinearity** (a tall subject with a low preferred bump height), not on stature alone, or n=10
@@ -4095,6 +4119,7 @@ moves track A/B/C, and **GO is untouched**.
 | **BUILT (2026-08-17):** contact scored against the **PROP FACE** — a physical hit/miss, not a distance. 50 × 86 mm rectangle; **two references scored on identical takes** (`latch` = primary, `demo_loso` = what it first shipped with) | `experiments/d2_prop_face.py` → `notes/d2/prop_face.json`. **§80–§81 — the alignment bar is physical and the reference is an independent measurement.** Quote **`on-face %`**, not `reach %`. **The prop's 50 mm VERTICAL extent is the binding constraint — every miss is vertical** | this workspace |
 | **BUILT (2026-08-18):** D2 **person curve** — performance vs number of training BODIES, two arms (`natural` = all takes from k bodies; `volume_matched` = 58 takes, k bodies) | `experiments/d2_ntrain_curve.py` → `notes/d2/ntrain_curve.json`. **§89.2 — saturates at TWO bodies; BODIES buy ~19–30× more than TAKES.** 145 fits, parallel (BLAS pinned to 1 thread — 16-way threading thrashes on fits this size). **The `k=4` natural point IS the shipped LOSO fold and gates against it** (0.0000 pt). ⚑ **Draw the saturation null WITHIN fold** — the pooled spread is 10.9 pts and is dominated by *which body is tested*, the within-fold spread is 0.95 | this workspace |
 | **BUILT (2026-08-18):** does body geometry reach a commit-relative model? — the A1→A2→A3 chain (n=290) plus the n=5 covariate question | `experiments/d2_body_covariates.py` → `notes/d2/body_covariates.json`. **§89.3 — NO IDENTITY CLIFF** (residual span 7.97 mm < within-subject scatter 10.18 mm). It is **unlikeness to the corpus, not stature**, that moves queries off-support (\|Δheight\| ρ=+0.90 vs linear ρ=+0.40). ⚑ **At n=5 the covariates are rank-collinear (max \|ρ\|=0.90) — NOT IDENTIFIED**; exact permutation over all 120 orderings + jackknife, never an asymptotic p | this workspace |
+| **EXPORT (2026-08-18):** cross-user **reference tables** T1–T4 — unseen-body cost, person curve (**with the k-NN column**), bodies-vs-takes, mechanism + cliff test | `experiments/d2_cross_user_tables.py` → `notes/d2/D2_cross_user_tables.png` / `.pdf`. **This is the sheet to cite for §89.** Rendered from `loso.json` / `ntrain_curve.json` / `body_covariates.json` / `prop_face.json`, so it cannot drift. **The k-NN column is carried deliberately** — without it T2 reads as a KMP-specific generalization result, which §89.5 says it is not | this workspace |
 | **EXPORT (2026-08-18):** cross-user one-page figure — person curve, support-distance degradation, cliff test | `experiments/d2_cross_user_figure.py` → `notes/d2/D2_cross_user.png` / `.pdf`. Rendered from the two gated artifacts, so it cannot drift. **Deliberately NO error bars on the curve** — the pooled spread would show fold identity while looking like sampling noise; per-subject lines are drawn instead | this workspace |
 | **BUILT (2026-08-18):** §84's ball model — fist as a ball about the marker — **tested and REJECTED** | `experiments/d2_ball_model.py` → `notes/d2/ball_model.json`. **§88 — do not re-score anything under it.** The marker sits **54 mm above the face's top edge**, so a marker-centred ball is an ARRIVAL test; the fix collapses to the point model + dilation already shipped. Runs off the frozen prediction cache behind a **reproduction gate** (reproduces `prop_face.json` to 0.0000 pt) — copy that pattern for any cached re-analysis | this workspace |
 | **BUILT (2026-08-17):** per-take **admission QC** — the gate D2 never had. Contact (demo lands on the face) + coordination (no lunge, not too late); thresholds frozen and physically anchored | `experiments/d2_take_qc.py` → `notes/d2/take_qc.json`. **§86 — 33/290 rejected; the two families are largely DISJOINT** (contact-only 12, coordination-only 9). Instrumental QC does not bind. **A loader gate proves the loader; an admission gate proves the take** | this workspace |

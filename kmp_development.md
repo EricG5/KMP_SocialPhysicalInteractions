@@ -6151,6 +6151,25 @@ nulls are drawn explicitly — this is the whole design:
 | 4 | 232 | **91.7** | **21.43** | **0.0810** | | 4 | 58 | **91.6** | **21.50** | **0.1032** |
 | | | *(demonstration 93.4)* | | | | | | | | |
 
+**⚑ AND THE k-NN TRACKS IT THE WHOLE WAY — so this curve is NOT a KMP result.** Carried here
+because leaving it out is what would let the section be mis-cited:
+
+| k | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|
+| on-face, KMP − k-NN (`natural`) | +0.17 | +0.40 | **−0.52** | **−0.34** |
+| on-face, KMP − k-NN (`volume_matched`) | +0.17 | +0.86 | +0.43 | **+1.72** |
+
+Differences of −0.5 to +1.7 points on 290 takes, against a standing McNemar p = 0.122 (§69, §78).
+**The accuracy half of §89 is a property of the commit-relative FRAMING plus the derived commit,
+not of the estimator** — which is on-message for this project (*bet on the framing, not the
+kernel*) but is a different claim and must be written as one. See §89.5.
+
+*One direction worth logging without over-reading:* the KMP leads at **every** k in the
+**volume-matched** arm (+0.17 / +0.86 / +0.43 / **+1.72**), i.e. when takes are scarce but bodies
+are not. That is the mirror of §86 — a **global** map extracts more from a thin, diverse training
+set than a local averager at k = 100, which needs neighbours. Four of four in the same direction,
+but ~5 takes at the widest point. **A direction, not a separation.**
+
 **⚑ IT SATURATES AT TWO BODIES.** Frozen bar: an asymptote is claimed only if the k = 3 → k = 4
 step is smaller than the spread across draws at k = 3. Reported as the **magnitude**, as the bar
 requires — step ÷ **within-fold** spread:
@@ -6329,5 +6348,59 @@ possible, eight to ten is where it becomes a claim** — that has been the stand
 corpus was recorded and none of the above changes it. The curve is silent past four training
 bodies; the covariate question is unidentified; D2_05's failure is confounded between stature and
 its commit rule; and **§78 still binds — these are offline proxies for fidelity to a July
+demonstration, and the object is a robot that meets a stranger's fist in a way that works for
+them.**
+
+### 89.5 What kind of contribution this is — and the two ways it will be mis-cited
+
+Recorded because the numbers above are more citable than they are self-explaining, and the two
+readings that fit them best are both wrong.
+
+**⚑ MIS-CITATION 1: "the KMP generalizes across bodies."** It does not say that, because **a k-NN
+at k = 100 tracks it at every point on the curve** (−0.5 to +1.7 points, McNemar p = 0.122) and
+matches it fold-for-fold in §69. What §89.1–89.3 establish is that **a reactive map queried in a
+commit-relative frame, with the commit derived per person, transfers across bodies with no
+identity cliff** — a result about the **framing and the seam**, which is what this project has bet
+on since track A's invariant 7 (*bet on the framing, not the kernel*). That is a real and
+defensible contribution. It is not an estimator result and must not be written as one; the k-NN
+column is in this workspace's own tables and a reader will find it.
+
+**The KMP-specific cross-user finding is the COVARIANCE, and it is in the same tables.** eq.26
+rises **2.63×** on the shortest body and **5.31×** on the tallest, ordered with distance-to-support
+— and §70 already showed eq.26 **never drops below amplification 1** on any fold while **both**
+k-NN uncertainty proxies do. So the sentence the corpus supports is: *on an unfamiliar body the
+map's accuracy is matched by a simpler estimator, and its **self-knowledge** is not.* That is
+§76's rank 3 and §78's decision rule, now measured across bodies rather than across blocks, and it
+is the half of §89 that is about the KMP.
+
+**⚑ MIS-CITATION 2: "it saturates at two bodies, so recruitment is done."** This is the most
+over-readable number in the section and it inverts the actual finding. The curve is flat because
+**four of five subjects are at 93–100 % from a *single* training body** — they were never the
+stressor — **and the fifth is never rescued** (D2_05: 64.2 → 71.8 → 70.3 → 67.2). The project's own
+standing rule applies verbatim: *absence of a stressor plus failure on the one real stressor is
+not a generalization result* (written for the eBIP handover and for track C's near-delta corpus;
+it binds here too). **Quote the saturation only with D2_05 attached**, or it reads as *"we have
+enough subjects"* when the data says *"the one body that matters was not fixed by more bodies."*
+
+**What is genuinely new here, stated as narrowly as it should be quoted:**
+
+1. **No identity cliff, at take level, across bodies** — residual span 7.97 mm against a
+   within-subject scatter of 10.18 mm, after removing the distance-to-support trend. This is the
+   architecture's central claim and the strongest form of it the corpus can produce. It is also
+   the one result here that a simpler estimator matching the KMP does **not** weaken, because the
+   claim is about the frame.
+2. **The recruitment axis is measured, not argued** — bodies buy ~19–31× what takes buy. Track C
+   asserted this from a flattening curve; D2 separates diversity from volume with the
+   volume-matched arm and puts a ratio on it.
+3. **Calibrated competence transfers across bodies** — the uncertainty rises exactly on the two
+   stature extremes, with the support distance, and only for the KMP.
+4. **A falsifiable prediction, cheap to test on subject 6** — coverage and covariance move,
+   accuracy does not. If accuracy moves, the plateau was a five-body artifact and this section is
+   wrong. **Run the curve again at n = 6 before writing any of it up as settled.**
+
+**And what remains the ceiling on all of it: n = 5.** Five bodies is where LOSO becomes possible.
+The curve is silent past four training bodies, the covariate question is unidentified by
+collinearity rather than by noise, and D2_05's failure is confounded between stature and its
+commit rule. **§78 binds throughout — these are offline proxies for fidelity to a July
 demonstration, and the object is a robot that meets a stranger's fist in a way that works for
 them.**

@@ -410,3 +410,22 @@ prediction cache before computing anything new.
 The **§86 2×2 still covers `on-face %` only.** The effect of QC'd *training* on `place_mm`,
 approach RMSE, arrival Δt, **hold creep** and smoothness remains uncomputed. Unchanged by this
 batch.
+
+
+## F. Added after review, same batch — the framing challenge (§89.5)
+
+Eric asked whether the cross-user analysis is an important contribution. **It is, but not for the
+reason the numbers most obviously suggest**, and the outbound record was missing the column that
+makes the difference visible. Added:
+
+- `kmp_development.md` **§89.2** — the **KMP − k-NN table** across both curve arms (−0.5 → +1.7
+  pts), which was omitted from the first draft. Omitting it is what would have let §89 be cited as
+  a KMP-specific generalization result.
+- `kmp_development.md` **§89.5** — new subsection naming the two mis-citations: *"the KMP
+  generalizes across bodies"* (it is a **framing** result; the KMP-specific half is the
+  covariance) and *"saturates at two bodies, so recruitment is done"* (the curve is flat because
+  four of five subjects were never the stressor and the fifth is never rescued).
+- `CLAUDE.md` status block, `METRICS_INVENTORY` §8b (rule 4 + the framing caveat), `OPEN_ITEMS`.
+- **New:** `experiments/d2_cross_user_tables.py` → `notes/d2/D2_cross_user_tables.png` / `.pdf` —
+  T1–T4, the sheet to cite. Rendered from the gated artifacts; **T2 carries the k-NN column on
+  purpose**.
