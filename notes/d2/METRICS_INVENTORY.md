@@ -252,6 +252,38 @@ set.**
 
 ---
 
+## 8b. Cross-user — generalization metrics ⚑ NEW (§89)
+
+Scored **leave-one-subject-out** throughout. None of these is a model score against a baseline;
+they measure how performance depends on **which bodies are in training**, so they read as shapes
+and magnitudes, not pass/fail.
+
+| metric | what it measures | headline | status |
+|---|---|---|---|
+| **`identity_cost_mm`** | approach RMSE on a LOSO fold **minus** a volume-matched random holdout of the same size | **mean +0.52 mm**; per fold −0.85 → +3.78 (control draw spread 0.50 mm) | **primary cross-user metric.** Meaningless without the volume-matched control — otherwise it is just "less training data" |
+| **`cov_ratio`** / **`support_dist_ratio`** | eq.26 covariance and distance-to-support, ÷ the control | 1.16 / 1.23 / 1.43 / **2.63** / **5.31**; both peak on the **two stature extremes** | primary. This is calibrated competence measured across *bodies* |
+| **person curve** (`ntrain_curve.json`, `natural`) | on-face %, RMSE, covariance vs number of training bodies *k* | on-face 88.4 → **91.7** → 91.5 → 91.7; **saturates at k = 2** | primary for recruitment. ⚑ **k ≤ 4 by construction — SILENT past four bodies** |
+| **person curve** (`volume_matched`) | same, with **take count fixed at 58** | 88.4 → 90.5 → 91.3 → 91.6 | **mandatory companion.** Without it a rising curve is training volume, not bodies |
+| **bodies-vs-takes** | the two arms differenced at k = 4 | **bodies +3.19 pts / −2.33 mm; 4× takes +0.17 pts / −0.08 mm** | the recruitment answer: **~19–30× in favour of people over repetitions** |
+| **support-distance quintiles** | error and contact by distance-to-support quintile | on-face 96.6 / 100.0 / 98.3 / 89.7 / **74.1 %** | primary shape test. **Smooth and back-loaded** — the whole cost is in the top fifth |
+| **identity-cliff residual span** | per-subject mean residual after removing the support-distance trend, vs within-subject scatter | **7.97 mm span < 10.18 mm scatter → NO CLIFF** | primary. *A body costs no more than its queries being off-support* |
+| per-subject covariate ρ | body geometry → fold performance | best **ρ = ±0.90, exact p = 0.083** | ⛔ **NOT IDENTIFIED at n = 5** — covariates are rank-collinear (max \|ρ\| = 0.90). Report as a hypothesis for subjects 6–10, never a finding |
+
+**Three rules specific to this family:**
+
+1. ⚑ **Draw the saturation null WITHIN fold.** The pooled spread across draws at k = 3 is
+   **10.9 points** and is dominated by *which body is being tested* (D2_05 sits ~25 points below
+   the rest at every k), not by which bodies train. The within-fold spread is **0.95**. Using the
+   pooled one makes every step look saturated trivially. §77's pattern.
+2. ⚑ **At n = 5 use an EXACT permutation test (120 orderings, floor p = 0.017) plus a
+   jackknife** — an asymptotic p reports confident nonsense, and one body can carry an entire
+   ordering.
+3. ⚑ **The demonstration is the control.** It is not fitted, so a covariate that orders it is
+   ordering the **corpus**, not the estimator. Head height orders the model at ρ = −0.90 but the
+   de-tautologised target (model minus demonstration) only at −0.40, fragile.
+
+---
+
 ## 9. The rules that travel with these numbers
 
 1. **§78 — offline numbers are a proxy.** Every metric here scores *fidelity to a July

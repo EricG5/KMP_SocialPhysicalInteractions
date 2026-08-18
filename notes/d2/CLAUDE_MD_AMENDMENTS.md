@@ -349,3 +349,64 @@ reproduces `prop_face.json` to **0.0000 pt** before computing anything new.
 The **§86 2×2 covers `on-face %` only.** The effect of QC'd *training* on `place_mm`, approach
 RMSE, arrival Δt, **hold creep** and smoothness has never been computed — and creep is where a
 lunge in training should hurt most. That is a real gap, not a documentation fix.
+
+---
+
+# Batch 2026-08-18 (second) — CROSS-USER (§89)
+
+Requested by Eric: export **and properly investigate** the cross-user result — LOSO cost of an
+unseen user, whether performance asymptotes in the number of subjects, and whether body factors
+(arm length, stature) matter given the commit-relative frame.
+
+## A. New in `CLAUDE.md`
+
+- **Status block** — a §89 entry after the §88 ball-model block, carrying the three answers, the
+  bodies-vs-takes ratio, the no-cliff result, and the four consequences (a)–(d).
+- **Reuse table** — three rows: `d2_ntrain_curve.py`, `d2_body_covariates.py`,
+  `d2_cross_user_figure.py`.
+
+## B. New artifacts
+
+| script | artifact | scale |
+|---|---|---|
+| `experiments/d2_ntrain_curve.py` | `notes/d2/ntrain_curve.json` | 145 LOSO fits |
+| `experiments/d2_body_covariates.py` | `notes/d2/body_covariates.json` | 290 takes / 5 bodies |
+| `experiments/d2_cross_user_figure.py` | `notes/d2/D2_cross_user.png` / `.pdf` | — |
+
+Both scripts carry a **reproduction gate**: the curve's `k = 4` natural point *is* the shipped
+LOSO fold and reproduces `prop_face.json` to **0.0000 pt** on all three arms and `loso.json`
+approach RMSE to **0.033 mm**; the covariate script reproduces `prop_face.json` from the frozen
+prediction cache before computing anything new.
+
+## C. Elsewhere in the workspace
+
+- `kmp_development.md` **§89** — new section (89.1 LOSO re-export, 89.2 the person curve, 89.3
+  body covariates, 89.4 what it does and does not license).
+- `notes/d2/METRICS_INVENTORY.md` **§8b** — new cross-user metric family with the three rules
+  specific to it.
+- `notes/d2/OPEN_ITEMS.md` — **item 7 (calibration re-export) UPGRADED** from housekeeping to the
+  missing arm of a completed analysis, plus a new dated block with the recruitment rule and the
+  falsifiable prediction.
+
+## D. Method rules earned
+
+1. ⚑ **Draw the saturation null WITHIN fold.** The pooled spread across draws is dominated by
+   *which body is being tested*, not by which bodies train — 10.9 points pooled against 0.95
+   within-fold at k = 3. Using the pooled spread makes every step look saturated trivially.
+   §77's pattern again, and again not a wrong formula.
+2. ⚑ **At n = 5, use an EXACT permutation test plus a jackknife.** 120 orderings, floor
+   two-sided p = 0.017; an asymptotic p at this n reports confident nonsense, and one body can
+   carry an entire ordering.
+3. ⚑ **Check covariate collinearity BEFORE attributing an effect to one of them.** At n = 5 the
+   body covariates are one ordering (max |ρ| = 0.90). Identification needs bodies that break the
+   collinearity, not a better test.
+4. **A person curve needs a volume-matched arm.** k bodies is also 58k takes; without the fixed
+   take-count arm, "more bodies help" and "more data helps" are the same number.
+5. *(operational)* **Pin BLAS to one thread and parallelise at the job level** for many small
+   fits — 145 fits went from ~100 min to 7 min, and the results are bit-identical.
+
+## E. Still open, carried forward from the previous batch
+
+The **§86 2×2 still covers `on-face %` only.** The effect of QC'd *training* on `place_mm`,
+approach RMSE, arrival Δt, **hold creep** and smoothness remains uncomputed. Unchanged by this
+batch.

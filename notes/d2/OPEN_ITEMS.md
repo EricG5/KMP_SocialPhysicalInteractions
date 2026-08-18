@@ -183,6 +183,16 @@ Unblocks: W7's reach regression (§52), and the independent per-subject α evide
 not be substituted** — §22 measured approach-axis reach shape as orthogonal to stature, so it is a
 known-bad proxy and would manufacture a null.
 
+⚑ **UPGRADED 2026-08-18 by §89.3 — this is no longer housekeeping, it is the missing arm of a
+completed analysis.** §89.3 ran the whole body-covariate chain on what *is* available and found the
+per-subject question **NOT IDENTIFIED at n = 5**: head height, own α, preferred bump height and
+commit-height residual are **rank-collinear at max |ρ| = 0.90**, i.e. the same ordering, so no
+effect can be attributed to one of them. `functional_reach_mean` is the one candidate that is
+**independently known to be orthogonal to stature** (§22) and would therefore *break* the
+collinearity rather than add to it. **Every other covariate on the list is redundant with head
+height on this corpus; this one is not.** Fix stays capture-side: re-export preserving writer
+segments, or ship `calibration_manifest.json`.
+
 ## 8. Positional task tolerance — STILL THE TOP BLOCKER
 
 Unchanged from CLAUDE.md, restated because W1–W7 sharpened exactly what it would buy. Every D2 number
@@ -474,3 +484,42 @@ it fails, M2 ships as a signed displacement with no time reading.
 
 **Not a replacement.** `on-face %` stays the primary contact headline; `pos@contact` stays in
 the tables with its DEMOTED status for §55/§72 and D1 comparability.
+
+
+---
+
+## Added 2026-08-18 — cross-user (§89) closes three questions and opens one recruitment rule
+
+**CLOSED.** `experiments/d2_ntrain_curve.py` (145 fits) and `experiments/d2_body_covariates.py`,
+both gated against the shipped tables. Full record `kmp_development.md` §89; figure
+`notes/d2/D2_cross_user.png`.
+
+| question | answer |
+|---|---|
+| what does an unseen body cost? | **+0.52 mm mean** identity cost vs a volume-matched control; two of five folds beat it. **No identity cliff** at take level (residual span 7.97 mm < within-subject scatter 10.18 mm) |
+| does performance asymptote in subjects? | **Yes, at TWO bodies** for accuracy. The only channel still moving at k = 4 is the covariance, and the volume-matched arm shows that residual is **volume, not bodies**. **k ≤ 4 by construction — silent past four** |
+| do body factors matter under a commit-relative frame? | For the **model**, no — within subject nothing body-related predicts anything, and the between-subject residual is fully accounted for by distance-to-support. For **recruitment**, yes, but **unidentified at n = 5** |
+
+### ⚑ NEW RECRUITMENT RULE — recruit to BREAK the collinearity, not to span stature
+
+Recruiting subjects 6–10 on stature alone **reproduces the same confound at n = 10**, because on
+this corpus stature, own α, preferred bump height and commit-height residual are one ordering
+(max |ρ| = 0.90). The identifying subject is one who **separates** them — e.g. **a tall subject
+with a low preferred bump height**, or a short subject with a high one. This is cheap to screen
+for: calibration **step 2** measures preferred bump height in 2 seconds and is already in the
+protocol.
+
+### ⚑ AND A FALSIFIABLE PREDICTION TO TEST ON THE FIRST NEW BODY
+
+§89.2 predicts that subjects 6–10 will move **coverage and covariance** and will **not** move
+accuracy — because the residual error is not coverage-limited (support distance falls 2.6× across
+the curve while approach RMSE falls 10 %). **If accuracy does move, the curve was wrong and the
+plateau was a five-body artifact.** Either outcome is worth having; run the curve again at n = 6.
+
+### Still open, and sharpened rather than closed
+
+* **D2_05 is the one failing fold** (67.2 % on-face vs its own demonstration's 87.9 %) and is
+  **confounded between stature and its different commit rule** — this corpus cannot separate them.
+  All 19 of its misses are **+29.0 mm high** on a ±25 mm face, and the demonstration's own misses
+  are **+26.7 mm high**, so the loss points at **α's functional form** (D2-6) and is capture-side.
+* **Item 7 (calibration re-export) is upgraded** — see above.

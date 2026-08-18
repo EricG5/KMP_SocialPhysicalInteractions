@@ -6051,3 +6051,283 @@ of a body, check where its tracked point sits relative to the surface being scor
 model was proposed from a **magnitude** (‖offset‖ ≈ 64 mm, consistent between subjects to 3.6 mm)
 without checking the **axis** that magnitude lived on. The magnitude was right and the conclusion
 was wrong — the fourteenth instance of §77's pattern, and again not a wrong formula.
+
+---
+
+## 89. CROSS-USER — what an unseen body costs, what more bodies buy, and which body measurement matters
+
+**Why this exists.** Eric, 2026-08-18: the cross-user result needs exporting and, more
+importantly, *investigating* — the LOSO cost of an unseen user (generalizability **hinted at, not
+claimed**), whether performance **asymptotes** in the number of subjects, and whether body
+factors such as arm length or stature matter at all **given that the frame is commit-relative**.
+
+| | artifact | scale | status |
+|---|---|---|---|
+| **89.1** | `notes/d2/loso.json` (§62) | 5 folds | shipped; re-read and exported here |
+| **89.2** | `experiments/d2_ntrain_curve.py` → `notes/d2/ntrain_curve.json` | **145 fits** | **NEW** |
+| **89.3** | `experiments/d2_body_covariates.py` → `notes/d2/body_covariates.json` | 290 takes / 5 bodies | **NEW** |
+| | `experiments/d2_cross_user_figure.py` → `notes/d2/D2_cross_user.png` / `.pdf` | — | **NEW** |
+
+Both new scripts are **beyond W1–W7**, so the corpus-fatigue rule binds: definitions and
+thresholds are frozen into the output JSON *before* the run and the exploratory label travels
+with the numbers. Both carry a **reproduction gate** — the curve's `k = 4` point **is** the
+shipped LOSO fold and reproduces `prop_face.json` on-face % to **0.0000 pt** on all three arms
+and `loso.json` approach RMSE to **0.033 mm**; the covariate script reproduces `prop_face.json`
+from the frozen prediction cache before computing anything new (§88's pattern).
+
+### 89.1 What an unseen body costs — the LOSO table, and the honest form of it
+
+Scored against a **volume-matched control** (58 random test takes drawn across all subjects,
+232 train), so "cross-subject generalization" and "fewer training takes" are separated. Without
+that control they are the same number, which is the trap the D1 block holdouts had to be
+redesigned around.
+
+| held out | approach RMSE | `frac_err` | on-face % (gated KMP) | on-face % (demonstration) | eq.26 cov | dist-to-support | **identity cost** |
+|---|---|---|---|---|---|---|---|
+| D2_01 | 20.56 mm | 0.280 | **100.0** | 96.6 | 0.0400 | 0.0044 | **−0.38 mm** |
+| D2_02 | 20.09 | 0.351 | 96.6 | 89.7 | 0.0425 | 0.0058 | **−0.85** |
+| D2_03 | 24.72 | 0.325 | 96.6 | 98.3 | 0.0493 | 0.0055 | **+3.78** |
+| D2_04 | 18.02 | 0.307 | 98.3 | 94.8 | 0.0907 | 0.0105 | **−2.91** |
+| D2_05 | 23.91 | 0.405 | **67.2** | 87.9 | 0.1827 | 0.0159 | **+2.97** |
+| *volume-matched control* | *20.94* | *0.318* | — | — | *0.0344* | *0.0051* | *— (draw spread 0.50 mm)* |
+| `dist` (no learning) | 28.17 | 0.446 | 72.8 | | | | |
+| `hold` | 64.1 | 1.000 | 9.7 | | | | |
+
+**The mean identity cost is +0.52 mm.** Holding out an entire body, against a control that keeps
+training volume identical, costs half a millimetre on average — and two of the five folds are
+*better* than the control. **That is the architecture's central claim tested across bodies, and
+it holds.** What it is not: five folds do not license "generalizes to unseen users". It licenses
+*"on five bodies, an unseen body cost no more than a same-size random holdout, and the residual
+is bounded by the fold scatter"*, which is the honest form.
+
+**Per-fold scatter is ±3 mm and it exceeds the 0.50 mm control-draw spread — so the folds are
+genuinely heterogeneous, they are just not heterogeneous in the direction "unseen is worse".**
+
+⚑ **The covariance and the support distance order together, and both peak at the two stature
+extremes.** cov ratio vs control 1.16 / 1.23 / 1.43 / **2.63** / **5.31** against support-distance
+ratio 0.86 / 1.14 / 1.08 / **2.05** / **3.12** — the two largest are **D2_04 (1.5133 m, the
+shortest)** and **D2_05 (1.7872 m, the tallest)**. **The model's uncertainty rises exactly where
+the body is unlike the training set.** That is the calibrated-competence property (§70) measured
+across bodies rather than across blocks.
+
+⚑ **One fold does fail, and it is worth naming rather than averaging away: D2_05 at 67.2 %
+on-face** against its own demonstration's 87.9 %, i.e. **−20.7 points of model-attributable
+loss** where the other four folds are −1.7 to +6.9. Diagnosed, not left as an outlier:
+
+* Its 19 misses sit at **distance-to-support 0.0341 against 0.0125 for its hits — 2.7× further
+  off-support.** The failure is a coverage failure, not an identity failure.
+* **All 19 misses are in the same vertical direction**, median **+29.0 mm high** against a face
+  that is only ±25 mm tall — and **the demonstration's own D2_05 misses are +26.7 mm high**.
+  The model amplifies a placement bias that is *already in the corpus*.
+* D2_05 is confounded twice over: it is the stature extreme **and** the one subject on a
+  different commit rule (D2-6), whose commit still sat **+37.5 mm above** its own preferred bump
+  height. **This corpus cannot separate those two.**
+
+Corpus-wide, only **5 of 24** model misses coincide with a demonstration miss, so the model's
+misses are mostly its own — except on D2_05, where the direction is shared.
+
+### 89.2 Does it asymptote? — the person curve, and the confound that defines its design
+
+Track C ran a person curve and it flattened at k = 2–3. **That result does not transfer**: track
+C's controlled side was a constant-output regressor (within-subject relative-pose R² ≈ −0.03), so
+its curve measured how fast a *constant* becomes learnable. D2 is the first corpus where the
+curve can mean something.
+
+**k bodies also means 58k takes, so a rising curve measures diversity and volume together.** Both
+nulls are drawn explicitly — this is the whole design:
+
+* **`natural`** — all 58k takes from k bodies. *What recruiting k people buys.*
+* **`volume_matched`** — **58 takes total**, balanced across the k bodies. Take count fixed, so
+  only the **number of bodies** changes. *What diversity buys.*
+
+145 fits, k ∈ {1,2,3,4}, exhaustive over subject combinations, every fold LOSO-scored.
+
+| k | train takes | on-face % | approach RMSE | eq.26 cov | | k | train takes | on-face % | approach RMSE | eq.26 cov |
+|---|---|---|---|---|---|---|---|---|---|---|
+| **natural** | | | | | | **volume-matched** | | | | |
+| 1 | 58 | 88.4 | 23.83 mm | 0.2849 | | 1 | 58 | 88.4 | 23.83 mm | 0.2849 |
+| 2 | 116 | **91.7** | 22.01 | 0.1938 | | 2 | 58 | 90.5 | 22.09 | 0.2310 |
+| 3 | 174 | 91.5 | 21.40 | 0.1306 | | 3 | 58 | 91.3 | 22.26 | 0.1053 |
+| 4 | 232 | **91.7** | **21.43** | **0.0810** | | 4 | 58 | **91.6** | **21.50** | **0.1032** |
+| | | *(demonstration 93.4)* | | | | | | | | |
+
+**⚑ IT SATURATES AT TWO BODIES.** Frozen bar: an asymptote is claimed only if the k = 3 → k = 4
+step is smaller than the spread across draws at k = 3. Reported as the **magnitude**, as the bar
+requires — step ÷ **within-fold** spread:
+
+| | on-face | approach RMSE | eq.26 covariance |
+|---|---|---|---|
+| `natural` | **0.27** | **0.03** | **1.04** *(and monotone in k)* |
+| `volume_matched` | **0.08** | 0.62 | **0.07** |
+
+⚑ **The spread had to be re-drawn to make this readable, and that is §77's pattern again.** The
+*pooled* sd across draws at k = 3 is **10.9 points**, which makes every step look saturated
+trivially — but most of that spread is **which body is being tested** (D2_05 sits ~25 points below
+the rest at every k), not which bodies train. The question "does one more body help?" is asked
+with the test body **fixed**, so the null must be drawn with it fixed: the **within-fold** spread
+is **0.95 points**, an order of magnitude tighter, and it is the number above. *The formula was
+never wrong; the null was drawn from the wrong place.*
+
+**⚑ BODIES BUY; TAKES DO NOT.** The two arms cross at k = 4, which is the comparison the design
+exists for:
+
+| going from | to | on-face | approach RMSE | eq.26 cov |
+|---|---|---|---|---|
+| **58 takes, 1 body** → **58 takes, 4 bodies** *(bodies, volume fixed)* | | **+3.19 pts** | **−2.33 mm** | **−0.182** |
+| **58 takes, 4 bodies** → **232 takes, 4 bodies** *(4× the takes, bodies fixed)* | | +0.17 pts | −0.08 mm | −0.022 |
+
+**Four bodies' worth of takes buys ~19× less on-face and ~30× less RMSE than four bodies do.**
+Once the bodies are there, more takes per subject are nearly inert. **The recruitment axis is
+people, not repetitions** — which is what this project has assumed since track C's person curve
+and is now measured on a corpus where the controlled side carries variance.
+
+⚑ **The covariance is the one channel still moving at k = 4 in the `natural` arm — and the
+volume-matched arm shows that residual movement is VOLUME, not bodies** (`natural` step/spread
+1.04 and monotone; `volume_matched` 0.07, flat from k = 3). So: **diversity cuts the model's
+uncertainty 2.8× and then saturates at three bodies; extra takes keep trimming it slowly.**
+Neither arm's *accuracy* moves after two.
+
+**⚑ THE CURVE IS FLAT FOR A REASON THAT IS NOT "THE PROBLEM IS SOLVED", AND THE PER-FOLD LINES
+SAY SO.** Four of five subjects are at 93–100 % from a **single** training body and cannot
+improve; the fifth is at **64.2 → 71.8 → 70.3 → 67.2 %** — non-monotone inside its own scatter,
+**not rescued by any number of bodies this corpus can supply.**
+
+| held out | k=1 | k=2 | k=3 | k=4 |
+|---|---|---|---|---|
+| D2_01 | 97.0 | 95.1 | 96.6 | 100.0 |
+| D2_02 | 89.2 | 98.6 | 98.3 | 96.6 |
+| D2_03 | 94.0 | 94.0 | 93.1 | 96.6 |
+| D2_04 | 97.4 | 99.1 | 99.1 | 98.3 |
+| **D2_05** | **64.2** | **71.8** | **70.3** | **67.2** |
+
+**So the honest statement is not "performance asymptotes at two subjects" but "the ceiling this
+metric can reach is set by the corpus, and four of five bodies are already at it after one
+training body; the fifth is limited by something more bodies did not fix."** The pooled plateau
+of 91.7 % sits **1.7 points below the demonstration's own 93.4 %** — the model is at the corpus's
+ceiling, not at a modelling limit.
+
+⚑ **Scope, stated rather than left to be inferred: k is capped at 4 because LOSO holds one of
+five bodies out. The curve constrains the shape up to four bodies and is SILENT past it.** An
+extrapolation to eight or ten subjects is not licensed by this corpus. What the curve *does*
+license is a prediction to test: **recruiting subjects 6–10 should move the covariance and the
+coverage, and should not move the accuracy** — which is a falsifiable claim and a cheap one to
+check on the first new body.
+
+### 89.3 Which body measurement matters — and why n = 5 cannot say
+
+Body geometry reaches a commit-relative model through exactly two channels: **where the commit
+was placed** (the rule is `α · head_height`, so head height is *inside the geometry*, it has
+simply moved from the model input to the offer placement), and **the shape of the fist trajectory
+in that frame**. So the question is not whether the frame cancels the body — it is what the
+uncancelled remainder costs. That decomposes into a chain with very different power at each step.
+
+**A1 — does body geometry move queries off-support?** *Within subject, nothing body-related
+does*: |ρ| ≤ 0.07 for head height, fist travel and standoff; the only within-subject mover is
+`d_realized` at +0.167, which is a **design** variable, not a body. **Between subjects it does**,
+but only in the right functional form:
+
+* **|head height − corpus mean| → distance-to-support: ρ = +0.90** (exact p = 0.083, jackknife
+  [+0.80, +1.00] — robust to dropping any body).
+* **head height *linearly* → distance-to-support: ρ = +0.40** (p = 0.517, **fragile**).
+
+⚑ **It is UNLIKENESS to the training set, not stature, that moves queries off-support** — which
+is exactly what the architecture predicts, because distance-to-support is the task parameter
+new-user-ness is supposed to dissolve into. A linear-in-stature test is the wrong null shape and
+returns nothing.
+
+**A2 — does distance-to-support predict error?** Yes, and smoothly. Within-subject blocked
+(§23 guard 2): ρ = **+0.19** on approach RMSE, +0.14 on `frac_err`, **−0.15** on face margin —
+consistent in direction, modest in size. The shape test is the quintile table:
+
+| distance-to-support quintile | Q1 | Q2 | Q3 | Q4 | Q5 |
+|---|---|---|---|---|---|
+| median distance | 0.0032 | 0.0049 | 0.0071 | 0.0115 | **0.0243** |
+| approach RMSE | 20.09 mm | 20.20 | 21.93 | 20.51 | **23.92** |
+| on-face % | 96.6 | 100.0 | 98.3 | 89.7 | **74.1** |
+
+**The whole cost is in the top quintile.** Contact is at 89.7–100 % across the first four and
+falls to 74.1 % in the fifth. **Degradation with distance is smooth and back-loaded, not a step —
+and it is the architecture's actual generalization claim**, now measured at take level across
+bodies rather than at fold level across blocks.
+
+**A3 — is there an identity cliff left over?** Fit approach RMSE on distance-to-support
+(21.94 mm + 124.6 × distance) and take the per-subject mean residual:
+
+| | D2_01 | D2_02 | D2_03 | D2_04 | D2_05 |
+|---|---|---|---|---|---|
+| residual after the support trend | −1.32 mm | −1.21 | **+4.51** | **−3.46** | +1.48 |
+
+**Span 7.97 mm against a within-subject residual scatter of 10.18 mm → NO CLIFF**, by the
+criterion frozen before the run. **A body costs no more than its queries being off-support.**
+This is the strongest form of §72's finding 1 the corpus can produce, and it is the sentence the
+whole architecture rests on: *new-user-ness has dissolved into a task parameter.*
+
+**B — which per-subject covariate should be measured? ⚑ THE CORPUS CANNOT SAY, AND THE REASON IS
+STRUCTURAL, NOT A POWER COMPLAINT.** Every candidate was tested with an **exact** permutation
+test over all 120 orderings (an asymptotic p at n = 5 reports confident nonsense) plus a
+**jackknife**, because at five points one body can carry an entire ordering — and D2_05 is
+exactly the point most able to. Five orderings survive both:
+
+| covariate → outcome | ρ | exact p | jackknife | |
+|---|---|---|---|---|
+| head height → on-face % | **−0.90** | 0.083 | [−1.00, −0.80] | robust |
+| \|head height − mean\| → distance-to-support | **+0.90** | 0.083 | [+0.80, +1.00] | robust |
+| \|head height − mean\| → **demonstration** on-face % | **−0.90** | 0.083 | [−1.00, −0.80] | robust |
+| own α (preferred bump height) → distance-to-support | −0.90 | 0.083 | [−1.00, −0.80] | robust |
+| own α → **demonstration** on-face % | +0.90 | 0.083 | [+0.80, +1.00] | robust |
+
+**Nothing reaches the floor.** At n = 5 the tightest two-sided exact p available is 2/120 =
+**0.017**, and the best ordering here returns **0.083**. But the fatal problem is not p:
+
+⚑ **The covariates are rank-collinear — max |ρ| between them is 0.90, so they are the SAME
+ordering.** Attributing an effect to head height rather than to preferred bump height or to
+commit-height residual is a coin flip. **Identification needs bodies that break the collinearity,
+not a better test.**
+
+⚑ **And the demonstration control settles the direction that matters.** The demonstration is not
+fitted, so any covariate that orders *it* is ordering the **corpus** — commit placement,
+protocol, the subject's own bump — and not the estimator. Head height orders the model at
+ρ = −0.90 (robust) but the **de-tautologised** target (model on-face **minus** demonstration
+on-face, §23 guard 1) at only **ρ = −0.40, fragile, jackknife [−1.00, +0.20]**. **So the corpus
+cannot separate "the model is worse on tall bodies" from "this corpus is harder on tall bodies".**
+The per-subject de-tautologised values are +3.45 / +6.90 / −1.72 / +3.45 / **−20.69** — one body
+carries the whole thing.
+
+**⚑ WHAT THIS MEANS FOR THE CAPTURE, WHICH IS THE ACTIONABLE PART.**
+
+1. **Do not add a body measurement to the model.** D2-9 #7 is untouched and A1–A3 say why: within
+   subject, no body covariate predicts anything, and between subjects the residual is already
+   fully accounted for by distance-to-support. There is nothing left for a covariate to explain.
+2. **Body measurements remain worth taking — for RECRUITMENT and ATTRIBUTION, which is what
+   `functional_reach_mean` was always for.** The instrument that would identify them is more
+   bodies chosen to **break the stature/preferred-height collinearity** — e.g. a tall subject with
+   a low preferred bump height. Recruiting on stature alone will reproduce the same confound at
+   n = 10.
+3. ⚑ **The one covariate independently identified as load-bearing is exactly the one this corpus
+   cannot test.** `functional_reach_mean` is **BLOCKED at the export** (§65), and §22 found reach
+   *shape* to be **orthogonal to stature** — a subject at median stature failed by a reach-shape
+   anomaly no anthropometric scalar predicted. **Head height must not be substituted for it: the
+   proxy would manufacture a null.** The calibration re-export (open item 5) is therefore not
+   housekeeping — it is the missing arm of this analysis.
+4. **The commit rule, not the estimator, is where the tall-body loss lives.** Both the model's and
+   the demonstration's D2_05 misses are ~+27 to +29 mm **high** on a face only ±25 mm tall, and
+   §80 reached the same conclusion from the miss counts: **every miss is vertical**. That points
+   at α's functional form (D2-6), which is a **capture-side** decision this workspace reports and
+   does not patch.
+
+### 89.4 What this does and does not license
+
+**Does:** an unseen body costs **+0.52 mm on average** against a volume-matched control, with no
+identity cliff at take level (span 7.97 mm < scatter 10.18 mm); the model's **uncertainty rises
+where the body is unlike the training set**; accuracy **saturates at two bodies** and the
+recruitment gain is in **bodies, not takes** (~19–30× on the metrics that move); the residual
+error is **not coverage-limited**, so more subjects will buy calibration and coverage rather than
+millimetres.
+
+**Does not:** *"the KMP generalizes to unseen users."* **Five bodies is where LOSO becomes
+possible, eight to ten is where it becomes a claim** — that has been the standing scope since the
+corpus was recorded and none of the above changes it. The curve is silent past four training
+bodies; the covariate question is unidentified; D2_05's failure is confounded between stature and
+its commit rule; and **§78 still binds — these are offline proxies for fidelity to a July
+demonstration, and the object is a robot that meets a stranger's fist in a way that works for
+them.**

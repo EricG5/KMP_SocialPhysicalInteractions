@@ -177,6 +177,62 @@ Current as of **2026-08-13**.
 > demoted. **Method rule: before adopting a geometric model of a body, check where its tracked
 > point sits relative to the surface being scored** — the ball model was proposed from a
 > *magnitude* without checking the *axis* it lived on. §77's fourteenth instance.
+> ⚑ **CROSS-USER IS NOW MEASURED, NOT ASSUMED (§89, 2026-08-18) — and the recruitment answer is
+> BODIES, NOT TAKES.** Three questions, three artifacts, both new scripts gated against the
+> shipped tables (`d2_ntrain_curve.py` reproduces `prop_face.json` to **0.0000 pt**).
+> **(1) What an unseen body costs.** Against the volume-matched control the **mean identity cost
+> is +0.52 mm** (per fold −0.85 → +3.78, control draw spread 0.50 mm) — and **two of five folds
+> beat the control.** eq.26 covariance and distance-to-support order together and both peak on the
+> **two stature extremes** (cov ratio 2.63 on the shortest, **5.31** on the tallest): *the model's
+> uncertainty rises exactly where the body is unlike the training set.*
+> ⚑ **One fold does fail and it must be named, not averaged: D2_05 at 67.2 % on-face** against its
+> own demonstration's 87.9 %. Diagnosed: its misses sit **2.7× further off-support** than its hits,
+> **all 19 are the same vertical direction (+29.0 mm high** on a ±25 mm face**)**, and the
+> demonstration's own D2_05 misses are **+26.7 mm high** — *the model amplifies a placement bias
+> already in the corpus.* **Confounded twice** (stature extreme AND the different commit rule), and
+> **this corpus cannot separate them.**
+> **(2) Does it asymptote? YES — at TWO bodies.** on-face 88.4 → **91.7** → 91.5 → 91.7; approach
+> RMSE 23.83 → 22.01 → 21.40 → 21.43 mm. Step ÷ within-fold spread at k=3→4: **0.27** (on-face),
+> **0.03** (RMSE). ⚑ **The null had to be re-drawn to read this** — the *pooled* spread at k=3 is
+> **10.9 pts** and is dominated by *which body is tested* (D2_05 sits ~25 pts below the rest at
+> every k); the **within-fold** spread is **0.95**. §77 again: the formula was fine, the null came
+> from the wrong place.
+> ⚑ **BODIES BUY; TAKES DO NOT.** At fixed 58 takes, going 1 body → 4 bodies buys **+3.19 pts /
+> −2.33 mm / cov −0.182**; going 58 → 232 takes at 4 bodies buys **+0.17 pts / −0.08 mm /
+> −0.022**. **~19–30× in favour of people over repetitions.** The only channel still moving at k=4
+> is the covariance, and the volume-matched arm shows that residual movement is **volume, not
+> bodies**.
+> ⚑ **The plateau is the CORPUS's ceiling, not a modelling limit** — 91.7 % against the
+> demonstration's own **93.4 %**, with four of five subjects at 93–100 % from a *single* training
+> body and D2_05 never rescued (64.2 → 71.8 → 70.3 → 67.2). **k is capped at 4 by LOSO — the curve
+> is SILENT past four bodies.** Falsifiable prediction for subjects 6–10: *coverage and covariance
+> move, accuracy does not.*
+> **(3) Do body factors matter under a commit-relative frame? ⚑ THERE IS NO IDENTITY CLIFF, and
+> the covariate question is NOT IDENTIFIED at n=5.** Within subject **no** body covariate predicts
+> distance-to-support (|ρ| ≤ 0.07); between subjects it is **unlikeness, not stature** —
+> **|head height − corpus mean| → support distance ρ = +0.90** (robust to jackknife) against
+> **linear head height ρ = +0.40** (fragile). Support distance then predicts error **smoothly and
+> back-loaded**: on-face 96.6 / 100.0 / 98.3 / 89.7 / **74.1 %** by quintile, RMSE 20.1 → **23.9 mm**.
+> After removing that trend the **per-subject residual span is 7.97 mm against a within-subject
+> scatter of 10.18 mm → NO CLIFF.** *A body costs no more than its queries being off-support* —
+> the strongest form of §72's finding 1 the corpus can produce.
+> ⚑ **At n=5 the covariates are RANK-COLLINEAR (max |ρ| = 0.90) — head height, own α, preferred
+> bump height and commit-height residual are the SAME ordering, so no effect can be attributed.**
+> Tested with an **exact** permutation over all 120 orderings (floor p = 0.017; best observed
+> 0.083) plus a **jackknife**, because at five points one body carries an ordering. **The
+> demonstration is the control and it settles the direction:** head height orders the model at
+> ρ = −0.90 but the **de-tautologised** target (model minus demonstration) only at **−0.40,
+> fragile** — *the corpus cannot separate "the model is worse on tall bodies" from "this corpus is
+> harder on tall bodies".*
+> **CONSEQUENCES: (a) do NOT add a body measurement to the model** — D2-9 #7 is untouched and there
+> is nothing left for a covariate to explain; **(b) recruit to BREAK the stature/preferred-height
+> collinearity** (a tall subject with a low preferred bump height), not on stature alone, or n=10
+> reproduces the same confound; **(c) the calibration re-export (§65) is not housekeeping** —
+> `functional_reach_mean` is the one covariate §22 independently identified as load-bearing, reach
+> *shape* is **orthogonal to stature**, and head height must NOT be substituted or the proxy
+> manufactures a null; **(d) the tall-body loss lives in the COMMIT RULE, not the estimator** —
+> both model and demonstration miss ~+27–29 mm **high**, which is α's functional form (D2-6) and a
+> capture-side decision.
 > **§83's "treat D2_02 as two donning segments" is WITHDRAWN** — it is not a donning event.
 > EE-vs-EE metrics are untouched (third finding in a row decided by that split).
 > **⚑ AND THE REGISTRATION CONCERN DISSOLVES (§85) — `reg_dev_mm` IS THE WRONG METRIC.** It
@@ -4037,6 +4093,9 @@ moves track A/B/C, and **GO is untouched**.
 | **BUILT (2026-08-14):** output speed-profile characterisation with an oracle `ramp` / `fist_mirror` null hierarchy, raw vs smoothed | `experiments/d2_profile_shaping.py` → `notes/d2/profile_shaping.json`. **Result: r ≈ 0 for EVERY arm (§74)** — nothing reproduces the profile, and for a bump that is largely correct. **Build the `ramp` null at the TRUE launch and analyse strictly inside it** — built inside the trimmed window its `np.gradient` step artifact carries a whole spurious correlation | this workspace |
 | **BUILT (2026-08-14):** `pos@contact` decomposed — alignment vs shortfall at the contact plane, against the **observed fist**, corrected for the expected fixture geometry `R_ee·r_bar` | `experiments/d2_contact_alignment.py` → `notes/d2/contact_alignment.json`. **§79 — the conflated metric charged temporal lag as spatial error.** Axis sensitivity (base +Y vs robot→fist) is 4.4° median and **not** load-bearing | this workspace |
 | **BUILT (2026-08-17):** contact scored against the **PROP FACE** — a physical hit/miss, not a distance. 50 × 86 mm rectangle; **two references scored on identical takes** (`latch` = primary, `demo_loso` = what it first shipped with) | `experiments/d2_prop_face.py` → `notes/d2/prop_face.json`. **§80–§81 — the alignment bar is physical and the reference is an independent measurement.** Quote **`on-face %`**, not `reach %`. **The prop's 50 mm VERTICAL extent is the binding constraint — every miss is vertical** | this workspace |
+| **BUILT (2026-08-18):** D2 **person curve** — performance vs number of training BODIES, two arms (`natural` = all takes from k bodies; `volume_matched` = 58 takes, k bodies) | `experiments/d2_ntrain_curve.py` → `notes/d2/ntrain_curve.json`. **§89.2 — saturates at TWO bodies; BODIES buy ~19–30× more than TAKES.** 145 fits, parallel (BLAS pinned to 1 thread — 16-way threading thrashes on fits this size). **The `k=4` natural point IS the shipped LOSO fold and gates against it** (0.0000 pt). ⚑ **Draw the saturation null WITHIN fold** — the pooled spread is 10.9 pts and is dominated by *which body is tested*, the within-fold spread is 0.95 | this workspace |
+| **BUILT (2026-08-18):** does body geometry reach a commit-relative model? — the A1→A2→A3 chain (n=290) plus the n=5 covariate question | `experiments/d2_body_covariates.py` → `notes/d2/body_covariates.json`. **§89.3 — NO IDENTITY CLIFF** (residual span 7.97 mm < within-subject scatter 10.18 mm). It is **unlikeness to the corpus, not stature**, that moves queries off-support (\|Δheight\| ρ=+0.90 vs linear ρ=+0.40). ⚑ **At n=5 the covariates are rank-collinear (max \|ρ\|=0.90) — NOT IDENTIFIED**; exact permutation over all 120 orderings + jackknife, never an asymptotic p | this workspace |
+| **EXPORT (2026-08-18):** cross-user one-page figure — person curve, support-distance degradation, cliff test | `experiments/d2_cross_user_figure.py` → `notes/d2/D2_cross_user.png` / `.pdf`. Rendered from the two gated artifacts, so it cannot drift. **Deliberately NO error bars on the curve** — the pooled spread would show fold identity while looking like sampling noise; per-subject lines are drawn instead | this workspace |
 | **BUILT (2026-08-18):** §84's ball model — fist as a ball about the marker — **tested and REJECTED** | `experiments/d2_ball_model.py` → `notes/d2/ball_model.json`. **§88 — do not re-score anything under it.** The marker sits **54 mm above the face's top edge**, so a marker-centred ball is an ARRIVAL test; the fix collapses to the point model + dilation already shipped. Runs off the frozen prediction cache behind a **reproduction gate** (reproduces `prop_face.json` to 0.0000 pt) — copy that pattern for any cached re-analysis | this workspace |
 | **BUILT (2026-08-17):** per-take **admission QC** — the gate D2 never had. Contact (demo lands on the face) + coordination (no lunge, not too late); thresholds frozen and physically anchored | `experiments/d2_take_qc.py` → `notes/d2/take_qc.json`. **§86 — 33/290 rejected; the two families are largely DISJOINT** (contact-only 12, coordination-only 9). Instrumental QC does not bind. **A loader gate proves the loader; an admission gate proves the take** | this workspace |
 | **BUILT (2026-08-17):** the 2×2 that separates *training hygiene* from *bar movement* when takes are excluded | `experiments/d2_qc_effect.py` → `notes/d2/qc_effect.json`. **Never quote a filtered TEST set as a result** — the demonstration is the control, and its +6.6 prices the easier test. Apply the gate to **training only**: KMP +1.1, k-NN 0.0 | this workspace |

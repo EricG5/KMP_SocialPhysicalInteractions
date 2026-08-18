@@ -1,0 +1,709 @@
+{
+  "test": "body geometry vs a commit-relative model",
+  "frozen": {
+    "status": "EXPLORATORY \u2014 beyond W1-W7; frozen before the run",
+    "question": "does body geometry reach a COMMIT-RELATIVE model, and which per-subject measurement would reduce the residual?",
+    "chain": [
+      "A1 body geometry -> distance-to-support (n=290)",
+      "A2 distance-to-support -> error (n=290, within-subject blocked)",
+      "A3 residual identity cliff beyond support distance (n=290)",
+      "B  per-subject covariate -> fold performance (n=5, DIRECTION ONLY)"
+    ],
+    "guards": "section 23, both mandatory: de-tautologised target AND within-subject blocking on every 'does X explain Y' claim",
+    "n5_rule": "EXACT permutation over all 120 orderings, not asymptotic. Tightest available two-sided p is 2/120 = 0.0167. A rank correlation at n=5 is a HYPOTHESIS for subjects 6-10, never a finding.",
+    "cliff_criterion": "an identity cliff is claimed only if per-subject mean RESIDUAL error (after removing the support-distance trend) spans more than the within-subject residual sd \u2014 i.e. the body costs more than its queries being off-support",
+    "blocked": "functional_reach_mean is BLOCKED at the export (section 65). Reach SHAPE is orthogonal to stature (section 22), so head height MUST NOT be substituted \u2014 the proxy would manufacture a null.",
+    "tautology_flags": {
+      "fist_travel_mm": "carries standoff and commit placement, not only arm length",
+      "head_height_per_take": "live Hat_Observed z; varies within subject with posture",
+      "support_distance": "computed UNDER LOSO, so the subject's own body is absent"
+    },
+    "reproduction_gate": "per-take rows must reproduce prop_face.json on-face % per arm"
+  },
+  "gate": {
+    "checks": [
+      {
+        "arm": "kmp gated",
+        "shipped": 91.7241,
+        "here": 91.7241,
+        "ok": true
+      },
+      {
+        "arm": "demo",
+        "shipped": 93.4483,
+        "here": 93.4483,
+        "ok": true
+      }
+    ],
+    "passed": true
+  },
+  "n_takes": 290,
+  "A1_geometry_to_support": {
+    "per_take": {
+      "head_height": {
+        "pooled": 0.0816921436189122,
+        "within": -0.04866899479308254,
+        "n": 290,
+        "read": "pooled MINUS within is the part carried by per-person means; a claim needs the WITHIN number"
+      },
+      "fist_travel_mm": {
+        "pooled": -0.24146689185282863,
+        "within": -0.07271503904880577,
+        "n": 290,
+        "read": "pooled MINUS within is the part carried by per-person means; a claim needs the WITHIN number"
+      },
+      "standoff_m": {
+        "pooled": 0.1498684432263945,
+        "within": -0.06795168748162572,
+        "n": 290,
+        "read": "pooled MINUS within is the part carried by per-person means; a claim needs the WITHIN number"
+      },
+      "d_realized_mm": {
+        "pooled": 0.010057358507276523,
+        "within": 0.16667622026749263,
+        "n": 290,
+        "read": "pooled MINUS within is the part carried by per-person means; a claim needs the WITHIN number"
+      },
+      "delta_norm_mm": {
+        "pooled": 0.027518060610831816,
+        "within": 0.005111955490880822,
+        "n": 290,
+        "read": "pooled MINUS within is the part carried by per-person means; a claim needs the WITHIN number"
+      }
+    },
+    "per_subject_dsup": {
+      "D2_01": 0.004397067691659914,
+      "D2_02": 0.005808900121219527,
+      "D2_03": 0.005499554217423883,
+      "D2_04": 0.010471203699464676,
+      "D2_05": 0.015911829261896708
+    },
+    "per_subject_head_height": {
+      "D2_01": 1.5905969999999998,
+      "D2_02": 1.682426,
+      "D2_03": 1.603107,
+      "D2_04": 1.5132845000000001,
+      "D2_05": 1.7872235
+    },
+    "corpus_mean_head_height": 1.6353276,
+    "head_height_linear": {
+      "rho": 0.4,
+      "exact_p": 0.5166666666666667,
+      "n": 5
+    },
+    "head_height_deviation": {
+      "rho": 0.9,
+      "exact_p": 0.08333333333333333,
+      "n": 5
+    },
+    "read": "the DEVIATION form is the mechanism-appropriate one: a LOSO fold's queries go off-support when the held-out body is UNLIKE the four training bodies, which is a distance from the corpus centre, not a height. A linear-in-stature test is the wrong null shape."
+  },
+  "A2_support_to_error": {
+    "associations": {
+      "rmse_approach_mm": {
+        "pooled": 0.09073862455209808,
+        "within": 0.1879393375049357,
+        "n": 290,
+        "read": "pooled MINUS within is the part carried by per-person means; a claim needs the WITHIN number"
+      },
+      "frac_err": {
+        "pooled": 0.1756203587643627,
+        "within": 0.13467255955727056,
+        "n": 290,
+        "read": "pooled MINUS within is the part carried by per-person means; a claim needs the WITHIN number"
+      },
+      "margin_mm": {
+        "pooled": -0.21122617801433533,
+        "within": -0.1512372733121186,
+        "n": 290,
+        "read": "pooled MINUS within is the part carried by per-person means; a claim needs the WITHIN number"
+      }
+    },
+    "quintiles": [
+      {
+        "quintile": 1,
+        "n": 58,
+        "dsup_median": 0.0032210451044816287,
+        "rmse_median": 20.091166423257278,
+        "on_face_pct": 96.55172413793103
+      },
+      {
+        "quintile": 2,
+        "n": 58,
+        "dsup_median": 0.0048524958686719825,
+        "rmse_median": 20.198182163733268,
+        "on_face_pct": 100.0
+      },
+      {
+        "quintile": 3,
+        "n": 58,
+        "dsup_median": 0.00706355867224258,
+        "rmse_median": 21.928774178613196,
+        "on_face_pct": 98.27586206896551
+      },
+      {
+        "quintile": 4,
+        "n": 58,
+        "dsup_median": 0.011479737089901463,
+        "rmse_median": 20.51351346365307,
+        "on_face_pct": 89.65517241379311
+      },
+      {
+        "quintile": 5,
+        "n": 58,
+        "dsup_median": 0.024307005162464625,
+        "rmse_median": 23.923792766346846,
+        "on_face_pct": 74.13793103448276
+      }
+    ],
+    "read": "the quintile table is the SHAPE test \u2014 smooth monotone degradation is the architecture's claim; a step is not"
+  },
+  "A3_identity_cliff": {
+    "trend": {
+      "intercept_mm": 21.94340667498906,
+      "slope_mm_per_unit": 124.62228244017415
+    },
+    "per_subject_residual_mm": {
+      "D2_01": -1.3169160953160481,
+      "D2_02": -1.2125166787862542,
+      "D2_03": 4.5067891817321595,
+      "D2_04": -3.4593976704396727,
+      "D2_05": 1.482041262809835
+    },
+    "residual_span_mm": 7.966186852171832,
+    "within_subject_residual_sd_mm": 10.176884719698583,
+    "cliff": false,
+    "criterion": "an identity cliff is claimed only if per-subject mean RESIDUAL error (after removing the support-distance trend) spans more than the within-subject residual sd \u2014 i.e. the body costs more than its queries being off-support",
+    "read": "a residual span BELOW the within-subject scatter means the body costs no more than its queries being off-support \u2014 new-user-ness has dissolved into a task parameter, which is the architecture's central claim. A span above it is an identity term the frame did not cancel."
+  },
+  "B_per_subject_n5": {
+    "covariates": {
+      "head_height": {
+        "D2_01": 1.5905969999999998,
+        "D2_02": 1.682426,
+        "D2_03": 1.603107,
+        "D2_04": 1.5132845000000001,
+        "D2_05": 1.7872235
+      },
+      "head_height_deviation": {
+        "D2_01": 0.04473060000000029,
+        "D2_02": 0.047098399999999874,
+        "D2_03": 0.032220600000000044,
+        "D2_04": 0.12204309999999996,
+        "D2_05": 0.15189589999999997
+      },
+      "own_alpha": {
+        "D2_01": 0.732,
+        "D2_02": 0.6829,
+        "D2_03": 0.7211,
+        "D2_04": 0.7107,
+        "D2_05": 0.6128
+      },
+      "preferred_bump_height": {
+        "D2_01": 1.164317004,
+        "D2_02": 1.1489287153999999,
+        "D2_03": 1.1560004577,
+        "D2_04": 1.07549129415,
+        "D2_05": 1.0952105608
+      },
+      "commit_height_residual_mm": {
+        "D2_01": -30.539462399999987,
+        "D2_02": 50.304537400000065,
+        "D2_03": -13.305788099999958,
+        "D2_04": 3.1778974499999864,
+        "D2_05": 37.71041585000001
+      },
+      "mean_fist_travel_mm": {
+        "D2_01": 636.7937350575137,
+        "D2_02": 598.2372596673931,
+        "D2_03": 581.0627473424207,
+        "D2_04": 569.8294318914329,
+        "D2_05": 612.8996978097393
+      }
+    },
+    "outcomes": {
+      "on_face_pct": {
+        "D2_01": 100.0,
+        "D2_02": 96.55172413793103,
+        "D2_03": 96.55172413793103,
+        "D2_04": 98.27586206896551,
+        "D2_05": 67.24137931034483
+      },
+      "rmse_approach_mm": {
+        "D2_01": 20.396062658970557,
+        "D2_02": 20.089833180677807,
+        "D2_03": 24.71766220574078,
+        "D2_04": 18.023367980820552,
+        "D2_05": 23.912606136055075
+      },
+      "dsup_median": {
+        "D2_01": 0.004397067691659914,
+        "D2_02": 0.005808900121219527,
+        "D2_03": 0.005499554217423883,
+        "D2_04": 0.010471203699464676,
+        "D2_05": 0.015911829261896708
+      },
+      "demo_on_face_pct": {
+        "D2_01": 96.55172413793103,
+        "D2_02": 89.65517241379311,
+        "D2_03": 98.27586206896551,
+        "D2_04": 94.82758620689656,
+        "D2_05": 87.93103448275862
+      },
+      "model_minus_demo_pts": {
+        "D2_01": 3.4482758620689613,
+        "D2_02": 6.896551724137934,
+        "D2_03": -1.724137931034475,
+        "D2_04": 3.4482758620689613,
+        "D2_05": -20.68965517241379
+      }
+    },
+    "tests": {
+      "head_height -> on_face_pct": {
+        "rho": -0.9,
+        "exact_p": 0.0833,
+        "n": 5,
+        "jackknife_rho": {
+          "D2_01": -1.0,
+          "D2_02": -0.8,
+          "D2_03": -0.8,
+          "D2_04": -1.0,
+          "D2_05": -0.8
+        },
+        "jackknife_span": 0.2,
+        "fragile": false
+      },
+      "head_height -> rmse_approach_mm": {
+        "rho": 0.5,
+        "exact_p": 0.45,
+        "n": 5,
+        "jackknife_rho": {
+          "D2_01": 0.4,
+          "D2_02": 0.8,
+          "D2_03": 0.8,
+          "D2_04": 0.0,
+          "D2_05": 0.4
+        },
+        "jackknife_span": 0.8,
+        "fragile": true
+      },
+      "head_height -> dsup_median": {
+        "rho": 0.4,
+        "exact_p": 0.5167,
+        "n": 5,
+        "jackknife_rho": {
+          "D2_01": 0.4,
+          "D2_02": 0.4,
+          "D2_03": 0.4,
+          "D2_04": 1.0,
+          "D2_05": -0.2
+        },
+        "jackknife_span": 1.2,
+        "fragile": true
+      },
+      "head_height -> demo_on_face_pct": {
+        "rho": -0.6,
+        "exact_p": 0.35,
+        "n": 5,
+        "jackknife_rho": {
+          "D2_01": -0.8,
+          "D2_02": -0.2,
+          "D2_03": -0.8,
+          "D2_04": -0.8,
+          "D2_05": -0.2
+        },
+        "jackknife_span": 0.6,
+        "fragile": true
+      },
+      "head_height -> model_minus_demo_pts": {
+        "rho": -0.4,
+        "exact_p": 0.5667,
+        "n": 5,
+        "jackknife_rho": {
+          "D2_01": -0.4,
+          "D2_02": -1.0,
+          "D2_03": -0.4,
+          "D2_04": -0.4,
+          "D2_05": 0.2
+        },
+        "jackknife_span": 1.2,
+        "fragile": true
+      },
+      "head_height_deviation -> on_face_pct": {
+        "rho": -0.5,
+        "exact_p": 0.4667,
+        "n": 5,
+        "jackknife_rho": {
+          "D2_01": -0.4,
+          "D2_02": -0.4,
+          "D2_03": -0.8,
+          "D2_04": -0.8,
+          "D2_05": 0.0
+        },
+        "jackknife_span": 0.8,
+        "fragile": true
+      },
+      "head_height_deviation -> rmse_approach_mm": {
+        "rho": -0.4,
+        "exact_p": 0.5167,
+        "n": 5,
+        "jackknife_rho": {
+          "D2_01": -0.4,
+          "D2_02": -0.4,
+          "D2_03": 0.2,
+          "D2_04": -0.4,
+          "D2_05": -1.0
+        },
+        "jackknife_span": 1.2,
+        "fragile": true
+      },
+      "head_height_deviation -> dsup_median": {
+        "rho": 0.9,
+        "exact_p": 0.0833,
+        "n": 5,
+        "jackknife_rho": {
+          "D2_01": 1.0,
+          "D2_02": 0.8,
+          "D2_03": 1.0,
+          "D2_04": 0.8,
+          "D2_05": 0.8
+        },
+        "jackknife_span": 0.2,
+        "fragile": false
+      },
+      "head_height_deviation -> demo_on_face_pct": {
+        "rho": -0.9,
+        "exact_p": 0.0833,
+        "n": 5,
+        "jackknife_rho": {
+          "D2_01": -0.8,
+          "D2_02": -1.0,
+          "D2_03": -0.8,
+          "D2_04": -1.0,
+          "D2_05": -0.8
+        },
+        "jackknife_span": 0.2,
+        "fragile": false
+      },
+      "head_height_deviation -> model_minus_demo_pts": {
+        "rho": -0.1,
+        "exact_p": 0.9167,
+        "n": 5,
+        "jackknife_rho": {
+          "D2_01": -0.4,
+          "D2_02": -0.2,
+          "D2_03": -0.4,
+          "D2_04": -0.2,
+          "D2_05": 0.8
+        },
+        "jackknife_span": 1.2,
+        "fragile": true
+      },
+      "own_alpha -> on_face_pct": {
+        "rho": 0.9,
+        "exact_p": 0.1,
+        "n": 5,
+        "jackknife_rho": {
+          "D2_01": 0.8,
+          "D2_02": 0.8,
+          "D2_03": 1.0,
+          "D2_04": 1.0,
+          "D2_05": 0.8
+        },
+        "jackknife_span": 0.2,
+        "fragile": false
+      },
+      "own_alpha -> rmse_approach_mm": {
+        "rho": 0.1,
+        "exact_p": 0.95,
+        "n": 5,
+        "jackknife_rho": {
+          "D2_01": 0.2,
+          "D2_02": 0.0,
+          "D2_03": -0.4,
+          "D2_04": 0.0,
+          "D2_05": 0.6
+        },
+        "jackknife_span": 1.0,
+        "fragile": true
+      },
+      "own_alpha -> dsup_median": {
+        "rho": -0.9,
+        "exact_p": 0.0833,
+        "n": 5,
+        "jackknife_rho": {
+          "D2_01": -0.8,
+          "D2_02": -1.0,
+          "D2_03": -0.8,
+          "D2_04": -1.0,
+          "D2_05": -0.8
+        },
+        "jackknife_span": 0.2,
+        "fragile": false
+      },
+      "own_alpha -> demo_on_face_pct": {
+        "rho": 0.9,
+        "exact_p": 0.0833,
+        "n": 5,
+        "jackknife_rho": {
+          "D2_01": 1.0,
+          "D2_02": 0.8,
+          "D2_03": 1.0,
+          "D2_04": 0.8,
+          "D2_05": 0.8
+        },
+        "jackknife_span": 0.2,
+        "fragile": false
+      },
+      "own_alpha -> model_minus_demo_pts": {
+        "rho": 0.1,
+        "exact_p": 0.9333,
+        "n": 5,
+        "jackknife_rho": {
+          "D2_01": 0.2,
+          "D2_02": 0.4,
+          "D2_03": 0.2,
+          "D2_04": 0.4,
+          "D2_05": -0.8
+        },
+        "jackknife_span": 1.2,
+        "fragile": true
+      },
+      "preferred_bump_height -> on_face_pct": {
+        "rho": 0.4,
+        "exact_p": 0.5667,
+        "n": 5,
+        "jackknife_rho": {
+          "D2_01": -0.2,
+          "D2_02": 0.4,
+          "D2_03": 0.4,
+          "D2_04": 1.0,
+          "D2_05": 0.4
+        },
+        "jackknife_span": 1.2,
+        "fragile": true
+      },
+      "preferred_bump_height -> rmse_approach_mm": {
+        "rho": 0.5,
+        "exact_p": 0.45,
+        "n": 5,
+        "jackknife_rho": {
+          "D2_01": 0.8,
+          "D2_02": 0.4,
+          "D2_03": 0.4,
+          "D2_04": 0.0,
+          "D2_05": 0.8
+        },
+        "jackknife_span": 0.8,
+        "fragile": true
+      },
+      "preferred_bump_height -> dsup_median": {
+        "rho": -0.9,
+        "exact_p": 0.0833,
+        "n": 5,
+        "jackknife_rho": {
+          "D2_01": -0.8,
+          "D2_02": -0.8,
+          "D2_03": -0.8,
+          "D2_04": -1.0,
+          "D2_05": -1.0
+        },
+        "jackknife_span": 0.2,
+        "fragile": false
+      },
+      "preferred_bump_height -> demo_on_face_pct": {
+        "rho": 0.6,
+        "exact_p": 0.35,
+        "n": 5,
+        "jackknife_rho": {
+          "D2_01": 0.4,
+          "D2_02": 0.6,
+          "D2_03": 0.4,
+          "D2_04": 0.8,
+          "D2_05": 0.6
+        },
+        "jackknife_span": 0.4,
+        "fragile": false
+      },
+      "preferred_bump_height -> model_minus_demo_pts": {
+        "rho": -0.1,
+        "exact_p": 0.9833,
+        "n": 5,
+        "jackknife_rho": {
+          "D2_01": 0.0,
+          "D2_02": -0.2,
+          "D2_03": 0.0,
+          "D2_04": 0.4,
+          "D2_05": -0.6
+        },
+        "jackknife_span": 1.0,
+        "fragile": true
+      },
+      "commit_height_residual_mm -> on_face_pct": {
+        "rho": -0.8,
+        "exact_p": 0.1833,
+        "n": 5,
+        "jackknife_rho": {
+          "D2_01": -0.6,
+          "D2_02": -0.8,
+          "D2_03": -0.8,
+          "D2_04": -0.8,
+          "D2_05": -0.8
+        },
+        "jackknife_span": 0.2,
+        "fragile": false
+      },
+      "commit_height_residual_mm -> rmse_approach_mm": {
+        "rho": -0.3,
+        "exact_p": 0.6833,
+        "n": 5,
+        "jackknife_rho": {
+          "D2_01": -0.4,
+          "D2_02": 0.0,
+          "D2_03": 0.0,
+          "D2_04": -0.4,
+          "D2_05": -0.6
+        },
+        "jackknife_span": 0.6,
+        "fragile": true
+      },
+      "commit_height_residual_mm -> dsup_median": {
+        "rho": 0.7,
+        "exact_p": 0.2333,
+        "n": 5,
+        "jackknife_rho": {
+          "D2_01": 0.4,
+          "D2_02": 1.0,
+          "D2_03": 0.4,
+          "D2_04": 0.8,
+          "D2_05": 0.8
+        },
+        "jackknife_span": 0.6,
+        "fragile": false
+      },
+      "commit_height_residual_mm -> demo_on_face_pct": {
+        "rho": -0.8,
+        "exact_p": 0.1333,
+        "n": 5,
+        "jackknife_rho": {
+          "D2_01": -0.8,
+          "D2_02": -0.8,
+          "D2_03": -0.8,
+          "D2_04": -0.6,
+          "D2_05": -0.8
+        },
+        "jackknife_span": 0.2,
+        "fragile": false
+      },
+      "commit_height_residual_mm -> model_minus_demo_pts": {
+        "rho": 0.3,
+        "exact_p": 0.6667,
+        "n": 5,
+        "jackknife_rho": {
+          "D2_01": 0.4,
+          "D2_02": -0.4,
+          "D2_03": 0.4,
+          "D2_04": 0.2,
+          "D2_05": 0.8
+        },
+        "jackknife_span": 1.2,
+        "fragile": true
+      },
+      "mean_fist_travel_mm -> on_face_pct": {
+        "rho": 0.0,
+        "exact_p": 1.0,
+        "n": 5,
+        "jackknife_rho": {
+          "D2_01": -1.0,
+          "D2_02": 0.2,
+          "D2_03": 0.2,
+          "D2_04": 0.2,
+          "D2_05": 0.2
+        },
+        "jackknife_span": 1.2,
+        "fragile": true
+      },
+      "mean_fist_travel_mm -> rmse_approach_mm": {
+        "rho": 0.3,
+        "exact_p": 0.6833,
+        "n": 5,
+        "jackknife_rho": {
+          "D2_01": 0.4,
+          "D2_02": 0.2,
+          "D2_03": 0.8,
+          "D2_04": -0.4,
+          "D2_05": 0.4
+        },
+        "jackknife_span": 1.2,
+        "fragile": true
+      },
+      "mean_fist_travel_mm -> dsup_median": {
+        "rho": -0.3,
+        "exact_p": 0.6833,
+        "n": 5,
+        "jackknife_rho": {
+          "D2_01": 0.4,
+          "D2_02": -0.4,
+          "D2_03": -0.4,
+          "D2_04": -0.2,
+          "D2_05": -0.8
+        },
+        "jackknife_span": 1.2,
+        "fragile": true
+      },
+      "mean_fist_travel_mm -> demo_on_face_pct": {
+        "rho": -0.2,
+        "exact_p": 0.7833,
+        "n": 5,
+        "jackknife_rho": {
+          "D2_01": -0.8,
+          "D2_02": 0.0,
+          "D2_03": 0.2,
+          "D2_04": -0.4,
+          "D2_05": 0.0
+        },
+        "jackknife_span": 1.0,
+        "fragile": true
+      },
+      "mean_fist_travel_mm -> model_minus_demo_pts": {
+        "rho": -0.3,
+        "exact_p": 0.6667,
+        "n": 5,
+        "jackknife_rho": {
+          "D2_01": -0.4,
+          "D2_02": -0.4,
+          "D2_03": -0.6,
+          "D2_04": 0.0,
+          "D2_05": 0.0
+        },
+        "jackknife_span": 0.6,
+        "fragile": true
+      }
+    },
+    "collinearity": {
+      "pairs": {
+        "head_height ~ head_height_deviation": 0.3,
+        "head_height ~ own_alpha": -0.7,
+        "head_height ~ preferred_bump_height": 0.0,
+        "head_height ~ commit_height_residual_mm": 0.6,
+        "head_height ~ mean_fist_travel_mm": 0.4,
+        "head_height_deviation ~ own_alpha": -0.8,
+        "head_height_deviation ~ preferred_bump_height": -0.8,
+        "head_height_deviation ~ commit_height_residual_mm": 0.6,
+        "head_height_deviation ~ mean_fist_travel_mm": 0.0,
+        "own_alpha ~ preferred_bump_height": 0.7,
+        "own_alpha ~ commit_height_residual_mm": -0.9,
+        "own_alpha ~ mean_fist_travel_mm": 0.1,
+        "preferred_bump_height ~ commit_height_residual_mm": -0.6,
+        "preferred_bump_height ~ mean_fist_travel_mm": 0.6,
+        "commit_height_residual_mm ~ mean_fist_travel_mm": -0.2
+      },
+      "max_abs": 0.9,
+      "identified": false,
+      "read": "|rho| >= 0.8 between two covariates at n=5 means they are the SAME ordering; an effect cannot be attributed to one of them. Identification needs bodies that break the collinearity, not a better test."
+    },
+    "floor": "EXACT permutation over all 120 orderings, not asymptotic. Tightest available two-sided p is 2/120 = 0.0167. A rank correlation at n=5 is a HYPOTHESIS for subjects 6-10, never a finding.",
+    "blocked": "functional_reach_mean is BLOCKED at the export (section 65). Reach SHAPE is orthogonal to stature (section 22), so head height MUST NOT be substituted \u2014 the proxy would manufacture a null.",
+    "jackknife_rule": "`fragile` = the direction reverses or more than halves when ONE body is dropped. A fragile ordering at n=5 is one person, not a trend."
+  }
+}
