@@ -1,0 +1,79 @@
+{
+ "C_donning": {
+  "S1": {
+   "p_mm": [
+    -0.7,
+    63.1,
+    9.5
+   ],
+   "rot_deg": 159.01
+  },
+  "S2": {
+   "p_mm": [
+    0.4,
+    68.7,
+    2.1
+   ],
+   "rot_deg": 159.26
+  },
+  "FB3-pre": {
+   "p_mm": [
+    -16.6,
+    57.5,
+    22.5
+   ],
+   "rot_deg": 171.12
+  },
+  "FB3-post": {
+   "p_mm": [
+    -18.4,
+    71.3,
+    4.1
+   ],
+   "rot_deg": 168.64
+  }
+ },
+ "loso_cal_test=fb0708": {
+  "KMP Variant A": {
+   "pos_rmse_mm": 34.70059334489299,
+   "pos_endpoint_err_mm_mean": 37.92691883602478,
+   "orient_deg_grasp_mean": 9.032162194222577,
+   "orient_deg_grasp_std": 3.1257459574353024
+  },
+  "KMP Variant B": {
+   "pos_rmse_mm": 36.56142429632496,
+   "pos_endpoint_err_mm_mean": 45.965969149269256,
+   "orient_deg_grasp_mean": 4.48543588545951,
+   "orient_deg_grasp_std": 2.1205213556149225
+  }
+ },
+ "loso_cal_test=pilot": {
+  "KMP Variant A": {
+   "pos_rmse_mm": 28.39226673198878,
+   "pos_endpoint_err_mm_mean": 61.489677908960545,
+   "orient_deg_grasp_mean": 11.23266443707409,
+   "orient_deg_grasp_std": 2.8913427220690164
+  },
+  "KMP Variant B": {
+   "pos_rmse_mm": 37.65722299766221,
+   "pos_endpoint_err_mm_mean": 63.129585513660395,
+   "orient_deg_grasp_mean": 9.556487912379238,
+   "orient_deg_grasp_std": 2.1952034232338162
+  }
+ },
+ "shape_cal": {
+  "median_gap_mm": 22.095733848679966
+ },
+ "static_C_fold": {
+  "KMP Variant A": {
+   "pos_rmse_mm": 33.89918921794772,
+   "pos_endpoint_err_mm_mean": 39.89717236026295,
+   "orient_deg_grasp_mean": 8.865668030234522
+  },
+  "KMP Variant B": {
+   "pos_rmse_mm": 38.45814664398451,
+   "pos_endpoint_err_mm_mean": 46.59081240388565,
+   "orient_deg_grasp_mean": 4.950994434091594
+  }
+ }
+}

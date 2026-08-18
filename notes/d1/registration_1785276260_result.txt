@@ -1,0 +1,59 @@
+=== AX = ZB registration (25 samples) ===
+
+Kinematic constants this calibration is tied to (a later change to
+any of these INVALIDATES the result):
+  h_base 0.340000   h_tool 0.186500
+  dh_params:
+ 0.000000  0.000000  0.000000 -1.570796  0.000000
+ 0.000000  0.000000  0.000000  1.570796  0.000000
+ 0.000000  0.400000  0.000000  1.570796  0.000000
+ 0.000000  0.000000  0.000000 -1.570796  0.000000
+ 0.000000  0.400000  0.000000 -1.570796  0.000000
+ 0.000000  0.000000  0.000000  1.570796  0.000000
+ 0.000000  0.000000  0.000000  0.000000  0.000000
+
+Conditioning
+  relative-rotation axis spread: 0.710517 0.168688 0.120796
+  largest relative rotation: 121.572193 deg
+  nullspace margin: 0.167040
+
+Residuals (in-sample)
+  closed form : pos rms    2.489 mm  max    3.827 mm   rot rms   0.852 deg  max   1.325 deg
+  refined     : pos rms    1.378 mm  max    2.095 mm   rot rms   0.861 deg  max   1.367 deg
+  worst sample: idx 2  (2.095 mm, 0.516 deg)
+  per-sample position residual (mm):
+      1.191   1.881   2.095   1.314   1.474   1.152   1.123   1.714
+      0.234   1.434   1.017   1.423   1.153   0.971   1.682   0.898
+      0.877   0.769   1.623   1.295   1.975   1.193   1.436   1.699
+      1.294
+
+Cross-check vs position-only Kabsch (independent algorithm)
+  translation difference: 2.3479 mm
+  rotation difference:    0.2046 deg
+
+X = T_robot_top_lbr_link_0 (maps lbr_link_0 points into robot_top):
+  xyz  [-0.201001, 0.126081, 0.060056]
+  quat [-0.021219, -0.004231, 0.002890, 0.999762]  (xyzw)
+
+X^-1 = T_lbr_link_0_robot_top (maps robot_top points into lbr_link_0):
+  xyz  [0.199738, -0.124542, -0.067071]
+  quat [0.021219, 0.004231, -0.002890, 0.999762]  (xyzw)
+
+Y = T_lbr_link_ee_ee_marker (constellation mount; should be ~identity because h_tool is set
+    at the tracker -- a large Y means h_tool or the tracker origin is off):
+  xyz  [0.000335, 0.000778, -0.000408]   |t| = 0.940386 mm
+  quat [0.014397, 0.006742, -0.023284, 0.999602]  (xyzw)   angle = 3.231199 deg
+
+static_transform_publisher command:
+  ros2 run tf2_ros static_transform_publisher --x 0.199738 --y -0.124542 --z -0.067071 --qx 0.021219 --qy 0.004231 --qz -0.002890 --qw 0.999762 --frame-id lbr_link_0 --child-frame-id robot_top
+
+integrated_handover params (replaces the hand-measured robot_top_offset).
+NOTE: that node currently applies robot_top_offset with IDENTITY rotation, so
+the quaternion below cannot be used until it is extended to a full transform:
+  robot_top_offset.x: 0.199738
+  robot_top_offset.y: -0.124542
+  robot_top_offset.z: -0.067071
+  robot_top_offset.qx: 0.021219
+  robot_top_offset.qy: 0.004231
+  robot_top_offset.qz: -0.002890
+  robot_top_offset.qw: 0.999762

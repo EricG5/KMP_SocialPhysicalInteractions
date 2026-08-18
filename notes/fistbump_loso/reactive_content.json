@@ -1,0 +1,366 @@
+{
+ "n_demos": 98,
+ "subjects": [
+  "fb0708",
+  "fb0709",
+  "fb0710",
+  "fb0710b",
+  "pilot"
+ ],
+ "outliers": [
+  "fb0710",
+  "fb0710b"
+ ],
+ "knn_k": 5,
+ "feature_names": [
+  "obs_start_x",
+  "obs_start_y",
+  "obs_start_z",
+  "approach_azimuth",
+  "approach_elevation",
+  "reach_len",
+  "peak_closure_mps"
+ ],
+ "frozen_defs": {
+  "regressors": "observed approach kinematics (7): obs_start_xyz (origin, m), approach_azimuth/elevation (rad), reach_len (m), peak_closure_mps (QC)",
+  "placement_target": "controlled contact pose: origin-frame demo[0:3,-1] pos (mm) + demo[3:6,-1] orient tangent (deg) at pooled mean; world cross-check from QC contact-frame pose",
+  "reactive_content_target": "controlled pose RELATIVE to observed fist at contact (ctrl-obs separation, origin, mm + q_rel_contact orient tangent, deg) \u2014 removes the fists-touch endpoint tautology; the reactivity a geometric policy would NOT already give",
+  "timing_target": "launch_dist_m (QC coupling) + approach_dur_s",
+  "r2": "LOO cross-validated, OLS (primary) + kNN (nonlinearity guard); dispersion = RMS about mean reported alongside"
+ },
+ "placement": {
+  "pos_origin_mm": {
+   "dispersion": {
+    "pooled_rms": 60.73744787888152,
+    "within_person_rms": 47.74106292780199,
+    "between_over_pooled": 0.618
+   },
+   "ols": {
+    "r2_dim": [
+     0.928,
+     0.962,
+     0.826
+    ],
+    "r2_agg": 0.919,
+    "loo_rms": 17.272476808287927
+   },
+   "knn": {
+    "r2_dim": [
+     0.804,
+     0.651,
+     0.519
+    ],
+    "r2_agg": 0.692,
+    "loo_rms": 33.712133478367505
+   },
+   "unit": "mm"
+  },
+  "orient_origin_deg": {
+   "dispersion": {
+    "pooled_rms": 6.724295346000085,
+    "within_person_rms": 5.391362659835889,
+    "between_over_pooled": 0.598
+   },
+   "ols": {
+    "r2_dim": [
+     0.152,
+     0.036,
+     0.702
+    ],
+    "r2_agg": 0.44,
+    "loo_rms": 5.032419889017533
+   },
+   "knn": {
+    "r2_dim": [
+     0.271,
+     0.001,
+     0.669
+    ],
+    "r2_agg": 0.44,
+    "loo_rms": 5.0302490876230825
+   },
+   "unit": "deg"
+  },
+  "pos_world_mm": {
+   "dispersion": {
+    "pooled_rms": 49.65466136034095,
+    "within_person_rms": 35.67377275040464,
+    "between_over_pooled": 0.696
+   },
+   "ols": {
+    "r2_dim": [
+     0.692,
+     0.139,
+     0.825
+    ],
+    "r2_agg": 0.687,
+    "loo_rms": 27.789050315272245
+   },
+   "knn": {
+    "r2_dim": [
+     0.571,
+     0.153,
+     0.522
+    ],
+    "r2_agg": 0.521,
+    "loo_rms": 34.36272412467527
+   },
+   "unit": "mm"
+  },
+  "orient_world_deg": {
+   "dispersion": {
+    "pooled_rms": 5.418118090083514,
+    "within_person_rms": 4.079124145623289,
+    "between_over_pooled": 0.658
+   },
+   "ols": {
+    "r2_dim": [
+     0.106,
+     0.014,
+     0.518
+    ],
+    "r2_agg": 0.21,
+    "loo_rms": 4.816295101578805
+   },
+   "knn": {
+    "r2_dim": [
+     0.247,
+     -0.017,
+     0.606
+    ],
+    "r2_agg": 0.276,
+    "loo_rms": 4.609160998524477
+   },
+   "unit": "deg"
+  },
+  "per_person_pos_origin": {
+   "fb0708": {
+    "r2_dim": [
+     0.84,
+     0.942,
+     0.436
+    ],
+    "r2_agg": 0.781,
+    "loo_rms": 18.89526933484587
+   },
+   "fb0709": {
+    "r2_dim": [
+     0.671,
+     0.916,
+     -1.277
+    ],
+    "r2_agg": 0.519,
+    "loo_rms": 39.03160634304175
+   },
+   "fb0710": {
+    "r2_dim": [
+     0.954,
+     0.805,
+     -1.692
+    ],
+    "r2_agg": 0.49,
+    "loo_rms": 47.691282038509314
+   },
+   "fb0710b": {
+    "r2_dim": [
+     0.799,
+     0.995,
+     0.598
+    ],
+    "r2_agg": 0.923,
+    "loo_rms": 12.327903706181246
+   },
+   "pilot": {
+    "r2_dim": [
+     0.833,
+     0.934,
+     0.481
+    ],
+    "r2_agg": 0.75,
+    "loo_rms": 15.374099233461795
+   }
+  }
+ },
+ "timing": {
+  "launch_dist_mm": {
+   "pooled_mean": 722.7,
+   "pooled_sd": 225.2,
+   "pooled_cv": 0.312,
+   "per_person": {
+    "fb0708": {
+     "n": 19,
+     "mean_mm": 818.8,
+     "sd_mm": 50.0
+    },
+    "fb0709": {
+     "n": 23,
+     "mean_mm": 838.8,
+     "sd_mm": 131.8
+    },
+    "fb0710": {
+     "n": 13,
+     "mean_mm": 861.3,
+     "sd_mm": 33.7
+    },
+    "fb0710b": {
+     "n": 17,
+     "mean_mm": 770.0,
+     "sd_mm": 15.8
+    },
+    "pilot": {
+     "n": 26,
+     "mean_mm": 449.4,
+     "sd_mm": 262.4
+    }
+   },
+   "loo_r2_from_approach": {
+    "r2_dim": [
+     0.196
+    ],
+    "r2_agg": 0.196,
+    "loo_rms": 202.0106888147867
+   }
+  },
+  "meet_duration": {
+   "dispersion_s": {
+    "pooled_rms": 0.1213331387029646,
+    "within_person_rms": 0.11941845645549645,
+    "between_over_pooled": 0.177
+   },
+   "loo_r2": {
+    "r2_dim": [
+     -0.109
+    ],
+    "r2_agg": -0.109,
+    "loo_rms": 0.12777052889744728
+   }
+  }
+ },
+ "reactive_content": {
+  "ctrl_contact_var_mm2": 3689.0,
+  "rel_contact_var_mm2": 406.0,
+  "shared_with_obs_contact_frac": 0.89,
+  "rel_pos_origin_mm": {
+   "dispersion": {
+    "pooled_rms": 20.150549258233482,
+    "within_person_rms": 15.5034621491894,
+    "between_over_pooled": 0.639
+   },
+   "ols": {
+    "r2_dim": [
+     0.34,
+     0.41,
+     0.243
+    ],
+    "r2_agg": 0.31,
+    "loo_rms": 16.733273155389035
+   },
+   "knn": {
+    "r2_dim": [
+     0.552,
+     0.57,
+     0.156
+    ],
+    "r2_agg": 0.394,
+    "loo_rms": 15.687741235224363
+   },
+   "unit": "mm"
+  },
+  "rel_orient_deg": {
+   "dispersion": {
+    "pooled_rms": 14.454946706849375,
+    "within_person_rms": 8.177723427102809,
+    "between_over_pooled": 0.825
+   },
+   "ols": {
+    "r2_dim": [
+     0.279,
+     0.466,
+     0.305
+    ],
+    "r2_agg": 0.401,
+    "loo_rms": 11.189283663365352
+   },
+   "knn": {
+    "r2_dim": [
+     0.579,
+     0.621,
+     0.4
+    ],
+    "r2_agg": 0.585,
+    "loo_rms": 9.311447264404158
+   },
+   "unit": "deg"
+  },
+  "within_subject": {
+   "rel_pos_origin_mm": {
+    "ols": {
+     "r2_agg": -2.02,
+     "per_subject": {
+      "fb0708": -0.296,
+      "fb0709": -4.454,
+      "fb0710": -4.652,
+      "fb0710b": -0.325,
+      "pilot": -0.043
+     }
+    },
+    "knn": {
+     "r2_agg": -0.047,
+     "per_subject": {
+      "fb0708": 0.012,
+      "fb0709": -0.242,
+      "fb0710": -0.198,
+      "fb0710b": 0.34,
+      "pilot": 0.068
+     }
+    }
+   },
+   "rel_orient_deg": {
+    "ols": {
+     "r2_agg": -1.699,
+     "per_subject": {
+      "fb0708": -0.036,
+      "fb0709": -6.183,
+      "fb0710": -1.016,
+      "fb0710b": -1.253,
+      "pilot": -0.781
+     }
+    },
+    "knn": {
+     "r2_agg": -0.03,
+     "per_subject": {
+      "fb0708": 0.278,
+      "fb0709": -0.256,
+      "fb0710": -0.109,
+      "fb0710b": 0.057,
+      "pilot": 0.042
+     }
+    }
+   },
+   "endpoint_pos_origin_mm": {
+    "ols": {
+     "r2_agg": 0.636,
+     "per_subject": {
+      "fb0708": 0.781,
+      "fb0709": 0.519,
+      "fb0710": 0.49,
+      "fb0710b": 0.923,
+      "pilot": 0.75
+     }
+    },
+    "knn": {
+     "r2_agg": 0.419,
+     "per_subject": {
+      "fb0708": 0.523,
+      "fb0709": 0.469,
+      "fb0710": 0.235,
+      "fb0710b": 0.549,
+      "pilot": 0.391
+     }
+    }
+   }
+  }
+ },
+ "verdict": "CONSTANT-OUTPUT CONFIRMED. Controlled contact POSITION looks predictable (endpoint R^2 +0.92) but 89% of that is the fists-touch tautology (the controlled fist is where the observed fist went). Stripping BOTH the tautology and per-person identity, the within-subject reactive content \u2014 does the square-to-user pose track the approach for a FIXED body \u2014 is ABSENT (best within-R^2 -0.03; pooled relative R^2 +0.58 was per-person donning, not reactivity; relative disp 20 mm). The controlled side is endpoint-following a stereotyped offset \u2014 a geometric settle-and-drive policy reproduces it and the reactive KMP is a constant-output regressor in costume. Quantitative justification for the OA-leading recapture.",
+ "endpoint_r2_tautology_note": "endpoint controlled-position R^2=+0.92 is 89% shared with observed contact location \u2014 not reactive content"
+}

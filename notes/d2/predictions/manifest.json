@@ -1,0 +1,64 @@
+{
+ "artifact": "d2 per-take predictions (Stage 0 of the visualization plan)",
+ "generated_by": "experiments/d2_predictions.py",
+ "purpose": "DIAGNOSTIC rendering input. Produces no rows in any table; anything a figure suggests is hypothesis-generating and must be pre-registered before it becomes a result.",
+ "folds": "leave-one-SUBJECT-out, the W6 structure unchanged",
+ "arms": [
+  "demo",
+  "kmp_gated",
+  "kmp_ungated",
+  "knn",
+  "dist",
+  "hold"
+ ],
+ "frozen": {
+  "input": "[sep, closing speed]",
+  "hold_policy": "training demos SUBSAMPLED; the stored streams are the FULL ::SUB / sc_index grids \u2014 displayed grid is not the fitted grid, and figures must say so",
+  "hyperparameters": "unchanged from the D1 fit; nothing tuned here",
+  "gate_c_mps": 0.1,
+  "knn_k": 100,
+  "r_bar_pooled_ee_mm": [
+   50.27515746731228,
+   -31.986404547147504,
+   3.242556002565712
+  ],
+  "cross_stream_ceiling_ms": 25.0,
+  "post_contact": "never stored \u2014 operator backdrive, DMP-owned"
+ },
+ "grids": {
+  "w": "contact-EXCLUSIVE ::SUB (240 Hz -> 60 Hz); what eval.d1_metrics scores",
+  "a": "contact-INCLUSIVE sc_index with the contact frame forced in as the last sample; what eval.d1_arrival scores"
+ },
+ "subjects": {
+  "D2_01": {
+   "n_takes": 58,
+   "n_frames_w": 8943,
+   "n_frames_a": 9001,
+   "different_commit_rule": false
+  },
+  "D2_02": {
+   "n_takes": 58,
+   "n_frames_w": 6914,
+   "n_frames_a": 6972,
+   "different_commit_rule": false
+  },
+  "D2_03": {
+   "n_takes": 58,
+   "n_frames_w": 7915,
+   "n_frames_a": 7973,
+   "different_commit_rule": false
+  },
+  "D2_04": {
+   "n_takes": 58,
+   "n_frames_w": 7236,
+   "n_frames_a": 7294,
+   "different_commit_rule": false
+  },
+  "D2_05": {
+   "n_takes": 58,
+   "n_frames_w": 6517,
+   "n_frames_a": 6575,
+   "different_commit_rule": true
+  }
+ }
+}

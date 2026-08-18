@@ -1,0 +1,65 @@
+{
+ "test": "Baseline-validity audit of the `dist` 1-D lookup",
+ "frozen_before_running": {
+  "purpose": "baseline-validity diagnostic; decides nothing about the KMP",
+  "decisive_check": "does `dist` reach the irreducible conditional-spread bound for a separation-only predictor?",
+  "near_optimal_if": "dist approach RMSE is within ~15 % of the conditional-spread bound computed on the same folds",
+  "n_bins_published": 40,
+  "sweep": [
+   10,
+   20,
+   40,
+   80,
+   160,
+   320
+  ],
+  "knn_k": [
+   1,
+   5,
+   20,
+   100,
+   500
+  ]
+ },
+ "n_takes": 290,
+ "folds": [
+  "D2_01",
+  "D2_02",
+  "D2_03",
+  "D2_04",
+  "D2_05"
+ ],
+ "published_dist_approach_rmse_mm": 29.272123228200172,
+ "conditional_spread_bound_mm": 29.096561055909753,
+ "gap_to_bound_mm": 0.17556217229041948,
+ "gap_to_bound_pct": 0.603377739221733,
+ "near_optimal": true,
+ "resolution_sweep_mm": {
+  "10": 29.418096566812878,
+  "20": 29.18429016355178,
+  "40": 29.272123228200172,
+  "80": 29.30781061960003,
+  "160": 29.167614627560887,
+  "320": 29.061420100626073
+ },
+ "estimator_median_mm": 28.067277232121604,
+ "nn3d_lookup_mm": {
+  "1": 31.979453758236858,
+  "5": 27.691845539550954,
+  "20": 23.956939038615733,
+  "100": 22.404301583360983,
+  "500": 21.65066600531138
+ },
+ "nn3d_best_mm": 21.65066600531138,
+ "bin_occupancy": {
+  "median": 1204.0,
+  "p10": 176.0,
+  "min": 26,
+  "n_empty_bins_median": 0.0
+ },
+ "clamped_query_frac": 0.0,
+ "train_sep_range_m": [
+  0.07331121255609283,
+  0.7788769699938384
+ ]
+}

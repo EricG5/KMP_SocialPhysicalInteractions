@@ -1,0 +1,126 @@
+{
+ "test": "W2 standoff cancellation under a derived commit (P cell)",
+ "frozen_before_running": {
+  "d1_stance_shift_mm": 231.0,
+  "d1_correction_change_mm": 141.5,
+  "d1_within_level_scatter_mm": [
+   24.7,
+   37.0
+  ],
+  "criterion": "CANCELS iff equiv_231mm < within-level scatter AND the 95% CI excludes 141.5 mm; FAILS_TO_CANCEL iff the CI includes it; UNDERPOWERED otherwise",
+  "guards": [
+   "de-tautologized target (correction, not contact pose)",
+   "within-subject blocking (subject-centred)"
+  ],
+  "power_caveat": "30 takes corpus-wide; expect a direction and an interval, not a tight coefficient"
+ },
+ "n_takes": 30,
+ "n_subjects": 5,
+ "standoff_span_mm": 255.36376002971383,
+ "within_level_scatter_mm": 13.381555035965938,
+ "correction": {
+  "target": "correction_from_commit (commit frame)",
+  "slope_mm_per_mm": 0.1596313950322986,
+  "equiv_change_over_231mm": 36.874852252460975,
+  "ci95_equiv_231mm": [
+   22.658919531185127,
+   52.76504969497743
+  ],
+  "slope_per_axis_mm_per_mm": {
+   "x_bearing": -0.1548809050242827,
+   "y_lateral": -0.0008635918960790714,
+   "z_vertical": -0.0386437801962219
+  },
+  "equiv_231mm_per_axis": {
+   "x_bearing": -35.777489060609305,
+   "y_lateral": -0.1994897279942655,
+   "z_vertical": -8.92671322532726
+  },
+  "per_subject": {
+   "D2_01": {
+    "slope_mm_per_mm": 0.14735172891593207,
+    "equiv_231mm": 34.03824937958031,
+    "standoff_span_mm": 227.58090746935113
+   },
+   "D2_02": {
+    "slope_mm_per_mm": 0.11298996153366102,
+    "equiv_231mm": 26.100681114275694,
+    "standoff_span_mm": 212.89742433085848
+   },
+   "D2_03": {
+    "slope_mm_per_mm": 0.2054784435976394,
+    "equiv_231mm": 47.4655204710547,
+    "standoff_span_mm": 202.048416521239
+   },
+   "D2_04": {
+    "slope_mm_per_mm": 0.20699836606335226,
+    "equiv_231mm": 47.81662256063437,
+    "standoff_span_mm": 237.10152481409318
+   },
+   "D2_05": {
+    "slope_mm_per_mm": 0.22179960600456045,
+    "equiv_231mm": 51.235708987053464,
+    "standoff_span_mm": 234.10650489784257
+   }
+  }
+ },
+ "absolute_contact_control": {
+  "target": "absolute_contact_position (base frame)",
+  "slope_mm_per_mm": 0.8539217019030731,
+  "equiv_change_over_231mm": 197.2559131396099,
+  "ci95_equiv_231mm": [
+   185.0812108954044,
+   208.61641661107325
+  ],
+  "slope_per_axis_mm_per_mm": {
+   "x_bearing": 0.016041651074830392,
+   "y_lateral": 0.8508749112899079,
+   "z_vertical": 0.07026253446343723
+  },
+  "equiv_231mm_per_axis": {
+   "x_bearing": 3.7056213982858206,
+   "y_lateral": 196.55210450796872,
+   "z_vertical": 16.230645461054
+  },
+  "per_subject": {
+   "D2_01": {
+    "slope_mm_per_mm": 0.8984815228291396,
+    "equiv_231mm": 207.54923177353126,
+    "standoff_span_mm": 227.58090746935113
+   },
+   "D2_02": {
+    "slope_mm_per_mm": 0.9396251890192356,
+    "equiv_231mm": 217.05341866344344,
+    "standoff_span_mm": 212.89742433085848
+   },
+   "D2_03": {
+    "slope_mm_per_mm": 0.877226577497503,
+    "equiv_231mm": 202.6393394019232,
+    "standoff_span_mm": 202.048416521239
+   },
+   "D2_04": {
+    "slope_mm_per_mm": 0.8189881147732243,
+    "equiv_231mm": 189.18625451261482,
+    "standoff_span_mm": 237.10152481409318
+   },
+   "D2_05": {
+    "slope_mm_per_mm": 0.8168298451600271,
+    "equiv_231mm": 188.68769423196625,
+    "standoff_span_mm": 234.10650489784257
+   }
+  }
+ },
+ "verdict": "UNDERPOWERED",
+ "realized_outcome": {
+  "reading": "substantial but INCOMPLETE cancellation",
+  "reduction_vs_d1": "3.8x",
+  "ci_excludes_d1": true,
+  "ci_excludes_zero": true,
+  "note": "The frozen criterion required the residual to fall below the within-level scatter, and the scatter itself improved from D1's 24.7-37.0 mm to 13.4 mm \u2014 so the bar moved down as the effect moved down. Judged against D1's scatter the residual would be marginal; judged against D2's own, it is resolved."
+ },
+ "scope": [
+  "D2_05 is on a different commit rule (constant height); it is included here because the test is within-subject and subject-centred, which removes any commit-placement offset",
+  "azimuth is confounded with delta corpus-wide, but the P cell holds delta at 0, so this test is free of that confound",
+  "cell P holds d at 160 mm and speed at natural, so standoff is the only factor moving"
+ ]
+}

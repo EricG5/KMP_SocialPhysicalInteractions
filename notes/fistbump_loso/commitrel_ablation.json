@@ -1,0 +1,479 @@
+{
+  "frozen_defs": {
+    "plan": "notes/COMMIT_RELATIVE_PLAN.md",
+    "status": "EXPLORATORY \u2014 hypothesis-generating, not confirmatory",
+    "win_bar": "pos@contact drop >= 15.0 mm vs A, no in-family fold regressing > 5.0 mm, orientation within the frozen 2sigma, A still beats kNN per fold (\u00a722 bar, reused verbatim)",
+    "arms": {
+      "A origin (baseline)": "src=A, truth=A",
+      "W world": "src=W, truth=W",
+      "K commit-rel": "src=K, truth=K",
+      "K+v commit-rel+vel": "src=Kv, truth=K",
+      "Kin  input-only": "src=AK, truth=A",
+      "Kout output-only": "src=AK, truth=K",
+      "H commit-and-hold": "src=K, truth=K"
+    },
+    "mechanism_split": "Kin swaps ONLY the input frame (commit-frame input -> origin-frame output); Kout swaps ONLY the output frame. A and K differ on both sides at once, so a K win is not attributable without these two.",
+    "metric_invariance": "position RMSE and geodesic orientation error are invariant under a rigid reframe (validated in validate_frames_commitrel check 5), so arms in different frames are directly comparable"
+  },
+  "cannot_confirm": [
+    "The CA reference is PINNED in this corpus, so K sits close to a session-constant world frame. A K win is the pinning showing through, NOT evidence the frame generalizes \u2014 deployment derives the commit pose from the OBSERVED fist and it moves take to take.",
+    "Cannot establish correction CONTENT: both ends pinned, standoff clamped, OA-driven variation near-floor BY CONSTRUCTION.",
+    "Not comparable to any track-D number (registration term absent here).",
+    "Corpus fatigue: the multiple-comparisons budget is spent.",
+    "Does not reopen the GO verdict, \u00a722 or \u00a723."
+  ],
+  "win_drop_mm": 15.0,
+  "regress_mm": 5.0,
+  "outliers": [
+    "fb0710",
+    "fb0710b"
+  ],
+  "median_correction_mm": 154.87711559467357,
+  "frozen_2sigma_deg": {
+    "test=fb0708": 11.678,
+    "test=fb0709": 11.169,
+    "test=fb0710": 11.008,
+    "test=fb0710b": 11.588,
+    "test=pilot": 10.141
+  },
+  "folds": {
+    "fb0708": {
+      "2sigma_deg": 11.678,
+      "kNN_pos_rmse_mm": 40.2,
+      "A origin (baseline)": {
+        "pos_rmse_mm": 32.4,
+        "pos_contact_mm": 33.7,
+        "orient_deg": 9.29,
+        "orient_within_2sig": true,
+        "frac_of_hold": 0.209
+      },
+      "W world": {
+        "pos_rmse_mm": 29.7,
+        "pos_contact_mm": 34.1,
+        "orient_deg": 4.31,
+        "orient_within_2sig": true,
+        "delta_vs_A_mm": 0.4,
+        "frac_of_hold": 0.212
+      },
+      "K commit-rel": {
+        "pos_rmse_mm": 15.1,
+        "pos_contact_mm": 32.8,
+        "orient_deg": 4.9,
+        "orient_within_2sig": true,
+        "delta_vs_A_mm": -0.9,
+        "frac_of_hold": 0.204
+      },
+      "K+v commit-rel+vel": {
+        "pos_rmse_mm": 15.5,
+        "pos_contact_mm": 31.0,
+        "orient_deg": 5.01,
+        "orient_within_2sig": true,
+        "delta_vs_A_mm": -2.7,
+        "frac_of_hold": 0.193
+      },
+      "Kin  input-only": {
+        "pos_rmse_mm": 31.9,
+        "pos_contact_mm": 50.4,
+        "orient_deg": 8.44,
+        "orient_within_2sig": true,
+        "delta_vs_A_mm": 16.7,
+        "frac_of_hold": 0.313
+      },
+      "Kout output-only": {
+        "pos_rmse_mm": 14.7,
+        "pos_contact_mm": 38.9,
+        "orient_deg": 5.02,
+        "orient_within_2sig": true,
+        "delta_vs_A_mm": 5.2,
+        "frac_of_hold": 0.242
+      },
+      "H commit-and-hold": {
+        "pos_rmse_mm": 41.8,
+        "pos_contact_mm": 161.0,
+        "orient_deg": 6.2,
+        "orient_within_2sig": true,
+        "delta_vs_A_mm": 127.3,
+        "frac_of_hold": 1.0
+      },
+      "A_beats_kNN": true
+    },
+    "fb0709": {
+      "2sigma_deg": 11.169,
+      "kNN_pos_rmse_mm": 37.2,
+      "A origin (baseline)": {
+        "pos_rmse_mm": 34.6,
+        "pos_contact_mm": 51.8,
+        "orient_deg": 6.39,
+        "orient_within_2sig": true,
+        "frac_of_hold": 0.351
+      },
+      "W world": {
+        "pos_rmse_mm": 19.3,
+        "pos_contact_mm": 38.2,
+        "orient_deg": 8.13,
+        "orient_within_2sig": true,
+        "delta_vs_A_mm": -13.6,
+        "frac_of_hold": 0.259
+      },
+      "K commit-rel": {
+        "pos_rmse_mm": 9.1,
+        "pos_contact_mm": 25.5,
+        "orient_deg": 7.88,
+        "orient_within_2sig": true,
+        "delta_vs_A_mm": -26.3,
+        "frac_of_hold": 0.173
+      },
+      "K+v commit-rel+vel": {
+        "pos_rmse_mm": 8.4,
+        "pos_contact_mm": 22.3,
+        "orient_deg": 7.96,
+        "orient_within_2sig": true,
+        "delta_vs_A_mm": -29.5,
+        "frac_of_hold": 0.151
+      },
+      "Kin  input-only": {
+        "pos_rmse_mm": 42.0,
+        "pos_contact_mm": 66.7,
+        "orient_deg": 7.63,
+        "orient_within_2sig": true,
+        "delta_vs_A_mm": 14.9,
+        "frac_of_hold": 0.452
+      },
+      "Kout output-only": {
+        "pos_rmse_mm": 10.1,
+        "pos_contact_mm": 27.7,
+        "orient_deg": 7.63,
+        "orient_within_2sig": true,
+        "delta_vs_A_mm": -24.1,
+        "frac_of_hold": 0.188
+      },
+      "H commit-and-hold": {
+        "pos_rmse_mm": 33.9,
+        "pos_contact_mm": 147.6,
+        "orient_deg": 9.53,
+        "orient_within_2sig": true,
+        "delta_vs_A_mm": 95.8,
+        "frac_of_hold": 1.0
+      },
+      "A_beats_kNN": true
+    },
+    "fb0710": {
+      "2sigma_deg": 11.008,
+      "kNN_pos_rmse_mm": 59.8,
+      "A origin (baseline)": {
+        "pos_rmse_mm": 56.8,
+        "pos_contact_mm": 84.4,
+        "orient_deg": 6.59,
+        "orient_within_2sig": true,
+        "frac_of_hold": 0.423
+      },
+      "W world": {
+        "pos_rmse_mm": 29.8,
+        "pos_contact_mm": 69.7,
+        "orient_deg": 9.82,
+        "orient_within_2sig": true,
+        "delta_vs_A_mm": -14.7,
+        "frac_of_hold": 0.349
+      },
+      "K commit-rel": {
+        "pos_rmse_mm": 16.8,
+        "pos_contact_mm": 51.1,
+        "orient_deg": 10.49,
+        "orient_within_2sig": true,
+        "delta_vs_A_mm": -33.3,
+        "frac_of_hold": 0.256
+      },
+      "K+v commit-rel+vel": {
+        "pos_rmse_mm": 16.2,
+        "pos_contact_mm": 54.7,
+        "orient_deg": 9.98,
+        "orient_within_2sig": true,
+        "delta_vs_A_mm": -29.7,
+        "frac_of_hold": 0.274
+      },
+      "Kin  input-only": {
+        "pos_rmse_mm": 54.3,
+        "pos_contact_mm": 106.2,
+        "orient_deg": 7.58,
+        "orient_within_2sig": true,
+        "delta_vs_A_mm": 21.8,
+        "frac_of_hold": 0.532
+      },
+      "Kout output-only": {
+        "pos_rmse_mm": 17.5,
+        "pos_contact_mm": 55.5,
+        "orient_deg": 9.63,
+        "orient_within_2sig": true,
+        "delta_vs_A_mm": -28.9,
+        "frac_of_hold": 0.278
+      },
+      "H commit-and-hold": {
+        "pos_rmse_mm": 51.0,
+        "pos_contact_mm": 199.7,
+        "orient_deg": 8.75,
+        "orient_within_2sig": true,
+        "delta_vs_A_mm": 115.3,
+        "frac_of_hold": 1.0
+      },
+      "A_beats_kNN": true
+    },
+    "fb0710b": {
+      "2sigma_deg": 11.588,
+      "kNN_pos_rmse_mm": 51.3,
+      "A origin (baseline)": {
+        "pos_rmse_mm": 49.7,
+        "pos_contact_mm": 105.8,
+        "orient_deg": 6.23,
+        "orient_within_2sig": true,
+        "frac_of_hold": 0.667
+      },
+      "W world": {
+        "pos_rmse_mm": 25.0,
+        "pos_contact_mm": 67.9,
+        "orient_deg": 4.86,
+        "orient_within_2sig": true,
+        "delta_vs_A_mm": -37.9,
+        "frac_of_hold": 0.428
+      },
+      "K commit-rel": {
+        "pos_rmse_mm": 15.2,
+        "pos_contact_mm": 44.3,
+        "orient_deg": 4.77,
+        "orient_within_2sig": true,
+        "delta_vs_A_mm": -61.5,
+        "frac_of_hold": 0.279
+      },
+      "K+v commit-rel+vel": {
+        "pos_rmse_mm": 14.2,
+        "pos_contact_mm": 41.5,
+        "orient_deg": 4.7,
+        "orient_within_2sig": true,
+        "delta_vs_A_mm": -64.3,
+        "frac_of_hold": 0.262
+      },
+      "Kin  input-only": {
+        "pos_rmse_mm": 50.6,
+        "pos_contact_mm": 102.4,
+        "orient_deg": 6.18,
+        "orient_within_2sig": true,
+        "delta_vs_A_mm": -3.4,
+        "frac_of_hold": 0.646
+      },
+      "Kout output-only": {
+        "pos_rmse_mm": 17.1,
+        "pos_contact_mm": 52.1,
+        "orient_deg": 5.89,
+        "orient_within_2sig": true,
+        "delta_vs_A_mm": -53.7,
+        "frac_of_hold": 0.328
+      },
+      "H commit-and-hold": {
+        "pos_rmse_mm": 40.6,
+        "pos_contact_mm": 158.6,
+        "orient_deg": 7.16,
+        "orient_within_2sig": true,
+        "delta_vs_A_mm": 52.8,
+        "frac_of_hold": 1.0
+      },
+      "A_beats_kNN": true
+    },
+    "pilot": {
+      "2sigma_deg": 10.141,
+      "kNN_pos_rmse_mm": 37.4,
+      "A origin (baseline)": {
+        "pos_rmse_mm": 21.3,
+        "pos_contact_mm": 48.2,
+        "orient_deg": 7.61,
+        "orient_within_2sig": true,
+        "frac_of_hold": 0.328
+      },
+      "W world": {
+        "pos_rmse_mm": 19.6,
+        "pos_contact_mm": 42.3,
+        "orient_deg": 7.64,
+        "orient_within_2sig": true,
+        "delta_vs_A_mm": -5.9,
+        "frac_of_hold": 0.288
+      },
+      "K commit-rel": {
+        "pos_rmse_mm": 11.5,
+        "pos_contact_mm": 28.0,
+        "orient_deg": 7.5,
+        "orient_within_2sig": true,
+        "delta_vs_A_mm": -20.2,
+        "frac_of_hold": 0.191
+      },
+      "K+v commit-rel+vel": {
+        "pos_rmse_mm": 11.1,
+        "pos_contact_mm": 22.8,
+        "orient_deg": 7.82,
+        "orient_within_2sig": true,
+        "delta_vs_A_mm": -25.4,
+        "frac_of_hold": 0.155
+      },
+      "Kin  input-only": {
+        "pos_rmse_mm": 20.5,
+        "pos_contact_mm": 39.0,
+        "orient_deg": 7.95,
+        "orient_within_2sig": true,
+        "delta_vs_A_mm": -9.2,
+        "frac_of_hold": 0.266
+      },
+      "Kout output-only": {
+        "pos_rmse_mm": 11.1,
+        "pos_contact_mm": 29.5,
+        "orient_deg": 7.71,
+        "orient_within_2sig": true,
+        "delta_vs_A_mm": -18.7,
+        "frac_of_hold": 0.201
+      },
+      "H commit-and-hold": {
+        "pos_rmse_mm": 35.5,
+        "pos_contact_mm": 146.8,
+        "orient_deg": 7.88,
+        "orient_within_2sig": true,
+        "delta_vs_A_mm": 98.6,
+        "frac_of_hold": 1.0
+      },
+      "A_beats_kNN": true
+    }
+  },
+  "verdict": {
+    "W world": {
+      "outlier_delta_mm": {
+        "fb0710": -14.7,
+        "fb0710b": -37.9
+      },
+      "worst_infamily_regress_mm": 0.4,
+      "orient_all_within_2sig": true,
+      "helps_outlier": true,
+      "passes": true
+    },
+    "K commit-rel": {
+      "outlier_delta_mm": {
+        "fb0710": -33.3,
+        "fb0710b": -61.5
+      },
+      "worst_infamily_regress_mm": -0.9,
+      "orient_all_within_2sig": true,
+      "helps_outlier": true,
+      "passes": true
+    },
+    "K+v commit-rel+vel": {
+      "outlier_delta_mm": {
+        "fb0710": -29.7,
+        "fb0710b": -64.3
+      },
+      "worst_infamily_regress_mm": -2.7,
+      "orient_all_within_2sig": true,
+      "helps_outlier": true,
+      "passes": true
+    },
+    "Kin  input-only": {
+      "outlier_delta_mm": {
+        "fb0710": 21.8,
+        "fb0710b": -3.4
+      },
+      "worst_infamily_regress_mm": 16.7,
+      "orient_all_within_2sig": true,
+      "helps_outlier": false,
+      "passes": false
+    },
+    "Kout output-only": {
+      "outlier_delta_mm": {
+        "fb0710": -28.9,
+        "fb0710b": -53.7
+      },
+      "worst_infamily_regress_mm": 5.2,
+      "orient_all_within_2sig": true,
+      "helps_outlier": true,
+      "passes": false
+    }
+  },
+  "mechanism": {
+    "input_only_delta_mm": {
+      "fb0708": 16.7,
+      "fb0709": 14.9,
+      "fb0710": 21.8,
+      "fb0710b": -3.4,
+      "pilot": -9.2
+    },
+    "output_only_delta_mm": {
+      "fb0708": 5.2,
+      "fb0709": -24.1,
+      "fb0710": -28.9,
+      "fb0710b": -53.7,
+      "pilot": -18.7
+    },
+    "both_delta_mm": {
+      "fb0708": -0.9,
+      "fb0709": -26.3,
+      "fb0710": -33.3,
+      "fb0710b": -61.5,
+      "pilot": -20.2
+    },
+    "verdict": "OUTPUT-SIDE. Swapping only the INPUT frame does not help (median +14.9 mm) while swapping only the OUTPUT frame recovers essentially the whole effect (-24.1 of -26.3 mm). Mechanism: interaction_origin was re-expressing a WORLD-STEREOTYPED controlled output through five different per-person head-anchored frames, manufacturing cross-person output variance that is not physically there (\u00a723 measured the stereotypy; this measures what the frame cost). Note what this does NOT say: track-A invariant 8 (origin on the INPUT) is VINDICATED here, not overturned \u2014 the commit-frame input is worse. Input and output frame were always independent choices; it is the Variant-A OUTPUT frame that was the wrong one."
+  },
+  "vs_commit_and_hold": {
+    "A origin (baseline)": {
+      "frac_of_hold_per_fold": {
+        "fb0708": 0.209,
+        "fb0709": 0.351,
+        "fb0710": 0.423,
+        "fb0710b": 0.667,
+        "pilot": 0.328
+      },
+      "median_frac_of_hold": 0.351
+    },
+    "W world": {
+      "frac_of_hold_per_fold": {
+        "fb0708": 0.212,
+        "fb0709": 0.259,
+        "fb0710": 0.349,
+        "fb0710b": 0.428,
+        "pilot": 0.288
+      },
+      "median_frac_of_hold": 0.288
+    },
+    "K commit-rel": {
+      "frac_of_hold_per_fold": {
+        "fb0708": 0.204,
+        "fb0709": 0.173,
+        "fb0710": 0.256,
+        "fb0710b": 0.279,
+        "pilot": 0.191
+      },
+      "median_frac_of_hold": 0.204
+    },
+    "K+v commit-rel+vel": {
+      "frac_of_hold_per_fold": {
+        "fb0708": 0.193,
+        "fb0709": 0.151,
+        "fb0710": 0.274,
+        "fb0710b": 0.262,
+        "pilot": 0.155
+      },
+      "median_frac_of_hold": 0.193
+    },
+    "Kin  input-only": {
+      "frac_of_hold_per_fold": {
+        "fb0708": 0.313,
+        "fb0709": 0.452,
+        "fb0710": 0.532,
+        "fb0710b": 0.646,
+        "pilot": 0.266
+      },
+      "median_frac_of_hold": 0.452
+    },
+    "Kout output-only": {
+      "frac_of_hold_per_fold": {
+        "fb0708": 0.242,
+        "fb0709": 0.188,
+        "fb0710": 0.278,
+        "fb0710b": 0.328,
+        "pilot": 0.201
+      },
+      "median_frac_of_hold": 0.242
+    }
+  }
+}

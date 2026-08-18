@@ -1,0 +1,1933 @@
+{
+  "label": "D1_1",
+  "mode": "d1",
+  "definitions": {
+    "segment": "commit->contact, contact-EXCLUSIVE. The take begins with the EE at the commanded commit pose (measured: within 1-2 mm), so the whole take is inside the KMP's domain \u2014 the rest->commit traverse is not in the bag.",
+    "onset": "last frame before contact at which separation is still within 20 mm of its dwell plateau (plateau = median separation over the first half of the take). The approach window is [onset, contact).",
+    "hold_frac": "onset / contact index \u2014 the fraction of the post-commit segment spent holding before the approach starts.",
+    "correction": "p_ctrl(contact-1) - commit_pos, in the commit frame.",
+    "interaction_structure": "CONTROLLED-AGENT-LED. The robot commits first and the OA approaches it. In block B the *commit pose* is displaced on a grid; the OA is not cued to move between two points. Gate 3's sign convention therefore differs from the OA-led plan \u2014 see g3 below.",
+    "g3_convention": "cued displacement = the commanded commit offset. Under CA-led the prediction is correction ~ -offset if the OA's contact point is invariant to where the robot commits (the robot must travel the whole displacement), and correction ~ 0 if the OA simply follows the commit. R^2 and slope are reported; direction error is scored against -offset.",
+    "g5_lag": "argmax cross-correlation of |v_obs| against |v_ee| over the approach window, lags +-0.5 s, positive = EE lags the OA fist.",
+    "g6_hunting": "backtrack fraction of the EE path over the approach window = (sum of negative progress increments along the net displacement direction) / (net displacement). A take counts as hunting above 0.20. Block-aware: this is an EE-side statistic, so deliberate OA-side hesitation (block E) does not trip it.",
+    "g9_status": "NOT SCOREABLE \u2014 the demo bag carries no force/torque topic, so there is no second detector for the mocap contact cut to agree with. Declared, not worked around."
+  },
+  "frozen_gates": {
+    "g1_correction_variation_mm": {
+      "threshold": 70.0,
+      "op": ">=",
+      "what": "within-block RMS variation of the correction vector about the block median, adjustment blocks. This is the ADJUSTMENT content; the raw correction magnitude is dominated by the stereotyped closing traverse."
+    },
+    "g1b_noadjust_variation_mm": {
+      "threshold": 35.0,
+      "op": "<=",
+      "what": "same statistic on the NO-ADJUSTMENT block; must sit at/below the pilot-gate noise floor (2x the 17.6 mm anchor-localization spread, \u00a725.2)"
+    },
+    "g2_post_present_sep_change_mm": {
+      "threshold": 40.0,
+      "op": ">=",
+      "what": "RETIRED for controlled-agent-led sessions (2026-07-31). Written for an OA-led present-then-adjust protocol; under CA-led capture the DMP pre-positions the robot and recording starts at commit, so there is no OA presentation hold and the statistic has nothing to measure. It degenerates to the full closing traverse at BOTH hold-fraction extremes: track C 0.12 -> 549 mm, D1 0.79 -> 671 mm. A value above the threshold is not evidence of anything. Reported as N/A, not as a pass. Still valid where a genuine presentation hold exists, and only ever read together with the hold fraction."
+    },
+    "g4_azimuth_span_deg": {
+      "threshold": 60.0,
+      "op": ">=",
+      "what": "p10-p90 azimuth span of the correction direction (track C: 11 deg)"
+    },
+    "g4b_elevation_span_deg": {
+      "threshold": 40.0,
+      "op": ">=",
+      "what": "p10-p90 elevation span of the correction direction (track C: 19 deg)"
+    },
+    "g10_min_labelled_frac": {
+      "threshold": 0.99,
+      "op": ">=",
+      "what": "minimum per-body labelled fraction over the commit->contact window"
+    }
+  },
+  "n_takes": 60,
+  "results": {
+    "g1_correction_variation_mm": {
+      "value": 41.17,
+      "threshold": 70.0,
+      "op": ">=",
+      "passes": false,
+      "what": "within-block RMS variation of the correction vector about the block median, adjustment blocks. This is the ADJUSTMENT content; the raw correction magnitude is dominated by the stereotyped closing traverse."
+    },
+    "g1b_noadjust_variation_mm": {
+      "value": 23.16,
+      "threshold": 35.0,
+      "op": "<=",
+      "passes": true,
+      "what": "same statistic on the NO-ADJUSTMENT block; must sit at/below the pilot-gate noise floor (2x the 17.6 mm anchor-localization spread, \u00a725.2)"
+    },
+    "g2_post_present_sep_change_mm": {
+      "value": 670.7,
+      "threshold": 40.0,
+      "op": ">=",
+      "passes": true,
+      "what": "RETIRED for controlled-agent-led sessions (2026-07-31). Written for an OA-led present-then-adjust protocol; under CA-led capture the DMP pre-positions the robot and recording starts at commit, so there is no OA presentation hold and the statistic has nothing to measure. It degenerates to the full closing traverse at BOTH hold-fraction extremes: track C 0.12 -> 549 mm, D1 0.79 -> 671 mm. A value above the threshold is not evidence of anything. Reported as N/A, not as a pass. Still valid where a genuine presentation hold exists, and only ever read together with the hold fraction."
+    },
+    "g4_azimuth_span_deg": {
+      "value": 25.96,
+      "threshold": 60.0,
+      "op": ">=",
+      "passes": false,
+      "what": "p10-p90 azimuth span of the correction direction (track C: 11 deg)"
+    },
+    "g4b_elevation_span_deg": {
+      "value": 17.41,
+      "threshold": 40.0,
+      "op": ">=",
+      "passes": false,
+      "what": "p10-p90 elevation span of the correction direction (track C: 19 deg)"
+    },
+    "g10_min_labelled_frac": {
+      "value": 1.0,
+      "threshold": 0.99,
+      "op": ">=",
+      "passes": true,
+      "what": "minimum per-body labelled fraction over the commit->contact window"
+    }
+  },
+  "g3_correction_tracks_cue": {
+    "per_axis": {
+      "x": {
+        "n": 7,
+        "slope": -0.541,
+        "r": -0.909,
+        "r2": 0.826,
+        "absorbed_by_OA_frac": 0.459,
+        "undisplaced_sd_mm": 16.3
+      },
+      "y": {
+        "n": 8,
+        "slope": -0.488,
+        "r": -0.938,
+        "r2": 0.881,
+        "absorbed_by_OA_frac": 0.512,
+        "undisplaced_sd_mm": 10.9
+      },
+      "z": {
+        "n": 8,
+        "slope": -0.323,
+        "r": -0.894,
+        "r2": 0.8,
+        "absorbed_by_OA_frac": 0.677,
+        "undisplaced_sd_mm": 14.0
+      }
+    },
+    "median_r2": 0.826,
+    "median_slope": -0.488,
+    "passes": true,
+    "threshold": "R^2 >= 0.5 and direction error <= 25 deg",
+    "convention": "cued displacement = the commanded commit offset. Under CA-led the prediction is correction ~ -offset if the OA's contact point is invariant to where the robot commits (the robot must travel the whole displacement), and correction ~ 0 if the OA simply follows the commit. R^2 and slope are reported; direction error is scored against -offset."
+  },
+  "g5_operator_lag": {
+    "censoring_note": "the lag search is capped at 350 ms because the approach window is only ~0.88 s and a candidate lag must retain 60 % overlap; 3/60 takes sit at the cap, so their true lag is a lower bound, not a measurement",
+    "n_takes_at_cap": 3,
+    "per_block_ms": {
+      "A": 324.0,
+      "B": 274.7,
+      "C": 222.9,
+      "D": 259.3,
+      "E": 239.2,
+      "F": 300.2
+    },
+    "per_block_peak_r": {
+      "A": 0.862,
+      "B": 0.845,
+      "C": 0.93,
+      "D": 0.775,
+      "E": 0.513,
+      "F": 0.749
+    },
+    "per_block_peaktime_ms": {
+      "A": 376.7,
+      "B": 309.0,
+      "C": 179.5,
+      "D": 285.6,
+      "E": 973.3,
+      "F": 333.6
+    },
+    "worst_abs_ms": 324.0,
+    "threshold": 150.0,
+    "passes": false,
+    "binding_block": "E"
+  },
+  "g6_hunting": {
+    "per_block_rate": {
+      "A": 0.0,
+      "B": 0.0,
+      "C": 0.0,
+      "D": 0.0,
+      "E": 0.0,
+      "F": 0.0
+    },
+    "worst": 0.0,
+    "threshold": 0.2,
+    "passes": true
+  },
+  "g7_registration": {
+    "value_mm": 1.378,
+    "threshold": 10.0,
+    "passes": true,
+    "note": "AX=ZB calibration recorded 2.9 days before the session; robot_top agrees to 0.1 mm between the calibration and demo bags, and EE/fist converge on all takes after registration."
+  },
+  "g8_occlusion": {
+    "min_labelled_frac": 1.0,
+    "threshold": 0.99,
+    "passes": true,
+    "note": "operator standing at the robot throughout"
+  },
+  "g9_contact_agreement": {
+    "scoreable": false,
+    "note": "NOT SCOREABLE \u2014 the demo bag carries no force/torque topic, so there is no second detector for the mocap contact cut to agree with. Declared, not worked around."
+  },
+  "segment_structure": {
+    "hold_frac_median": 0.79312763196397,
+    "approach_s_median": 0.8814033269882202,
+    "sep_at_onset_mm_median": 713.7726854521115
+  },
+  "per_take": [
+    {
+      "take": 0,
+      "block": "A",
+      "tempo": "natural",
+      "standoff": null,
+      "correction_mm": [
+        59.834925869777734,
+        107.24855262480648,
+        5.816686588494324
+      ],
+      "commit_offset_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hold_frac": 0.8140382862351869,
+      "approach_s": 0.9129834175109863,
+      "sep_at_onset_mm": 690.1290683284963,
+      "sep_change_mm": 642.5920082218178,
+      "peak_closing_mps": 2.2001982285888215,
+      "peak_ee_speed_mps": 0.21796937882706335,
+      "ee_speed_during_hold_mps": 0.08955059230967516,
+      "lag_ms": 342.0524597167969,
+      "lag_r": 0.5776877715362457,
+      "peak_lag_ms": 425.4798889160156,
+      "backtrack": -0.0,
+      "min_labelled": 1.0,
+      "contact_sign_change": true
+    },
+    {
+      "take": 1,
+      "block": "A",
+      "tempo": "natural",
+      "standoff": null,
+      "correction_mm": [
+        29.511151221839615,
+        88.22735925440428,
+        -13.346488513895194
+      ],
+      "commit_offset_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hold_frac": 0.7973790322580645,
+      "approach_s": 0.8906993865966797,
+      "sep_at_onset_mm": 711.5279170994438,
+      "sep_change_mm": 653.3111103068487,
+      "peak_closing_mps": 1.3638240503388486,
+      "peak_ee_speed_mps": 0.1715272233419669,
+      "ee_speed_during_hold_mps": 0.05506583092951813,
+      "lag_ms": 337.83280849456787,
+      "lag_r": 0.4478520242785215,
+      "peak_lag_ms": 383.7113380432129,
+      "backtrack": -0.0,
+      "min_labelled": 1.0,
+      "contact_sign_change": true
+    },
+    {
+      "take": 2,
+      "block": "A",
+      "tempo": "natural",
+      "standoff": null,
+      "correction_mm": [
+        62.474277616691,
+        114.13263144709984,
+        2.6121086532544524
+      ],
+      "commit_offset_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hold_frac": 0.8186714542190305,
+      "approach_s": 0.8412039279937744,
+      "sep_at_onset_mm": 713.6473729113532,
+      "sep_change_mm": 672.415691916312,
+      "peak_closing_mps": 1.5168709961046984,
+      "peak_ee_speed_mps": 0.26983523037021595,
+      "ee_speed_during_hold_mps": 0.054324852946295805,
+      "lag_ms": 341.6712284088135,
+      "lag_r": 0.9064195794014154,
+      "peak_lag_ms": 387.5051736831665,
+      "backtrack": -0.0,
+      "min_labelled": 1.0,
+      "contact_sign_change": true
+    },
+    {
+      "take": 3,
+      "block": "A",
+      "tempo": "natural",
+      "standoff": null,
+      "correction_mm": [
+        57.60058230285381,
+        124.47408687544848,
+        8.087883396824424
+      ],
+      "commit_offset_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hold_frac": 0.7886872998932765,
+      "approach_s": 0.8795175552368164,
+      "sep_at_onset_mm": 717.7560738651763,
+      "sep_change_mm": 671.6390347915816,
+      "peak_closing_mps": 1.5600215860721618,
+      "peak_ee_speed_mps": 0.2706678597446134,
+      "ee_speed_during_hold_mps": 0.03295785556933958,
+      "lag_ms": 324.0394592285156,
+      "lag_r": 0.8927372451342749,
+      "peak_lag_ms": 376.6958713531494,
+      "backtrack": 2.9294387291169012e-05,
+      "min_labelled": 1.0,
+      "contact_sign_change": true
+    },
+    {
+      "take": 4,
+      "block": "A",
+      "tempo": "natural",
+      "standoff": null,
+      "correction_mm": [
+        56.411610096292975,
+        130.46000167167705,
+        6.8484605239591545
+      ],
+      "commit_offset_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hold_frac": 0.7989528795811518,
+      "approach_s": 0.853325366973877,
+      "sep_at_onset_mm": 723.3357166390116,
+      "sep_change_mm": 665.7304580857373,
+      "peak_closing_mps": 1.5171070100601136,
+      "peak_ee_speed_mps": 0.23539574395573837,
+      "ee_speed_during_hold_mps": 0.09990959388119311,
+      "lag_ms": 301.1302947998047,
+      "lag_r": 0.8623471609998941,
+      "peak_lag_ms": 288.9223098754883,
+      "backtrack": -0.0,
+      "min_labelled": 1.0,
+      "contact_sign_change": true
+    },
+    {
+      "take": 5,
+      "block": "A",
+      "tempo": "natural",
+      "standoff": null,
+      "correction_mm": [
+        68.92739123237313,
+        146.88552410531997,
+        8.365566150491443
+      ],
+      "commit_offset_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hold_frac": 0.7809152872444012,
+      "approach_s": 0.9375467300415039,
+      "sep_at_onset_mm": 715.1145068237598,
+      "sep_change_mm": 667.1870387368479,
+      "peak_closing_mps": 1.5839069790850928,
+      "peak_ee_speed_mps": 0.30599682634977565,
+      "ee_speed_during_hold_mps": 0.12946465663762047,
+      "lag_ms": 297.7571487426758,
+      "lag_r": 0.8988365228122316,
+      "peak_lag_ms": 330.38806915283203,
+      "backtrack": 0.0006408488108333403,
+      "min_labelled": 1.0,
+      "contact_sign_change": true
+    },
+    {
+      "take": 6,
+      "block": "A",
+      "tempo": "natural",
+      "standoff": null,
+      "correction_mm": [
+        59.71248481631341,
+        121.02860849607534,
+        -3.235601516409947
+      ],
+      "commit_offset_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hold_frac": 0.7882978723404256,
+      "approach_s": 0.8877017498016357,
+      "sep_at_onset_mm": 697.824043308897,
+      "sep_change_mm": 641.6268526703607,
+      "peak_closing_mps": 1.3337833883279373,
+      "peak_ee_speed_mps": 0.2561267270750515,
+      "ee_speed_during_hold_mps": 0.054982697986235035,
+      "lag_ms": 328.4263610839844,
+      "lag_r": 0.779003154528893,
+      "peak_lag_ms": 184.7398281097412,
+      "backtrack": -0.0,
+      "min_labelled": 1.0,
+      "contact_sign_change": true
+    },
+    {
+      "take": 7,
+      "block": "A",
+      "tempo": "natural",
+      "standoff": null,
+      "correction_mm": [
+        63.4888725825308,
+        126.36028419692957,
+        6.152681841076646
+      ],
+      "commit_offset_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hold_frac": 0.7852272727272728,
+      "approach_s": 0.8421587944030762,
+      "sep_at_onset_mm": 712.9925221974427,
+      "sep_change_mm": 651.7800599780064,
+      "peak_closing_mps": 1.4847684099342557,
+      "peak_ee_speed_mps": 0.2751503714664546,
+      "ee_speed_during_hold_mps": 0.10528770566012921,
+      "lag_ms": 300.8391857147217,
+      "lag_r": 0.8219543287382601,
+      "peak_lag_ms": 390.2778625488281,
+      "backtrack": -0.0,
+      "min_labelled": 1.0,
+      "contact_sign_change": true
+    },
+    {
+      "take": 8,
+      "block": "A",
+      "tempo": "natural",
+      "standoff": null,
+      "correction_mm": [
+        60.57191541437723,
+        154.69111922953937,
+        -5.62278719153314
+      ],
+      "commit_offset_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hold_frac": 0.7533632286995515,
+      "approach_s": 0.9169321060180664,
+      "sep_at_onset_mm": 712.1488413749697,
+      "sep_change_mm": 656.9351721825151,
+      "peak_closing_mps": 1.4873992973049475,
+      "peak_ee_speed_mps": 0.2982143308412435,
+      "ee_speed_during_hold_mps": 0.1508686118325827,
+      "lag_ms": 246.39129638671875,
+      "lag_r": 0.8820167787936416,
+      "peak_lag_ms": 316.20216369628906,
+      "backtrack": 0.012920865781994731,
+      "min_labelled": 1.0,
+      "contact_sign_change": true
+    },
+    {
+      "take": 9,
+      "block": "B",
+      "tempo": null,
+      "standoff": null,
+      "correction_mm": [
+        21.180697986436904,
+        140.38170724548326,
+        -22.327887223814347
+      ],
+      "commit_offset_mm": [
+        40.0,
+        0.0,
+        0.0
+      ],
+      "hold_frac": 0.8099502487562189,
+      "approach_s": 0.8501896858215332,
+      "sep_at_onset_mm": 719.6494885119994,
+      "sep_change_mm": 659.2721376004703,
+      "peak_closing_mps": 3.0154289643299443,
+      "peak_ee_speed_mps": 0.27836993433854634,
+      "ee_speed_during_hold_mps": 0.12685765936927404,
+      "lag_ms": 221.68922424316406,
+      "lag_r": 0.7467935634234271,
+      "peak_lag_ms": 71.10786437988281,
+      "backtrack": 0.0064975080933452655,
+      "min_labelled": 1.0,
+      "contact_sign_change": true
+    },
+    {
+      "take": 10,
+      "block": "B",
+      "tempo": null,
+      "standoff": null,
+      "correction_mm": [
+        43.905328325037964,
+        104.8996116112173,
+        9.736851637029865
+      ],
+      "commit_offset_mm": [
+        0.0,
+        40.0,
+        0.0
+      ],
+      "hold_frac": 0.8158148505303761,
+      "approach_s": 0.8582046031951904,
+      "sep_at_onset_mm": 691.7811879369073,
+      "sep_change_mm": 636.2380478173634,
+      "peak_closing_mps": 1.9035698838595698,
+      "peak_ee_speed_mps": 0.2535420546470353,
+      "ee_speed_during_hold_mps": 0.045397736037855095,
+      "lag_ms": 209.84411239624023,
+      "lag_r": 0.8634717941744559,
+      "peak_lag_ms": 176.2690544128418,
+      "backtrack": 0.002017485865612885,
+      "min_labelled": 1.0,
+      "contact_sign_change": true
+    },
+    {
+      "take": 11,
+      "block": "B",
+      "tempo": null,
+      "standoff": null,
+      "correction_mm": [
+        67.38603033150797,
+        130.513610644694,
+        -35.74182253758384
+      ],
+      "commit_offset_mm": [
+        0.0,
+        0.0,
+        40.0
+      ],
+      "hold_frac": 0.8017928286852589,
+      "approach_s": 0.8923161029815674,
+      "sep_at_onset_mm": 710.2267500435063,
+      "sep_change_mm": 666.4004656389487,
+      "peak_closing_mps": 1.6228693284768987,
+      "peak_ee_speed_mps": 0.3526484361046107,
+      "ee_speed_during_hold_mps": 0.035943338044084575,
+      "lag_ms": 274.69682693481445,
+      "lag_r": 0.8905466583329249,
+      "peak_lag_ms": 245.56231498718262,
+      "backtrack": 0.008490809653260323,
+      "min_labelled": 1.0,
+      "contact_sign_change": true
+    },
+    {
+      "take": 13,
+      "block": "B",
+      "tempo": null,
+      "standoff": null,
+      "correction_mm": [
+        74.10988456221423,
+        127.10997695558501,
+        -9.882422053988261
+      ],
+      "commit_offset_mm": [
+        0.0,
+        -40.0,
+        0.0
+      ],
+      "hold_frac": 0.8207739307535642,
+      "approach_s": 0.7961947917938232,
+      "sep_at_onset_mm": 727.3070903912825,
+      "sep_change_mm": 673.2748279018388,
+      "peak_closing_mps": 2.3609348252045215,
+      "peak_ee_speed_mps": 0.29883683394317,
+      "ee_speed_during_hold_mps": 0.1349051259859431,
+      "lag_ms": 267.53711700439453,
+      "lag_r": 0.5801579853343646,
+      "peak_lag_ms": 324.28741455078125,
+      "backtrack": 0.0004918337120898197,
+      "min_labelled": 1.0,
+      "contact_sign_change": true
+    },
+    {
+      "take": 14,
+      "block": "B",
+      "tempo": null,
+      "standoff": null,
+      "correction_mm": [
+        50.07765080367022,
+        127.22481653502471,
+        -21.451771964996315
+      ],
+      "commit_offset_mm": [
+        0.0,
+        0.0,
+        -40.0
+      ],
+      "hold_frac": 0.8104166666666667,
+      "approach_s": 0.8129551410675049,
+      "sep_at_onset_mm": 702.158161853289,
+      "sep_change_mm": 652.8731762756508,
+      "peak_closing_mps": 1.8325863121161778,
+      "peak_ee_speed_mps": 0.29489850710625165,
+      "ee_speed_during_hold_mps": 0.11516092516409053,
+      "lag_ms": 219.76947784423828,
+      "lag_r": 0.8884090215982379,
+      "peak_lag_ms": 170.93181610107422,
+      "backtrack": 0.009333198156905947,
+      "min_labelled": 1.0,
+      "contact_sign_change": true
+    },
+    {
+      "take": 15,
+      "block": "B",
+      "tempo": null,
+      "standoff": null,
+      "correction_mm": [
+        8.664255307324286,
+        125.80024478855701,
+        -21.675080505518864
+      ],
+      "commit_offset_mm": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "hold_frac": 0.7956469165659008,
+      "approach_s": 0.759540319442749,
+      "sep_at_onset_mm": 765.9245263269867,
+      "sep_change_mm": 714.2966561640648,
+      "peak_closing_mps": 1.8923135533778535,
+      "peak_ee_speed_mps": 0.27912207726649646,
+      "ee_speed_during_hold_mps": 0.114260557377161,
+      "lag_ms": 276.66568756103516,
+      "lag_r": -0.12182953416323579,
+      "peak_lag_ms": 386.5182399749756,
+      "backtrack": -0.0,
+      "min_labelled": 1.0,
+      "contact_sign_change": true
+    },
+    {
+      "take": 16,
+      "block": "B",
+      "tempo": null,
+      "standoff": null,
+      "correction_mm": [
+        64.80182121040889,
+        92.05887509480448,
+        -20.93062249598021
+      ],
+      "commit_offset_mm": [
+        0.0,
+        90.0,
+        0.0
+      ],
+      "hold_frac": 0.7820197044334976,
+      "approach_s": 0.7824294567108154,
+      "sep_at_onset_mm": 635.0702973760984,
+      "sep_change_mm": 583.1074161129734,
+      "peak_closing_mps": 1.592312234822632,
+      "peak_ee_speed_mps": 0.2687757747817952,
+      "ee_speed_during_hold_mps": 0.08251389076075072,
+      "lag_ms": 216.03453159332275,
+      "lag_r": 0.8451437481071682,
+      "peak_lag_ms": 264.9480104446411,
+      "backtrack": 0.010012699492553283,
+      "min_labelled": 1.0,
+      "contact_sign_change": true
+    },
+    {
+      "take": 17,
+      "block": "B",
+      "tempo": null,
+      "standoff": null,
+      "correction_mm": [
+        68.19155751323908,
+        124.01999374948235,
+        -70.65868353700499
+      ],
+      "commit_offset_mm": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "hold_frac": 0.8054968287526427,
+      "approach_s": 0.7666592597961426,
+      "sep_at_onset_mm": 724.1477854426296,
+      "sep_change_mm": 675.3328171241069,
+      "peak_closing_mps": 1.6578393578903485,
+      "peak_ee_speed_mps": 0.2959454573266031,
+      "ee_speed_during_hold_mps": 0.1793520830311046,
+      "lag_ms": 308.7344169616699,
+      "lag_r": 0.41481839022370076,
+      "peak_lag_ms": 488.13414573669434,
+      "backtrack": -0.0,
+      "min_labelled": 1.0,
+      "contact_sign_change": true
+    },
+    {
+      "take": 18,
+      "block": "B",
+      "tempo": null,
+      "standoff": null,
+      "correction_mm": [
+        120.52497954589397,
+        139.05676694808434,
+        -20.742187799322632
+      ],
+      "commit_offset_mm": [
+        -90.0,
+        0.0,
+        0.0
+      ],
+      "hold_frac": 0.7662061636556854,
+      "approach_s": 0.9695718288421631,
+      "sep_at_onset_mm": 679.8654547053013,
+      "sep_change_mm": 631.7856708487526,
+      "peak_closing_mps": 1.2089948890257074,
+      "peak_ee_speed_mps": 0.32094655813496936,
+      "ee_speed_during_hold_mps": 0.17845696170314473,
+      "lag_ms": 190.70959091186523,
+      "lag_r": 0.9151752526872321,
+      "peak_lag_ms": 228.02233695983887,
+      "backtrack": 0.03189342213019889,
+      "min_labelled": 1.0,
+      "contact_sign_change": false
+    },
+    {
+      "take": 19,
+      "block": "B",
+      "tempo": null,
+      "standoff": null,
+      "correction_mm": [
+        81.7402796228531,
+        169.05574537684876,
+        -29.456473507518233
+      ],
+      "commit_offset_mm": [
+        0.0,
+        -90.0,
+        0.0
+      ],
+      "hold_frac": 0.7556615017878426,
+      "approach_s": 0.8546087741851807,
+      "sep_at_onset_mm": 769.3883081694214,
+      "sep_change_mm": 730.80569994084,
+      "peak_closing_mps": 1.6666984209281048,
+      "peak_ee_speed_mps": 0.3382319783590441,
+      "ee_speed_during_hold_mps": 0.16713907871406405,
+      "lag_ms": 309.0343475341797,
+      "lag_r": 0.7649955760008483,
+      "peak_lag_ms": 309.0343475341797,
+      "backtrack": -0.0,
+      "min_labelled": 1.0,
+      "contact_sign_change": true
+    },
+    {
+      "take": 20,
+      "block": "B",
+      "tempo": null,
+      "standoff": null,
+      "correction_mm": [
+        41.8815381103696,
+        114.63429214410847,
+        15.846959857836463
+      ],
+      "commit_offset_mm": [
+        0.0,
+        0.0,
+        -90.0
+      ],
+      "hold_frac": 0.7838827838827839,
+      "approach_s": 0.795921802520752,
+      "sep_at_onset_mm": 740.9877115391644,
+      "sep_change_mm": 683.9690366695156,
+      "peak_closing_mps": 1.5451773818371517,
+      "peak_ee_speed_mps": 0.29968488894718226,
+      "ee_speed_during_hold_mps": 0.028419166843183193,
+      "lag_ms": 301.0082244873047,
+      "lag_r": 0.8665479960853828,
+      "peak_lag_ms": 330.272912979126,
+      "backtrack": 3.1235541940998325e-05,
+      "min_labelled": 1.0,
+      "contact_sign_change": true
+    },
+    {
+      "take": 21,
+      "block": "B",
+      "tempo": null,
+      "standoff": null,
+      "correction_mm": [
+        49.73413284704664,
+        125.5254024876904,
+        -4.137674441469175
+      ],
+      "commit_offset_mm": [
+        40.0,
+        0.0,
+        0.0
+      ],
+      "hold_frac": 0.8053763440860215,
+      "approach_s": 0.8042805194854736,
+      "sep_at_onset_mm": 737.5845550369943,
+      "sep_change_mm": 675.4257404932024,
+      "peak_closing_mps": 1.529652799993839,
+      "peak_ee_speed_mps": 0.2919406110732208,
+      "ee_speed_during_hold_mps": 0.04283951588338406,
+      "lag_ms": 277.0953178405762,
+      "lag_r": 0.929792168199962,
+      "peak_lag_ms": 407.49311447143555,
+      "backtrack": -0.0,
+      "min_labelled": 1.0,
+      "contact_sign_change": true
+    },
+    {
+      "take": 22,
+      "block": "B",
+      "tempo": null,
+      "standoff": null,
+      "correction_mm": [
+        84.21204740069999,
+        122.4461921345289,
+        -56.8605110313391
+      ],
+      "commit_offset_mm": [
+        0.0,
+        40.0,
+        0.0
+      ],
+      "hold_frac": 0.8133208255159474,
+      "approach_s": 0.883289098739624,
+      "sep_at_onset_mm": 685.1443713114635,
+      "sep_change_mm": 634.6106718325163,
+      "peak_closing_mps": 1.3619437024508978,
+      "peak_ee_speed_mps": 0.3204594556919983,
+      "ee_speed_during_hold_mps": 0.10333610848936217,
+      "lag_ms": 202.79884338378906,
+      "lag_r": 0.8924941864763604,
+      "peak_lag_ms": 219.0227508544922,
+      "backtrack": 0.0022665225819849134,
+      "min_labelled": 1.0,
+      "contact_sign_change": true
+    },
+    {
+      "take": 23,
+      "block": "B",
+      "tempo": null,
+      "standoff": null,
+      "correction_mm": [
+        84.18132265304395,
+        145.77758374392323,
+        -31.419582154285752
+      ],
+      "commit_offset_mm": [
+        0.0,
+        0.0,
+        40.0
+      ],
+      "hold_frac": 0.7734457323498419,
+      "approach_s": 0.9329550266265869,
+      "sep_at_onset_mm": 713.89799799287,
+      "sep_change_mm": 673.4424861157646,
+      "peak_closing_mps": 1.4616332980524485,
+      "peak_ee_speed_mps": 0.30932980580185726,
+      "ee_speed_during_hold_mps": 0.14193449378399725,
+      "lag_ms": 255.7218074798584,
+      "lag_r": 0.805277609956493,
+      "peak_lag_ms": 414.02578353881836,
+      "backtrack": 0.005801012115863475,
+      "min_labelled": 1.0,
+      "contact_sign_change": true
+    },
+    {
+      "take": 24,
+      "block": "B",
+      "tempo": null,
+      "standoff": null,
+      "correction_mm": [
+        36.91163458505503,
+        133.34652070245357,
+        -6.146346384865109
+      ],
+      "commit_offset_mm": [
+        -40.0,
+        0.0,
+        0.0
+      ],
+      "hold_frac": 0.7901364113326338,
+      "approach_s": 0.8880372047424316,
+      "sep_at_onset_mm": 698.357590371168,
+      "sep_change_mm": 642.0301227705753,
+      "peak_closing_mps": 1.5274928284419431,
+      "peak_ee_speed_mps": 0.28211702326129956,
+      "ee_speed_during_hold_mps": 0.07734637947849911,
+      "lag_ms": 276.11446380615234,
+      "lag_r": 0.8928184069164983,
+      "peak_lag_ms": 284.23547744750977,
+      "backtrack": 0.02189239963755092,
+      "min_labelled": 1.0,
+      "contact_sign_change": true
+    },
+    {
+      "take": 25,
+      "block": "B",
+      "tempo": null,
+      "standoff": null,
+      "correction_mm": [
+        46.697447096529956,
+        159.03944356222289,
+        -24.87866732188865
+      ],
+      "commit_offset_mm": [
+        0.0,
+        -40.0,
+        0.0
+      ],
+      "hold_frac": 0.8137254901960784,
+      "approach_s": 0.7741434574127197,
+      "sep_at_onset_mm": 764.4557238711037,
+      "sep_change_mm": 696.2809577136404,
+      "peak_closing_mps": 2.4154288293026625,
+      "peak_ee_speed_mps": 0.3184510379643163,
+      "ee_speed_during_hold_mps": 0.17144004594612178,
+      "lag_ms": 248.5489845275879,
+      "lag_r": 0.5445590670911115,
+      "peak_lag_ms": 374.8607635498047,
+      "backtrack": -0.0,
+      "min_labelled": 1.0,
+      "contact_sign_change": true
+    },
+    {
+      "take": 26,
+      "block": "B",
+      "tempo": null,
+      "standoff": null,
+      "correction_mm": [
+        61.347675788935575,
+        124.6325936161532,
+        -3.1643066430638855
+      ],
+      "commit_offset_mm": [
+        0.0,
+        0.0,
+        -40.0
+      ],
+      "hold_frac": 0.7655601659751037,
+      "approach_s": 0.9959228038787842,
+      "sep_at_onset_mm": 739.8582262219509,
+      "sep_change_mm": 703.245003054541,
+      "peak_closing_mps": 1.4908727989837218,
+      "peak_ee_speed_mps": 0.25580862064199916,
+      "ee_speed_during_hold_mps": 0.05361860181297342,
+      "lag_ms": 280.75897693634033,
+      "lag_r": 0.8625473408229725,
+      "peak_lag_ms": 362.13839054107666,
+      "backtrack": 0.0033755193315768337,
+      "min_labelled": 1.0,
+      "contact_sign_change": true
+    },
+    {
+      "take": 27,
+      "block": "B",
+      "tempo": null,
+      "standoff": null,
+      "correction_mm": [
+        5.531351992450695,
+        128.85592868526564,
+        -15.774105083022128
+      ],
+      "commit_offset_mm": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "hold_frac": 0.8204857444561774,
+      "approach_s": 0.7095179557800293,
+      "sep_at_onset_mm": 760.8203708772944,
+      "sep_change_mm": 696.9155605875645,
+      "peak_closing_mps": 1.8335761882490886,
+      "peak_ee_speed_mps": 0.24054151866652848,
+      "ee_speed_during_hold_mps": 0.1301892310101435,
+      "lag_ms": 240.83590507507324,
+      "lag_r": 0.8613798107719455,
+      "peak_lag_ms": 273.49162101745605,
+      "backtrack": -0.0,
+      "min_labelled": 1.0,
+      "contact_sign_change": true
+    },
+    {
+      "take": 28,
+      "block": "B",
+      "tempo": null,
+      "standoff": null,
+      "correction_mm": [
+        53.56118526211362,
+        88.16331822829004,
+        -24.07562186858564
+      ],
+      "commit_offset_mm": [
+        0.0,
+        90.0,
+        0.0
+      ],
+      "hold_frac": 0.7732884399551067,
+      "approach_s": 0.9252066612243652,
+      "sep_at_onset_mm": 645.5419146194632,
+      "sep_change_mm": 615.4361475943183,
+      "peak_closing_mps": 2.250214512203587,
+      "peak_ee_speed_mps": 0.25571439000744567,
+      "ee_speed_during_hold_mps": 0.009369130587094307,
+      "lag_ms": 303.741455078125,
+      "lag_r": 0.7568307402354474,
+      "peak_lag_ms": 422.7752685546875,
+      "backtrack": 0.007825464814952419,
+      "min_labelled": 1.0,
+      "contact_sign_change": true
+    },
+    {
+      "take": 29,
+      "block": "B",
+      "tempo": null,
+      "standoff": null,
+      "correction_mm": [
+        25.725698789341557,
+        132.7717126000677,
+        -49.460051360129206
+      ],
+      "commit_offset_mm": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "hold_frac": 0.7921686746987951,
+      "approach_s": 0.9165003299713135,
+      "sep_at_onset_mm": 700.7758126079615,
+      "sep_change_mm": 642.5094003303091,
+      "peak_closing_mps": 1.6678208673756905,
+      "peak_ee_speed_mps": 0.23275506200345933,
+      "ee_speed_during_hold_mps": 0.1312680681533996,
+      "lag_ms": 303.64859104156494,
+      "lag_r": 0.7580278761627284,
+      "peak_lag_ms": 345.24428844451904,
+      "backtrack": 0.021343291008351993,
+      "min_labelled": 1.0,
+      "contact_sign_change": true
+    },
+    {
+      "take": 30,
+      "block": "B",
+      "tempo": null,
+      "standoff": null,
+      "correction_mm": [
+        108.89604226910087,
+        152.24692659098514,
+        -21.085239451633598
+      ],
+      "commit_offset_mm": [
+        -90.0,
+        0.0,
+        0.0
+      ],
+      "hold_frac": 0.7861205915813424,
+      "approach_s": 0.8414301872253418,
+      "sep_at_onset_mm": 658.2580638547828,
+      "sep_change_mm": 603.770303086162,
+      "peak_closing_mps": 2.5470505426448637,
+      "peak_ee_speed_mps": 0.33242391301407637,
+      "ee_speed_during_hold_mps": 0.14585257854195682,
+      "lag_ms": 199.87106323242188,
+      "lag_r": 0.6993162729238952,
+      "peak_lag_ms": 162.39523887634277,
+      "backtrack": -0.0,
+      "min_labelled": 1.0,
+      "contact_sign_change": true
+    },
+    {
+      "take": 31,
+      "block": "B",
+      "tempo": null,
+      "standoff": null,
+      "correction_mm": [
+        61.20262678445501,
+        195.4505125109123,
+        -20.777690829793194
+      ],
+      "commit_offset_mm": [
+        0.0,
+        -90.0,
+        0.0
+      ],
+      "hold_frac": 0.7990867579908676,
+      "approach_s": 0.9174497127532959,
+      "sep_at_onset_mm": 747.7875182838441,
+      "sep_change_mm": 697.6470712186217,
+      "peak_closing_mps": 1.5606788615248197,
+      "peak_ee_speed_mps": 0.3002541721852143,
+      "ee_speed_during_hold_mps": 0.1656923741836172,
+      "lag_ms": 350.9559631347656,
+      "lag_r": 0.49396562956153695,
+      "peak_lag_ms": 467.9412841796875,
+      "backtrack": -0.0,
+      "min_labelled": 1.0,
+      "contact_sign_change": true
+    },
+    {
+      "take": 32,
+      "block": "B",
+      "tempo": null,
+      "standoff": null,
+      "correction_mm": [
+        45.723442604050426,
+        107.79219088634595,
+        -15.445775047146505
+      ],
+      "commit_offset_mm": [
+        0.0,
+        0.0,
+        -90.0
+      ],
+      "hold_frac": 0.7940865892291447,
+      "approach_s": 0.8751182556152344,
+      "sep_at_onset_mm": 690.2558662561037,
+      "sep_change_mm": 641.5984978722687,
+      "peak_closing_mps": 1.6091423448391513,
+      "peak_ee_speed_mps": 0.27662146432387247,
+      "ee_speed_during_hold_mps": 0.03558747983606081,
+      "lag_ms": 295.06707191467285,
+      "lag_r": 0.8886698293102403,
+      "peak_lag_ms": 303.3788204193115,
+      "backtrack": 0.007577935880405911,
+      "min_labelled": 1.0,
+      "contact_sign_change": true
+    },
+    {
+      "take": 33,
+      "block": "C",
+      "tempo": null,
+      "standoff": null,
+      "correction_mm": [
+        84.43191400174629,
+        133.8115783989333,
+        4.52743634493713
+      ],
+      "commit_offset_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hold_frac": 0.8053191489361702,
+      "approach_s": 0.8124685287475586,
+      "sep_at_onset_mm": 638.0591267879475,
+      "sep_change_mm": 583.1595669843606,
+      "peak_closing_mps": 1.2337894713242192,
+      "peak_ee_speed_mps": 0.2609735561017484,
+      "ee_speed_during_hold_mps": 0.16064380742674386,
+      "lag_ms": 101.40836238861084,
+      "lag_r": 0.9425472702471134,
+      "peak_lag_ms": 44.61967945098877,
+      "backtrack": -0.0,
+      "min_labelled": 1.0,
+      "contact_sign_change": true
+    },
+    {
+      "take": 34,
+      "block": "C",
+      "tempo": null,
+      "standoff": null,
+      "correction_mm": [
+        45.88617468050876,
+        155.45842138290755,
+        6.1073046409857445
+      ],
+      "commit_offset_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hold_frac": 0.7853403141361257,
+      "approach_s": 0.8707253932952881,
+      "sep_at_onset_mm": 640.0818276694681,
+      "sep_change_mm": 579.5037397004105,
+      "peak_closing_mps": 1.23798628553113,
+      "peak_ee_speed_mps": 0.2507894655624239,
+      "ee_speed_during_hold_mps": 0.1538211120747963,
+      "lag_ms": 222.92137145996094,
+      "lag_r": 0.8037540833440004,
+      "peak_lag_ms": 340.46173095703125,
+      "backtrack": 0.0011886644668751129,
+      "min_labelled": 1.0,
+      "contact_sign_change": true
+    },
+    {
+      "take": 35,
+      "block": "C",
+      "tempo": null,
+      "standoff": null,
+      "correction_mm": [
+        52.93137334590353,
+        162.80261590664657,
+        4.194816394128331
+      ],
+      "commit_offset_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hold_frac": 0.7982456140350878,
+      "approach_s": 0.8298294544219971,
+      "sep_at_onset_mm": 668.0878476575185,
+      "sep_change_mm": 602.7496619318534,
+      "peak_closing_mps": 1.2845628595290373,
+      "peak_ee_speed_mps": 0.307452606738044,
+      "ee_speed_during_hold_mps": 0.15667250523541243,
+      "lag_ms": 191.70105457305908,
+      "lag_r": 0.9598990299803384,
+      "peak_lag_ms": 179.46481704711914,
+      "backtrack": -0.0,
+      "min_labelled": 1.0,
+      "contact_sign_change": true
+    },
+    {
+      "take": 36,
+      "block": "C",
+      "tempo": null,
+      "standoff": null,
+      "correction_mm": [
+        65.44012639998972,
+        136.6840961396235,
+        43.9624437450169
+      ],
+      "commit_offset_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hold_frac": 0.7906735751295336,
+      "approach_s": 0.8994970321655273,
+      "sep_at_onset_mm": 751.0542470208921,
+      "sep_change_mm": 696.7303607629177,
+      "peak_closing_mps": 1.600712658258985,
+      "peak_ee_speed_mps": 0.26785302706899505,
+      "ee_speed_during_hold_mps": 0.1277784549496073,
+      "lag_ms": 321.439266204834,
+      "lag_r": 0.3803905587459202,
+      "peak_lag_ms": 427.2294044494629,
+      "backtrack": -0.0,
+      "min_labelled": 1.0,
+      "contact_sign_change": true
+    },
+    {
+      "take": 37,
+      "block": "C",
+      "tempo": null,
+      "standoff": null,
+      "correction_mm": [
+        78.44719646730178,
+        167.7913008523938,
+        -5.6321138644365165
+      ],
+      "commit_offset_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hold_frac": 0.7797979797979798,
+      "approach_s": 0.958355188369751,
+      "sep_at_onset_mm": 779.6305116881001,
+      "sep_change_mm": 729.1768307991847,
+      "peak_closing_mps": 1.3411142534488691,
+      "peak_ee_speed_mps": 0.28912782151618294,
+      "ee_speed_during_hold_mps": 0.1367989380529573,
+      "lag_ms": 224.39002990722656,
+      "lag_r": 0.9614327538644157,
+      "peak_lag_ms": 224.39002990722656,
+      "backtrack": -0.0,
+      "min_labelled": 1.0,
+      "contact_sign_change": true
+    },
+    {
+      "take": 38,
+      "block": "C",
+      "tempo": null,
+      "standoff": null,
+      "correction_mm": [
+        57.943284777118684,
+        145.11285099830894,
+        -2.7646112443000526
+      ],
+      "commit_offset_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hold_frac": 0.786114221724524,
+      "approach_s": 0.9042599201202393,
+      "sep_at_onset_mm": 811.4172768464883,
+      "sep_change_mm": 762.5521360731183,
+      "peak_closing_mps": 1.2787011784905487,
+      "peak_ee_speed_mps": 0.29023687887599614,
+      "ee_speed_during_hold_mps": 0.0894682553636898,
+      "lag_ms": 251.5885829925537,
+      "lag_r": 0.8585429765117004,
+      "peak_lag_ms": 164.9761199951172,
+      "backtrack": -0.0,
+      "min_labelled": 1.0,
+      "contact_sign_change": true
+    },
+    {
+      "take": 39,
+      "block": "C",
+      "tempo": null,
+      "standoff": null,
+      "correction_mm": [
+        73.99049750151845,
+        113.54244007006709,
+        -35.235145836603145
+      ],
+      "commit_offset_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hold_frac": 0.802863436123348,
+      "approach_s": 0.7948195934295654,
+      "sep_at_onset_mm": 535.986573599613,
+      "sep_change_mm": 464.81935955189357,
+      "peak_closing_mps": 1.1110303192826356,
+      "peak_ee_speed_mps": 0.24660293871712635,
+      "ee_speed_during_hold_mps": 0.1570822422402317,
+      "lag_ms": 172.55401611328125,
+      "lag_r": 0.660630968249167,
+      "peak_lag_ms": 423.1681823730469,
+      "backtrack": -0.0,
+      "min_labelled": 1.0,
+      "contact_sign_change": true
+    },
+    {
+      "take": 40,
+      "block": "C",
+      "tempo": null,
+      "standoff": null,
+      "correction_mm": [
+        45.176122141978915,
+        135.20638646684702,
+        32.49401466045509
+      ],
+      "commit_offset_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hold_frac": 0.7527308838133069,
+      "approach_s": 1.1002650260925293,
+      "sep_at_onset_mm": 541.171592164738,
+      "sep_change_mm": 497.27071606559156,
+      "peak_closing_mps": 1.2491397442513543,
+      "peak_ee_speed_mps": 0.2911026688969443,
+      "ee_speed_during_hold_mps": 0.036366473495978775,
+      "lag_ms": 241.0268783569336,
+      "lag_r": 0.9302258112725786,
+      "peak_lag_ms": 74.80144500732422,
+      "backtrack": 6.55612771685027e-05,
+      "min_labelled": 1.0,
+      "contact_sign_change": true
+    },
+    {
+      "take": 41,
+      "block": "C",
+      "tempo": null,
+      "standoff": null,
+      "correction_mm": [
+        46.991183337982136,
+        135.47930637424588,
+        5.7858764983775846
+      ],
+      "commit_offset_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hold_frac": 0.8336734693877551,
+      "approach_s": 0.7419490814208984,
+      "sep_at_onset_mm": 492.58755531055607,
+      "sep_change_mm": 435.64465039415154,
+      "peak_closing_mps": 0.92812352372454,
+      "peak_ee_speed_mps": 0.32723722636023866,
+      "ee_speed_during_hold_mps": 0.11192455108991017,
+      "lag_ms": 154.63626384735107,
+      "lag_r": 0.9776842315691493,
+      "peak_lag_ms": 150.45690536499023,
+      "backtrack": -0.0,
+      "min_labelled": 1.0,
+      "contact_sign_change": true
+    },
+    {
+      "take": 42,
+      "block": "D",
+      "tempo": "slow",
+      "standoff": null,
+      "correction_mm": [
+        75.28409311824319,
+        136.3179835359355,
+        -23.53060949781527
+      ],
+      "commit_offset_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hold_frac": 0.8362603305785123,
+      "approach_s": 1.4300439357757568,
+      "sep_at_onset_mm": 699.0486802945746,
+      "sep_change_mm": 654.1210213937931,
+      "peak_closing_mps": 1.208897409815097,
+      "peak_ee_speed_mps": 0.1931651813548879,
+      "ee_speed_during_hold_mps": 0.061287494521073946,
+      "lag_ms": 349.23362731933594,
+      "lag_r": 0.3289266019846848,
+      "peak_lag_ms": 295.1855659484863,
+      "backtrack": 2.1408585768107128e-05,
+      "min_labelled": 1.0,
+      "contact_sign_change": true
+    },
+    {
+      "take": 43,
+      "block": "D",
+      "tempo": "slow",
+      "standoff": null,
+      "correction_mm": [
+        59.446279646099555,
+        136.47113767995222,
+        -6.209714707693714
+      ],
+      "commit_offset_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hold_frac": 0.7231237322515213,
+      "approach_s": 1.195716381072998,
+      "sep_at_onset_mm": 719.560645751464,
+      "sep_change_mm": 665.3701890263034,
+      "peak_closing_mps": 1.008034879552938,
+      "peak_ee_speed_mps": 0.21892654036953338,
+      "ee_speed_during_hold_mps": 0.035143072654840325,
+      "lag_ms": 351.54104232788086,
+      "lag_r": 0.42705611730340703,
+      "peak_lag_ms": 531.3992500305176,
+      "backtrack": 1.4663543860688738e-05,
+      "min_labelled": 1.0,
+      "contact_sign_change": true
+    },
+    {
+      "take": 44,
+      "block": "D",
+      "tempo": "slow",
+      "standoff": null,
+      "correction_mm": [
+        87.06502100168912,
+        167.17187237404772,
+        -22.10289650157926
+      ],
+      "commit_offset_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hold_frac": 0.7457627118644068,
+      "approach_s": 1.1798882484436035,
+      "sep_at_onset_mm": 705.0480368933527,
+      "sep_change_mm": 664.111016799648,
+      "peak_closing_mps": 0.9621252786871002,
+      "peak_ee_speed_mps": 0.24226807229456943,
+      "ee_speed_during_hold_mps": 0.1246120217653943,
+      "lag_ms": 266.5221691131592,
+      "lag_r": 0.789521398159699,
+      "peak_lag_ms": 149.41394329071045,
+      "backtrack": -0.0,
+      "min_labelled": 1.0,
+      "contact_sign_change": true
+    },
+    {
+      "take": 45,
+      "block": "D",
+      "tempo": "fast",
+      "standoff": null,
+      "correction_mm": [
+        43.54676266900492,
+        102.72243452253815,
+        -8.362871625394563
+      ],
+      "commit_offset_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hold_frac": 0.7951273532668881,
+      "approach_s": 0.7700750827789307,
+      "sep_at_onset_mm": 692.7827005543496,
+      "sep_change_mm": 640.7118072906201,
+      "peak_closing_mps": 1.725094597792061,
+      "peak_ee_speed_mps": 0.2943815594593571,
+      "ee_speed_during_hold_mps": 0.06203706655649903,
+      "lag_ms": 252.00271606445312,
+      "lag_r": 0.9073291278882236,
+      "peak_lag_ms": 272.3255157470703,
+      "backtrack": 0.02347480663942105,
+      "min_labelled": 1.0,
+      "contact_sign_change": true
+    },
+    {
+      "take": 46,
+      "block": "D",
+      "tempo": "fast",
+      "standoff": null,
+      "correction_mm": [
+        48.772676574634076,
+        111.37380132573848,
+        -25.87368406357188
+      ],
+      "commit_offset_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hold_frac": 0.8036286019210246,
+      "approach_s": 0.8240041732788086,
+      "sep_at_onset_mm": 716.0537701459789,
+      "sep_change_mm": 663.0282892945463,
+      "peak_closing_mps": 1.553506062570403,
+      "peak_ee_speed_mps": 0.2814184692879449,
+      "ee_speed_during_hold_mps": 0.08289273947028114,
+      "lag_ms": 209.00702476501465,
+      "lag_r": 0.7611193403883003,
+      "peak_lag_ms": 348.3450412750244,
+      "backtrack": 0.03163070096424995,
+      "min_labelled": 1.0,
+      "contact_sign_change": true
+    },
+    {
+      "take": 47,
+      "block": "D",
+      "tempo": "fast",
+      "standoff": null,
+      "correction_mm": [
+        57.72535736859735,
+        114.86183859011479,
+        -12.988419434090126
+      ],
+      "commit_offset_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hold_frac": 0.8407643312101911,
+      "approach_s": 0.6870503425598145,
+      "sep_at_onset_mm": 699.1033438077434,
+      "sep_change_mm": 643.3233461375638,
+      "peak_closing_mps": 1.8305936347396512,
+      "peak_ee_speed_mps": 0.3674359893091289,
+      "ee_speed_during_hold_mps": 0.07003902299517847,
+      "lag_ms": 197.76535034179688,
+      "lag_r": 0.8568149935388183,
+      "peak_lag_ms": 276.0474681854248,
+      "backtrack": 0.008242490092998482,
+      "min_labelled": 1.0,
+      "contact_sign_change": true
+    },
+    {
+      "take": 48,
+      "block": "E",
+      "tempo": null,
+      "standoff": null,
+      "correction_mm": [
+        46.350354549014426,
+        98.06860627609126,
+        -27.61455092573423
+      ],
+      "commit_offset_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hold_frac": 0.6821457165732586,
+      "approach_s": 1.7626855373382568,
+      "sep_at_onset_mm": 716.7560017072456,
+      "sep_change_mm": 674.1220276280305,
+      "peak_closing_mps": 0.862430972469351,
+      "peak_ee_speed_mps": 0.2403465609961073,
+      "ee_speed_during_hold_mps": 1.6127251362214656e-05,
+      "lag_ms": 229.43854331970215,
+      "lag_r": 0.7802218817061866,
+      "peak_lag_ms": 1314.0571117401123,
+      "backtrack": 0.01101639042397447,
+      "min_labelled": 1.0,
+      "contact_sign_change": true
+    },
+    {
+      "take": 49,
+      "block": "E",
+      "tempo": null,
+      "standoff": null,
+      "correction_mm": [
+        26.771930561172887,
+        100.00180628096788,
+        -10.460128116094204
+      ],
+      "commit_offset_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hold_frac": 0.6546961325966851,
+      "approach_s": 1.6209046840667725,
+      "sep_at_onset_mm": 729.1768673407616,
+      "sep_change_mm": 671.8761713204532,
+      "peak_closing_mps": 0.8938316057424325,
+      "peak_ee_speed_mps": 0.22569204018166517,
+      "ee_speed_during_hold_mps": 0.009506178916765603,
+      "lag_ms": 285.88342666625977,
+      "lag_r": 0.5822440985613564,
+      "peak_lag_ms": 314.88609313964844,
+      "backtrack": 0.04184271753078066,
+      "min_labelled": 1.0,
+      "contact_sign_change": true
+    },
+    {
+      "take": 51,
+      "block": "E",
+      "tempo": null,
+      "standoff": null,
+      "correction_mm": [
+        66.00981981471269,
+        116.51332335232357,
+        -26.562665952446274
+      ],
+      "commit_offset_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hold_frac": 0.7346303501945526,
+      "approach_s": 1.4797253608703613,
+      "sep_at_onset_mm": 718.2807130528021,
+      "sep_change_mm": 651.7676916903806,
+      "peak_closing_mps": 0.981020714573952,
+      "peak_ee_speed_mps": 0.24174876956169225,
+      "ee_speed_during_hold_mps": 0.10058877198964927,
+      "lag_ms": 227.78892517089844,
+      "lag_r": 0.7491361664964766,
+      "peak_lag_ms": 239.9919033050537,
+      "backtrack": 9.646692475149803e-06,
+      "min_labelled": 1.0,
+      "contact_sign_change": true
+    },
+    {
+      "take": 52,
+      "block": "E",
+      "tempo": null,
+      "standoff": null,
+      "correction_mm": [
+        32.157742055755946,
+        108.00922012808034,
+        -23.437617568505765
+      ],
+      "commit_offset_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hold_frac": 0.6925592804578904,
+      "approach_s": 1.6790409088134766,
+      "sep_at_onset_mm": 714.7371287328232,
+      "sep_change_mm": 658.8212544506848,
+      "peak_closing_mps": 1.0884965807921585,
+      "peak_ee_speed_mps": 0.25442757053014337,
+      "ee_speed_during_hold_mps": 0.05370337438202714,
+      "lag_ms": 248.98529052734375,
+      "lag_r": 0.34386878235996715,
+      "peak_lag_ms": 1151.0467529296875,
+      "backtrack": 0.011626164628588448,
+      "min_labelled": 1.0,
+      "contact_sign_change": true
+    },
+    {
+      "take": 53,
+      "block": "E",
+      "tempo": null,
+      "standoff": null,
+      "correction_mm": [
+        34.43073462369867,
+        108.02618580746426,
+        9.206129294163867
+      ],
+      "commit_offset_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hold_frac": 0.6726415094339623,
+      "approach_s": 1.5787897109985352,
+      "sep_at_onset_mm": 726.8556169994953,
+      "sep_change_mm": 670.7012379565242,
+      "peak_closing_mps": 1.1309573893752054,
+      "peak_ee_speed_mps": 0.22452172112316862,
+      "ee_speed_during_hold_mps": 0.09937254311570727,
+      "lag_ms": 224.58672523498535,
+      "lag_r": 0.44405026193141195,
+      "peak_lag_ms": 1029.0155410766602,
+      "backtrack": 0.006247478802912016,
+      "min_labelled": 1.0,
+      "contact_sign_change": true
+    },
+    {
+      "take": 54,
+      "block": "E",
+      "tempo": null,
+      "standoff": null,
+      "correction_mm": [
+        80.77687337371175,
+        130.1075257636206,
+        16.828699943985946
+      ],
+      "commit_offset_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hold_frac": 0.7232758620689655,
+      "approach_s": 1.4032976627349854,
+      "sep_at_onset_mm": 732.9129472104228,
+      "sep_change_mm": 703.5218848274511,
+      "peak_closing_mps": 1.3194544244658413,
+      "peak_ee_speed_mps": 0.2713970560643436,
+      "ee_speed_during_hold_mps": 0.07980395528217858,
+      "lag_ms": 278.5382270812988,
+      "lag_r": 0.066411130470397,
+      "peak_lag_ms": 917.5376892089844,
+      "backtrack": 6.104830441587419e-06,
+      "min_labelled": 1.0,
+      "contact_sign_change": true
+    },
+    {
+      "take": 55,
+      "block": "F",
+      "tempo": null,
+      "standoff": "near",
+      "correction_mm": [
+        56.21080330006978,
+        49.48940134703139,
+        -25.448208122451298
+      ],
+      "commit_offset_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hold_frac": 0.835431654676259,
+      "approach_s": 0.8217074871063232,
+      "sep_at_onset_mm": 596.2891725990113,
+      "sep_change_mm": 550.2637962397718,
+      "peak_closing_mps": 1.388099104371708,
+      "peak_ee_speed_mps": 0.2556644518523242,
+      "ee_speed_during_hold_mps": 0.00013412786742831044,
+      "lag_ms": 300.2443313598633,
+      "lag_r": 0.9086005576428313,
+      "peak_lag_ms": 333.6048126220703,
+      "backtrack": 0.022611331483900644,
+      "min_labelled": 1.0,
+      "contact_sign_change": true
+    },
+    {
+      "take": 56,
+      "block": "F",
+      "tempo": null,
+      "standoff": "near",
+      "correction_mm": [
+        10.750564329339241,
+        51.51350930123433,
+        -24.34591057946478
+      ],
+      "commit_offset_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hold_frac": 0.8934010152284264,
+      "approach_s": 0.8468239307403564,
+      "sep_at_onset_mm": 617.3062729949373,
+      "sep_change_mm": 558.0685184445942,
+      "peak_closing_mps": 1.6865227029476355,
+      "peak_ee_speed_mps": 0.18209332678457552,
+      "ee_speed_during_hold_mps": 3.83530651249826e-05,
+      "lag_ms": 316.6074752807617,
+      "lag_r": 0.6274570576695989,
+      "peak_lag_ms": 608.2196235656738,
+      "backtrack": 0.05428025469623994,
+      "min_labelled": 1.0,
+      "contact_sign_change": true
+    },
+    {
+      "take": 57,
+      "block": "F",
+      "tempo": null,
+      "standoff": "near",
+      "correction_mm": [
+        59.27511610072011,
+        75.57949812234743,
+        10.373182217170207
+      ],
+      "commit_offset_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hold_frac": 0.8023504273504274,
+      "approach_s": 0.8248345851898193,
+      "sep_at_onset_mm": 586.353355062822,
+      "sep_change_mm": 535.5026052051401,
+      "peak_closing_mps": 1.8039737376820417,
+      "peak_ee_speed_mps": 0.2191719568669848,
+      "ee_speed_during_hold_mps": 0.06134342838659633,
+      "lag_ms": 221.99881076812744,
+      "lag_r": 0.6713885842310586,
+      "peak_lag_ms": 188.48955631256104,
+      "backtrack": 0.0039114358617611525,
+      "min_labelled": 1.0,
+      "contact_sign_change": true
+    },
+    {
+      "take": 58,
+      "block": "F",
+      "tempo": null,
+      "standoff": "far",
+      "correction_mm": [
+        68.1553589529702,
+        168.29775950706417,
+        -5.940256771975239
+      ],
+      "commit_offset_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hold_frac": 0.7686318131256952,
+      "approach_s": 0.9167742729187012,
+      "sep_at_onset_mm": 793.6214700627526,
+      "sep_change_mm": 746.6674711458263,
+      "peak_closing_mps": 1.6150682547785111,
+      "peak_ee_speed_mps": 0.31590853341003833,
+      "ee_speed_during_hold_mps": 0.12680016628138868,
+      "lag_ms": 319.1804885864258,
+      "lag_r": 0.7943274443262374,
+      "peak_lag_ms": 373.7771511077881,
+      "backtrack": -0.0,
+      "min_labelled": 1.0,
+      "contact_sign_change": true
+    },
+    {
+      "take": 59,
+      "block": "F",
+      "tempo": null,
+      "standoff": "far",
+      "correction_mm": [
+        88.49488262188268,
+        176.82105403598857,
+        -11.474469233568762
+      ],
+      "commit_offset_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hold_frac": 0.8176211453744493,
+      "approach_s": 0.9287152290344238,
+      "sep_at_onset_mm": 813.4551831650095,
+      "sep_change_mm": 777.8567241853043,
+      "peak_closing_mps": 1.5859991769188826,
+      "peak_ee_speed_mps": 0.306817618056037,
+      "ee_speed_during_hold_mps": 0.14517434122285483,
+      "lag_ms": 342.0720100402832,
+      "lag_r": 0.7489774321612114,
+      "peak_lag_ms": 433.84742736816406,
+      "backtrack": -0.0,
+      "min_labelled": 1.0,
+      "contact_sign_change": true
+    },
+    {
+      "take": 60,
+      "block": "F",
+      "tempo": null,
+      "standoff": "far",
+      "correction_mm": [
+        82.76120956206448,
+        208.12630786883412,
+        -9.324723191239503
+      ],
+      "commit_offset_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hold_frac": 0.8071654373024236,
+      "approach_s": 0.8117129802703857,
+      "sep_at_onset_mm": 808.0342613474295,
+      "sep_change_mm": 756.2671653061971,
+      "peak_closing_mps": 1.7497692340382625,
+      "peak_ee_speed_mps": 0.3455238636229068,
+      "ee_speed_during_hold_mps": 0.22639104866474388,
+      "lag_ms": 283.10322761535645,
+      "lag_r": 0.6424020292961324,
+      "peak_lag_ms": 160.01486778259277,
+      "backtrack": -0.0,
+      "min_labelled": 1.0,
+      "contact_sign_change": true
+    },
+    {
+      "take": 61,
+      "block": "F",
+      "tempo": null,
+      "standoff": "far",
+      "correction_mm": [
+        86.97631224329582,
+        225.4462433674661,
+        -4.189433612775129
+      ],
+      "commit_offset_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hold_frac": 0.7896200185356812,
+      "approach_s": 0.9990110397338867,
+      "sep_at_onset_mm": 810.4277627408622,
+      "sep_change_mm": 763.7506901578668,
+      "peak_closing_mps": 1.2720552410875217,
+      "peak_ee_speed_mps": 0.3525237489827171,
+      "ee_speed_during_hold_mps": 0.1949305749397789,
+      "lag_ms": 235.66150665283203,
+      "lag_r": 0.9351047928440971,
+      "peak_lag_ms": 325.05035400390625,
+      "backtrack": -0.0,
+      "min_labelled": 1.0,
+      "contact_sign_change": true
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+ "test": "Profile shaping \u2014 does the model reproduce the SPEED profile?",
+ "frozen_before_running": {
+  "purpose": "characterise the OUTPUT speed profile; not a claim that better profile timing feels better \u2014 that needs the live trial",
+  "primary": "Pearson r between predicted and demonstrated EE speed, approach window",
+  "secondary": [
+   "peak-speed timing error (ms)",
+   "terminal deceleration ratio v_contact / v_peak",
+   "peak-speed magnitude ratio"
+  ],
+  "nulls": {
+   "ramp": "constant speed to the demonstrated endpoint \u2014 ORACLE-LEAKED, zero profile",
+   "fist_mirror": "the human's own speed profile, ORACLE-scaled to the demo peak",
+   "dist": "THE SHARP NULL \u2014 inherits a profile from the human via d(sep)/dt",
+   "knn": "the section 69 competitor"
+  },
+  "reading_rule": "beating `ramp` proves almost nothing; beating `dist` is the result, because `dist` already inherits the human's profile without learning any timing",
+  "smoothing": {
+   "n": 5,
+   "why": "a NOISY profile and a WRONG profile both depress correlation and mean opposite things; the raw-vs-smoothed gap separates them",
+   "demo": "never smoothed \u2014 it is the reference"
+  },
+  "caveat": "the demonstrated EE profile is partly CAUSED by the human's, since the operator was tracking the fist; correlation with the fist is therefore expected and is why `fist_mirror` is carried",
+  "guards": {
+   "edge_frames_trimmed": 2,
+   "why": "a first run reported `ramp` with the HIGHEST correlation, driven entirely by ONE np.gradient artifact at the launch step (std was 0.000000 over every later frame). Boundary frames are now trimmed uniformly for every arm.",
+   "degenerate_rule": "a prediction whose speed CV is below 1e-3 is constant; its correlation is UNDEFINED and is reported as degenerate rather than as a number"
+  }
+ },
+ "demonstration": {
+  "decel_ratio_median": 0.7238547040753882,
+  "interpretation": "v_contact / v_peak for the DEMONSTRATION. Well below 1 means the operator decelerated into the meet; near 1 would mean they arrived at full speed and there is no shaping to reproduce."
+ },
+ "raw": {
+  "kmp [sep,closing]": {
+   "speed_r": -0.04729134669298112,
+   "peak_dt_ms": -50.00019073486328,
+   "peak_ratio": 1.4521019196869245,
+   "decel_ratio_pred": 0.4241696022091159,
+   "norm_rmse": 0.4613188939426571,
+   "speed_r_p10": -0.666182160457855,
+   "n": 289,
+   "degenerate_frac": 0.0
+  },
+  "knn k=100": {
+   "speed_r": 0.18877205464063326,
+   "peak_dt_ms": 16.666650772094727,
+   "peak_ratio": 2.4161932039561766,
+   "decel_ratio_pred": 0.4792878279042961,
+   "norm_rmse": 0.5890267424343567,
+   "speed_r_p10": -0.3654955821005659,
+   "n": 289,
+   "degenerate_frac": 0.0
+  },
+  "dist": {
+   "speed_r": 0.11088032956230794,
+   "peak_dt_ms": -166.66626930236816,
+   "peak_ratio": 1.1187198166021044,
+   "decel_ratio_pred": 0.15248505236368778,
+   "norm_rmse": 0.4870863718565249,
+   "speed_r_p10": -0.7675312010774775,
+   "n": 289,
+   "degenerate_frac": 0.0
+  },
+  "fist_mirror": {
+   "speed_r": -0.23055339532098407,
+   "peak_dt_ms": -250.0,
+   "peak_ratio": 1.0,
+   "decel_ratio_pred": 0.26913864576497304,
+   "norm_rmse": 0.4066972943679925,
+   "speed_r_p10": -0.94746692256301,
+   "n": 289,
+   "degenerate_frac": 0.0
+  },
+  "ramp": {
+   "speed_r": 0.09770978927279289,
+   "peak_dt_ms": 2.083420753479004,
+   "peak_ratio": 0.8266029306108412,
+   "decel_ratio_pred": 0.9999999999999993,
+   "norm_rmse": 0.1932657242738879,
+   "speed_r_p10": -0.1710234694413887,
+   "n": 2,
+   "degenerate_frac": 0.9930795847750865
+  }
+ },
+ "smoothed": {
+  "kmp [sep,closing]": {
+   "speed_r": -0.045197923535149676,
+   "peak_dt_ms": -116.66655540466309,
+   "peak_ratio": 1.2559345765197232,
+   "decel_ratio_pred": 0.46866873320825747,
+   "norm_rmse": 0.40472725465099435,
+   "speed_r_p10": -0.7235162900936425,
+   "n": 289,
+   "degenerate_frac": 0.0
+  },
+  "knn k=100": {
+   "speed_r": 0.27997404503449264,
+   "peak_dt_ms": 0.0,
+   "peak_ratio": 1.679442562973428,
+   "decel_ratio_pred": 0.6969449549254274,
+   "norm_rmse": 0.4277277719673773,
+   "speed_r_p10": -0.48699390679039906,
+   "n": 289,
+   "degenerate_frac": 0.0
+  },
+  "dist": {
+   "speed_r": 0.10830737659791267,
+   "peak_dt_ms": -183.333158493042,
+   "peak_ratio": 0.9789082877766218,
+   "decel_ratio_pred": 0.1837217013997035,
+   "norm_rmse": 0.4659570562011615,
+   "speed_r_p10": -0.8171415815987766,
+   "n": 289,
+   "degenerate_frac": 0.0
+  },
+  "fist_mirror": {
+   "speed_r": -0.2601275715572683,
+   "peak_dt_ms": -250.0,
+   "peak_ratio": 0.9805732584513602,
+   "decel_ratio_pred": 0.2887927472528041,
+   "norm_rmse": 0.40217211106285605,
+   "speed_r_p10": -0.9482504551466493,
+   "n": 289,
+   "degenerate_frac": 0.0
+  },
+  "ramp": {
+   "speed_r": 0.0017030813305596026,
+   "peak_dt_ms": 18.75007152557373,
+   "peak_ratio": 0.8266029306108406,
+   "decel_ratio_pred": 0.9999999999999998,
+   "norm_rmse": 0.19312538405781318,
+   "speed_r_p10": -0.35160241215858445,
+   "n": 2,
+   "degenerate_frac": 0.9930795847750865
+  }
+ }
+}

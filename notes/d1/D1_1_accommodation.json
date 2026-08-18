@@ -1,0 +1,403 @@
+{
+  "frozen_definitions": {
+    "frame": "base (lbr_link_0), matching gate 3 \u2014 the commanded offsets are in base and the commit quaternion permutes axes",
+    "O": "commanded commit offset, block B displaces ONE axis at a time",
+    "C": "realized robot correction = p_ctrl[contact] - commit_pos",
+    "C0": "block-A mean correction (n=9), the zero reference",
+    "robot_share": "-(C_k - C0_k) / O_k on the displaced axis; 1 = robot absorbs everything, 0 = human absorbs everything",
+    "preferred_estimator": "slope of -(C - C0) regressed on O; the per-take ratio is descriptive only because its denominator vanishes at small |O|",
+    "consistency_check": "human_share from the fist stream equals 1 - robot_share ALGEBRAICALLY (the two parties meet), so it validates the frames, it is NOT an independent measurement of the split"
+  },
+  "known_limits": [
+    "two magnitudes only (40, 90 mm): the magnitude dependence is a TWO-POINT comparison, not a curve",
+    "the 12 cells ran in fixed, non-re-randomised order, twice, inside a contiguous block: exogenous assignment holds, order effects do not",
+    "n = 1 subject"
+  ],
+  "C0_mm": [
+    57.614801239227745,
+    123.72312976681117,
+    1.74205665914024
+  ],
+  "n_block_A": 9,
+  "n_block_B": 23,
+  "per_take": [
+    {
+      "take": 9,
+      "axis": "x",
+      "O_mm": 40.0,
+      "absO_mm": 40.0,
+      "absorbed_mm": 36.43410325279084,
+      "robot_share": 0.910852581319771,
+      "human_share_from_fist": 0.2564171958252885,
+      "index_in_block": 1,
+      "order": 0,
+      "ee_closing_share": 0.18070516172330542
+    },
+    {
+      "take": 10,
+      "axis": "y",
+      "O_mm": 40.0,
+      "absO_mm": 40.0,
+      "absorbed_mm": 18.823518155593874,
+      "robot_share": 0.47058795388984687,
+      "human_share_from_fist": 0.5182776345367699,
+      "index_in_block": 2,
+      "order": 1,
+      "ee_closing_share": 0.1437373231912919
+    },
+    {
+      "take": 11,
+      "axis": "z",
+      "O_mm": 40.0,
+      "absO_mm": 40.0,
+      "absorbed_mm": 37.48387919672408,
+      "robot_share": 0.937096979918102,
+      "human_share_from_fist": -0.007829281251085262,
+      "index_in_block": 3,
+      "order": 2,
+      "ee_closing_share": 0.18214214235998452
+    },
+    {
+      "take": 12,
+      "axis": "y",
+      "O_mm": -40.0,
+      "absO_mm": 40.0,
+      "absorbed_mm": -3.3868471887738423,
+      "robot_share": 0.08467117971934605,
+      "human_share_from_fist": 1.0842822999045267,
+      "index_in_block": 5,
+      "order": 3,
+      "ee_closing_share": 0.23882015848251686
+    },
+    {
+      "take": 13,
+      "axis": "z",
+      "O_mm": -40.0,
+      "absO_mm": 40.0,
+      "absorbed_mm": 23.193828624136554,
+      "robot_share": -0.5798457156034138,
+      "human_share_from_fist": 1.7255816044528771,
+      "index_in_block": 6,
+      "order": 4,
+      "ee_closing_share": 0.1914962245258639
+    },
+    {
+      "take": 14,
+      "axis": "x",
+      "O_mm": 90.0,
+      "absO_mm": 90.0,
+      "absorbed_mm": 48.95054593190346,
+      "robot_share": 0.5438949547989274,
+      "human_share_from_fist": 0.43038085718607766,
+      "index_in_block": 7,
+      "order": 5,
+      "ee_closing_share": 0.15991164185073262
+    },
+    {
+      "take": 15,
+      "axis": "y",
+      "O_mm": 90.0,
+      "absO_mm": 90.0,
+      "absorbed_mm": 31.66425467200669,
+      "robot_share": 0.35182505191118546,
+      "human_share_from_fist": 0.6539650179233124,
+      "index_in_block": 8,
+      "order": 6,
+      "ee_closing_share": 0.20670167492203076
+    },
+    {
+      "take": 16,
+      "axis": "z",
+      "O_mm": 90.0,
+      "absO_mm": 90.0,
+      "absorbed_mm": 72.40074019614524,
+      "robot_share": 0.8044526688460581,
+      "human_share_from_fist": 0.24828545591554732,
+      "index_in_block": 9,
+      "order": 7,
+      "ee_closing_share": 0.18562010910205257
+    },
+    {
+      "take": 17,
+      "axis": "x",
+      "O_mm": -90.0,
+      "absO_mm": 90.0,
+      "absorbed_mm": -62.910178306666225,
+      "robot_share": 0.6990019811851803,
+      "human_share_from_fist": 0.333912058705893,
+      "index_in_block": 10,
+      "order": 8,
+      "ee_closing_share": 0.2644139577329156
+    },
+    {
+      "take": 18,
+      "axis": "y",
+      "O_mm": -90.0,
+      "absO_mm": 90.0,
+      "absorbed_mm": -45.33261561003759,
+      "robot_share": 0.5036957290004177,
+      "human_share_from_fist": 0.4757216151081176,
+      "index_in_block": 11,
+      "order": 9,
+      "ee_closing_share": 0.21332135824006604
+    },
+    {
+      "take": 19,
+      "axis": "z",
+      "O_mm": -90.0,
+      "absO_mm": 90.0,
+      "absorbed_mm": -14.104903198696224,
+      "robot_share": 0.15672114665218026,
+      "human_share_from_fist": 0.7575606909079113,
+      "index_in_block": 12,
+      "order": 10,
+      "ee_closing_share": 0.15455049194705658
+    },
+    {
+      "take": 20,
+      "axis": "x",
+      "O_mm": 40.0,
+      "absO_mm": 40.0,
+      "absorbed_mm": 7.880668392181107,
+      "robot_share": 0.19701670980452768,
+      "human_share_from_fist": 1.0349332621426135,
+      "index_in_block": 13,
+      "order": 11,
+      "ee_closing_share": 0.20978374141729572
+    },
+    {
+      "take": 21,
+      "axis": "y",
+      "O_mm": 40.0,
+      "absO_mm": 40.0,
+      "absorbed_mm": 1.2769376322822694,
+      "robot_share": 0.03192344080705674,
+      "human_share_from_fist": 1.0334284554382749,
+      "index_in_block": 14,
+      "order": 12,
+      "ee_closing_share": 0.2602664865942273
+    },
+    {
+      "take": 22,
+      "axis": "z",
+      "O_mm": 40.0,
+      "absO_mm": 40.0,
+      "absorbed_mm": 33.161638813425995,
+      "robot_share": 0.8290409703356498,
+      "human_share_from_fist": -0.03856594847509598,
+      "index_in_block": 15,
+      "order": 13,
+      "ee_closing_share": 0.23896490072521476
+    },
+    {
+      "take": 23,
+      "axis": "x",
+      "O_mm": -40.0,
+      "absO_mm": 40.0,
+      "absorbed_mm": 20.703166654172712,
+      "robot_share": -0.5175791663543178,
+      "human_share_from_fist": 1.3769914829889742,
+      "index_in_block": 16,
+      "order": 14,
+      "ee_closing_share": 0.18421149967735073
+    },
+    {
+      "take": 24,
+      "axis": "y",
+      "O_mm": -40.0,
+      "absO_mm": 40.0,
+      "absorbed_mm": -35.316313795411716,
+      "robot_share": 0.882907844885293,
+      "human_share_from_fist": 0.2544465818563907,
+      "index_in_block": 17,
+      "order": 15,
+      "ee_closing_share": 0.21358441942048237
+    },
+    {
+      "take": 25,
+      "axis": "z",
+      "O_mm": -40.0,
+      "absO_mm": 40.0,
+      "absorbed_mm": 4.9063633022041255,
+      "robot_share": -0.12265908255510313,
+      "human_share_from_fist": 1.1872954536001032,
+      "index_in_block": 18,
+      "order": 16,
+      "ee_closing_share": 0.2393704199319919
+    },
+    {
+      "take": 26,
+      "axis": "x",
+      "O_mm": 90.0,
+      "absO_mm": 90.0,
+      "absorbed_mm": 52.08344924677705,
+      "robot_share": 0.5787049916308561,
+      "human_share_from_fist": 0.5608745026072383,
+      "index_in_block": 19,
+      "order": 17,
+      "ee_closing_share": 0.15044028426646588
+    },
+    {
+      "take": 27,
+      "axis": "y",
+      "O_mm": 90.0,
+      "absO_mm": 90.0,
+      "absorbed_mm": 35.55981153852113,
+      "robot_share": 0.3951090170946792,
+      "human_share_from_fist": 0.662045451156108,
+      "index_in_block": 20,
+      "order": 18,
+      "ee_closing_share": 0.27498568017478653
+    },
+    {
+      "take": 28,
+      "axis": "z",
+      "O_mm": 90.0,
+      "absO_mm": 90.0,
+      "absorbed_mm": 51.202108019269446,
+      "robot_share": 0.568912311325216,
+      "human_share_from_fist": 0.4770874950751489,
+      "index_in_block": 21,
+      "order": 19,
+      "ee_closing_share": 0.17752183408604819
+    },
+    {
+      "take": 29,
+      "axis": "x",
+      "O_mm": -90.0,
+      "absO_mm": 90.0,
+      "absorbed_mm": -51.28124102987313,
+      "robot_share": 0.5697915669985903,
+      "human_share_from_fist": 0.4310945216065051,
+      "index_in_block": 22,
+      "order": 20,
+      "ee_closing_share": 0.2685648208278382
+    },
+    {
+      "take": 30,
+      "axis": "y",
+      "O_mm": -90.0,
+      "absO_mm": 90.0,
+      "absorbed_mm": -71.72738274410112,
+      "robot_share": 0.7969709193789013,
+      "human_share_from_fist": 0.27901932520113,
+      "index_in_block": 23,
+      "order": 21,
+      "ee_closing_share": 0.26216301148259435
+    },
+    {
+      "take": 31,
+      "axis": "z",
+      "O_mm": -90.0,
+      "absO_mm": 90.0,
+      "absorbed_mm": 17.187831706286744,
+      "robot_share": -0.1909759078476305,
+      "human_share_from_fist": 1.247110155963419,
+      "index_in_block": 24,
+      "order": 22,
+      "ee_closing_share": 0.2601500749758769
+    }
+  ],
+  "pooled_slope_fit": {
+    "n": 23,
+    "slope": 0.4483365260614912,
+    "intercept": 8.300865322539208,
+    "r": 0.8220756079078713,
+    "r2": 0.6758083051170961
+  },
+  "per_take_ratio": {
+    "median": 0.5036957290004177,
+    "mean": 0.3870486142235357,
+    "sd": 0.4304339244581547,
+    "p25": 0.12069616318576315,
+    "p75": 0.7479864502820408,
+    "min": -0.5798457156034138,
+    "max": 0.937096979918102,
+    "n": 23
+  },
+  "per_axis": {
+    "x": {
+      "fit": {
+        "n": 7,
+        "slope": 0.5414561050091222,
+        "intercept": 4.314609991560121,
+        "r": 0.9085730404869891,
+        "r2": 0.8255049698997718
+      },
+      "ratio_median": 0.5697915669985903,
+      "ratio_sd": 0.4326465289333505,
+      "n": 7
+    },
+    "y": {
+      "fit": {
+        "n": 8,
+        "slope": 0.48808532169336216,
+        "intercept": -8.554829667490043,
+        "r": 0.938417414440156,
+        "r2": 0.8806272437245476
+      },
+      "ratio_median": 0.43284848549226307,
+      "ratio_sd": 0.2808831539324791,
+      "n": 8
+    },
+    "z": {
+      "fit": {
+        "n": 8,
+        "slope": 0.3234176756973338,
+        "intercept": 28.178935832436988,
+        "r": 0.8944991410445985,
+        "r2": 0.8001287133295245
+      },
+      "ratio_median": 0.36281672898869816,
+      "ratio_sd": 0.527602792221277,
+      "n": 8
+    }
+  },
+  "by_magnitude": {
+    "40mm": {
+      "n": 11,
+      "slope": 0.25612605901542657,
+      "r": 0.49978840754257053,
+      "ratio_median": 0.19701670980452768,
+      "ratio_sd": 0.5372510846218758
+    },
+    "90mm": {
+      "n": 12,
+      "slope": 0.4815087025812135,
+      "r": 0.8787623056467531,
+      "ratio_median": 0.5564036330620716,
+      "ratio_sd": 0.26807686811937015
+    }
+  },
+  "ratio_vs_absO": {
+    "n": 23,
+    "slope": 0.003950149149502889,
+    "intercept": 0.1259952791259533,
+    "r": 0.2292113585150916,
+    "r2": 0.05253784687233386
+  },
+  "magnitude_dependence": {
+    "delta_ratio_median": 0.35938692325754396,
+    "pooled_ratio_sd": 0.4304339244581547,
+    "ratio_vs_absO_slope_per_mm": 0.003950149149502889,
+    "ratio_vs_absO_r": 0.2292113585150916,
+    "verdict": "varies",
+    "rule": "flat if |delta median| < 0.5 * the pooled per-take sd \u2014 i.e. the between-level difference is small against the within-level scatter"
+  },
+  "order_effect": {
+    "n": 23,
+    "slope": -0.006360682483664982,
+    "intercept": 0.4570161215438505,
+    "r": -0.09802200063788648,
+    "r2": 0.009608312609053817
+  },
+  "consistency_check": {
+    "median_abs_residual": 0.06535189624533166,
+    "note": "human_share + robot_share should equal 1 by construction; this validates the frames and the contact geometry, it is NOT an independent measurement of the split"
+  },
+  "ee_closing_distance_share": {
+    "median": 0.20978374141729572,
+    "sd": 0.04102656848543177
+  },
+  "verdict": "varies_with_magnitude__D2_headline_needs_respecifying"
+}

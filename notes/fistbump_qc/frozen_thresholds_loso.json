@@ -1,0 +1,297 @@
+{
+ "frozen_on": "2026-07-09",
+ "metric": "full geodesic angle (deg) on rel contact orientation quat_rel(q_obs, q_ctrl) at first touch; roll included (task-defined, invariant 6); scorer: eval.score.score_prediction_fullrot",
+ "sigma_definition": "RMS geodesic deviation from the per-subsession hemisphere-aligned quaternion mean, pooled across the training fold's subsessions; usable (clean+warn) takes only",
+ "folds": {
+  "test=fb0708": {
+   "training_units": {
+    "S1": {
+     "n": 4,
+     "rms_deg": 3.27,
+     "takes": [
+      "S1:t00",
+      "S1:t01",
+      "S1:t02",
+      "S1:t03"
+     ]
+    },
+    "S2": {
+     "n": 14,
+     "rms_deg": 8.303,
+     "takes": [
+      "S2:t04",
+      "S2:t05",
+      "S2:t06",
+      "S2:t07",
+      "S2:t08",
+      "S2:t09",
+      "S2:t10",
+      "S2:t11",
+      "S2:t12",
+      "S2:t13",
+      "S2:t14",
+      "S2:t15",
+      "S2:t16",
+      "S2:t17"
+     ]
+    },
+    "FB4": {
+     "n": 8,
+     "rms_deg": 4.607,
+     "takes": [
+      "FB4:t01",
+      "FB4:t02",
+      "FB4:t04",
+      "FB4:t05",
+      "FB4:t06",
+      "FB4:t07",
+      "FB4:t08",
+      "FB4:t09"
+     ]
+    },
+    "FB5-d2": {
+     "n": 8,
+     "rms_deg": 5.417,
+     "takes": [
+      "FB5:t03",
+      "FB5:t04",
+      "FB5:t05",
+      "FB5:t06",
+      "FB5:t07",
+      "FB5:t08",
+      "FB5:t09",
+      "FB5:t10"
+     ]
+    },
+    "FB5-d3": {
+     "n": 8,
+     "rms_deg": 4.603,
+     "takes": [
+      "FB5:t11",
+      "FB5:t12",
+      "FB5:t13",
+      "FB5:t14",
+      "FB5:t15",
+      "FB5:t16",
+      "FB5:t17",
+      "FB5:t18"
+     ]
+    },
+    "FB5-d4": {
+     "n": 4,
+     "rms_deg": 7.217,
+     "takes": [
+      "FB5:t19",
+      "FB5:t20",
+      "FB5:t21",
+      "FB5:t22"
+     ]
+    }
+   },
+   "n_pooled": 46,
+   "sigma_within_deg": 6.239,
+   "threshold_2sigma_deg": 12.477
+  },
+  "test=fb0709": {
+   "training_units": {
+    "S1": {
+     "n": 4,
+     "rms_deg": 3.27,
+     "takes": [
+      "S1:t00",
+      "S1:t01",
+      "S1:t02",
+      "S1:t03"
+     ]
+    },
+    "S2": {
+     "n": 14,
+     "rms_deg": 8.303,
+     "takes": [
+      "S2:t04",
+      "S2:t05",
+      "S2:t06",
+      "S2:t07",
+      "S2:t08",
+      "S2:t09",
+      "S2:t10",
+      "S2:t11",
+      "S2:t12",
+      "S2:t13",
+      "S2:t14",
+      "S2:t15",
+      "S2:t16",
+      "S2:t17"
+     ]
+    },
+    "FB3-pre": {
+     "n": 12,
+     "rms_deg": 3.492,
+     "takes": [
+      "FB3:t01",
+      "FB3:t02",
+      "FB3:t03",
+      "FB3:t04",
+      "FB3:t05",
+      "FB3:t06",
+      "FB3:t07",
+      "FB3:t08",
+      "FB3:t09",
+      "FB3:t10",
+      "FB3:t11",
+      "FB3:t12"
+     ]
+    },
+    "FB3-post": {
+     "n": 7,
+     "rms_deg": 5.529,
+     "takes": [
+      "FB3:t16",
+      "FB3:t17",
+      "FB3:t18",
+      "FB3:t19",
+      "FB3:t20",
+      "FB3:t21",
+      "FB3:t22"
+     ]
+    },
+    "FB4": {
+     "n": 8,
+     "rms_deg": 4.607,
+     "takes": [
+      "FB4:t01",
+      "FB4:t02",
+      "FB4:t04",
+      "FB4:t05",
+      "FB4:t06",
+      "FB4:t07",
+      "FB4:t08",
+      "FB4:t09"
+     ]
+    }
+   },
+   "n_pooled": 45,
+   "sigma_within_deg": 5.846,
+   "threshold_2sigma_deg": 11.692
+  },
+  "test=pilot": {
+   "training_units": {
+    "FB3-pre": {
+     "n": 12,
+     "rms_deg": 3.492,
+     "takes": [
+      "FB3:t01",
+      "FB3:t02",
+      "FB3:t03",
+      "FB3:t04",
+      "FB3:t05",
+      "FB3:t06",
+      "FB3:t07",
+      "FB3:t08",
+      "FB3:t09",
+      "FB3:t10",
+      "FB3:t11",
+      "FB3:t12"
+     ]
+    },
+    "FB3-post": {
+     "n": 7,
+     "rms_deg": 5.529,
+     "takes": [
+      "FB3:t16",
+      "FB3:t17",
+      "FB3:t18",
+      "FB3:t19",
+      "FB3:t20",
+      "FB3:t21",
+      "FB3:t22"
+     ]
+    },
+    "FB5-d2": {
+     "n": 8,
+     "rms_deg": 5.417,
+     "takes": [
+      "FB5:t03",
+      "FB5:t04",
+      "FB5:t05",
+      "FB5:t06",
+      "FB5:t07",
+      "FB5:t08",
+      "FB5:t09",
+      "FB5:t10"
+     ]
+    },
+    "FB5-d3": {
+     "n": 8,
+     "rms_deg": 4.603,
+     "takes": [
+      "FB5:t11",
+      "FB5:t12",
+      "FB5:t13",
+      "FB5:t14",
+      "FB5:t15",
+      "FB5:t16",
+      "FB5:t17",
+      "FB5:t18"
+     ]
+    },
+    "FB5-d4": {
+     "n": 4,
+     "rms_deg": 7.217,
+     "takes": [
+      "FB5:t19",
+      "FB5:t20",
+      "FB5:t21",
+      "FB5:t22"
+     ]
+    }
+   },
+   "n_pooled": 39,
+   "sigma_within_deg": 4.995,
+   "threshold_2sigma_deg": 9.99
+  }
+ },
+ "context": {
+  "static_check_roll_tolerance_deg[fb0708]": {
+   "ctrl": [
+    -21.0,
+    47.2
+   ],
+   "obs": [
+    -21.5,
+    28.0
+   ]
+  },
+  "static_check_hold_vs_dynamic_deg[fb0708]": {
+   "pre": 6.66,
+   "post": 16.32
+  },
+  "static_check_roll_tolerance_deg[pilot]": {
+   "ctrl": [
+    -13.5,
+    36.5
+   ],
+   "obs": [
+    -31.5,
+    38.2
+   ]
+  },
+  "static_check_hold_vs_dynamic_deg[pilot]": {
+   "own": 21.22
+  },
+  "static_check_roll_tolerance_deg[fb0709]": {
+   "ctrl": [
+    -16.6,
+    46.3
+   ],
+   "obs": [
+    -41.5,
+    47.3
+   ]
+  },
+  "static_check_hold_vs_dynamic_deg[fb0709]": {
+   "own": 14.65
+  }
+ },
+ "note": "Frozen before any held-out LOSO scoring. Cross-person spread excluded by construction. FB3 pre/post pooled as separate units (marker-fix boundary)."
+}

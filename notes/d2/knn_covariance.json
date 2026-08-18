@@ -1,0 +1,193 @@
+{
+ "test": "Does the k-NN reproduce section 51's covariance gate?",
+ "frozen_before_running": {
+  "question": "does the k-NN reproduce section 51's covariance gate \u2014 uncertainty rising faster than error, off-support, against volume-matched controls?",
+  "replicates": "d2_loso.py \u2014 same folds, same N_CONTROL, same SEED",
+  "knn_k": 100,
+  "knn_k_choice": "the single k that matched the KMP across columns in section 69; NOT re-selected here",
+  "channels": [
+   "kmp_eq26",
+   "knn_distk",
+   "knn_var"
+  ],
+  "gate": "uncertainty_ratio must exceed identity-cost growth \u2014 a rise alone is not the result; the claim is that uncertainty rises FASTER than error",
+  "prediction": "knn_distk reproduces it, because it IS a distance-to-support measure. Stated before running.",
+  "n_control": 3,
+  "seed": 20260813
+ },
+ "folds": {
+  "D2_01": {
+   "appr_kmp_mm": 20.56097686330393,
+   "appr_knn_mm": 22.30678336591739,
+   "kmp_eq26": 0.0399957739555179,
+   "knn_distk": 0.013790203570775521,
+   "knn_var": 1.8320242110625657e-05,
+   "support_dist": 0.004397067691659914,
+   "n_test": 58,
+   "n_train": 232
+  },
+  "D2_02": {
+   "appr_kmp_mm": 20.089833180677807,
+   "appr_knn_mm": 18.62321442782723,
+   "kmp_eq26": 0.042484690602568875,
+   "knn_distk": 0.01494461081772723,
+   "knn_var": 1.6475056985423488e-05,
+   "support_dist": 0.005808900121219527,
+   "n_test": 58,
+   "n_train": 232
+  },
+  "D2_03": {
+   "appr_kmp_mm": 24.71766220574078,
+   "appr_knn_mm": 24.23937026398322,
+   "kmp_eq26": 0.04934776791677864,
+   "knn_distk": 0.017235073362468274,
+   "knn_var": 1.2927950065522971e-05,
+   "support_dist": 0.005499554217423883,
+   "n_test": 58,
+   "n_train": 232
+  },
+  "D2_04": {
+   "appr_kmp_mm": 18.023367980820552,
+   "appr_knn_mm": 18.488607437646248,
+   "kmp_eq26": 0.09067096807344521,
+   "knn_distk": 0.026171277156497592,
+   "knn_var": 1.7103667217846083e-05,
+   "support_dist": 0.010471203699464676,
+   "n_test": 58,
+   "n_train": 232
+  },
+  "D2_05": {
+   "appr_kmp_mm": 23.912606136055075,
+   "appr_knn_mm": 21.77023092670603,
+   "kmp_eq26": 0.1826675465828309,
+   "knn_distk": 0.031214477523596847,
+   "knn_var": 1.6383811054259637e-05,
+   "support_dist": 0.015911829261896708,
+   "n_test": 58,
+   "n_train": 232
+  }
+ },
+ "controls": {
+  "runs": [
+   {
+    "appr_kmp_mm": 21.246214078492123,
+    "appr_knn_mm": 20.341231391154274,
+    "kmp_eq26": 0.0313134458681108,
+    "knn_distk": 0.013681115053725254,
+    "knn_var": 1.5262288775097002e-05,
+    "support_dist": 0.004542539950911018,
+    "n_test": 58,
+    "n_train": 232
+   },
+   {
+    "appr_kmp_mm": 20.82426137388342,
+    "appr_knn_mm": 20.3590381270207,
+    "kmp_eq26": 0.04571451966314477,
+    "knn_distk": 0.016517036717167484,
+    "knn_var": 1.4547075615908012e-05,
+    "support_dist": 0.005744828976771432,
+    "n_test": 58,
+    "n_train": 232
+   },
+   {
+    "appr_kmp_mm": 20.74346331322195,
+    "appr_knn_mm": 18.9114413801422,
+    "kmp_eq26": 0.026208793969004773,
+    "knn_distk": 0.014737450285104559,
+    "knn_var": 1.6043087467657095e-05,
+    "support_dist": 0.005007029438701368,
+    "n_test": 58,
+    "n_train": 232
+   }
+  ],
+  "mean": {
+   "appr_kmp_mm": 20.9379795885325,
+   "appr_knn_mm": 19.87057029943906,
+   "kmp_eq26": 0.03441225316675345,
+   "knn_distk": 0.014978534018665765,
+   "knn_var": 1.5284150619554035e-05,
+   "support_dist": 0.005098132788794606
+  }
+ },
+ "gate": {
+  "D2_01": {
+   "identity_cost_kmp_mm": -0.3770027252285679,
+   "identity_cost_knn_mm": 2.436213066478331,
+   "err_ratio_kmp": 0.9819943121238379,
+   "err_ratio_knn": 1.1226040838167137,
+   "ratio_kmp_eq26": 1.162253856546622,
+   "ratio_knn_distk": 0.9206644357579064,
+   "ratio_knn_var": 1.1986431282080763,
+   "support_dist_ratio": 0.8624859088261508
+  },
+  "D2_02": {
+   "identity_cost_kmp_mm": -0.8481464078546921,
+   "identity_cost_knn_mm": -1.2473558716118305,
+   "err_ratio_kmp": 0.9594924427035352,
+   "err_ratio_knn": 0.9372259651930049,
+   "ratio_kmp_eq26": 1.2345803222096021,
+   "ratio_knn_distk": 0.997735212211271,
+   "ratio_knn_var": 1.0779177329190832,
+   "support_dist_ratio": 1.1394171870115164
+  },
+  "D2_03": {
+   "identity_cost_kmp_mm": 3.7796826172082802,
+   "identity_cost_knn_mm": 4.368799964544159,
+   "err_ratio_kmp": 1.1805180199563463,
+   "err_ratio_knn": 1.2198628372869342,
+   "ratio_kmp_eq26": 1.4340173448582778,
+   "ratio_knn_distk": 1.150651548475337,
+   "ratio_knn_var": 0.8458402686102413,
+   "support_dist_ratio": 1.0787389119231217
+  },
+  "D2_04": {
+   "identity_cost_kmp_mm": -2.9146116077119473,
+   "identity_cost_knn_mm": -1.381962861792811,
+   "err_ratio_kmp": 0.8607978580078353,
+   "err_ratio_knn": 0.9304517766240548,
+   "ratio_kmp_eq26": 2.634845432354448,
+   "ratio_knn_distk": 1.7472522427017085,
+   "ratio_knn_var": 1.1190459740670324,
+   "support_dist_ratio": 2.0539291802049098
+  },
+  "D2_05": {
+   "identity_cost_kmp_mm": 2.9746265475225755,
+   "identity_cost_knn_mm": 1.8996606272669716,
+   "err_ratio_kmp": 1.1420684615220347,
+   "err_ratio_knn": 1.0956017164399452,
+   "ratio_kmp_eq26": 5.308212330580861,
+   "ratio_knn_distk": 2.083947433353516,
+   "ratio_knn_var": 1.0719477622327755,
+   "support_dist_ratio": 3.121109221962591
+  }
+ },
+ "amplification": {
+  "kmp_eq26": {
+   "D2_01": 1.183564754089993,
+   "D2_02": 1.286701455126587,
+   "D2_03": 1.2147356674075211,
+   "D2_04": 3.060934001918096,
+   "D2_05": 4.647893282602872
+  },
+  "knn_distk": {
+   "D2_01": 0.8201149889173414,
+   "D2_02": 1.0645620685570798,
+   "D2_03": 0.9432630565535316,
+   "D2_04": 1.8778536261613037,
+   "D2_05": 1.9021031110877658
+  },
+  "knn_var": {
+   "D2_01": 1.0677345161019185,
+   "D2_02": 1.1501150981205535,
+   "D2_03": 0.6933896523083308,
+   "D2_04": 1.2026909961172318,
+   "D2_05": 0.9784100792722095
+  }
+ },
+ "ordering": {
+  "note": "Spearman between per-fold uncertainty ratio and per-fold error ratio \u2014 does the channel RANK the folds correctly?",
+  "ratio_kmp_eq26": 0.09999999999999999,
+  "ratio_knn_distk": -0.3,
+  "ratio_knn_var": -0.39999999999999997
+ }
+}

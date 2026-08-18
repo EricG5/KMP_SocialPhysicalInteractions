@@ -1,0 +1,166 @@
+{
+  "frozen_defs": {
+    "plan": "notes/COMMIT_RELATIVE_PLAN.md",
+    "status": "EXPLORATORY \u2014 hypothesis-generating, not confirmatory",
+    "target": "CA fist speed (m/s), frame-invariant magnitude, stall-aware derivative",
+    "features": "commit-frame separation vector + closing speed toward the frozen offer; ttc is a PHASE CONTROL, never an input",
+    "cv": "whole-demo held out per fold; within-subject blocked; 40 phase samples/demo; kNN k=15; subjects with <8 demos not fit",
+    "go_threshold_mps": 0.1,
+    "guards": [
+      "de-tautologization vs a phase-only baseline (increment)",
+      "within-subject blocking",
+      "demo-blocked CV (timestep autocorrelation)"
+    ],
+    "falsification": "within-subject increment over phase ~ 0 while CA-speed dispersion is genuine => 2-channel input insufficient for the timing decision"
+  },
+  "cannot_confirm": [
+    "A positive result here belongs to a HUMAN CA under a PRE-DECLARED meeting point; it does not substitute for the track-D pilot gate. Operator lag hits hold/go directly and does not decay with speed.",
+    "Corpus fatigue: the multiple-comparisons budget is spent.",
+    "Does not reopen the GO verdict, \u00a722 or \u00a723."
+  ],
+  "n_timesteps": 3920,
+  "n_demos": 98,
+  "subjects": [
+    "fb0708",
+    "fb0709",
+    "fb0710",
+    "fb0710b",
+    "pilot"
+  ],
+  "outliers": [
+    "fb0710",
+    "fb0710b"
+  ],
+  "dispersion": {
+    "pooled_sd_mps": 0.22503583384620296,
+    "within_subject_sd_mps": 0.22670528767955292,
+    "within_demo_sd_mps": 0.2178258910907314,
+    "median_mps": 0.2037700191244797,
+    "p90_mps": 0.5510617261207748
+  },
+  "go_fraction": 0.575765306122449,
+  "results": {
+    "phase_only[ttc]": {
+      "pooled_demo_blocked_r2": 0.649,
+      "within_subject_ols": {
+        "r2_agg": 0.656,
+        "per_subject": {
+          "fb0708": 0.617,
+          "fb0709": 0.711,
+          "fb0710": 0.573,
+          "fb0710b": 0.579,
+          "pilot": 0.76
+        }
+      },
+      "within_subject_knn": {
+        "r2_agg": 0.777,
+        "per_subject": {
+          "fb0708": 0.765,
+          "fb0709": 0.841,
+          "fb0710": 0.64,
+          "fb0710b": 0.731,
+          "pilot": 0.882
+        }
+      }
+    },
+    "proposed[sep_vec,closing]": {
+      "pooled_demo_blocked_r2": 0.762,
+      "within_subject_ols": {
+        "r2_agg": 0.762,
+        "per_subject": {
+          "fb0708": 0.638,
+          "fb0709": 0.818,
+          "fb0710": 0.748,
+          "fb0710b": 0.772,
+          "pilot": 0.79
+        }
+      },
+      "within_subject_knn": {
+        "r2_agg": 0.81,
+        "per_subject": {
+          "fb0708": 0.631,
+          "fb0709": 0.874,
+          "fb0710": 0.831,
+          "fb0710b": 0.845,
+          "pilot": 0.815
+        }
+      }
+    },
+    "reduced[|sep|,closing]": {
+      "pooled_demo_blocked_r2": 0.725,
+      "within_subject_ols": {
+        "r2_agg": 0.764,
+        "per_subject": {
+          "fb0708": 0.644,
+          "fb0709": 0.82,
+          "fb0710": 0.75,
+          "fb0710b": 0.751,
+          "pilot": 0.805
+        }
+      },
+      "within_subject_knn": {
+        "r2_agg": 0.826,
+        "per_subject": {
+          "fb0708": 0.747,
+          "fb0709": 0.912,
+          "fb0710": 0.794,
+          "fb0710b": 0.796,
+          "pilot": 0.842
+        }
+      }
+    },
+    "sep_only[|sep|]": {
+      "pooled_demo_blocked_r2": 0.711,
+      "within_subject_ols": {
+        "r2_agg": 0.747,
+        "per_subject": {
+          "fb0708": 0.643,
+          "fb0709": 0.793,
+          "fb0710": 0.73,
+          "fb0710b": 0.73,
+          "pilot": 0.795
+        }
+      },
+      "within_subject_knn": {
+        "r2_agg": 0.754,
+        "per_subject": {
+          "fb0708": 0.596,
+          "fb0709": 0.848,
+          "fb0710": 0.716,
+          "fb0710b": 0.735,
+          "pilot": 0.808
+        }
+      }
+    },
+    "full[sep_vec,closing,ttc]": {
+      "pooled_demo_blocked_r2": 0.765,
+      "within_subject_ols": {
+        "r2_agg": 0.76,
+        "per_subject": {
+          "fb0708": 0.625,
+          "fb0709": 0.822,
+          "fb0710": 0.744,
+          "fb0710b": 0.771,
+          "pilot": 0.787
+        }
+      },
+      "within_subject_knn": {
+        "r2_agg": 0.847,
+        "per_subject": {
+          "fb0708": 0.686,
+          "fb0709": 0.904,
+          "fb0710": 0.853,
+          "fb0710b": 0.882,
+          "pilot": 0.858
+        }
+      }
+    }
+  },
+  "guard1_increment_over_phase": {
+    "ols": 0.106,
+    "knn": 0.033,
+    "phase_baseline_ols": 0.656,
+    "phase_baseline_knn": 0.777
+  },
+  "verdict": "INPUT SPEC NOT FALSIFIED. The proposed [separation, closing speed] input predicts within-subject CA speed at R^2 +0.76 (OLS) / +0.81 (kNN), consistently across all 5 subjects, and beats a phase-only baseline by +0.106 / +0.033. READ IT NARROWLY: most of that is a STEREOTYPED TIME PROFILE (phase alone already scores +0.66), so this is NOT a demonstration of reaction to the observed agent \u2014 \u00a723's discipline applies. What it does establish is the load-bearing engineering point: the 2-channel input RECOVERS the timing profile WITHOUT A CLOCK, which is exactly the situation a deployed controller is in. The timing decision is learnable from the proposed input; whether the thing learned is reactive is a question only the OA-leading capture can answer."
+}

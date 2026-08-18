@@ -1,0 +1,137 @@
+{
+ "test": "Queue item 3 \u2014 D1 <-> D2 model-side delta",
+ "method": "assembled from frozen artifacts; neither corpus re-fitted",
+ "sources": {
+  "d1": "notes/d1/D1_1_kmp.json",
+  "d2_within": "notes/d2/kmp_w5.json",
+  "d2_loso": "notes/d2/loso.json"
+ },
+ "frozen_before_assembling": {
+  "primary": "frac_err_approach \u2014 dimensionless, immune to the changed denominator",
+  "secondary": [
+   "shape_r",
+   "endpoint_mm normalised by demonstrated travel"
+  ],
+  "excluded": {
+   "never_arrives": "PAIRED metric (section 51). D1 and D2 are different test sets; control draws span ~25 points. Invalid.",
+   "rmse_approach_mm": "reported but not the delta \u2014 D1 and D2 corrections have different magnitudes, so the denominator moved"
+  },
+  "matched_pairs": {
+   "D1 [sep]": "D2 [sep]",
+   "D1 [sep,vel]": "D2 [sep,vel3]"
+  },
+  "identified": false,
+  "confounds": "person, session, operator, cell design, sender fix, input spec and commit rule all move together; D1 is n=1 subject",
+  "interpretation_bar": "A frac_err improvement is quotable as 'the correction became more predictable relative to its own size on the newer corpus'. It is NOT quotable as 'the derived commit caused it'."
+ },
+ "travel_note": "pos@contact is normalised by each corpus's own `hold_approach_mm` \u2014 the demonstrated approach displacement as measured by eval.d1_metrics on that corpus. Same construction on both sides, read from the artifacts, not hard-coded.",
+ "rows": {
+  "D1 [sep]": {
+   "frac_err_approach": 0.3414761982888621,
+   "shape_r": 0.9762347370356055,
+   "rmse_approach_mm": 26.69786438997331,
+   "endpoint_mm": 40.1099874658115,
+   "endpoint_frac_of_travel": 0.499514306907692,
+   "demonstrated_disp_mm": 80.29797527545821,
+   "corpus": "D1"
+  },
+  "D1 [sep,vel]": {
+   "frac_err_approach": 0.31050895855192806,
+   "shape_r": 0.9819849622396782,
+   "rmse_approach_mm": 23.038149508946994,
+   "endpoint_mm": 27.16429688804031,
+   "endpoint_frac_of_travel": 0.3382936717252775,
+   "demonstrated_disp_mm": 80.29797527545821,
+   "corpus": "D1"
+  },
+  "D2 [sep]": {
+   "frac_err_approach": 0.32785961558868526,
+   "shape_r": 0.954655695986358,
+   "rmse_approach_mm": 22.45291521931906,
+   "endpoint_mm": 29.9006517402111,
+   "endpoint_frac_of_travel": 0.40149216528226317,
+   "demonstrated_disp_mm": 74.47381126152209,
+   "corpus": "D2"
+  },
+  "D2 [sep,vel3]": {
+   "frac_err_approach": 0.2638457540517927,
+   "shape_r": 0.9668379473325857,
+   "rmse_approach_mm": 19.441083385089847,
+   "endpoint_mm": 26.80875519524274,
+   "endpoint_frac_of_travel": 0.35997560405631945,
+   "demonstrated_disp_mm": 74.47381126152209,
+   "corpus": "D2"
+  },
+  "D2 [sep,closing]": {
+   "frac_err_approach": 0.28782040300185147,
+   "shape_r": 0.9470555286450496,
+   "rmse_approach_mm": 20.500165297771,
+   "endpoint_mm": 21.66236656917919,
+   "endpoint_frac_of_travel": 0.2908722704295295,
+   "demonstrated_disp_mm": 74.47381126152209,
+   "corpus": "D2"
+  },
+  "D1 dist": {
+   "frac_err_approach": 0.42175134924212,
+   "shape_r": 0.9651364945088687,
+   "rmse_approach_mm": 33.78635130843837,
+   "endpoint_mm": 41.202660767291505,
+   "endpoint_frac_of_travel": 0.5131220385812696,
+   "demonstrated_disp_mm": 80.29797527545821,
+   "corpus": "D1"
+  },
+  "D2 dist": {
+   "frac_err_approach": 0.4543141975533855,
+   "shape_r": 0.9221443381001899,
+   "rmse_approach_mm": 33.46577984200647,
+   "endpoint_mm": 36.901820670799026,
+   "endpoint_frac_of_travel": 0.49550063365516056,
+   "demonstrated_disp_mm": 74.47381126152209,
+   "corpus": "D2"
+  },
+  "D2 hold": {
+   "frac_err_approach": 1.0,
+   "shape_r": 0.0,
+   "rmse_approach_mm": 74.47381126152209,
+   "endpoint_mm": 114.66392548749502,
+   "endpoint_frac_of_travel": 1.5396543233814288,
+   "demonstrated_disp_mm": 74.47381126152209,
+   "corpus": "D2"
+  }
+ },
+ "deltas": {
+  "D1 [sep] -> D2 [sep]": {
+   "frac_err_approach": -0.013616582700176849,
+   "shape_r": -0.02157904104924746,
+   "endpoint_frac_of_travel": -0.09802214162542883,
+   "rmse_approach_mm": -4.244949170654252
+  },
+  "D1 [sep,vel] -> D2 [sep,vel3]": {
+   "frac_err_approach": -0.046663204500135336,
+   "shape_r": -0.015147014907092582,
+   "endpoint_frac_of_travel": 0.02168193233104193,
+   "rmse_approach_mm": -3.5970661238571466
+  },
+  "MISMATCHED (do not quote): D1 [sep,vel] -> D2 [sep,closing]": {
+   "frac_err_approach": -0.022688555550076595,
+   "shape_r": -0.034929433594628634,
+   "endpoint_frac_of_travel": -0.04742140129574801,
+   "rmse_approach_mm": -2.537984211175992
+  }
+ },
+ "margin_over_dist": {
+  "values": {
+   "D1": {
+    "frac_err_approach": 0.11124239069019193,
+    "rmse_approach_mm": 10.748201799491376
+   },
+   "D2": {
+    "frac_err_approach": 0.166493794551534,
+    "rmse_approach_mm": 12.965614544235468
+   }
+  },
+  "why": "The within-corpus margin over `dist` is the one comparison NOT exposed to the cross-corpus confounds, because both terms are measured on the same takes by the same scorer. If the margin holds on both corpora, that is a stronger statement than either absolute number."
+ },
+ "d2_scope": "D2 rows are the W5 WITHIN-SUBJECT fit on D2_03, matched to D1's within-subject structure. The LOSO numbers are a different question and are not mixed in here.",
+ "verdict_rules": "A frac_err improvement is quotable as 'the correction became more predictable relative to its own size on the newer corpus'. It is NOT quotable as 'the derived commit caused it'."
+}

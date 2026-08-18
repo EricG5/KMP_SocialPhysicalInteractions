@@ -1,0 +1,14 @@
+data/
+.claude/
+
+# Python
+__pycache__/
+*.pyc
+
+# Third-party reference clone — see THIRD_PARTY.md for the URL and pinned commit
+robInfLib-matlab/
+
+# Derived / regenerable notes artifacts (regenerate with d2_predictions.py, d2_viz.py)
+notes/**/*.npz
+notes/**/*.gif
+notes/**/*.html

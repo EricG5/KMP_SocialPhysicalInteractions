@@ -1,0 +1,360 @@
+{
+ "test": "Queue item 4 \u2014 26 Hz / 50 ms rate ablation on D2, LOSO",
+ "frozen_before_running": {
+  "rate_hz": 26.0,
+  "latency_s": 0.05,
+  "primary": "Does the closing-speed channel's ARRIVAL advantage survive degradation? Measured against the CLEAN arm of this same run, in the same folds, on the same takes.",
+  "survives_if": "the degraded gap is >= half the clean gap measured in this run, with the sign preserved",
+  "freeze_correction": "The bar was first written as '>= 22.2 points, half of a 44.5-point clean gap'. That 44.5 figure (70.4 % -> 25.9 %) is the W5 WITHIN-SUBJECT number on D2_03, and section 55 quotes it inside a table headed 'unseen person'. The LOSO clean gap is 13.7 points. The verdict logic always computed the bar from the clean arm measured in THIS run, so the verdict is unaffected; the mis-quoted constant is corrected here rather than silently dropped. Parity check: this run's clean LOSO reproduces notes/d2/loso.json \u2014 [sep,closing] 50.4 % vs published per-fold ~51 %, dist 84.5 % vs ~85 %.",
+  "qualifies_section_55": "The closing-speed arrival advantage is 44.5 points WITHIN subject and 13.7 points ACROSS subjects \u2014 a ~3x shrinkage that section 55 does not state.",
+  "collapses_if": "the degraded gap is <= 0 points (sign inverted, as on D1)",
+  "intermediate": "0 < gap < 22.2 points \u2014 the channel is degraded but still measurable; report as a magnitude, NOT as pass/fail (the bucket forced-choice error from section 58)",
+  "secondary": "Does `dist` overtake the KMP at degraded rate? This is the D1 Tier 1.1 question that was never run.",
+  "never_arrives_validity": "PAIRED comparison only. Clean vs degraded is scored on the SAME takes in the SAME folds, which is the valid use. Cross-test-set reads are not.",
+  "scope": "SIMULATED BOUND on a Vicon corpus, not a measurement of any tracker"
+ },
+ "n_takes": 290,
+ "n_folds": 5,
+ "results": {
+  "clean 240 Hz": {
+   "windowed": {
+    "kmp [sep]": {
+     "n_frames": 120.0,
+     "approach_onset_idx": 86.5,
+     "frac_hold": 0.7543859649122807,
+     "rmse_all_mm": 13.298492361981673,
+     "rmse_hold_mm": 5.993071756054869,
+     "rmse_approach_mm": 21.291733153630567,
+     "hold_all_mm": 32.186824113053035,
+     "hold_hold_mm": 2.874873921750791,
+     "hold_approach_mm": 63.67018095595888,
+     "endpoint_mm": 27.74052849076206,
+     "sync_ms": 83.33349227905273,
+     "shape_r": 0.9737726072170705,
+     "frac_err_all": 0.40283565731134086,
+     "frac_err_hold": 1.9371541138347887,
+     "frac_err_approach": 0.3255315874361844
+    },
+    "kmp [sep,closing]": {
+     "n_frames": 120.0,
+     "approach_onset_idx": 86.5,
+     "frac_hold": 0.7543859649122807,
+     "rmse_all_mm": 13.639671254076976,
+     "rmse_hold_mm": 7.184889062290626,
+     "rmse_approach_mm": 21.103847117477997,
+     "hold_all_mm": 32.186824113053035,
+     "hold_hold_mm": 2.874873921750791,
+     "hold_approach_mm": 63.67018095595888,
+     "endpoint_mm": 26.003897048412462,
+     "sync_ms": 83.33325386047363,
+     "shape_r": 0.9677329050673185,
+     "frac_err_all": 0.4232785467811342,
+     "frac_err_hold": 2.348171879446406,
+     "frac_err_approach": 0.3319854600972687
+    },
+    "hold": {
+     "n_frames": 120.0,
+     "approach_onset_idx": 86.5,
+     "frac_hold": 0.7543859649122807,
+     "rmse_all_mm": 32.186824113053035,
+     "rmse_hold_mm": 2.874873921750791,
+     "rmse_approach_mm": 63.67018095595888,
+     "hold_all_mm": 32.186824113053035,
+     "hold_hold_mm": 2.874873921750791,
+     "hold_approach_mm": 63.67018095595888,
+     "endpoint_mm": 103.54330530392505,
+     "sync_ms": 49.99995231628418,
+     "shape_r": 0.0,
+     "frac_err_all": 1.0,
+     "frac_err_hold": 1.0,
+     "frac_err_approach": 1.0
+    },
+    "dist": {
+     "n_frames": 120.0,
+     "approach_onset_idx": 86.5,
+     "frac_hold": 0.7543859649122807,
+     "rmse_all_mm": 15.878601290488353,
+     "rmse_hold_mm": 4.966210970368607,
+     "rmse_approach_mm": 29.272123228200172,
+     "hold_all_mm": 32.186824113053035,
+     "hold_hold_mm": 2.874873921750791,
+     "hold_approach_mm": 63.67018095595888,
+     "endpoint_mm": 37.51407882280794,
+     "sync_ms": 133.3332061767578,
+     "shape_r": 0.9414325935488788,
+     "frac_err_all": 0.47772161896091264,
+     "frac_err_hold": 1.4194313085324626,
+     "frac_err_approach": 0.4517903083770216
+    }
+   },
+   "arrival": {
+    "kmp [sep]": {
+     "n_takes": 290,
+     "n_scorable": 226,
+     "n_arrived": 81,
+     "never_arrives_rate": 0.6415929203539823,
+     "dt_median_ms": -5.070686340332031,
+     "abs_dt_median_ms": 19.849061965942383,
+     "dt_p10_ms": -59.50117111206055,
+     "dt_p90_ms": 29.63423728942871,
+     "perp_median_mm": 15.010053687406453,
+     "perp_p90_mm": 29.554572795741525,
+     "along_median_mm": -11.532577434131552,
+     "min_g_pred_median_mm": 10.884101500069782,
+     "min_g_pred_p90_mm": 37.5949051905082
+    },
+    "kmp [sep,closing]": {
+     "n_takes": 290,
+     "n_scorable": 226,
+     "n_arrived": 112,
+     "never_arrives_rate": 0.504424778761062,
+     "dt_median_ms": 5.13303279876709,
+     "abs_dt_median_ms": 19.749999046325684,
+     "dt_p10_ms": -51.635026931762695,
+     "dt_p90_ms": 27.952647209167484,
+     "perp_median_mm": 14.635730780276901,
+     "perp_p90_mm": 30.712939694067394,
+     "along_median_mm": -11.434477857047504,
+     "min_g_pred_median_mm": 4.090270287220797,
+     "min_g_pred_p90_mm": 32.88845148205112
+    },
+    "hold": {
+     "n_takes": 290,
+     "n_scorable": 226,
+     "n_arrived": 0,
+     "never_arrives_rate": 1.0,
+     "dt_median_ms": NaN,
+     "abs_dt_median_ms": NaN,
+     "dt_p10_ms": NaN,
+     "dt_p90_ms": NaN,
+     "perp_median_mm": 60.711773497445165,
+     "perp_p90_mm": 86.72955105591765,
+     "along_median_mm": -73.96129029647723,
+     "min_g_pred_median_mm": 71.09008467859294,
+     "min_g_pred_p90_mm": 99.70865997113252
+    },
+    "dist": {
+     "n_takes": 290,
+     "n_scorable": 226,
+     "n_arrived": 35,
+     "never_arrives_rate": 0.8451327433628318,
+     "dt_median_ms": -8.258581161499023,
+     "abs_dt_median_ms": 11.343955993652344,
+     "dt_p10_ms": -44.03700828552246,
+     "dt_p90_ms": 17.614412307739276,
+     "perp_median_mm": 20.937606329576763,
+     "perp_p90_mm": 47.18411248300497,
+     "along_median_mm": -17.791638010448942,
+     "min_g_pred_median_mm": 17.13134612591562,
+     "min_g_pred_p90_mm": 42.65707144104023
+    }
+   },
+   "never_arrives_per_fold": {
+    "D2_01": {
+     "kmp [sep]": 0.39622641509433965,
+     "kmp [sep,closing]": 0.24528301886792447,
+     "hold": 1.0,
+     "dist": 0.8490566037735849
+    },
+    "D2_02": {
+     "kmp [sep]": 0.7333333333333334,
+     "kmp [sep,closing]": 0.6,
+     "hold": 1.0,
+     "dist": 0.8666666666666667
+    },
+    "D2_03": {
+     "kmp [sep]": 0.6363636363636364,
+     "kmp [sep,closing]": 0.6181818181818182,
+     "hold": 1.0,
+     "dist": 0.8909090909090909
+    },
+    "D2_04": {
+     "kmp [sep]": 0.736842105263158,
+     "kmp [sep,closing]": 0.6491228070175439,
+     "hold": 1.0,
+     "dist": 0.8070175438596492
+    },
+    "D2_05": {
+     "kmp [sep]": 0.782608695652174,
+     "kmp [sep,closing]": 0.4565217391304348,
+     "hold": 1.0,
+     "dist": 0.8260869565217391
+    }
+   }
+  },
+  "degraded 26 Hz / 50 ms": {
+   "windowed": {
+    "kmp [sep]": {
+     "n_frames": 120.0,
+     "approach_onset_idx": 86.5,
+     "frac_hold": 0.7543859649122807,
+     "rmse_all_mm": 11.587704253753568,
+     "rmse_hold_mm": 4.108789054268016,
+     "rmse_approach_mm": 21.25820167908457,
+     "hold_all_mm": 32.186824113053035,
+     "hold_hold_mm": 2.874873921750791,
+     "hold_approach_mm": 63.67018095595888,
+     "endpoint_mm": 26.624768006951797,
+     "sync_ms": 66.6666030883789,
+     "shape_r": 0.983214806718693,
+     "frac_err_all": 0.360135929004355,
+     "frac_err_hold": 1.3012024979231396,
+     "frac_err_approach": 0.3271137737238072
+    },
+    "kmp [sep,closing]": {
+     "n_frames": 120.0,
+     "approach_onset_idx": 86.5,
+     "frac_hold": 0.7543859649122807,
+     "rmse_all_mm": 12.755397337792026,
+     "rmse_hold_mm": 5.236231963984807,
+     "rmse_approach_mm": 21.802208299445358,
+     "hold_all_mm": 32.186824113053035,
+     "hold_hold_mm": 2.874873921750791,
+     "hold_approach_mm": 63.67018095595888,
+     "endpoint_mm": 27.9035717282321,
+     "sync_ms": 66.66684150695801,
+     "shape_r": 0.9717725775918968,
+     "frac_err_all": 0.3949745174628323,
+     "frac_err_hold": 1.8691312461556722,
+     "frac_err_approach": 0.34580357006047474
+    },
+    "hold": {
+     "n_frames": 120.0,
+     "approach_onset_idx": 86.5,
+     "frac_hold": 0.7543859649122807,
+     "rmse_all_mm": 32.186824113053035,
+     "rmse_hold_mm": 2.874873921750791,
+     "rmse_approach_mm": 63.67018095595888,
+     "hold_all_mm": 32.186824113053035,
+     "hold_hold_mm": 2.874873921750791,
+     "hold_approach_mm": 63.67018095595888,
+     "endpoint_mm": 103.54330530392505,
+     "sync_ms": 49.99995231628418,
+     "shape_r": 0.0,
+     "frac_err_all": 1.0,
+     "frac_err_hold": 1.0,
+     "frac_err_approach": 1.0
+    },
+    "dist": {
+     "n_frames": 120.0,
+     "approach_onset_idx": 86.5,
+     "frac_hold": 0.7543859649122807,
+     "rmse_all_mm": 15.425855393571858,
+     "rmse_hold_mm": 4.742343180287589,
+     "rmse_approach_mm": 27.801649578235384,
+     "hold_all_mm": 32.186824113053035,
+     "hold_hold_mm": 2.874873921750791,
+     "hold_approach_mm": 63.67018095595888,
+     "endpoint_mm": 36.009532837697165,
+     "sync_ms": 100.00014305114746,
+     "shape_r": 0.9563471657637901,
+     "frac_err_all": 0.4643945023869017,
+     "frac_err_hold": 1.24492513930751,
+     "frac_err_approach": 0.4220760055032109
+    }
+   },
+   "arrival": {
+    "kmp [sep]": {
+     "n_takes": 290,
+     "n_scorable": 226,
+     "n_arrived": 97,
+     "never_arrives_rate": 0.5707964601769911,
+     "dt_median_ms": -12.58993148803711,
+     "abs_dt_median_ms": 18.181800842285156,
+     "dt_p10_ms": -56.42695426940917,
+     "dt_p90_ms": 14.941501617431644,
+     "perp_median_mm": 15.369124577919496,
+     "perp_p90_mm": 32.006067211240286,
+     "along_median_mm": -7.262799367177601,
+     "min_g_pred_median_mm": 5.318809700427575,
+     "min_g_pred_p90_mm": 32.73888811861802
+    },
+    "kmp [sep,closing]": {
+     "n_takes": 290,
+     "n_scorable": 226,
+     "n_arrived": 95,
+     "never_arrives_rate": 0.5796460176991151,
+     "dt_median_ms": -9.48953628540039,
+     "abs_dt_median_ms": 15.319347381591797,
+     "dt_p10_ms": -53.54480743408203,
+     "dt_p90_ms": 20.59760093688966,
+     "perp_median_mm": 14.597610342177607,
+     "perp_p90_mm": 32.93776368094717,
+     "along_median_mm": -9.69962651486617,
+     "min_g_pred_median_mm": 6.548764060723064,
+     "min_g_pred_p90_mm": 34.32039259795405
+    },
+    "hold": {
+     "n_takes": 290,
+     "n_scorable": 226,
+     "n_arrived": 0,
+     "never_arrives_rate": 1.0,
+     "dt_median_ms": NaN,
+     "abs_dt_median_ms": NaN,
+     "dt_p10_ms": NaN,
+     "dt_p90_ms": NaN,
+     "perp_median_mm": 60.711773497445165,
+     "perp_p90_mm": 86.72955105591765,
+     "along_median_mm": -73.96129029647723,
+     "min_g_pred_median_mm": 71.09008467859294,
+     "min_g_pred_p90_mm": 99.70865997113252
+    },
+    "dist": {
+     "n_takes": 290,
+     "n_scorable": 226,
+     "n_arrived": 71,
+     "never_arrives_rate": 0.6858407079646018,
+     "dt_median_ms": -14.186620712280273,
+     "abs_dt_median_ms": 20.318984985351562,
+     "dt_p10_ms": -54.22186851501465,
+     "dt_p90_ms": 15.360116958618164,
+     "perp_median_mm": 18.982527623768185,
+     "perp_p90_mm": 44.90690999368102,
+     "along_median_mm": -13.481105411797731,
+     "min_g_pred_median_mm": 11.190005850672236,
+     "min_g_pred_p90_mm": 40.28164571901835
+    }
+   },
+   "never_arrives_per_fold": {
+    "D2_01": {
+     "kmp [sep]": 0.37735849056603776,
+     "kmp [sep,closing]": 0.37735849056603776,
+     "hold": 1.0,
+     "dist": 0.6415094339622642
+    },
+    "D2_02": {
+     "kmp [sep]": 0.8,
+     "kmp [sep,closing]": 0.7333333333333334,
+     "hold": 1.0,
+     "dist": 0.8666666666666667
+    },
+    "D2_03": {
+     "kmp [sep]": 0.6181818181818182,
+     "kmp [sep,closing]": 0.6181818181818182,
+     "hold": 1.0,
+     "dist": 0.8909090909090909
+    },
+    "D2_04": {
+     "kmp [sep]": 0.5964912280701755,
+     "kmp [sep,closing]": 0.6140350877192983,
+     "hold": 1.0,
+     "dist": 0.5789473684210527
+    },
+    "D2_05": {
+     "kmp [sep]": 0.6304347826086957,
+     "kmp [sep,closing]": 0.6739130434782609,
+     "hold": 1.0,
+     "dist": 0.5652173913043479
+    }
+   }
+  }
+ },
+ "verdict": {
+  "closing_speed_arrival_gap_clean_pts": 13.716814159292028,
+  "closing_speed_arrival_gap_degraded_pts": -0.8849557522123916,
+  "survives_bar_pts": 6.858407079646014,
+  "verdict": "COLLAPSES",
+  "dist_overtakes_kmp": false,
+  "scope": "SIMULATED BOUND on a Vicon corpus, not a measurement of any tracker"
+ }
+}

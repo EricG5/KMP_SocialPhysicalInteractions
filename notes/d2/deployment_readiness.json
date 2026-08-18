@@ -1,0 +1,50 @@
+{
+ "test": "Deployment readiness \u2014 command smoothness and covariance usability",
+ "frozen_before_running": {
+  "purpose": "deployment-readiness check; not a claim about the corpus",
+  "smoothness": {
+   "metric": "RMS jerk of the commanded EE correction over the approach window",
+   "reference": "the DEMONSTRATION's own jerk on the same take \u2014 the operator backdrove a real arm, so the demo is executable by construction",
+   "flag_if": "model jerk exceeds ~2x the demonstration's",
+   "why": "the seam is justified by FLUIDITY, not accuracy (section 32). RMSE is blind to judder, exactly as it was to hold creep"
+  },
+  "covariance_operating_point": {
+   "off_support_definition": "per-frame distance to nearest training input above the 90th percentile of the in-fold distribution \u2014 defined by GEOMETRY, not by outcome, so the test is not circular",
+   "metric": "detection rate at a threshold set for a 10% false-alarm rate",
+   "usable_if": "detection rate materially above the 10% false-alarm rate"
+  }
+ },
+ "smoothness": {
+  "median_rms_jerk_m_s3": {
+   "demo": 29.11749817494097,
+   "kmp": 126.30521773726863,
+   "knn k=20": 801.4833750576771,
+   "knn k=100": 428.327515022136,
+   "knn k=500": 207.6589947215638
+  },
+  "ratio_to_demo": {
+   "demo": 1.0,
+   "kmp": 4.337777132445023,
+   "knn k=20": 27.525832413289127,
+   "knn k=100": 14.710313106184453,
+   "knn k=500": 7.131759517041158
+  },
+  "flagged": [
+   "kmp",
+   "knn k=20",
+   "knn k=100",
+   "knn k=500"
+  ]
+ },
+ "covariance_operating_point": {
+  "off_support_frac": 0.10001602820964899,
+  "threshold_trace": 0.3985723878096407,
+  "detection_rate": 0.7967414529914529,
+  "false_alarm_rate": 0.1,
+  "lift": 7.967414529914529,
+  "cov_median_in_support": 0.05892999525544562,
+  "cov_median_off_support": 1.5429697722656477,
+  "usable": true
+ },
+ "n_takes": 289
+}

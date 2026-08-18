@@ -1,0 +1,262 @@
+{
+ "P": 50,
+ "outliers": [
+  "fb0710",
+  "fb0710b"
+ ],
+ "thresholds": {
+  "scale_help_frac": 0.25,
+  "extent_dev": 0.15
+ },
+ "test1_loso": {
+  "fb0708": {
+   "offset_vec_mm": [
+    8.0,
+    -28.8,
+    -11.3
+   ],
+   "offset_mm": 32.0,
+   "R_t_mm": 15.5,
+   "R_ts_iso_mm": 10.2,
+   "R_ts_aniso_mm": 8.6,
+   "scale_iso": 1.089,
+   "scale_axis": {
+    "x": 1.026,
+    "y": 1.032,
+    "z": 1.118
+   },
+   "extent_ratio": {
+    "x": 1.028,
+    "y": 0.97,
+    "z": 0.889
+   },
+   "scale_cut_frac": 0.343,
+   "classification": "BOTH",
+   "start_mm": [
+    242.2,
+    28.8,
+    811.2
+   ],
+   "contact_mm": [
+    133.8,
+    416.2,
+    1325.4
+   ]
+  },
+  "fb0709": {
+   "offset_vec_mm": [
+    8.6,
+    12.6,
+    68.0
+   ],
+   "offset_mm": 69.7,
+   "R_t_mm": 21.6,
+   "R_ts_iso_mm": 8.4,
+   "R_ts_aniso_mm": 6.9,
+   "scale_iso": 0.874,
+   "scale_axis": {
+    "x": 0.939,
+    "y": 0.92,
+    "z": 0.854
+   },
+   "extent_ratio": {
+    "x": 1.029,
+    "y": 1.047,
+    "z": 1.144
+   },
+   "scale_cut_frac": 0.613,
+   "classification": "BOTH",
+   "start_mm": [
+    244.2,
+    -18.8,
+    690.5
+   ],
+   "contact_mm": [
+    135.8,
+    392.8,
+    1319.5
+   ]
+  },
+  "fb0710": {
+   "offset_vec_mm": [
+    -4.4,
+    17.3,
+    -72.8
+   ],
+   "offset_mm": 75.0,
+   "R_t_mm": 9.5,
+   "R_ts_iso_mm": 9.3,
+   "R_ts_aniso_mm": 5.7,
+   "scale_iso": 0.984,
+   "scale_axis": {
+    "x": 0.762,
+    "y": 0.951,
+    "z": 1.011
+   },
+   "extent_ratio": {
+    "x": 1.29,
+    "y": 1.095,
+    "z": 0.994
+   },
+   "scale_cut_frac": 0.029,
+   "classification": "BOTH",
+   "start_mm": [
+    273.3,
+    -27.8,
+    823.6
+   ],
+   "contact_mm": [
+    146.0,
+    398.7,
+    1386.7
+   ]
+  },
+  "fb0710b": {
+   "offset_vec_mm": [
+    -11.9,
+    7.3,
+    -24.7
+   ],
+   "offset_mm": 28.4,
+   "R_t_mm": 24.7,
+   "R_ts_iso_mm": 23.9,
+   "R_ts_aniso_mm": 18.5,
+   "scale_iso": 1.047,
+   "scale_axis": {
+    "x": 1.424,
+    "y": 1.232,
+    "z": 0.986
+   },
+   "extent_ratio": {
+    "x": 0.681,
+    "y": 0.832,
+    "z": 0.99
+   },
+   "scale_cut_frac": 0.034,
+   "classification": "BOTH",
+   "start_mm": [
+    238.3,
+    3.1,
+    759.4
+   ],
+   "contact_mm": [
+    164.8,
+    344.7,
+    1320.5
+   ]
+  },
+  "pilot": {
+   "offset_vec_mm": [
+    -0.3,
+    -8.4,
+    40.8
+   ],
+   "offset_mm": 41.7,
+   "R_t_mm": 13.3,
+   "R_ts_iso_mm": 13.2,
+   "R_ts_aniso_mm": 9.6,
+   "scale_iso": 0.99,
+   "scale_axis": {
+    "x": 0.959,
+    "y": 0.901,
+    "z": 1.037
+   },
+   "extent_ratio": {
+    "x": 1.066,
+    "y": 1.065,
+    "z": 0.99
+   },
+   "scale_cut_frac": 0.006,
+   "classification": "OFFSET",
+   "start_mm": [
+    247.1,
+    -25.7,
+    750.5
+   ],
+   "contact_mm": [
+    136.3,
+    391.7,
+    1311.6
+   ]
+  }
+ },
+ "test2": {
+  "per_subject": {
+   "fb0708": {
+    "height_m": 1.654,
+    "offset_mm": 25.6,
+    "scale_iso": 1.071,
+    "reach_extent_ratio_max": 0.091,
+    "dist_to_support_mm": 7.9
+   },
+   "fb0709": {
+    "height_m": 1.505,
+    "offset_mm": 55.7,
+    "scale_iso": 0.899,
+    "reach_extent_ratio_max": 0.112,
+    "dist_to_support_mm": 17.7
+   },
+   "fb0710": {
+    "height_m": 1.784,
+    "offset_mm": 60.0,
+    "scale_iso": 0.987,
+    "reach_extent_ratio_max": 0.223,
+    "dist_to_support_mm": 22.9
+   },
+   "fb0710b": {
+    "height_m": 1.579,
+    "offset_mm": 22.7,
+    "scale_iso": 1.038,
+    "reach_extent_ratio_max": 0.267,
+    "dist_to_support_mm": 8.1
+   },
+   "pilot": {
+    "height_m": 1.567,
+    "offset_mm": 33.3,
+    "scale_iso": 0.992,
+    "reach_extent_ratio_max": 0.052,
+    "dist_to_support_mm": 8.7
+   }
+  },
+  "correlations": {
+   "raw_height_offset": 0.276,
+   "raw_height_scale": 0.386,
+   "raw_height_dsup": 0.456,
+   "partial_height_offset_given_dsup": -0.716,
+   "partial_height_scale_given_dsup": 0.967
+  }
+ },
+ "mechanistic": {
+  "fb0708": {
+   "offset_dominance": 0.67,
+   "aniso_scale_gain": 0.45,
+   "reach_extent_dev": 0.11,
+   "height_z": 0.38
+  },
+  "fb0709": {
+   "offset_dominance": 0.76,
+   "aniso_scale_gain": 0.68,
+   "reach_extent_dev": 0.14,
+   "height_z": -1.18
+  },
+  "fb0710": {
+   "offset_dominance": 0.89,
+   "aniso_scale_gain": 0.4,
+   "reach_extent_dev": 0.29,
+   "height_z": 1.74
+  },
+  "fb0710b": {
+   "offset_dominance": 0.53,
+   "aniso_scale_gain": 0.25,
+   "reach_extent_dev": 0.32,
+   "height_z": -0.41
+  },
+  "pilot": {
+   "offset_dominance": 0.76,
+   "aniso_scale_gain": 0.28,
+   "reach_extent_dev": 0.07,
+   "height_z": -0.53
+  }
+ },
+ "branch": "MIXED across outliers -> carry BOTH arms (relational + head-height) into the Test 3 ablation."
+}

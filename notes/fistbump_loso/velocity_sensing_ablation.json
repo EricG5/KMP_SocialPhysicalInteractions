@@ -1,0 +1,356 @@
+{
+  "frozen_defs": {
+    "plan": "notes/D1_CAPTURE_PLAN.md \u00a70",
+    "status": "pre-capture robustness check on an already-selected input spec (not a new hypothesis test on the corpus)",
+    "simulation": "closing speed is recomputed FROM the degraded position stream (ZOH at rate, latency shift, one 300-700 ms ZOH dropout), not by decimating a clean 240 Hz derivative",
+    "T1": "within-subject demo-blocked R^2 increment over phase-only >= 0.05 at the worst condition",
+    "T2": "degraded K+v must not regress > 5.0 mm pos@contact vs position-only K AT THE SAME DEGRADATION on any fold (isolates the value of velocity from the cost of sensing)",
+    "worst_condition": "20Hz +150ms +drop full"
+  },
+  "phase_baseline_r2": 0.656,
+  "subjects": [
+    "fb0708",
+    "fb0709",
+    "fb0710",
+    "fb0710b",
+    "pilot"
+  ],
+  "outliers": [
+    "fb0710",
+    "fb0710b"
+  ],
+  "conditions": {
+    "clean 240Hz": {
+      "rate_hz": 240.0,
+      "latency_ms": 0.0,
+      "dropout": false,
+      "family": "-",
+      "timing_r2": 0.762,
+      "increment_over_phase": 0.106,
+      "per_subject": {
+        "fb0708": 0.638,
+        "fb0709": 0.818,
+        "fb0710": 0.748,
+        "fb0710b": 0.772,
+        "pilot": 0.79
+      },
+      "loso_K_degraded_mm": {
+        "fb0708": 32.8,
+        "fb0709": 25.5,
+        "fb0710": 51.1,
+        "fb0710b": 44.3,
+        "pilot": 28.0
+      },
+      "loso_Kv_degraded_mm": {
+        "fb0708": 31.0,
+        "fb0709": 22.3,
+        "fb0710": 54.7,
+        "fb0710b": 41.5,
+        "pilot": 22.8
+      },
+      "sensing_cost_vs_clean_K_mm": 0.0,
+      "worst_regress_vs_SAME_sensing_K_mm": 3.6,
+      "passes_T2": true
+    },
+    "26Hz +50ms  vel-only": {
+      "rate_hz": 26.0,
+      "latency_ms": 50.0,
+      "dropout": false,
+      "family": "vel",
+      "timing_r2": 0.761,
+      "increment_over_phase": 0.105,
+      "per_subject": {
+        "fb0708": 0.63,
+        "fb0709": 0.809,
+        "fb0710": 0.75,
+        "fb0710b": 0.779,
+        "pilot": 0.792
+      },
+      "loso_K_degraded_mm": {
+        "fb0708": 32.8,
+        "fb0709": 25.5,
+        "fb0710": 51.1,
+        "fb0710b": 44.3,
+        "pilot": 28.0
+      },
+      "loso_Kv_degraded_mm": {
+        "fb0708": 29.5,
+        "fb0709": 24.2,
+        "fb0710": 51.4,
+        "fb0710b": 42.9,
+        "pilot": 25.9
+      },
+      "sensing_cost_vs_clean_K_mm": 0.0,
+      "worst_regress_vs_SAME_sensing_K_mm": 0.3,
+      "passes_T2": true
+    },
+    "20Hz +100ms vel-only": {
+      "rate_hz": 20.0,
+      "latency_ms": 100.0,
+      "dropout": false,
+      "family": "vel",
+      "timing_r2": 0.761,
+      "increment_over_phase": 0.105,
+      "per_subject": {
+        "fb0708": 0.625,
+        "fb0709": 0.809,
+        "fb0710": 0.754,
+        "fb0710b": 0.777,
+        "pilot": 0.794
+      },
+      "loso_K_degraded_mm": {
+        "fb0708": 32.8,
+        "fb0709": 25.5,
+        "fb0710": 51.1,
+        "fb0710b": 44.3,
+        "pilot": 28.0
+      },
+      "loso_Kv_degraded_mm": {
+        "fb0708": 41.6,
+        "fb0709": 31.4,
+        "fb0710": 53.6,
+        "fb0710b": 43.9,
+        "pilot": 35.8
+      },
+      "sensing_cost_vs_clean_K_mm": 0.0,
+      "worst_regress_vs_SAME_sensing_K_mm": 8.8,
+      "passes_T2": false
+    },
+    "20Hz +150ms +drop vel": {
+      "rate_hz": 20.0,
+      "latency_ms": 150.0,
+      "dropout": true,
+      "family": "vel",
+      "timing_r2": 0.758,
+      "increment_over_phase": 0.102,
+      "per_subject": {
+        "fb0708": 0.615,
+        "fb0709": 0.808,
+        "fb0710": 0.748,
+        "fb0710b": 0.778,
+        "pilot": 0.792
+      },
+      "loso_K_degraded_mm": {
+        "fb0708": 32.8,
+        "fb0709": 25.5,
+        "fb0710": 51.1,
+        "fb0710b": 44.3,
+        "pilot": 28.0
+      },
+      "loso_Kv_degraded_mm": {
+        "fb0708": 39.1,
+        "fb0709": 45.1,
+        "fb0710": 59.3,
+        "fb0710b": 48.6,
+        "pilot": 31.5
+      },
+      "sensing_cost_vs_clean_K_mm": 0.0,
+      "worst_regress_vs_SAME_sensing_K_mm": 19.6,
+      "passes_T2": false
+    },
+    "26Hz +50ms  full": {
+      "rate_hz": 26.0,
+      "latency_ms": 50.0,
+      "dropout": false,
+      "family": "full",
+      "timing_r2": 0.744,
+      "increment_over_phase": 0.088,
+      "per_subject": {
+        "fb0708": 0.58,
+        "fb0709": 0.808,
+        "fb0710": 0.716,
+        "fb0710b": 0.754,
+        "pilot": 0.799
+      },
+      "loso_K_degraded_mm": {
+        "fb0708": 28.2,
+        "fb0709": 20.6,
+        "fb0710": 56.8,
+        "fb0710b": 37.5,
+        "pilot": 30.1
+      },
+      "loso_Kv_degraded_mm": {
+        "fb0708": 26.7,
+        "fb0709": 20.3,
+        "fb0710": 55.1,
+        "fb0710b": 36.8,
+        "pilot": 28.6
+      },
+      "sensing_cost_vs_clean_K_mm": 5.7,
+      "worst_regress_vs_SAME_sensing_K_mm": -0.3,
+      "passes_T2": true
+    },
+    "20Hz +100ms full": {
+      "rate_hz": 20.0,
+      "latency_ms": 100.0,
+      "dropout": false,
+      "family": "full",
+      "timing_r2": 0.693,
+      "increment_over_phase": 0.037,
+      "per_subject": {
+        "fb0708": 0.514,
+        "fb0709": 0.753,
+        "fb0710": 0.643,
+        "fb0710b": 0.687,
+        "pilot": 0.797
+      },
+      "loso_K_degraded_mm": {
+        "fb0708": 29.3,
+        "fb0709": 21.0,
+        "fb0710": 59.3,
+        "fb0710b": 36.2,
+        "pilot": 35.2
+      },
+      "loso_Kv_degraded_mm": {
+        "fb0708": 30.4,
+        "fb0709": 23.3,
+        "fb0710": 54.2,
+        "fb0710b": 35.2,
+        "pilot": 33.2
+      },
+      "sensing_cost_vs_clean_K_mm": 8.2,
+      "worst_regress_vs_SAME_sensing_K_mm": 2.3,
+      "passes_T2": true
+    },
+    "20Hz +150ms +drop full": {
+      "rate_hz": 20.0,
+      "latency_ms": 150.0,
+      "dropout": true,
+      "family": "full",
+      "timing_r2": 0.251,
+      "increment_over_phase": -0.405,
+      "per_subject": {
+        "fb0708": 0.169,
+        "fb0709": 0.243,
+        "fb0710": 0.209,
+        "fb0710b": 0.386,
+        "pilot": 0.253
+      },
+      "loso_K_degraded_mm": {
+        "fb0708": 30.7,
+        "fb0709": 33.2,
+        "fb0710": 80.3,
+        "fb0710b": 36.1,
+        "pilot": 38.2
+      },
+      "loso_Kv_degraded_mm": {
+        "fb0708": 35.8,
+        "fb0709": 54.1,
+        "fb0710": 87.9,
+        "fb0710b": 41.0,
+        "pilot": 30.1
+      },
+      "sensing_cost_vs_clean_K_mm": 29.2,
+      "worst_regress_vs_SAME_sensing_K_mm": 20.9,
+      "passes_T2": false
+    }
+  },
+  "loso_pos_contact_mm": {
+    "K clean (pos-only)": {
+      "fb0708": 32.8,
+      "fb0709": 25.5,
+      "fb0710": 51.1,
+      "fb0710b": 44.3,
+      "pilot": 28.0
+    },
+    "K  clean 240Hz": {
+      "fb0708": 32.8,
+      "fb0709": 25.5,
+      "fb0710": 51.1,
+      "fb0710b": 44.3,
+      "pilot": 28.0
+    },
+    "K+v clean 240Hz": {
+      "fb0708": 31.0,
+      "fb0709": 22.3,
+      "fb0710": 54.7,
+      "fb0710b": 41.5,
+      "pilot": 22.8
+    },
+    "K  26Hz +50ms  vel-only": {
+      "fb0708": 32.8,
+      "fb0709": 25.5,
+      "fb0710": 51.1,
+      "fb0710b": 44.3,
+      "pilot": 28.0
+    },
+    "K+v 26Hz +50ms  vel-only": {
+      "fb0708": 29.5,
+      "fb0709": 24.2,
+      "fb0710": 51.4,
+      "fb0710b": 42.9,
+      "pilot": 25.9
+    },
+    "K  20Hz +100ms vel-only": {
+      "fb0708": 32.8,
+      "fb0709": 25.5,
+      "fb0710": 51.1,
+      "fb0710b": 44.3,
+      "pilot": 28.0
+    },
+    "K+v 20Hz +100ms vel-only": {
+      "fb0708": 41.6,
+      "fb0709": 31.4,
+      "fb0710": 53.6,
+      "fb0710b": 43.9,
+      "pilot": 35.8
+    },
+    "K  20Hz +150ms +drop vel": {
+      "fb0708": 32.8,
+      "fb0709": 25.5,
+      "fb0710": 51.1,
+      "fb0710b": 44.3,
+      "pilot": 28.0
+    },
+    "K+v 20Hz +150ms +drop vel": {
+      "fb0708": 39.1,
+      "fb0709": 45.1,
+      "fb0710": 59.3,
+      "fb0710b": 48.6,
+      "pilot": 31.5
+    },
+    "K  26Hz +50ms  full": {
+      "fb0708": 28.2,
+      "fb0709": 20.6,
+      "fb0710": 56.8,
+      "fb0710b": 37.5,
+      "pilot": 30.1
+    },
+    "K+v 26Hz +50ms  full": {
+      "fb0708": 26.7,
+      "fb0709": 20.3,
+      "fb0710": 55.1,
+      "fb0710b": 36.8,
+      "pilot": 28.6
+    },
+    "K  20Hz +100ms full": {
+      "fb0708": 29.3,
+      "fb0709": 21.0,
+      "fb0710": 59.3,
+      "fb0710b": 36.2,
+      "pilot": 35.2
+    },
+    "K+v 20Hz +100ms full": {
+      "fb0708": 30.4,
+      "fb0709": 23.3,
+      "fb0710": 54.2,
+      "fb0710b": 35.2,
+      "pilot": 33.2
+    },
+    "K  20Hz +150ms +drop full": {
+      "fb0708": 30.7,
+      "fb0709": 33.2,
+      "fb0710": 80.3,
+      "fb0710b": 36.1,
+      "pilot": 38.2
+    },
+    "K+v 20Hz +150ms +drop full": {
+      "fb0708": 35.8,
+      "fb0709": 54.1,
+      "fb0710": 87.9,
+      "fb0710b": 41.0,
+      "pilot": 30.1
+    }
+  },
+  "verdict": "INPUT SPEC DOES NOT SURVIVE. At 20Hz +150ms +drop full: T1 FAIL, T2 FAIL. Closing speed as priced in \u00a725.3 is partly a 240 Hz Vicon artefact. Consequences: deploy position-only, and make the D1 adjustments LARGER, SLOWER and more separable so the timing signal survives a 20 Hz latent tracker."
+}

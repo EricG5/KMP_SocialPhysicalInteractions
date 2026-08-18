@@ -1,0 +1,268 @@
+{
+  "frozen_definitions": {
+    "approach_window": "d1_metrics.approach_onset -> end of the contact-exclusive segment",
+    "travel_direction": "p_obs[end] - p_obs[onset], straight-line (an instantaneous direction is dominated by fist jitter and the sender stall)",
+    "basis": "up = meta['up_base'] (base +X here, NOT +Z); e1 = corpus-mean horizontal travel direction; e2 = up x e1",
+    "azimuth": "atan2(d.e2, d.e1), 0 = corpus-mean approach",
+    "elevation": "asin(d.up / |d|)",
+    "errors": "off-support from notes/d1/D1_1_block_holdout.json (trained WITHOUT block C); in-support LOO from notes/d1/D1_1_kmp.json condition '[sep,vel] stall-repaired'. No fitting happens in this script."
+  },
+  "scope": "n=1 subject. Block C is n=9, contiguous, and confounded with time-in-session. UNDERPOWERED BY CONSTRUCTION: the deliverable is a direction, not a coefficient.",
+  "pre_registered_outcomes": {
+    "monotone_consistent": "\u00b145 deg grid is measured-justified; size D2 on the slope",
+    "step_or_sign_disagreement": "the +29.4 mm is a START-LOCATION effect; D2 must vary start location as well as called bearing",
+    "no_structure": "report exactly that"
+  },
+  "per_block_geometry": {
+    "A": {
+      "n": 9,
+      "azim_med": 0.0077986865613132155,
+      "azim_sd": 2.2255539466113317,
+      "elev_med": 42.760469536791476,
+      "elev_sd": 1.6035847016793732,
+      "path_mm": 500.68455327450357,
+      "straightness": 0.9467675686784519
+    },
+    "B": {
+      "n": 23,
+      "azim_med": 0.5502852474734219,
+      "azim_sd": 5.731619567297428,
+      "elev_med": 41.24372551377644,
+      "elev_sd": 3.4996373825024167,
+      "path_mm": 586.2451707624028,
+      "straightness": 0.9063563546439664
+    },
+    "C": {
+      "n": 9,
+      "azim_med": -0.3323491110128064,
+      "azim_sd": 19.697407812023457,
+      "elev_med": 34.030695795959694,
+      "elev_sd": 6.523388643756719,
+      "path_mm": 566.5708407612917,
+      "straightness": 0.9382063054894753
+    },
+    "D": {
+      "n": 6,
+      "azim_med": 2.9070152391654664,
+      "azim_sd": 3.1120319878716183,
+      "elev_med": 37.903172652072,
+      "elev_sd": 3.8214353192524446,
+      "path_mm": 432.9817804388741,
+      "straightness": 0.870030461962731
+    },
+    "E": {
+      "n": 6,
+      "azim_med": -0.9557795986053738,
+      "azim_sd": 2.9506721215677114,
+      "elev_med": 31.25552577115156,
+      "elev_sd": 5.304012571445138,
+      "path_mm": 410.62562531569074,
+      "straightness": 0.7992373057386366
+    },
+    "F": {
+      "n": 7,
+      "azim_med": -2.6193073193725604,
+      "azim_sd": 2.0356542881086224,
+      "elev_med": 39.23929295659122,
+      "elev_sd": 12.527682092613793,
+      "path_mm": 607.631679649264,
+      "straightness": 0.9187378940963238
+    }
+  },
+  "corpus_azimuth_sd_deg": 8.839043883906681,
+  "corpus_elevation_sd_deg": 6.729585771331274,
+  "a_within_block_C": {
+    "rmse_approach_mm": {
+      "vs_azimuth": {
+        "n": 9,
+        "slope": 0.22708884345189878,
+        "r": 0.5708430727565247,
+        "r2": 0.32586181371411094
+      },
+      "vs_abs_azimuth": {
+        "n": 9,
+        "slope": -0.18618911227578308,
+        "r": -0.2823800016318966,
+        "r2": 0.07973846532162991
+      },
+      "vs_elevation": {
+        "n": 9,
+        "slope": -0.3226702082827574,
+        "r": -0.26862348727480434,
+        "r2": 0.07215857791567697
+      },
+      "vs_path_len": {
+        "n": 9,
+        "slope": -0.02745148559705875,
+        "r": -0.2710838382534784,
+        "r2": 0.07348644736223806
+      }
+    },
+    "endpoint_mm": {
+      "vs_azimuth": {
+        "n": 9,
+        "slope": 0.01696126453752284,
+        "r": 0.02701244941143403,
+        "r2": 0.0007296724232052827
+      },
+      "vs_abs_azimuth": {
+        "n": 9,
+        "slope": -0.0762703046916417,
+        "r": -0.07328581780950655,
+        "r2": 0.005370811092008187
+      },
+      "vs_elevation": {
+        "n": 9,
+        "slope": 0.2720443543231169,
+        "r": 0.14348603443555263,
+        "r2": 0.020588242078040598
+      },
+      "vs_path_len": {
+        "n": 9,
+        "slope": 0.053821875198345616,
+        "r": 0.33672968255189706,
+        "r2": 0.11338687911150136
+      }
+    },
+    "frac_err_approach": {
+      "vs_azimuth": {
+        "n": 9,
+        "slope": 3.0076910849607877e-05,
+        "r": 0.011407578454186577,
+        "r2": 0.0001301328461884218
+      },
+      "vs_abs_azimuth": {
+        "n": 9,
+        "slope": -0.0007846343748789337,
+        "r": -0.1795503618882162,
+        "r2": 0.032238332454189396
+      },
+      "vs_elevation": {
+        "n": 9,
+        "slope": 7.193735199673153e-05,
+        "r": 0.009036054878854444,
+        "r2": 8.16502877736692e-05
+      },
+      "vs_path_len": {
+        "n": 9,
+        "slope": 0.00021032303948267876,
+        "r": 0.31337469355890935,
+        "r2": 0.09820369856314033
+      }
+    }
+  },
+  "a_azimuth_sorted_deg": [
+    -33.78896052010579,
+    -27.815625828903777,
+    -21.995766525683123,
+    -2.345512393006698,
+    -0.3323491110128064,
+    0.9098132059657891,
+    11.901903399573165,
+    19.651610417905655,
+    25.45152620962774
+  ],
+  "a_largest_gap_deg": 19.650254132676427,
+  "a_gap_ratio": 3.3324736525100134,
+  "a_confounds": {
+    "path_len_vs_azimuth": {
+      "n": 9,
+      "slope": 0.9830876636780714,
+      "r": 0.2502507623516292,
+      "r2": 0.06262544405757159
+    },
+    "abs_azimuth_vs_path_len": {
+      "n": 9,
+      "slope": -4.031028668151009,
+      "r": -0.6190956720783904,
+      "r2": 0.38327945118619394
+    },
+    "index_in_block_vs_azimuth": {
+      "n": 9,
+      "slope": -4.041638709955104,
+      "r": -0.5297888116184344,
+      "r2": 0.28067618491607293
+    },
+    "index_in_block_vs_error": {
+      "n": 9,
+      "slope": -1.2522284976530782,
+      "r": -0.4126195619596468,
+      "r2": 0.17025490291177078
+    },
+    "standoff_levels": [
+      "None"
+    ]
+  },
+  "b_pooled": {
+    "rmse_approach_mm": {
+      "vs_abs_azimuth": {
+        "n": 60,
+        "slope": 0.12022072848171705,
+        "r": 0.07986318188865368,
+        "r2": 0.006378127821380182
+      },
+      "vs_abs_elevation": {
+        "n": 60,
+        "slope": -0.07923083812518579,
+        "r": -0.04858505274894167,
+        "r2": 0.0023605073506174443
+      },
+      "vs_path_len": {
+        "n": 60,
+        "slope": -0.00440452950638573,
+        "r": -0.06745840549158012,
+        "r2": 0.004550636471466447
+      }
+    },
+    "endpoint_mm": {
+      "vs_abs_azimuth": {
+        "n": 60,
+        "slope": -0.04082494203973449,
+        "r": -0.015121468030384647,
+        "r2": 0.00022865879539394493
+      },
+      "vs_abs_elevation": {
+        "n": 60,
+        "slope": 0.3040364881845951,
+        "r": 0.10395257719859942,
+        "r2": 0.010806138306230771
+      },
+      "vs_path_len": {
+        "n": 60,
+        "slope": 0.019183827818477654,
+        "r": 0.16382227040588518,
+        "r2": 0.026837736280938964
+      }
+    },
+    "frac_err_approach": {
+      "vs_abs_azimuth": {
+        "n": 60,
+        "slope": 0.001168428342492229,
+        "r": 0.06790946103343196,
+        "r2": 0.004611694897851213
+      },
+      "vs_abs_elevation": {
+        "n": 60,
+        "slope": -0.0058223008860719605,
+        "r": -0.3123661899750129,
+        "r2": 0.09757263663950586
+      },
+      "vs_path_len": {
+        "n": 60,
+        "slope": -4.1558458962320756e-05,
+        "r": -0.055687398462259285,
+        "r2": 0.003101086347494438
+      }
+    }
+  },
+  "verdict": {
+    "key": "step_or_sign_disagreement",
+    "slopes_agree_in_sign": false,
+    "block_C_step_shaped": true,
+    "a_slope_mm_per_deg": -0.18618911227578308,
+    "a_r": -0.2823800016318966,
+    "b_slope_mm_per_deg": 0.12022072848171705,
+    "b_r": 0.07986318188865368,
+    "reading": "the +29.4 mm is a START-LOCATION effect; D2 must vary start location as well as called bearing"
+  }
+}

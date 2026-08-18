@@ -1,0 +1,2065 @@
+{
+ "schema": "d1_take_manifest/1",
+ "session": "D1_1",
+ "subject": "D1_1",
+ "date": "2026-07-31",
+ "bag": "data/D1_1_Demos/D1_1_Demos_0.db3",
+ "calibration_bag": "data/D1_1_Calibration/D1_1_Calibration_0.db3",
+ "registration": "notes/d1/registration_1785276260_result.txt",
+ "interaction_structure": "controlled-agent-led: robot reaches the commit pose under DMP, operator kinesthetically demonstrates commit->contact only; rest->commit is NOT recorded",
+ "segmentation": "writer stop/start gaps in /observed_skeleton (>0.3 s); 61 gaps -> 62 takes; 1:1 with /block_label and /commit_event",
+ "label_authority": "in-bag /block_label (block letter only). index_in_block is POSITIONAL, 1-based, derived here \u2014 it is not recorded in the bag.",
+ "provenance": {
+  "in_bag": [
+   "block",
+   "commit_pose_base",
+   "t_start",
+   "t_end"
+  ],
+  "derived_from_data": [
+   "index_in_block",
+   "duration_s",
+   "hand_rest_vicon",
+   "hand_peak_speed_mps",
+   "commit_offset_mm",
+   "tempo (D: corroborated by peak speed)",
+   "standoff_level (F: corroborated by hand/head x)"
+  ],
+  "operator_reported": [
+   "B/4 poor",
+   "E/3 bad",
+   "D = 3 slow + 3 fast",
+   "F extra long-standoff demo",
+   "C extra demo -> 9"
+  ]
+ },
+ "evidence": {
+  "block_D_tempo": "peak hand speed D1-3 = 0.93/1.06/1.10 m/s vs D4-6 = 1.68/1.70/1.71 m/s -> clean 3/3 split, slow first. Consistent with the operator report.",
+  "block_F_standoff": "hand rest x: F1-3 = +0.14 m, F4-7 = -0.10 m (robot is at x=+1.57), i.e. near vs far, ~0.24 m apart, with 4 takes in the far group = the extra demo. Blocks A-E sit at x~0.00, between the two, so a THIRD (nominal) standoff level exists if block confounding is accepted.",
+  "block_B_grid": "12 cells = +-40 and +-90 mm along each of x,y,z about [-0.310,0.775,0.500]; 2 reps in identical (non-re-randomised) order.",
+  "block_E_hesitation": "early/mid/late assignment is NOT recoverable from the labels; durations 6.2-7.4 s. UNRESOLVED."
+ },
+ "open": [
+  "block E hesitation timing (early/mid/late) unlabelled and unassigned",
+  "blocks recorded contiguously A->B->C->D->E->F; block A is entirely at session start, so the prescribed within-session drift check on the zero reference cannot be run",
+  "no F/T stream in the bag -> gate 9 (mocap vs F/T contact agreement) unscoreable",
+  "flange->contact-face transform not yet logged as a session constant"
+ ],
+ "realized_counts": {
+  "A": 9,
+  "B": 24,
+  "C": 9,
+  "D": 6,
+  "E": 7,
+  "F": 7
+ },
+ "n_takes": 62,
+ "takes": [
+  {
+   "take_index": 0,
+   "block": "A",
+   "index_in_block": 1,
+   "t_start": 1785523377.304114,
+   "t_end": 1785523383.9699855,
+   "duration_s": 6.6658713817596436,
+   "n_mocap_frames": 1520,
+   "commit_pose_base": [
+    -0.31,
+    0.775,
+    0.5,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ],
+   "commit_offset_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hand_rest_vicon": [
+    0.0383,
+    1.3221,
+    0.7432
+   ],
+   "hand_peak_speed_mps": 1.361,
+   "exclude": false,
+   "exclude_reason": null,
+   "notes": null,
+   "tempo": "natural"
+  },
+  {
+   "take_index": 1,
+   "block": "A",
+   "index_in_block": 2,
+   "t_start": 1785523391.827741,
+   "t_end": 1785523397.9874473,
+   "duration_s": 6.159706354141235,
+   "n_mocap_frames": 1412,
+   "commit_pose_base": [
+    -0.31,
+    0.775,
+    0.5,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ],
+   "commit_offset_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hand_rest_vicon": [
+    0.0064,
+    1.3178,
+    0.7456
+   ],
+   "hand_peak_speed_mps": 1.381,
+   "exclude": false,
+   "exclude_reason": null,
+   "notes": null,
+   "tempo": "natural"
+  },
+  {
+   "take_index": 2,
+   "block": "A",
+   "index_in_block": 3,
+   "t_start": 1785523408.9574878,
+   "t_end": 1785523415.5576615,
+   "duration_s": 6.600173711776733,
+   "n_mocap_frames": 1505,
+   "commit_pose_base": [
+    -0.31,
+    0.775,
+    0.5,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ],
+   "commit_offset_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hand_rest_vicon": [
+    0.0076,
+    1.322,
+    0.748
+   ],
+   "hand_peak_speed_mps": 1.444,
+   "exclude": false,
+   "exclude_reason": null,
+   "notes": null,
+   "tempo": "natural"
+  },
+  {
+   "take_index": 3,
+   "block": "A",
+   "index_in_block": 4,
+   "t_start": 1785523419.6760125,
+   "t_end": 1785523425.525277,
+   "duration_s": 5.84926438331604,
+   "n_mocap_frames": 1337,
+   "commit_pose_base": [
+    -0.31,
+    0.775,
+    0.5,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ],
+   "commit_offset_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hand_rest_vicon": [
+    -0.0027,
+    1.3137,
+    0.7423
+   ],
+   "hand_peak_speed_mps": 1.494,
+   "exclude": false,
+   "exclude_reason": null,
+   "notes": null,
+   "tempo": "natural"
+  },
+  {
+   "take_index": 4,
+   "block": "A",
+   "index_in_block": 5,
+   "t_start": 1785523438.4989812,
+   "t_end": 1785523444.3369622,
+   "duration_s": 5.8379809856414795,
+   "n_mocap_frames": 1362,
+   "commit_pose_base": [
+    -0.31,
+    0.775,
+    0.5,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ],
+   "commit_offset_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hand_rest_vicon": [
+    -0.0058,
+    1.316,
+    0.7428
+   ],
+   "hand_peak_speed_mps": 1.52,
+   "exclude": false,
+   "exclude_reason": null,
+   "notes": null,
+   "tempo": "natural"
+  },
+  {
+   "take_index": 5,
+   "block": "A",
+   "index_in_block": 6,
+   "t_start": 1785523449.8448737,
+   "t_end": 1785523456.0544844,
+   "duration_s": 6.2096107006073,
+   "n_mocap_frames": 1441,
+   "commit_pose_base": [
+    -0.31,
+    0.775,
+    0.5,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ],
+   "commit_offset_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hand_rest_vicon": [
+    -0.0007,
+    1.314,
+    0.7453
+   ],
+   "hand_peak_speed_mps": 1.659,
+   "exclude": false,
+   "exclude_reason": null,
+   "notes": null,
+   "tempo": "natural"
+  },
+  {
+   "take_index": 6,
+   "block": "A",
+   "index_in_block": 7,
+   "t_start": 1785523463.158055,
+   "t_end": 1785523469.1541085,
+   "duration_s": 5.996053457260132,
+   "n_mocap_frames": 1337,
+   "commit_pose_base": [
+    -0.31,
+    0.775,
+    0.5,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ],
+   "commit_offset_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hand_rest_vicon": [
+    0.0209,
+    1.3171,
+    0.7441
+   ],
+   "hand_peak_speed_mps": 1.548,
+   "exclude": false,
+   "exclude_reason": null,
+   "notes": null,
+   "tempo": "natural"
+  },
+  {
+   "take_index": 7,
+   "block": "A",
+   "index_in_block": 8,
+   "t_start": 1785523475.2487912,
+   "t_end": 1785523480.8778083,
+   "duration_s": 5.629017114639282,
+   "n_mocap_frames": 1271,
+   "commit_pose_base": [
+    -0.31,
+    0.775,
+    0.5,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ],
+   "commit_offset_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hand_rest_vicon": [
+    0.0059,
+    1.3184,
+    0.7442
+   ],
+   "hand_peak_speed_mps": 1.456,
+   "exclude": false,
+   "exclude_reason": null,
+   "notes": null,
+   "tempo": "natural"
+  },
+  {
+   "take_index": 8,
+   "block": "A",
+   "index_in_block": 9,
+   "t_start": 1785523502.4405239,
+   "t_end": 1785523508.0155318,
+   "duration_s": 5.575007915496826,
+   "n_mocap_frames": 1262,
+   "commit_pose_base": [
+    -0.31,
+    0.775,
+    0.5,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ],
+   "commit_offset_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hand_rest_vicon": [
+    0.0054,
+    1.3162,
+    0.7432
+   ],
+   "hand_peak_speed_mps": 1.441,
+   "exclude": false,
+   "exclude_reason": null,
+   "notes": null,
+   "tempo": "natural"
+  },
+  {
+   "take_index": 9,
+   "block": "B",
+   "index_in_block": 1,
+   "t_start": 1785523542.465842,
+   "t_end": 1785523548.5368068,
+   "duration_s": 6.070964813232422,
+   "n_mocap_frames": 1383,
+   "commit_pose_base": [
+    -0.27,
+    0.775,
+    0.5,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ],
+   "commit_offset_mm": [
+    40.0,
+    0.0,
+    0.0
+   ],
+   "hand_rest_vicon": [
+    0.0188,
+    1.3231,
+    0.7442
+   ],
+   "hand_peak_speed_mps": 1.565,
+   "exclude": false,
+   "exclude_reason": null,
+   "notes": null
+  },
+  {
+   "take_index": 10,
+   "block": "B",
+   "index_in_block": 2,
+   "t_start": 1785523556.1237938,
+   "t_end": 1785523562.2491908,
+   "duration_s": 6.125396966934204,
+   "n_mocap_frames": 1404,
+   "commit_pose_base": [
+    -0.31,
+    0.815,
+    0.5,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ],
+   "commit_offset_mm": [
+    0.0,
+    40.0,
+    0.0
+   ],
+   "hand_rest_vicon": [
+    -0.0177,
+    1.3065,
+    0.7405
+   ],
+   "hand_peak_speed_mps": 1.423,
+   "exclude": false,
+   "exclude_reason": null,
+   "notes": null
+  },
+  {
+   "take_index": 11,
+   "block": "B",
+   "index_in_block": 3,
+   "t_start": 1785523565.9404545,
+   "t_end": 1785523571.9492893,
+   "duration_s": 6.0088348388671875,
+   "n_mocap_frames": 1359,
+   "commit_pose_base": [
+    -0.31,
+    0.775,
+    0.54,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ],
+   "commit_offset_mm": [
+    0.0,
+    0.0,
+    40.0
+   ],
+   "hand_rest_vicon": [
+    0.0031,
+    1.3131,
+    0.7467
+   ],
+   "hand_peak_speed_mps": 1.55,
+   "exclude": false,
+   "exclude_reason": null,
+   "notes": null
+  },
+  {
+   "take_index": 12,
+   "block": "B",
+   "index_in_block": 4,
+   "t_start": 1785523575.6025145,
+   "t_end": 1785523581.916373,
+   "duration_s": 6.313858509063721,
+   "n_mocap_frames": 1432,
+   "commit_pose_base": [
+    -0.35,
+    0.775,
+    0.5,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ],
+   "commit_offset_mm": [
+    -40.0,
+    0.0,
+    0.0
+   ],
+   "hand_rest_vicon": [
+    0.0086,
+    1.3115,
+    0.745
+   ],
+   "hand_peak_speed_mps": 1.439,
+   "exclude": true,
+   "exclude_reason": "operator-reported: poor take",
+   "notes": null
+  },
+  {
+   "take_index": 13,
+   "block": "B",
+   "index_in_block": 5,
+   "t_start": 1785523623.3525805,
+   "t_end": 1785523629.090215,
+   "duration_s": 5.7376344203948975,
+   "n_mocap_frames": 1321,
+   "commit_pose_base": [
+    -0.31,
+    0.735,
+    0.5,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ],
+   "commit_offset_mm": [
+    0.0,
+    -40.0,
+    0.0
+   ],
+   "hand_rest_vicon": [
+    0.0291,
+    1.333,
+    0.7456
+   ],
+   "hand_peak_speed_mps": 1.501,
+   "exclude": false,
+   "exclude_reason": null,
+   "notes": null
+  },
+  {
+   "take_index": 14,
+   "block": "B",
+   "index_in_block": 6,
+   "t_start": 1785523632.3278155,
+   "t_end": 1785523637.9828596,
+   "duration_s": 5.655044078826904,
+   "n_mocap_frames": 1262,
+   "commit_pose_base": [
+    -0.31,
+    0.775,
+    0.46,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ],
+   "commit_offset_mm": [
+    0.0,
+    0.0,
+    -40.0
+   ],
+   "hand_rest_vicon": [
+    0.0188,
+    1.3202,
+    0.7465
+   ],
+   "hand_peak_speed_mps": 1.488,
+   "exclude": false,
+   "exclude_reason": null,
+   "notes": null
+  },
+  {
+   "take_index": 15,
+   "block": "B",
+   "index_in_block": 7,
+   "t_start": 1785523642.0903647,
+   "t_end": 1785523647.432363,
+   "duration_s": 5.341998338699341,
+   "n_mocap_frames": 1227,
+   "commit_pose_base": [
+    -0.22,
+    0.775,
+    0.5,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ],
+   "commit_offset_mm": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "hand_rest_vicon": [
+    0.0019,
+    1.3253,
+    0.7438
+   ],
+   "hand_peak_speed_mps": 1.747,
+   "exclude": false,
+   "exclude_reason": null,
+   "notes": null
+  },
+  {
+   "take_index": 16,
+   "block": "B",
+   "index_in_block": 8,
+   "t_start": 1785523665.7423894,
+   "t_end": 1785523670.652702,
+   "duration_s": 4.910312652587891,
+   "n_mocap_frames": 1108,
+   "commit_pose_base": [
+    -0.31,
+    0.865,
+    0.5,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ],
+   "commit_offset_mm": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "hand_rest_vicon": [
+    0.0071,
+    1.3182,
+    0.743
+   ],
+   "hand_peak_speed_mps": 1.511,
+   "exclude": false,
+   "exclude_reason": null,
+   "notes": null
+  },
+  {
+   "take_index": 17,
+   "block": "B",
+   "index_in_block": 9,
+   "t_start": 1785523681.7286234,
+   "t_end": 1785523687.5694523,
+   "duration_s": 5.840828895568848,
+   "n_mocap_frames": 1351,
+   "commit_pose_base": [
+    -0.31,
+    0.775,
+    0.59,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ],
+   "commit_offset_mm": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "hand_rest_vicon": [
+    -0.0036,
+    1.3202,
+    0.7405
+   ],
+   "hand_peak_speed_mps": 1.558,
+   "exclude": false,
+   "exclude_reason": null,
+   "notes": null
+  },
+  {
+   "take_index": 18,
+   "block": "B",
+   "index_in_block": 10,
+   "t_start": 1785523710.123629,
+   "t_end": 1785523715.5738716,
+   "duration_s": 5.450242519378662,
+   "n_mocap_frames": 1266,
+   "commit_pose_base": [
+    -0.4,
+    0.775,
+    0.5,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ],
+   "commit_offset_mm": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "hand_rest_vicon": [
+    0.0011,
+    1.3282,
+    0.7433
+   ],
+   "hand_peak_speed_mps": 1.388,
+   "exclude": false,
+   "exclude_reason": null,
+   "notes": null
+  },
+  {
+   "take_index": 19,
+   "block": "B",
+   "index_in_block": 11,
+   "t_start": 1785523719.8755178,
+   "t_end": 1785523724.956969,
+   "duration_s": 5.081451177597046,
+   "n_mocap_frames": 1165,
+   "commit_pose_base": [
+    -0.31,
+    0.685,
+    0.5,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ],
+   "commit_offset_mm": [
+    0.0,
+    -90.0,
+    0.0
+   ],
+   "hand_rest_vicon": [
+    0.0381,
+    1.3214,
+    0.7435
+   ],
+   "hand_peak_speed_mps": 1.642,
+   "exclude": false,
+   "exclude_reason": null,
+   "notes": null
+  },
+  {
+   "take_index": 20,
+   "block": "B",
+   "index_in_block": 12,
+   "t_start": 1785523729.333064,
+   "t_end": 1785523735.140239,
+   "duration_s": 5.807174921035767,
+   "n_mocap_frames": 1311,
+   "commit_pose_base": [
+    -0.31,
+    0.775,
+    0.41,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ],
+   "commit_offset_mm": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "hand_rest_vicon": [
+    -0.007,
+    1.316,
+    0.7424
+   ],
+   "hand_peak_speed_mps": 1.507,
+   "exclude": false,
+   "exclude_reason": null,
+   "notes": null
+  },
+  {
+   "take_index": 21,
+   "block": "B",
+   "index_in_block": 13,
+   "t_start": 1785523753.2160437,
+   "t_end": 1785523759.4069524,
+   "duration_s": 6.190908670425415,
+   "n_mocap_frames": 1409,
+   "commit_pose_base": [
+    -0.27,
+    0.775,
+    0.5,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ],
+   "commit_offset_mm": [
+    40.0,
+    0.0,
+    0.0
+   ],
+   "hand_rest_vicon": [
+    -0.0075,
+    1.3213,
+    0.7449
+   ],
+   "hand_peak_speed_mps": 1.376,
+   "exclude": false,
+   "exclude_reason": null,
+   "notes": null
+  },
+  {
+   "take_index": 22,
+   "block": "B",
+   "index_in_block": 14,
+   "t_start": 1785523763.202923,
+   "t_end": 1785523769.8987188,
+   "duration_s": 6.695795774459839,
+   "n_mocap_frames": 1500,
+   "commit_pose_base": [
+    -0.31,
+    0.815,
+    0.5,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ],
+   "commit_offset_mm": [
+    0.0,
+    40.0,
+    0.0
+   ],
+   "hand_rest_vicon": [
+    -0.0018,
+    1.3134,
+    0.7436
+   ],
+   "hand_peak_speed_mps": 1.305,
+   "exclude": false,
+   "exclude_reason": null,
+   "notes": null
+  },
+  {
+   "take_index": 23,
+   "block": "B",
+   "index_in_block": 15,
+   "t_start": 1785523774.1464565,
+   "t_end": 1785523779.8454447,
+   "duration_s": 5.698988199234009,
+   "n_mocap_frames": 1339,
+   "commit_pose_base": [
+    -0.31,
+    0.775,
+    0.54,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ],
+   "commit_offset_mm": [
+    0.0,
+    0.0,
+    40.0
+   ],
+   "hand_rest_vicon": [
+    -0.0003,
+    1.3097,
+    0.7423
+   ],
+   "hand_peak_speed_mps": 1.494,
+   "exclude": false,
+   "exclude_reason": null,
+   "notes": null
+  },
+  {
+   "take_index": 24,
+   "block": "B",
+   "index_in_block": 16,
+   "t_start": 1785523785.6285357,
+   "t_end": 1785523791.1733716,
+   "duration_s": 5.544835805892944,
+   "n_mocap_frames": 1266,
+   "commit_pose_base": [
+    -0.35,
+    0.775,
+    0.5,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ],
+   "commit_offset_mm": [
+    -40.0,
+    0.0,
+    0.0
+   ],
+   "hand_rest_vicon": [
+    -0.0005,
+    1.3158,
+    0.742
+   ],
+   "hand_peak_speed_mps": 1.494,
+   "exclude": false,
+   "exclude_reason": null,
+   "notes": null
+  },
+  {
+   "take_index": 25,
+   "block": "B",
+   "index_in_block": 17,
+   "t_start": 1785523794.4123092,
+   "t_end": 1785523800.2946765,
+   "duration_s": 5.882367372512817,
+   "n_mocap_frames": 1320,
+   "commit_pose_base": [
+    -0.31,
+    0.735,
+    0.5,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ],
+   "commit_offset_mm": [
+    0.0,
+    -40.0,
+    0.0
+   ],
+   "hand_rest_vicon": [
+    -0.0134,
+    1.3109,
+    0.7393
+   ],
+   "hand_peak_speed_mps": 1.633,
+   "exclude": false,
+   "exclude_reason": null,
+   "notes": null
+  },
+  {
+   "take_index": 26,
+   "block": "B",
+   "index_in_block": 18,
+   "t_start": 1785523804.7952306,
+   "t_end": 1785523810.7401447,
+   "duration_s": 5.944914102554321,
+   "n_mocap_frames": 1353,
+   "commit_pose_base": [
+    -0.31,
+    0.775,
+    0.46,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ],
+   "commit_offset_mm": [
+    0.0,
+    0.0,
+    -40.0
+   ],
+   "hand_rest_vicon": [
+    -0.0264,
+    1.3144,
+    0.7406
+   ],
+   "hand_peak_speed_mps": 1.671,
+   "exclude": false,
+   "exclude_reason": null,
+   "notes": null
+  },
+  {
+   "take_index": 27,
+   "block": "B",
+   "index_in_block": 19,
+   "t_start": 1785523814.654078,
+   "t_end": 1785523820.695394,
+   "duration_s": 6.041316032409668,
+   "n_mocap_frames": 1388,
+   "commit_pose_base": [
+    -0.22,
+    0.775,
+    0.5,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ],
+   "commit_offset_mm": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "hand_rest_vicon": [
+    0.0071,
+    1.3129,
+    0.743
+   ],
+   "hand_peak_speed_mps": 1.734,
+   "exclude": false,
+   "exclude_reason": null,
+   "notes": null
+  },
+  {
+   "take_index": 28,
+   "block": "B",
+   "index_in_block": 20,
+   "t_start": 1785523826.1742659,
+   "t_end": 1785523831.5902143,
+   "duration_s": 5.415948390960693,
+   "n_mocap_frames": 1213,
+   "commit_pose_base": [
+    -0.31,
+    0.865,
+    0.5,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ],
+   "commit_offset_mm": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "hand_rest_vicon": [
+    -0.0051,
+    1.3124,
+    0.7409
+   ],
+   "hand_peak_speed_mps": 1.409,
+   "exclude": false,
+   "exclude_reason": null,
+   "notes": null
+  },
+  {
+   "take_index": 29,
+   "block": "B",
+   "index_in_block": 21,
+   "t_start": 1785523837.402786,
+   "t_end": 1785523843.8409061,
+   "duration_s": 6.438120126724243,
+   "n_mocap_frames": 1463,
+   "commit_pose_base": [
+    -0.31,
+    0.775,
+    0.59,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ],
+   "commit_offset_mm": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "hand_rest_vicon": [
+    0.0013,
+    1.3067,
+    0.7428
+   ],
+   "hand_peak_speed_mps": 1.512,
+   "exclude": false,
+   "exclude_reason": null,
+   "notes": null
+  },
+  {
+   "take_index": 30,
+   "block": "B",
+   "index_in_block": 22,
+   "t_start": 1785523848.869227,
+   "t_end": 1785523854.747609,
+   "duration_s": 5.878381967544556,
+   "n_mocap_frames": 1322,
+   "commit_pose_base": [
+    -0.4,
+    0.775,
+    0.5,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ],
+   "commit_offset_mm": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "hand_rest_vicon": [
+    0.0081,
+    1.3234,
+    0.7503
+   ],
+   "hand_peak_speed_mps": 1.275,
+   "exclude": false,
+   "exclude_reason": null,
+   "notes": null
+  },
+  {
+   "take_index": 31,
+   "block": "B",
+   "index_in_block": 23,
+   "t_start": 1785523859.5026548,
+   "t_end": 1785523866.182113,
+   "duration_s": 6.679458141326904,
+   "n_mocap_frames": 1563,
+   "commit_pose_base": [
+    -0.31,
+    0.685,
+    0.5,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ],
+   "commit_offset_mm": [
+    0.0,
+    -90.0,
+    0.0
+   ],
+   "hand_rest_vicon": [
+    0.0363,
+    1.3169,
+    0.7404
+   ],
+   "hand_peak_speed_mps": 1.383,
+   "exclude": false,
+   "exclude_reason": null,
+   "notes": null
+  },
+  {
+   "take_index": 32,
+   "block": "B",
+   "index_in_block": 24,
+   "t_start": 1785523872.1785622,
+   "t_end": 1785523877.9819868,
+   "duration_s": 5.803424596786499,
+   "n_mocap_frames": 1337,
+   "commit_pose_base": [
+    -0.31,
+    0.775,
+    0.41,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ],
+   "commit_offset_mm": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "hand_rest_vicon": [
+    0.0081,
+    1.3173,
+    0.7472
+   ],
+   "hand_peak_speed_mps": 1.564,
+   "exclude": false,
+   "exclude_reason": null,
+   "notes": null
+  },
+  {
+   "take_index": 33,
+   "block": "C",
+   "index_in_block": 1,
+   "t_start": 1785523931.869796,
+   "t_end": 1785523937.9699173,
+   "duration_s": 6.100121259689331,
+   "n_mocap_frames": 1377,
+   "commit_pose_base": [
+    -0.31,
+    0.775,
+    0.5,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ],
+   "commit_offset_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hand_rest_vicon": [
+    0.0245,
+    1.3338,
+    0.8802
+   ],
+   "hand_peak_speed_mps": 1.281,
+   "exclude": false,
+   "exclude_reason": null,
+   "notes": null
+  },
+  {
+   "take_index": 34,
+   "block": "C",
+   "index_in_block": 2,
+   "t_start": 1785523943.7652285,
+   "t_end": 1785523949.6195967,
+   "duration_s": 5.854368209838867,
+   "n_mocap_frames": 1318,
+   "commit_pose_base": [
+    -0.31,
+    0.775,
+    0.5,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ],
+   "commit_offset_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hand_rest_vicon": [
+    0.0045,
+    1.3006,
+    0.9314
+   ],
+   "hand_peak_speed_mps": 1.23,
+   "exclude": false,
+   "exclude_reason": null,
+   "notes": null
+  },
+  {
+   "take_index": 35,
+   "block": "C",
+   "index_in_block": 3,
+   "t_start": 1785523953.9080768,
+   "t_end": 1785523960.1322005,
+   "duration_s": 6.22412371635437,
+   "n_mocap_frames": 1410,
+   "commit_pose_base": [
+    -0.31,
+    0.775,
+    0.5,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ],
+   "commit_offset_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hand_rest_vicon": [
+    -0.0018,
+    1.3045,
+    0.8506
+   ],
+   "hand_peak_speed_mps": 1.192,
+   "exclude": false,
+   "exclude_reason": null,
+   "notes": null
+  },
+  {
+   "take_index": 36,
+   "block": "C",
+   "index_in_block": 4,
+   "t_start": 1785523963.91664,
+   "t_end": 1785523970.2614224,
+   "duration_s": 6.34478235244751,
+   "n_mocap_frames": 1438,
+   "commit_pose_base": [
+    -0.31,
+    0.775,
+    0.5,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ],
+   "commit_offset_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hand_rest_vicon": [
+    -0.0467,
+    1.127,
+    0.8393
+   ],
+   "hand_peak_speed_mps": 1.375,
+   "exclude": false,
+   "exclude_reason": null,
+   "notes": null
+  },
+  {
+   "take_index": 37,
+   "block": "C",
+   "index_in_block": 5,
+   "t_start": 1785523977.219446,
+   "t_end": 1785523983.344596,
+   "duration_s": 6.125149965286255,
+   "n_mocap_frames": 1402,
+   "commit_pose_base": [
+    -0.31,
+    0.775,
+    0.5,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ],
+   "commit_offset_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hand_rest_vicon": [
+    -0.0807,
+    1.1184,
+    0.8395
+   ],
+   "hand_peak_speed_mps": 1.3,
+   "exclude": false,
+   "exclude_reason": null,
+   "notes": null
+  },
+  {
+   "take_index": 38,
+   "block": "C",
+   "index_in_block": 6,
+   "t_start": 1785523990.8613997,
+   "t_end": 1785523996.5822437,
+   "duration_s": 5.720844030380249,
+   "n_mocap_frames": 1290,
+   "commit_pose_base": [
+    -0.31,
+    0.775,
+    0.5,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ],
+   "commit_offset_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hand_rest_vicon": [
+    -0.105,
+    1.0973,
+    0.8509
+   ],
+   "hand_peak_speed_mps": 1.359,
+   "exclude": false,
+   "exclude_reason": null,
+   "notes": null
+  },
+  {
+   "take_index": 39,
+   "block": "C",
+   "index_in_block": 7,
+   "t_start": 1785524001.1580498,
+   "t_end": 1785524006.9821923,
+   "duration_s": 5.8241424560546875,
+   "n_mocap_frames": 1312,
+   "commit_pose_base": [
+    -0.31,
+    0.775,
+    0.5,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ],
+   "commit_offset_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hand_rest_vicon": [
+    0.1871,
+    1.4778,
+    0.8161
+   ],
+   "hand_peak_speed_mps": 1.038,
+   "exclude": false,
+   "exclude_reason": null,
+   "notes": null
+  },
+  {
+   "take_index": 40,
+   "block": "C",
+   "index_in_block": 8,
+   "t_start": 1785524018.04112,
+   "t_end": 1785524024.4655452,
+   "duration_s": 6.42442512512207,
+   "n_mocap_frames": 1449,
+   "commit_pose_base": [
+    -0.31,
+    0.775,
+    0.5,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ],
+   "commit_offset_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hand_rest_vicon": [
+    0.1749,
+    1.4776,
+    0.8298
+   ],
+   "hand_peak_speed_mps": 1.048,
+   "exclude": false,
+   "exclude_reason": null,
+   "notes": null
+  },
+  {
+   "take_index": 41,
+   "block": "C",
+   "index_in_block": 9,
+   "t_start": 1785524030.5575945,
+   "t_end": 1785524036.857541,
+   "duration_s": 6.299946546554565,
+   "n_mocap_frames": 1452,
+   "commit_pose_base": [
+    -0.31,
+    0.775,
+    0.5,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ],
+   "commit_offset_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hand_rest_vicon": [
+    0.199,
+    1.495,
+    0.8614
+   ],
+   "hand_peak_speed_mps": 0.877,
+   "exclude": false,
+   "exclude_reason": null,
+   "notes": "operator-reported: extra demo added (9 rather than 8)"
+  },
+  {
+   "take_index": 42,
+   "block": "D",
+   "index_in_block": 1,
+   "t_start": 1785524057.4741788,
+   "t_end": 1785524068.1573844,
+   "duration_s": 10.683205604553223,
+   "n_mocap_frames": 2403,
+   "commit_pose_base": [
+    -0.31,
+    0.775,
+    0.5,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ],
+   "commit_offset_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hand_rest_vicon": [
+    0.034,
+    1.3334,
+    0.7443
+   ],
+   "hand_peak_speed_mps": 0.926,
+   "exclude": false,
+   "exclude_reason": null,
+   "notes": null,
+   "tempo": "slow"
+  },
+  {
+   "take_index": 43,
+   "block": "D",
+   "index_in_block": 2,
+   "t_start": 1785524073.328007,
+   "t_end": 1785524079.5495768,
+   "duration_s": 6.221569776535034,
+   "n_mocap_frames": 1455,
+   "commit_pose_base": [
+    -0.31,
+    0.775,
+    0.5,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ],
+   "commit_offset_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hand_rest_vicon": [
+    -0.0068,
+    1.3214,
+    0.7401
+   ],
+   "hand_peak_speed_mps": 1.062,
+   "exclude": false,
+   "exclude_reason": null,
+   "notes": null,
+   "tempo": "slow"
+  },
+  {
+   "take_index": 44,
+   "block": "D",
+   "index_in_block": 3,
+   "t_start": 1785524086.5048945,
+   "t_end": 1785524093.0700686,
+   "duration_s": 6.565174102783203,
+   "n_mocap_frames": 1480,
+   "commit_pose_base": [
+    -0.31,
+    0.775,
+    0.5,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ],
+   "commit_offset_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hand_rest_vicon": [
+    0.0171,
+    1.3243,
+    0.7432
+   ],
+   "hand_peak_speed_mps": 1.096,
+   "exclude": false,
+   "exclude_reason": null,
+   "notes": null,
+   "tempo": "slow"
+  },
+  {
+   "take_index": 45,
+   "block": "D",
+   "index_in_block": 4,
+   "t_start": 1785524121.7407222,
+   "t_end": 1785524127.3824148,
+   "duration_s": 5.641692638397217,
+   "n_mocap_frames": 1265,
+   "commit_pose_base": [
+    -0.31,
+    0.775,
+    0.5,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ],
+   "commit_offset_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hand_rest_vicon": [
+    0.0219,
+    1.3261,
+    0.7429
+   ],
+   "hand_peak_speed_mps": 1.681,
+   "exclude": false,
+   "exclude_reason": null,
+   "notes": null,
+   "tempo": "fast"
+  },
+  {
+   "take_index": 46,
+   "block": "D",
+   "index_in_block": 5,
+   "t_start": 1785524130.129596,
+   "t_end": 1785524135.7160666,
+   "duration_s": 5.586470603942871,
+   "n_mocap_frames": 1256,
+   "commit_pose_base": [
+    -0.31,
+    0.775,
+    0.5,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ],
+   "commit_offset_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hand_rest_vicon": [
+    -0.0031,
+    1.3107,
+    0.7446
+   ],
+   "hand_peak_speed_mps": 1.699,
+   "exclude": false,
+   "exclude_reason": null,
+   "notes": null,
+   "tempo": "fast"
+  },
+  {
+   "take_index": 47,
+   "block": "D",
+   "index_in_block": 6,
+   "t_start": 1785524150.5038981,
+   "t_end": 1785524156.2339554,
+   "duration_s": 5.730057239532471,
+   "n_mocap_frames": 1293,
+   "commit_pose_base": [
+    -0.31,
+    0.775,
+    0.5,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ],
+   "commit_offset_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hand_rest_vicon": [
+    0.0198,
+    1.3218,
+    0.7456
+   ],
+   "hand_peak_speed_mps": 1.712,
+   "exclude": false,
+   "exclude_reason": null,
+   "notes": null,
+   "tempo": "fast"
+  },
+  {
+   "take_index": 48,
+   "block": "E",
+   "index_in_block": 1,
+   "t_start": 1785524203.032713,
+   "t_end": 1785524210.390804,
+   "duration_s": 7.358091115951538,
+   "n_mocap_frames": 1661,
+   "commit_pose_base": [
+    -0.31,
+    0.775,
+    0.5,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ],
+   "commit_offset_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hand_rest_vicon": [
+    0.0027,
+    1.336,
+    0.7422
+   ],
+   "hand_peak_speed_mps": 1.007,
+   "exclude": false,
+   "exclude_reason": null,
+   "notes": null
+  },
+  {
+   "take_index": 49,
+   "block": "E",
+   "index_in_block": 2,
+   "t_start": 1785524214.6553855,
+   "t_end": 1785524220.9116473,
+   "duration_s": 6.256261825561523,
+   "n_mocap_frames": 1432,
+   "commit_pose_base": [
+    -0.31,
+    0.775,
+    0.5,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ],
+   "commit_offset_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hand_rest_vicon": [
+    -0.0137,
+    1.3177,
+    0.7425
+   ],
+   "hand_peak_speed_mps": 1.059,
+   "exclude": false,
+   "exclude_reason": null,
+   "notes": null
+  },
+  {
+   "take_index": 50,
+   "block": "E",
+   "index_in_block": 3,
+   "t_start": 1785524225.9630964,
+   "t_end": 1785524233.3335044,
+   "duration_s": 7.370408058166504,
+   "n_mocap_frames": 1690,
+   "commit_pose_base": [
+    -0.31,
+    0.775,
+    0.5,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ],
+   "commit_offset_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hand_rest_vicon": [
+    -0.0121,
+    1.32,
+    0.7441
+   ],
+   "hand_peak_speed_mps": 1.004,
+   "exclude": true,
+   "exclude_reason": "operator-reported: bad take",
+   "notes": null
+  },
+  {
+   "take_index": 51,
+   "block": "E",
+   "index_in_block": 4,
+   "t_start": 1785524260.0560825,
+   "t_end": 1785524267.4156742,
+   "duration_s": 7.359591722488403,
+   "n_mocap_frames": 1672,
+   "commit_pose_base": [
+    -0.31,
+    0.775,
+    0.5,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ],
+   "commit_offset_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hand_rest_vicon": [
+    0.0045,
+    1.3306,
+    0.7398
+   ],
+   "hand_peak_speed_mps": 1.033,
+   "exclude": false,
+   "exclude_reason": null,
+   "notes": null
+  },
+  {
+   "take_index": 52,
+   "block": "E",
+   "index_in_block": 5,
+   "t_start": 1785524272.2641835,
+   "t_end": 1785524279.4143531,
+   "duration_s": 7.150169610977173,
+   "n_mocap_frames": 1591,
+   "commit_pose_base": [
+    -0.31,
+    0.775,
+    0.5,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ],
+   "commit_offset_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hand_rest_vicon": [
+    0.0125,
+    1.3204,
+    0.7397
+   ],
+   "hand_peak_speed_mps": 1.142,
+   "exclude": false,
+   "exclude_reason": null,
+   "notes": null
+  },
+  {
+   "take_index": 53,
+   "block": "E",
+   "index_in_block": 6,
+   "t_start": 1785524287.5237632,
+   "t_end": 1785524293.7115717,
+   "duration_s": 6.187808513641357,
+   "n_mocap_frames": 1378,
+   "commit_pose_base": [
+    -0.31,
+    0.775,
+    0.5,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ],
+   "commit_offset_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hand_rest_vicon": [
+    -0.0101,
+    1.3201,
+    0.7427
+   ],
+   "hand_peak_speed_mps": 1.295,
+   "exclude": false,
+   "exclude_reason": null,
+   "notes": null
+  },
+  {
+   "take_index": 54,
+   "block": "E",
+   "index_in_block": 7,
+   "t_start": 1785524297.3903968,
+   "t_end": 1785524304.1282303,
+   "duration_s": 6.737833499908447,
+   "n_mocap_frames": 1511,
+   "commit_pose_base": [
+    -0.31,
+    0.775,
+    0.5,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ],
+   "commit_offset_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hand_rest_vicon": [
+    -0.0204,
+    1.3196,
+    0.7449
+   ],
+   "hand_peak_speed_mps": 1.272,
+   "exclude": false,
+   "exclude_reason": null,
+   "notes": null
+  },
+  {
+   "take_index": 55,
+   "block": "F",
+   "index_in_block": 1,
+   "t_start": 1785524327.7867162,
+   "t_end": 1785524333.7700212,
+   "duration_s": 5.983304977416992,
+   "n_mocap_frames": 1381,
+   "commit_pose_base": [
+    -0.31,
+    0.775,
+    0.5,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ],
+   "commit_offset_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hand_rest_vicon": [
+    0.1398,
+    1.3409,
+    0.7416
+   ],
+   "hand_peak_speed_mps": 1.463,
+   "exclude": false,
+   "exclude_reason": null,
+   "notes": null,
+   "standoff_level": "near"
+  },
+  {
+   "take_index": 56,
+   "block": "F",
+   "index_in_block": 2,
+   "t_start": 1785524337.3116589,
+   "t_end": 1785524346.41149,
+   "duration_s": 9.099831104278564,
+   "n_mocap_frames": 2051,
+   "commit_pose_base": [
+    -0.31,
+    0.775,
+    0.5,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ],
+   "commit_offset_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hand_rest_vicon": [
+    0.1146,
+    1.3301,
+    0.745
+   ],
+   "hand_peak_speed_mps": 1.485,
+   "exclude": false,
+   "exclude_reason": null,
+   "notes": null,
+   "standoff_level": "near"
+  },
+  {
+   "take_index": 57,
+   "block": "F",
+   "index_in_block": 3,
+   "t_start": 1785524350.1118374,
+   "t_end": 1785524355.6498184,
+   "duration_s": 5.537981033325195,
+   "n_mocap_frames": 1264,
+   "commit_pose_base": [
+    -0.31,
+    0.775,
+    0.5,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ],
+   "commit_offset_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hand_rest_vicon": [
+    0.1418,
+    1.3423,
+    0.7505
+   ],
+   "hand_peak_speed_mps": 1.466,
+   "exclude": false,
+   "exclude_reason": null,
+   "notes": null,
+   "standoff_level": "near"
+  },
+  {
+   "take_index": 58,
+   "block": "F",
+   "index_in_block": 4,
+   "t_start": 1785524363.1996765,
+   "t_end": 1785524369.1535642,
+   "duration_s": 5.953887701034546,
+   "n_mocap_frames": 1335,
+   "commit_pose_base": [
+    -0.31,
+    0.775,
+    0.5,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ],
+   "commit_offset_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hand_rest_vicon": [
+    -0.0818,
+    1.3325,
+    0.7515
+   ],
+   "hand_peak_speed_mps": 1.592,
+   "exclude": false,
+   "exclude_reason": null,
+   "notes": null,
+   "standoff_level": "far"
+  },
+  {
+   "take_index": 59,
+   "block": "F",
+   "index_in_block": 5,
+   "t_start": 1785524372.062192,
+   "t_end": 1785524378.9463906,
+   "duration_s": 6.8841986656188965,
+   "n_mocap_frames": 1578,
+   "commit_pose_base": [
+    -0.31,
+    0.775,
+    0.5,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ],
+   "commit_offset_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hand_rest_vicon": [
+    -0.1085,
+    1.3489,
+    0.7447
+   ],
+   "hand_peak_speed_mps": 1.501,
+   "exclude": false,
+   "exclude_reason": null,
+   "notes": null,
+   "standoff_level": "far"
+  },
+  {
+   "take_index": 60,
+   "block": "F",
+   "index_in_block": 6,
+   "t_start": 1785524385.4503503,
+   "t_end": 1785524391.882781,
+   "duration_s": 6.432430744171143,
+   "n_mocap_frames": 1453,
+   "commit_pose_base": [
+    -0.31,
+    0.775,
+    0.5,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ],
+   "commit_offset_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hand_rest_vicon": [
+    -0.0973,
+    1.3505,
+    0.744
+   ],
+   "hand_peak_speed_mps": 1.516,
+   "exclude": false,
+   "exclude_reason": null,
+   "notes": null,
+   "standoff_level": "far"
+  },
+  {
+   "take_index": 61,
+   "block": "F",
+   "index_in_block": 7,
+   "t_start": 1785524401.6456378,
+   "t_end": 1785524408.2623115,
+   "duration_s": 6.616673707962036,
+   "n_mocap_frames": 1533,
+   "commit_pose_base": [
+    -0.31,
+    0.775,
+    0.5,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ],
+   "commit_offset_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hand_rest_vicon": [
+    -0.1062,
+    1.3534,
+    0.7404
+   ],
+   "hand_peak_speed_mps": 1.418,
+   "exclude": false,
+   "exclude_reason": null,
+   "notes": "operator-reported: additional longer-standoff demo",
+   "standoff_level": "far"
+  }
+ ]
+}

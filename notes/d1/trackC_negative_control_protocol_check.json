@@ -1,0 +1,115 @@
+{
+  "label": "trackC_negative_control",
+  "mode": "negative_control",
+  "frozen_gates": {
+    "g1_correction_variation_mm": {
+      "threshold": 70.0,
+      "op": ">=",
+      "what": "within-block RMS variation of the correction vector about the block median, adjustment blocks. This is the ADJUSTMENT content; the raw correction magnitude is dominated by the stereotyped closing traverse."
+    },
+    "g1b_noadjust_variation_mm": {
+      "threshold": 35.0,
+      "op": "<=",
+      "what": "same statistic on the NO-ADJUSTMENT block; must sit at/below the pilot-gate noise floor (2x the 17.6 mm anchor-localization spread, \u00a725.2)"
+    },
+    "g2_post_present_sep_change_mm": {
+      "threshold": 40.0,
+      "op": ">=",
+      "what": "separation change AFTER the OA's presentation hold \u2014 measures the residual 'input does not vary after commitment' degeneracy directly"
+    },
+    "g4_azimuth_span_deg": {
+      "threshold": 60.0,
+      "op": ">=",
+      "what": "p10-p90 azimuth span of the correction direction (track C: 11 deg)"
+    },
+    "g4b_elevation_span_deg": {
+      "threshold": 40.0,
+      "op": ">=",
+      "what": "p10-p90 elevation span of the correction direction (track C: 19 deg)"
+    },
+    "g10_min_labelled_frac": {
+      "threshold": 0.99,
+      "op": ">=",
+      "what": "minimum per-body labelled fraction over the commit->contact window"
+    }
+  },
+  "requires_d1": {
+    "g3_correction_tracks_cue": "within-subject R^2 of realized correction on cued displacement >= 0.5, direction error <= 25 deg (needs cue labels from the record-time manifest)",
+    "g5_operator_lag_ms": "cross-correlation lag, OA fist velocity vs EE velocity, <= 150 ms \u2014 GATE ON THE TIMING CLAIM (needs EE FK)",
+    "g6_hunting_exclusion_frac": "<= 0.20 of takes excluded for hunting within the correction (needs EE FK)",
+    "g7_registration_residual_mm": "<= 10 mm translation RMS (needs the ROS2-side robot-motion bag)",
+    "g8_occlusion": "all six OA bodies >= 99 % labelled with the operator standing at the robot (needs a D1 interaction bag)",
+    "g9_contact_agreement_frames": "mocap cut and F/T event agree within +-3 frames on >= 90 % of takes (needs F/T)"
+  },
+  "n_demos": 98,
+  "per_block": {
+    "fb0708": {
+      "n": 19,
+      "magnitude_med_mm": 156.77651878563796,
+      "variation_rms_mm": 28.76370155256662,
+      "azimuth_span_deg": 4.969936553722102,
+      "elevation_span_deg": 23.758130373126924
+    },
+    "fb0709": {
+      "n": 23,
+      "magnitude_med_mm": 146.49469788275076,
+      "variation_rms_mm": 22.439412856718874,
+      "azimuth_span_deg": 10.40290128262787,
+      "elevation_span_deg": 13.667906028403063
+    },
+    "fb0710": {
+      "n": 13,
+      "magnitude_med_mm": 203.36874386193315,
+      "variation_rms_mm": 41.99976745207837,
+      "azimuth_span_deg": 11.925543003078824,
+      "elevation_span_deg": 12.304703318928539
+    },
+    "fb0710b": {
+      "n": 17,
+      "magnitude_med_mm": 150.02695281596078,
+      "variation_rms_mm": 36.110423545797914,
+      "azimuth_span_deg": 9.370860096967855,
+      "elevation_span_deg": 14.882569965118869
+    },
+    "pilot": {
+      "n": 26,
+      "magnitude_med_mm": 144.60459827322575,
+      "variation_rms_mm": 25.278382857789534,
+      "azimuth_span_deg": 10.065906640864513,
+      "elevation_span_deg": 14.287297980299236
+    }
+  },
+  "presentation_hold_frac": 0.11801242236024845,
+  "results": {
+    "g1_correction_variation_mm": {
+      "value": 28.76,
+      "threshold": 70.0,
+      "op": ">=",
+      "passes": false,
+      "what": "within-block RMS variation of the correction vector about the block median, adjustment blocks. This is the ADJUSTMENT content; the raw correction magnitude is dominated by the stereotyped closing traverse."
+    },
+    "g4_azimuth_span_deg": {
+      "value": 10.07,
+      "threshold": 60.0,
+      "op": ">=",
+      "passes": false,
+      "what": "p10-p90 azimuth span of the correction direction (track C: 11 deg)"
+    },
+    "g4b_elevation_span_deg": {
+      "value": 14.29,
+      "threshold": 40.0,
+      "op": ">=",
+      "passes": false,
+      "what": "p10-p90 elevation span of the correction direction (track C: 19 deg)"
+    },
+    "g2_post_present_sep_change_mm": {
+      "value": 548.64,
+      "threshold": 40.0,
+      "op": ">=",
+      "passes": true,
+      "what": "separation change AFTER the OA's presentation hold \u2014 measures the residual 'input does not vary after commitment' degeneracy directly"
+    }
+  },
+  "calibrated": true,
+  "note": "BATTERY CALIBRATED \u2014 all three adjustment gates fail on track C, which is the known-negative corpus (\u00a723 within-subject reactive R^2 ~ -0.03). The gates discriminate.\n  g2 PASSES here and that is EXPECTED, not a false positive: with no presentation hold the statistic degenerates to the full closing traverse (hold fraction ~0). On D1 the hold is real, so g2 measures what it is meant to. Read g2 ONLY together with the hold fraction \u2014 if hold fraction is near zero on a D1 take, the OA did not present and g2 is meaningless for it."
+}

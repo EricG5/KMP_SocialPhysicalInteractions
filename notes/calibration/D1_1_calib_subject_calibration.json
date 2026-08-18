@@ -1,0 +1,185 @@
+{
+  "subject_id": "D1_1_calib",
+  "session": "D1_1_Calibration",
+  "donning_id": "d1",
+  "date": "2026-07-31",
+  "instrumented_arm": {
+    "side": "right",
+    "ua_lateral_offset_mm": -286.9,
+    "basis": "UA-at-rest lateral offset vs subject-left from torso up x facing"
+  },
+  "marker_set_version": "OA-v1-2026-07-29",
+  "torso_frame": {
+    "is_6dof": true,
+    "static_orient_sd_deg": 0.267,
+    "orient_range_during_sweep_deg": 11.64,
+    "trunk_pos_excursion_mm": 77.2,
+    "hat_yaw_range_deg": 45.13,
+    "gate_pass": true
+  },
+  "elbow": {
+    "centre_world_mean": [
+      -0.07,
+      1.383,
+      1.0489
+    ],
+    "hinge_axis_ua": [
+      -0.2772,
+      -0.4278,
+      0.8603
+    ],
+    "fit_residual_mm": 16.26,
+    "axis_dispersion_deg": 22.71,
+    "flexion_rom_deg": 114.5,
+    "axis_agreement_across_planes_deg": 17.85,
+    "n_cycles_found": 3,
+    "n_clean_cycles": 2,
+    "per_cycle": [
+      {
+        "rom_deg": 114.5,
+        "disp_deg": 4.15,
+        "axis": [
+          -0.1,
+          -0.459,
+          0.883
+        ]
+      },
+      {
+        "rom_deg": 99.0,
+        "disp_deg": 16.04,
+        "axis": [
+          -0.3,
+          -0.286,
+          0.91
+        ]
+      },
+      {
+        "rom_deg": 100.4,
+        "disp_deg": 4.8,
+        "axis": [
+          -0.008,
+          -0.18,
+          0.984
+        ]
+      }
+    ],
+    "gate_pass": false
+  },
+  "shoulder": {
+    "centre_in_torso": [
+      0.0781,
+      0.1765,
+      -0.113
+    ],
+    "radius_m": 0.2063,
+    "sphere_fit_residual_mm": 1.91,
+    "swept_cone_deg": 41.4,
+    "split_half_disagreement_mm": 2.54,
+    "gate_pass": true
+  },
+  "forearm": {
+    "long_axis_ua": [
+      0.3471,
+      0.8985,
+      0.2686
+    ],
+    "axis_dispersion_deg": 6.42,
+    "swept_roll_deg": 90.9,
+    "fist_roll_coupling": 1.331
+  },
+  "segments": {
+    "upper_arm_len_m": 0.2623,
+    "forearm_len_m": 0.2873,
+    "functional_reach_per_rep_m": [
+      0.579,
+      0.5559,
+      0.5762
+    ],
+    "functional_reach_mean_m": 0.5704,
+    "functional_reach_sd_mm": 10.29,
+    "n_reps_found": 3,
+    "gate_pass": false
+  },
+  "task_covariates": {
+    "head_height_m": 1.5913,
+    "fist_bump_height_m": 1.1823,
+    "fist_pos_in_origin_m": [
+      0.1685,
+      0.4058,
+      1.1823
+    ],
+    "fist_quat_in_origin_xyzw": [
+      0.0103,
+      -0.1664,
+      0.0334,
+      -0.9854
+    ]
+  },
+  "qc": {
+    "static_noise_floor": {
+      "Hat_Observed": {
+        "pos_sd_mm": 10.201,
+        "orient_sd_deg": 0.449
+      },
+      "Observed_Hand": {
+        "pos_sd_mm": 7.876,
+        "orient_sd_deg": 0.215
+      },
+      "Observed_Torso": {
+        "pos_sd_mm": 7.828,
+        "orient_sd_deg": 0.267
+      },
+      "Observed_UA": {
+        "pos_sd_mm": 7.738,
+        "orient_sd_deg": 0.265
+      },
+      "Observed_LA": {
+        "pos_sd_mm": 7.775,
+        "orient_sd_deg": 0.183
+      },
+      "robot_top": {
+        "pos_sd_mm": 0.086,
+        "orient_sd_deg": 0.01
+      }
+    },
+    "per_step": {
+      "static_hands_at_side": {
+        "duration_s": 3.573,
+        "rate_hz": 243.9,
+        "min_labelled": 1.0
+      },
+      "flat_fist_bump_height": {
+        "duration_s": 3.216,
+        "rate_hz": 245.8,
+        "min_labelled": 1.0
+      },
+      "shoulder_circumduction": {
+        "duration_s": 22.124,
+        "rate_hz": 244.7,
+        "min_labelled": 1.0
+      },
+      "elbow_flexion_3planes": {
+        "duration_s": 6.846,
+        "rate_hz": 240.8,
+        "min_labelled": 1.0
+      },
+      "pronation_supination": {
+        "duration_s": 6.729,
+        "rate_hz": 239.2,
+        "min_labelled": 1.0
+      },
+      "reach_extension_3x": {
+        "duration_s": 10.396,
+        "rate_hz": 238.3,
+        "min_labelled": 1.0
+      }
+    }
+  },
+  "gates": {
+    "elbow_residual_mm": 5.0,
+    "elbow_axis_agree_deg": 5.0,
+    "shoulder_splithalf_mm": 10.0,
+    "reach_sd_mm": 10.0,
+    "torso_static_orient_sd_deg": 2.0
+  }
+}

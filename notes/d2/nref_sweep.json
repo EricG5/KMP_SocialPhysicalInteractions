@@ -1,0 +1,35 @@
+{
+ "frozen": {
+  "question": "does D2 improve with more reference points, and does D1 move?",
+  "d2_input": "[sep, closing speed]",
+  "fold": "LOSO, all 5 folds, 290 takes",
+  "status": "PARTIAL BY DECISION \u2014 n_ref=960 and the D1 arm were killed mid-run",
+  "why_killed": "D2 is the current development stage. The D2 answer was already conclusive and flat, so no re-provisioning is warranted, which makes the D1 re-score moot: there is nothing to re-issue. The n_ref=960 point was confirmatory only and cost ~10 min/fold."
+ },
+ "d2_loso": {
+  "120": {
+   "appr_mm": 21.1,
+   "pos_contact_mm": 26.0,
+   "never_rate": 0.504,
+   "min_g_mm": 4.1
+  },
+  "240": {
+   "appr_mm": 20.9,
+   "pos_contact_mm": 25.8,
+   "never_rate": 0.553,
+   "min_g_mm": 6.0
+  },
+  "480": {
+   "appr_mm": 21.2,
+   "pos_contact_mm": 25.9,
+   "never_rate": 0.527,
+   "min_g_mm": 5.2
+  }
+ },
+ "verdict": {
+  "outcome": "NO ACTION \u2014 do not re-provision n_ref",
+  "reading": "Flat. Approach RMSE moves 0.3 mm across a 4x range of n_ref and pos@contact 0.2 mm; never-arrives wanders non-monotonically (50.4 -> 55.3 -> 52.7) well inside its own ~25-point draw noise.",
+  "supersedes": "kmp_development.md \u00a751's ~7-point never-arrives improvement across n_ref 120->600. That was measured on a SINGLE control fold and does not replicate on the full five-fold LOSO.",
+  "lesson": "Same lesson \u00a751 itself established: a one-fold measurement of a high-variance metric is not a measurement. The n_ref hypothesis was generated from exactly the statistic that section had just shown to be unusable across folds."
+ }
+}

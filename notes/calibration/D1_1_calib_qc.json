@@ -1,0 +1,267 @@
+{
+  "n_steps": 6,
+  "steps": [
+    {
+      "index": 0,
+      "name": "static_hands_at_side",
+      "n_frames": 831,
+      "duration_s": 3.573,
+      "rate_hz": 243.9,
+      "bodies": {
+        "Hat_Observed": {
+          "labelled_frac": 1.0,
+          "n_dropout_gaps": 0,
+          "max_gap_s": 0.0
+        },
+        "Observed_Hand": {
+          "labelled_frac": 1.0,
+          "n_dropout_gaps": 0,
+          "max_gap_s": 0.0
+        },
+        "Observed_Torso": {
+          "labelled_frac": 1.0,
+          "n_dropout_gaps": 0,
+          "max_gap_s": 0.0
+        },
+        "Observed_UA": {
+          "labelled_frac": 1.0,
+          "n_dropout_gaps": 0,
+          "max_gap_s": 0.0
+        },
+        "Observed_LA": {
+          "labelled_frac": 1.0,
+          "n_dropout_gaps": 0,
+          "max_gap_s": 0.0
+        },
+        "robot_top": {
+          "labelled_frac": 1.0,
+          "n_dropout_gaps": 0,
+          "max_gap_s": 0.0
+        }
+      }
+    },
+    {
+      "index": 1,
+      "name": "flat_fist_bump_height",
+      "n_frames": 748,
+      "duration_s": 3.216,
+      "rate_hz": 245.8,
+      "bodies": {
+        "Hat_Observed": {
+          "labelled_frac": 1.0,
+          "n_dropout_gaps": 0,
+          "max_gap_s": 0.0
+        },
+        "Observed_Hand": {
+          "labelled_frac": 1.0,
+          "n_dropout_gaps": 0,
+          "max_gap_s": 0.0
+        },
+        "Observed_Torso": {
+          "labelled_frac": 1.0,
+          "n_dropout_gaps": 0,
+          "max_gap_s": 0.0
+        },
+        "Observed_UA": {
+          "labelled_frac": 1.0,
+          "n_dropout_gaps": 0,
+          "max_gap_s": 0.0
+        },
+        "Observed_LA": {
+          "labelled_frac": 1.0,
+          "n_dropout_gaps": 0,
+          "max_gap_s": 0.0
+        },
+        "robot_top": {
+          "labelled_frac": 1.0,
+          "n_dropout_gaps": 0,
+          "max_gap_s": 0.0
+        }
+      }
+    },
+    {
+      "index": 2,
+      "name": "shoulder_circumduction",
+      "n_frames": 4983,
+      "duration_s": 22.124,
+      "rate_hz": 244.7,
+      "bodies": {
+        "Hat_Observed": {
+          "labelled_frac": 1.0,
+          "n_dropout_gaps": 0,
+          "max_gap_s": 0.0
+        },
+        "Observed_Hand": {
+          "labelled_frac": 1.0,
+          "n_dropout_gaps": 0,
+          "max_gap_s": 0.0
+        },
+        "Observed_Torso": {
+          "labelled_frac": 1.0,
+          "n_dropout_gaps": 0,
+          "max_gap_s": 0.0
+        },
+        "Observed_UA": {
+          "labelled_frac": 1.0,
+          "n_dropout_gaps": 0,
+          "max_gap_s": 0.0
+        },
+        "Observed_LA": {
+          "labelled_frac": 1.0,
+          "n_dropout_gaps": 0,
+          "max_gap_s": 0.0
+        },
+        "robot_top": {
+          "labelled_frac": 1.0,
+          "n_dropout_gaps": 0,
+          "max_gap_s": 0.0
+        }
+      }
+    },
+    {
+      "index": 3,
+      "name": "elbow_flexion_3planes",
+      "n_frames": 1574,
+      "duration_s": 6.846,
+      "rate_hz": 240.8,
+      "bodies": {
+        "Hat_Observed": {
+          "labelled_frac": 1.0,
+          "n_dropout_gaps": 0,
+          "max_gap_s": 0.0
+        },
+        "Observed_Hand": {
+          "labelled_frac": 1.0,
+          "n_dropout_gaps": 0,
+          "max_gap_s": 0.0
+        },
+        "Observed_Torso": {
+          "labelled_frac": 1.0,
+          "n_dropout_gaps": 0,
+          "max_gap_s": 0.0
+        },
+        "Observed_UA": {
+          "labelled_frac": 1.0,
+          "n_dropout_gaps": 0,
+          "max_gap_s": 0.0
+        },
+        "Observed_LA": {
+          "labelled_frac": 1.0,
+          "n_dropout_gaps": 0,
+          "max_gap_s": 0.0
+        },
+        "robot_top": {
+          "labelled_frac": 1.0,
+          "n_dropout_gaps": 0,
+          "max_gap_s": 0.0
+        }
+      }
+    },
+    {
+      "index": 4,
+      "name": "pronation_supination",
+      "n_frames": 1518,
+      "duration_s": 6.729,
+      "rate_hz": 239.2,
+      "bodies": {
+        "Hat_Observed": {
+          "labelled_frac": 1.0,
+          "n_dropout_gaps": 0,
+          "max_gap_s": 0.0
+        },
+        "Observed_Hand": {
+          "labelled_frac": 1.0,
+          "n_dropout_gaps": 0,
+          "max_gap_s": 0.0
+        },
+        "Observed_Torso": {
+          "labelled_frac": 1.0,
+          "n_dropout_gaps": 0,
+          "max_gap_s": 0.0
+        },
+        "Observed_UA": {
+          "labelled_frac": 1.0,
+          "n_dropout_gaps": 0,
+          "max_gap_s": 0.0
+        },
+        "Observed_LA": {
+          "labelled_frac": 1.0,
+          "n_dropout_gaps": 0,
+          "max_gap_s": 0.0
+        },
+        "robot_top": {
+          "labelled_frac": 1.0,
+          "n_dropout_gaps": 0,
+          "max_gap_s": 0.0
+        }
+      }
+    },
+    {
+      "index": 5,
+      "name": "reach_extension_3x",
+      "n_frames": 2433,
+      "duration_s": 10.396,
+      "rate_hz": 238.3,
+      "bodies": {
+        "Hat_Observed": {
+          "labelled_frac": 1.0,
+          "n_dropout_gaps": 0,
+          "max_gap_s": 0.0
+        },
+        "Observed_Hand": {
+          "labelled_frac": 1.0,
+          "n_dropout_gaps": 0,
+          "max_gap_s": 0.0
+        },
+        "Observed_Torso": {
+          "labelled_frac": 1.0,
+          "n_dropout_gaps": 0,
+          "max_gap_s": 0.0
+        },
+        "Observed_UA": {
+          "labelled_frac": 1.0,
+          "n_dropout_gaps": 0,
+          "max_gap_s": 0.0
+        },
+        "Observed_LA": {
+          "labelled_frac": 1.0,
+          "n_dropout_gaps": 0,
+          "max_gap_s": 0.0
+        },
+        "robot_top": {
+          "labelled_frac": 1.0,
+          "n_dropout_gaps": 0,
+          "max_gap_s": 0.0
+        }
+      }
+    }
+  ],
+  "static_noise_floor": {
+    "Hat_Observed": {
+      "pos_sd_mm": 10.201,
+      "orient_sd_deg": 0.449
+    },
+    "Observed_Hand": {
+      "pos_sd_mm": 7.876,
+      "orient_sd_deg": 0.215
+    },
+    "Observed_Torso": {
+      "pos_sd_mm": 7.828,
+      "orient_sd_deg": 0.267
+    },
+    "Observed_UA": {
+      "pos_sd_mm": 7.738,
+      "orient_sd_deg": 0.265
+    },
+    "Observed_LA": {
+      "pos_sd_mm": 7.775,
+      "orient_sd_deg": 0.183
+    },
+    "robot_top": {
+      "pos_sd_mm": 0.086,
+      "orient_sd_deg": 0.01
+    }
+  },
+  "subject": "D1_1_calib",
+  "db_path": "data/D1_1_Calibration/D1_1_Calibration_0.db3"
+}

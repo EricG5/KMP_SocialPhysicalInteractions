@@ -1,0 +1,50 @@
+{
+ "bag": "/home/eric/Devel/vicon_data/FB_2026_07_07_Recapture",
+ "take": 0,
+ "hold_end_s": 12.78,
+ "hold_rel_pose_quat_xyzw": [
+  -0.078151,
+  -0.120779,
+  0.982659,
+  0.11699
+ ],
+ "hold_rel_pos_m": [
+  0.0125,
+  0.05851,
+  0.01686
+ ],
+ "hold_spread_mean_deg": 1.797,
+ "hold_vs_dynamic_contact_deg": {
+  "own": 21.22
+ },
+ "hold_vs_dynamic_contact_mm": {
+  "own": 19.4
+ },
+ "axis_body": {
+  "ctrl": [
+   -0.2228,
+   -0.9747,
+   0.016
+  ],
+  "obs": [
+   0.0899,
+   0.9514,
+   0.2945
+  ]
+ },
+ "axis_concentration": {
+  "ctrl": 0.9463,
+  "obs": 0.7805
+ },
+ "roll_range_deg": {
+  "ctrl": [
+   -13.5,
+   36.5
+  ],
+  "obs": [
+   -31.5,
+   38.2
+  ]
+ },
+ "world_axis_angle_deg": 14.8
+}

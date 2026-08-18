@@ -1,0 +1,122 @@
+{
+ "variants": {
+  "none:0.0": {
+   "kind": "none",
+   "param_mm": 0.0,
+   "hold_bias_mm": 5.952498755625635,
+   "launch_err_ms": -66.6666030883789,
+   "launch_abs_ms": 108.33334922790527,
+   "launch_late_frac": 0.2896551724137931,
+   "appr_mm": 21.103847117477997,
+   "frac_err": 0.3319854600972687,
+   "pos_contact_mm": 26.003897048412462,
+   "never_rate": 0.504424778761062,
+   "min_g_mm": 4.090270287220797,
+   "perp_mm": 14.635730780276901
+  },
+  "hard:0.005": {
+   "kind": "hard",
+   "param_mm": 5.0,
+   "hold_bias_mm": 5.952498755625635,
+   "launch_err_ms": -66.6666030883789,
+   "launch_abs_ms": 108.33334922790527,
+   "launch_late_frac": 0.2896551724137931,
+   "appr_mm": 21.103847117477997,
+   "frac_err": 0.33353990460362815,
+   "pos_contact_mm": 26.003897048412462,
+   "never_rate": 0.504424778761062,
+   "min_g_mm": 4.090270287220797,
+   "perp_mm": 14.635730780276901
+  },
+  "hard:0.01": {
+   "kind": "hard",
+   "param_mm": 10.0,
+   "hold_bias_mm": 0.0,
+   "launch_err_ms": -66.6666030883789,
+   "launch_abs_ms": 108.33334922790527,
+   "launch_late_frac": 0.2896551724137931,
+   "appr_mm": 21.103847117477997,
+   "frac_err": 0.3387324601770706,
+   "pos_contact_mm": 26.003897048412462,
+   "never_rate": 0.504424778761062,
+   "min_g_mm": 4.090270287220797,
+   "perp_mm": 14.635730780276901
+  },
+  "soft:0.005": {
+   "kind": "soft",
+   "param_mm": 5.0,
+   "hold_bias_mm": 0.9524987556256342,
+   "launch_err_ms": 16.666650772094727,
+   "launch_abs_ms": 83.33349227905273,
+   "launch_late_frac": 0.5344827586206896,
+   "appr_mm": 21.12312018925161,
+   "frac_err": 0.34272488972362547,
+   "pos_contact_mm": 29.569018112228854,
+   "never_rate": 0.5752212389380531,
+   "min_g_mm": 7.836591742755104,
+   "perp_mm": 16.51264882489648
+  },
+  "soft:0.01": {
+   "kind": "soft",
+   "param_mm": 10.0,
+   "hold_bias_mm": 0.0,
+   "launch_err_ms": 66.6666030883789,
+   "launch_abs_ms": 100.00014305114746,
+   "launch_late_frac": 0.7275862068965517,
+   "appr_mm": 22.28018502468173,
+   "frac_err": 0.36873728554577645,
+   "pos_contact_mm": 33.343967242860415,
+   "never_rate": 0.6769911504424779,
+   "min_g_mm": 11.722757311028492,
+   "perp_mm": 19.028398815449023
+  },
+  "soft:0.015": {
+   "kind": "soft",
+   "param_mm": 15.0,
+   "hold_bias_mm": 0.0,
+   "launch_err_ms": 99.99990463256836,
+   "launch_abs_ms": 124.99988079071045,
+   "launch_late_frac": 0.8275862068965517,
+   "appr_mm": 24.23988829315536,
+   "frac_err": 0.40236803891775946,
+   "pos_contact_mm": 37.66777849660561,
+   "never_rate": 0.747787610619469,
+   "min_g_mm": 15.673872599555732,
+   "perp_mm": 22.016207100725225
+  },
+  "gate:0.05": {
+   "kind": "gate",
+   "param_mm": 50.0,
+   "hold_bias_mm": 0.0,
+   "launch_err_ms": -49.99995231628418,
+   "launch_abs_ms": 99.99990463256836,
+   "launch_late_frac": 0.3275862068965517,
+   "appr_mm": 20.965837947048858,
+   "frac_err": 0.3319854600972687,
+   "pos_contact_mm": 26.003897048412462,
+   "never_rate": 0.504424778761062,
+   "min_g_mm": 4.090270287220797,
+   "perp_mm": 14.635730780276901
+  },
+  "gate:0.1": {
+   "kind": "gate",
+   "param_mm": 100.0,
+   "hold_bias_mm": 0.0,
+   "launch_err_ms": -33.33330154418945,
+   "launch_abs_ms": 83.33337306976318,
+   "launch_late_frac": 0.3413793103448276,
+   "appr_mm": 20.965837947048858,
+   "frac_err": 0.3319854600972687,
+   "pos_contact_mm": 26.003897048412462,
+   "never_rate": 0.504424778761062,
+   "min_g_mm": 4.090270287220797,
+   "perp_mm": 14.635730780276901
+  }
+ },
+ "frozen": {
+  "question": "is there a setting that removes the hold-phase creep while leaving launch timing and contact accuracy intact?",
+  "note": "predictions are computed once per fold and every variant applied post-hoc, so the comparison is exactly PAIRED \u2014 required, since never_arrives is a paired-only metric",
+  "launch_threshold_mm": 10.0,
+  "true_hold_bias_mm": "demonstration holds within 1.2-2.7 mm"
+ }
+}
