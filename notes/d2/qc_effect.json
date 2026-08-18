@@ -1,0 +1,115 @@
+{
+ "test": "2x2 \u2014 does the take QC change conclusions or only the bar?",
+ "design": {
+  "rows": "training pool",
+  "cols": "scoring set",
+  "control": "the demonstration is not fitted, so its movement between score columns is PURE bar movement"
+ },
+ "arms": [
+  "demo",
+  "kmp gated",
+  "knn k=100",
+  "dist",
+  "hold"
+ ],
+ "cells": {
+  "train_all/score_all": {
+   "demo": 93.4,
+   "kmp gated": 91.7,
+   "knn k=100": 92.1,
+   "dist": 72.8,
+   "hold": 9.7,
+   "n": 290
+  },
+  "train_all/score_admitted": {
+   "demo": 100.0,
+   "kmp gated": 92.6,
+   "knn k=100": 92.6,
+   "dist": 72.4,
+   "hold": 7.4,
+   "n": 257
+  },
+  "train_admitted/score_all": {
+   "demo": 93.4,
+   "kmp gated": 92.8,
+   "knn k=100": 92.1,
+   "dist": 72.4,
+   "hold": 9.7,
+   "n": 290
+  },
+  "train_admitted/score_admitted": {
+   "demo": 100.0,
+   "kmp gated": 93.8,
+   "knn k=100": 92.6,
+   "dist": 72.0,
+   "hold": 7.4,
+   "n": 257
+  }
+ },
+ "table": {
+  "shipped": {
+   "demo": 93.4,
+   "kmp gated": 91.7,
+   "knn k=100": 92.1,
+   "dist": 72.8,
+   "hold": 9.7,
+   "n": 290
+  },
+  "bar_movement": {
+   "cell": {
+    "demo": 100.0,
+    "kmp gated": 92.6,
+    "knn k=100": 92.6,
+    "dist": 72.4,
+    "hold": 7.4,
+    "n": 257
+   },
+   "delta": {
+    "demo": 6.6,
+    "kmp gated": 0.9,
+    "knn k=100": 0.5,
+    "dist": -0.4,
+    "hold": -2.3
+   },
+   "reading": "same fit, easier test.  The DEMONSTRATION's delta is the yardstick: a model gaining less than it did was carried by the filter, not improved by it"
+  },
+  "training_hygiene": {
+   "cell": {
+    "demo": 93.4,
+    "kmp gated": 92.8,
+    "knn k=100": 92.1,
+    "dist": 72.4,
+    "hold": 9.7,
+    "n": 290
+   },
+   "delta": {
+    "demo": 0.0,
+    "kmp gated": 1.1,
+    "knn k=100": 0.0,
+    "dist": -0.4,
+    "hold": 0.0
+   },
+   "reading": "same test, cleaner fit.  The demonstration CANNOT move here \u2014 it is not fitted \u2014 so a non-zero demo delta would mean the harness leaked"
+  },
+  "both": {
+   "cell": {
+    "demo": 100.0,
+    "kmp gated": 93.8,
+    "knn k=100": 92.6,
+    "dist": 72.0,
+    "hold": 7.4,
+    "n": 257
+   },
+   "delta": {
+    "demo": 6.6,
+    "kmp gated": 2.1,
+    "knn k=100": 0.5,
+    "dist": -0.8,
+    "hold": -2.3
+   },
+   "reading": "what a naive 'clean and re-run' would quote; confounded"
+  }
+ },
+ "n_admitted": 257,
+ "n_total": 290
+}

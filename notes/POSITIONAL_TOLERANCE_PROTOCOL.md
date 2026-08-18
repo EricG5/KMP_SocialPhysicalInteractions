@@ -66,11 +66,56 @@ smallest offset worth testing.
 **Step 2 — graded offsets from that point.** Offsets of **0 / 20 / 40 / 60 /
 80 mm** applied **laterally** and **vertically**, plus 0 as the control.
 
-> **Include 30 mm in both axes.** The 0/20/40/60/80 grid from the original spec
-> was written before the residuals were known; the decision boundary that matters
-> now sits between **26 mm (KMP)** and **34 mm (`dist`)**, and a 20 mm grid step
-> cannot resolve it. Adding 30 mm makes the 20/30/40 region — where the answer
-> lives — dense enough to be informative.
+> **AMENDED 2026-08-17 (`kmp_development.md` §80–§85) — the grid should be
+> RE-SIZED, and the two axes are not equivalent.**
+>
+> The text below sized the grid against **26 mm (KMP) vs 34 mm (`dist`)**. Those
+> are `pos@contact`, which §79 showed is **conflated** (it charges temporal lag as
+> spatial error) and §80 **demoted**. They are the wrong pair to power against.
+>
+> **The prop's own geometry now sets a hard, physical boundary.** The contact face
+> is **50 × 86 mm** about the tracked point, so the prop can only touch a fist
+> within **±25 mm vertically** and **±43 mm laterally** of correct placement.
+> Beyond that the robot **misses entirely** — a different failure from *"it
+> touched but felt wrong"*, and the one the participant cannot absorb.
+>
+> **Consequence for the grid, and it is not a detail:** the current vertical arm
+> spends **40 / 60 / 80 mm** entirely outside the face. Those three conditions —
+> 9 of 33 bumps — all measure the same thing, *"the prop missed"*, and none of
+> them probe the perceptual boundary, which lives **inside ±25 mm**. Meanwhile
+> the lateral arm stops at 80 mm having crossed its geometric boundary (43 mm)
+> only once.
+>
+> **Suggested re-sizing — dense inside the face, one point past it per axis:**
+>
+> | axis | face half-extent | offsets |
+> |---|---|---|
+> | **vertical** | **±25 mm** | 0 / 8 / 15 / 22 / **35** |
+> | **lateral** | **±43 mm** | 0 / 15 / 28 / 40 / **55** |
+>
+> Same 11 conditions and 33 bumps; the last point per axis is deliberately past
+> the face so the geometric floor is measured rather than assumed.
+>
+> **Why vertical is the axis to power for.** Under the physical metric **every
+> model miss in D2 is vertical** — lateral misses are 0.0–0.3 % for the
+> demonstration, the KMP and the k-NN, because the face is 1.7× wider than it is
+> tall while the errors are 6–10 mm in both directions. **Vertical placement is
+> where the task is tight**, and it is the same axis the α finding lives on
+> (D2-6). If the study can only power one axis, power vertical.
+>
+> **The decision the study must now resolve has also changed.** Not "26 vs
+> 34 mm", but: under the physical criterion the KMP lands on the face on
+> **92.8 %** of bumps against `dist`'s **66.2 %** (demonstration 93.4 %). So the
+> two live questions are **(a)** whether residuals *inside* the face are
+> perceptible at all, and **(b)** whether a ~7 % miss rate is acceptable. Those
+> need different analyses of the same data, and (b) is why the past-the-face
+> point per axis is worth its cost.
+>
+> **One variance source to record, from §84:** *where on the fist the prop lands*
+> is **behavioural, not a fixture constant** — in D2 it moved ~40° around the fist
+> within a single subject's session. Log the contact point on the fist (or at
+> minimum a photo per condition); otherwise it enters this study as unexplained
+> scatter exactly as it did in D2.
 
 That gives 2 axes × 5 non-zero offsets + control = **11 conditions**, presented
 in **randomized order** with the participant blind to the offset, **3 repeats

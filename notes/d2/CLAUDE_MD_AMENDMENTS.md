@@ -247,3 +247,105 @@ re-freeze remains a capture-side decision this workspace reports and does not pa
 * **Wrong scope** — a within-subject figure quoted as LOSO.
 * **Wrong configuration** — a research config scored and a product conclusion drawn.
 * **Artifact that survives its own fix** — the `ramp` null's discontinuity moved with the trim.
+
+
+---
+
+# Round 2 — the contact metric (2026-08-17). APPLIED.
+
+Second batch, applied directly to `CLAUDE.md` under the same authorisation. Evidence:
+`kmp_development.md` §80–§85. Ordered by how much damage the un-amended text would do.
+
+## A. STATUS block — the alignment bar, and the headline table
+
+Added: contact is scored against the **prop face** (50 × 86 mm about `/t_ee`), not a statistical
+bar; the reference is the **independent `k`-press latch** (`data/D2_contact_alignment_20260817/`);
+the headline table with **both** references so the robustness is visible; **every miss is
+vertical**; the ~52 mm "contact separation" is explained (marker-above-hand, ~0 along the closing
+axis); **fixture reproducibility over 8 donnings** (open item 25).
+
+## B. STATUS block — the metric audit
+
+Added: **`pos@contact` needs NO offset correction** (EE-vs-EE, the fixture cancels); only fist↔EE
+quantities depend on it; the swap is **pooled-safe but fold-fragile** (`dist` never-arrives
+D2_02 50.9 → 100.0 %); **`never_arrives` is a paired, single-reference statistic.**
+
+## C. STATUS block — D2_02, and two withdrawn claims
+
+Added the §84 resolution. **Two claims were published and then withdrawn inside this batch** — a
+registration hypothesis (§82, falsified in §83) and a hand-body attribution (§83, corrected in
+§84). Both are recorded in `kmp_development.md` with their corrections in place rather than
+silently edited, because the *method errors* are the transferable part: *a coincidence of
+magnitudes is a reason to look, never to believe*, and *a relative measurement cannot attribute
+motion to either of its members*.
+
+## D. Reuse table — three rows
+
+`experiments/d2_prop_face.py`, `experiments/d2_contact_offset.py` (single source of truth for the
+fixture offset; **returns metres**, and `d_ee_*` must be **negated**), and the
+`data/D2_contact_alignment_20260817/` data row.
+
+## E. Elsewhere in the workspace
+
+- `notes/d2/OPEN_ITEMS.md` #1 **CLOSED** — `reg_dev_mm` overstates the geometric effect 2.1–2.7×.
+- `notes/POSITIONAL_TOLERANCE_PROTOCOL.md` — grid **re-sized** against the prop geometry rather
+  than the demoted `pos@contact` pair; **power the vertical axis**; log the contact point on the
+  fist.
+- `notes/FORWARD_PLAN_2026_08_14.md` — supersession banner: the "everything answerable is
+  answered" framing was true of the data *then* in hand.
+
+---
+
+# Batch 2026-08-18 — the ball model is tested and rejected (§88). APPLIED.
+
+Triggered by Eric asking two questions in sequence: *why is the demonstration only ~93 % on-face,
+and shouldn't training be trimmed to successful contacts?* — then, *fists differ in size, so the
+contact latches should inform the acceptable contact region per subject; is that implemented?*
+
+The first was already answered (§86: the gate exists, apply it to **training**, quote
+`train_admitted / score_all`). The second is §84's parked ball model, which had never been run.
+It was run, and **it fails** — so this batch **retracts an instruction rather than recording a
+result**, which is the reason it earned outbound space at all.
+
+## A. STATUS block — §84's ball-model recommendation WITHDRAWN
+
+Replaced the three-line "direction-independent option … buys robustness, not precision" with the
+§88 retraction: the marker sits **54 mm above the face's top edge** and ~4 mm off its plane, so a
+marker-centred ball is an **arrival** test (demonstration 93.4 → 69.7 %; takes that *reached* pass
+**64.1 %** vs **87.1 %** for takes that did not). §84's own formulation fails identically because
+the offset is **57.7–75.5 mm in-plane against 0.1–19.9 mm along the normal**. The fix collapses to
+the shipped point model + dilation (0–7 discordant of 290; `hold` exactly 0).
+
+**Kept explicit that nothing moves:** EE-vs-EE family immune (§82), `on-face %` robust under both
+references (§81), arrival already demoted (§80).
+
+## B. Reuse table — one row
+
+`experiments/d2_ball_model.py` → `notes/d2/ball_model.json`, flagged **REJECTED**, and carrying
+the transferable bit: it runs off the frozen prediction cache behind a **reproduction gate** that
+reproduces `prop_face.json` to **0.0000 pt** before computing anything new.
+
+## C. Elsewhere in the workspace
+
+- `kmp_development.md` **§84** — retraction banner over the ball-model paragraph (the paragraph is
+  retained; its radius figures are correct, its recommendation is not) and the handling-table row
+  `Optionally re-score under the ball model` struck through.
+- `kmp_development.md` **§88** — new section, the full four-diagnostic record.
+- `notes/d2/METRICS_INVENTORY.md` §3 — rejected-variant bullet, plus the clarification that the
+  demonstration's worst margin corpus-wide is **−14.4 mm**, so its 6.6 % "misses" are landings
+  inside one fist-radius of an edge under a *point* model, not failed bumps.
+
+## D. Method rules earned
+
+1. **Before adopting a geometric model of a body, check where its tracked point sits relative to
+   the surface being scored.** The ball model was proposed from a *magnitude* (‖offset‖ ≈ 64 mm,
+   consistent between subjects to 3.6 mm) without checking the *axis* that magnitude lived on.
+   §77's fourteenth instance — again not a wrong formula.
+2. **A cached re-analysis needs a reproduction gate.** Reproduce the shipped number from the cache
+   before computing the new one, or a cache/artifact mismatch is indistinguishable from a result.
+
+## E. Still open, deliberately not done in this batch
+
+The **§86 2×2 covers `on-face %` only.** The effect of QC'd *training* on `place_mm`, approach
+RMSE, arrival Δt, **hold creep** and smoothness has never been computed — and creep is where a
+lunge in training should hurt most. That is a real gap, not a documentation fix.

@@ -1,0 +1,254 @@
+condition,arm,family,metric,metric_key,value,unit,better,status,source
+LOSO 240 Hz (primary),kmp ungated,accuracy,approach RMSE,rmse_approach_mm,21.1038,mm,lower,primary,knn_full.json
+LOSO 240 Hz (primary),kmp ungated,accuracy,frac_err,frac_err_approach,0.332,-,lower,primary — immune to hold dilution,knn_full.json
+LOSO 240 Hz (primary),kmp ungated,accuracy,shape r,shape_r,0.9677,-,higher,saturated ~0.97 for every learned arm,knn_full.json
+LOSO 240 Hz (primary),kmp ungated,accuracy,pos@contact,endpoint_mm,26.0039,mm,lower,DEMOTED (§79) — conflates temporal lag as spatial error,knn_full.json
+LOSO 240 Hz (primary),kmp ungated,arrival,never arrives,never_arrives_pct,50.4425,%,lower,"PAIRED, single-reference — never compare across refs",knn_full.json
+LOSO 240 Hz (primary),kmp ungated,arrival,signed dt,dt_median_ms,5.133,ms,|lower|,floored at ~25 ms by the cross-stream ceiling (D2-5),knn_full.json
+LOSO 240 Hz (primary),kmp ungated,arrival,perpendicular miss,perp_median_mm,14.6357,mm,lower,primary — the residual the human's loop closes,knn_full.json
+LOSO 240 Hz (primary),kmp ungated,arrival,min gap,min_gap_mm,4.0903,mm,lower,mandatory companion to never_arrives,knn_full.json
+LOSO 240 Hz (primary),kmp ungated,behaviour,hold creep,hold_drift_mm,5.9525,mm,lower,invisible to RMSE; reads as twitchy,knn_full.json
+LOSO 240 Hz (primary),kmp ungated,behaviour,launch error,launch_err_ms,-66.6666,ms,|lower|,read beside never_arrives — an early model always arrives,knn_full.json
+LOSO 240 Hz (primary),kmp ungated,behaviour,launch late,launch_late_pct,28.9655,%,lower,late is the worse direction,knn_full.json
+LOSO 240 Hz (primary),knn k=100,accuracy,approach RMSE,rmse_approach_mm,21.7702,mm,lower,primary,knn_full.json
+LOSO 240 Hz (primary),knn k=100,accuracy,frac_err,frac_err_approach,0.3389,-,lower,primary — immune to hold dilution,knn_full.json
+LOSO 240 Hz (primary),knn k=100,accuracy,shape r,shape_r,0.9711,-,higher,saturated ~0.97 for every learned arm,knn_full.json
+LOSO 240 Hz (primary),knn k=100,accuracy,pos@contact,endpoint_mm,24.8456,mm,lower,DEMOTED (§79) — conflates temporal lag as spatial error,knn_full.json
+LOSO 240 Hz (primary),knn k=100,arrival,never arrives,never_arrives_pct,43.8053,%,lower,"PAIRED, single-reference — never compare across refs",knn_full.json
+LOSO 240 Hz (primary),knn k=100,arrival,signed dt,dt_median_ms,12.2094,ms,|lower|,floored at ~25 ms by the cross-stream ceiling (D2-5),knn_full.json
+LOSO 240 Hz (primary),knn k=100,arrival,perpendicular miss,perp_median_mm,15.5852,mm,lower,primary — the residual the human's loop closes,knn_full.json
+LOSO 240 Hz (primary),knn k=100,arrival,min gap,min_gap_mm,1.6763,mm,lower,mandatory companion to never_arrives,knn_full.json
+LOSO 240 Hz (primary),knn k=100,behaviour,hold creep,hold_drift_mm,1.9231,mm,lower,invisible to RMSE; reads as twitchy,knn_full.json
+LOSO 240 Hz (primary),knn k=100,behaviour,launch error,launch_err_ms,-33.3333,ms,|lower|,read beside never_arrives — an early model always arrives,knn_full.json
+LOSO 240 Hz (primary),knn k=100,behaviour,launch late,launch_late_pct,34.1379,%,lower,late is the worse direction,knn_full.json
+LOSO 240 Hz (primary),knn k=100,behaviour,RMS jerk / demo,jerk_ratio,14.7103,x,lower,FUNCTIONAL not cosmetic — the human must predict the motion,knn_full.json
+LOSO 240 Hz (primary),knn k=100,uncertainty,uncertainty amplification (min fold),uncertainty_amplification_min,0.6934,x,higher,>1 means uncertainty rises faster than error; below 1 the estimator is confidently wrong,knn_full.json
+LOSO 240 Hz (primary),dist,accuracy,approach RMSE,rmse_approach_mm,29.2721,mm,lower,primary,knn_full.json
+LOSO 240 Hz (primary),dist,accuracy,frac_err,frac_err_approach,0.4518,-,lower,primary — immune to hold dilution,knn_full.json
+LOSO 240 Hz (primary),dist,accuracy,shape r,shape_r,0.9414,-,higher,saturated ~0.97 for every learned arm,knn_full.json
+LOSO 240 Hz (primary),dist,accuracy,pos@contact,endpoint_mm,37.5141,mm,lower,DEMOTED (§79) — conflates temporal lag as spatial error,knn_full.json
+LOSO 240 Hz (primary),dist,arrival,never arrives,never_arrives_pct,84.5133,%,lower,"PAIRED, single-reference — never compare across refs",knn_full.json
+LOSO 240 Hz (primary),dist,arrival,signed dt,dt_median_ms,-8.2586,ms,|lower|,floored at ~25 ms by the cross-stream ceiling (D2-5),knn_full.json
+LOSO 240 Hz (primary),dist,arrival,perpendicular miss,perp_median_mm,20.9376,mm,lower,primary — the residual the human's loop closes,knn_full.json
+LOSO 240 Hz (primary),dist,arrival,min gap,min_gap_mm,17.1313,mm,lower,mandatory companion to never_arrives,knn_full.json
+LOSO 240 Hz (primary),dist,behaviour,hold creep,hold_drift_mm,1.3014,mm,lower,invisible to RMSE; reads as twitchy,knn_full.json
+LOSO 240 Hz (primary),dist,behaviour,launch error,launch_err_ms,-66.6666,ms,|lower|,read beside never_arrives — an early model always arrives,knn_full.json
+LOSO 240 Hz (primary),dist,behaviour,launch late,launch_late_pct,26.8966,%,lower,late is the worse direction,knn_full.json
+LOSO 240 Hz (primary),hold,accuracy,approach RMSE,rmse_approach_mm,63.6702,mm,lower,primary,knn_full.json
+LOSO 240 Hz (primary),hold,accuracy,frac_err,frac_err_approach,1.0,-,lower,primary — immune to hold dilution,knn_full.json
+LOSO 240 Hz (primary),hold,accuracy,shape r,shape_r,0.0,-,higher,saturated ~0.97 for every learned arm,knn_full.json
+LOSO 240 Hz (primary),hold,accuracy,pos@contact,endpoint_mm,103.5433,mm,lower,DEMOTED (§79) — conflates temporal lag as spatial error,knn_full.json
+LOSO 240 Hz (primary),hold,arrival,never arrives,never_arrives_pct,100.0,%,lower,"PAIRED, single-reference — never compare across refs",knn_full.json
+LOSO 240 Hz (primary),hold,arrival,signed dt,dt_median_ms,nan,ms,|lower|,floored at ~25 ms by the cross-stream ceiling (D2-5),knn_full.json
+LOSO 240 Hz (primary),hold,arrival,perpendicular miss,perp_median_mm,60.7118,mm,lower,primary — the residual the human's loop closes,knn_full.json
+LOSO 240 Hz (primary),hold,arrival,min gap,min_gap_mm,71.0901,mm,lower,mandatory companion to never_arrives,knn_full.json
+LOSO 240 Hz (primary),hold,behaviour,hold creep,hold_drift_mm,0.0,mm,lower,invisible to RMSE; reads as twitchy,knn_full.json
+LOSO 240 Hz (primary),demonstration,behaviour,RMS jerk / demo,jerk_ratio,1.0,x,lower,FUNCTIONAL not cosmetic — the human must predict the motion,deployment_readiness.json
+LOSO 240 Hz (primary),kmp,accuracy,approach RMSE,rmse_approach_mm,20.9658,mm,lower,primary,deadband.json
+LOSO 240 Hz (primary),kmp,accuracy,frac_err,frac_err_approach,0.332,-,lower,primary — immune to hold dilution,deadband.json
+LOSO 240 Hz (primary),kmp,accuracy,pos@contact,endpoint_mm,26.0039,mm,lower,DEMOTED (§79) — conflates temporal lag as spatial error,deadband.json
+LOSO 240 Hz (primary),kmp,arrival,never arrives,never_arrives_pct,50.4425,%,lower,"PAIRED, single-reference — never compare across refs",deadband.json
+LOSO 240 Hz (primary),kmp,arrival,perpendicular miss,perp_median_mm,14.6357,mm,lower,primary — the residual the human's loop closes,deadband.json
+LOSO 240 Hz (primary),kmp,arrival,min gap,min_gap_mm,4.0903,mm,lower,mandatory companion to never_arrives,deadband.json
+LOSO 240 Hz (primary),kmp,behaviour,hold creep,hold_drift_mm,0.0,mm,lower,invisible to RMSE; reads as twitchy,deadband.json
+LOSO 240 Hz (primary),kmp,behaviour,launch error,launch_err_ms,-33.3333,ms,|lower|,read beside never_arrives — an early model always arrives,deadband.json
+LOSO 240 Hz (primary),kmp,behaviour,launch late,launch_late_pct,34.1379,%,lower,late is the worse direction,deadband.json
+LOSO 240 Hz (primary),kmp,behaviour,RMS jerk / demo,jerk_ratio,4.3378,x,lower,FUNCTIONAL not cosmetic — the human must predict the motion,deadband.json
+LOSO 240 Hz (primary),kmp,uncertainty,uncertainty amplification (min fold),uncertainty_amplification_min,1.1836,x,higher,>1 means uncertainty rises faster than error; below 1 the estimator is confidently wrong,deadband.json
+rate ablation: 240 Hz,kmp [sep],accuracy,approach RMSE,rmse_approach_mm,21.2917,mm,lower,primary,rate_ablation.json
+rate ablation: 240 Hz,kmp [sep],accuracy,frac_err,frac_err_approach,0.3255,-,lower,primary — immune to hold dilution,rate_ablation.json
+rate ablation: 240 Hz,kmp [sep],accuracy,shape r,shape_r,0.9738,-,higher,saturated ~0.97 for every learned arm,rate_ablation.json
+rate ablation: 240 Hz,kmp [sep],accuracy,pos@contact,endpoint_mm,27.7405,mm,lower,DEMOTED (§79) — conflates temporal lag as spatial error,rate_ablation.json
+rate ablation: 240 Hz,kmp [sep],arrival,never arrives,never_arrives_pct,64.1593,%,lower,"PAIRED, single-reference — never compare across refs",rate_ablation.json
+rate ablation: 240 Hz,kmp [sep],arrival,signed dt,dt_median_ms,-5.0707,ms,|lower|,floored at ~25 ms by the cross-stream ceiling (D2-5),rate_ablation.json
+rate ablation: 240 Hz,kmp [sep],arrival,perpendicular miss,perp_median_mm,15.0101,mm,lower,primary — the residual the human's loop closes,rate_ablation.json
+rate ablation: 240 Hz,kmp [sep],arrival,min gap,min_gap_mm,10.8841,mm,lower,mandatory companion to never_arrives,rate_ablation.json
+rate ablation: 240 Hz,"kmp [sep,closing]",accuracy,approach RMSE,rmse_approach_mm,21.1038,mm,lower,primary,rate_ablation.json
+rate ablation: 240 Hz,"kmp [sep,closing]",accuracy,frac_err,frac_err_approach,0.332,-,lower,primary — immune to hold dilution,rate_ablation.json
+rate ablation: 240 Hz,"kmp [sep,closing]",accuracy,shape r,shape_r,0.9677,-,higher,saturated ~0.97 for every learned arm,rate_ablation.json
+rate ablation: 240 Hz,"kmp [sep,closing]",accuracy,pos@contact,endpoint_mm,26.0039,mm,lower,DEMOTED (§79) — conflates temporal lag as spatial error,rate_ablation.json
+rate ablation: 240 Hz,"kmp [sep,closing]",arrival,never arrives,never_arrives_pct,50.4425,%,lower,"PAIRED, single-reference — never compare across refs",rate_ablation.json
+rate ablation: 240 Hz,"kmp [sep,closing]",arrival,signed dt,dt_median_ms,5.133,ms,|lower|,floored at ~25 ms by the cross-stream ceiling (D2-5),rate_ablation.json
+rate ablation: 240 Hz,"kmp [sep,closing]",arrival,perpendicular miss,perp_median_mm,14.6357,mm,lower,primary — the residual the human's loop closes,rate_ablation.json
+rate ablation: 240 Hz,"kmp [sep,closing]",arrival,min gap,min_gap_mm,4.0903,mm,lower,mandatory companion to never_arrives,rate_ablation.json
+rate ablation: 240 Hz,hold,accuracy,approach RMSE,rmse_approach_mm,63.6702,mm,lower,primary,rate_ablation.json
+rate ablation: 240 Hz,hold,accuracy,frac_err,frac_err_approach,1.0,-,lower,primary — immune to hold dilution,rate_ablation.json
+rate ablation: 240 Hz,hold,accuracy,shape r,shape_r,0.0,-,higher,saturated ~0.97 for every learned arm,rate_ablation.json
+rate ablation: 240 Hz,hold,accuracy,pos@contact,endpoint_mm,103.5433,mm,lower,DEMOTED (§79) — conflates temporal lag as spatial error,rate_ablation.json
+rate ablation: 240 Hz,hold,arrival,never arrives,never_arrives_pct,100.0,%,lower,"PAIRED, single-reference — never compare across refs",rate_ablation.json
+rate ablation: 240 Hz,hold,arrival,signed dt,dt_median_ms,nan,ms,|lower|,floored at ~25 ms by the cross-stream ceiling (D2-5),rate_ablation.json
+rate ablation: 240 Hz,hold,arrival,perpendicular miss,perp_median_mm,60.7118,mm,lower,primary — the residual the human's loop closes,rate_ablation.json
+rate ablation: 240 Hz,hold,arrival,min gap,min_gap_mm,71.0901,mm,lower,mandatory companion to never_arrives,rate_ablation.json
+rate ablation: 240 Hz,dist,accuracy,approach RMSE,rmse_approach_mm,29.2721,mm,lower,primary,rate_ablation.json
+rate ablation: 240 Hz,dist,accuracy,frac_err,frac_err_approach,0.4518,-,lower,primary — immune to hold dilution,rate_ablation.json
+rate ablation: 240 Hz,dist,accuracy,shape r,shape_r,0.9414,-,higher,saturated ~0.97 for every learned arm,rate_ablation.json
+rate ablation: 240 Hz,dist,accuracy,pos@contact,endpoint_mm,37.5141,mm,lower,DEMOTED (§79) — conflates temporal lag as spatial error,rate_ablation.json
+rate ablation: 240 Hz,dist,arrival,never arrives,never_arrives_pct,84.5133,%,lower,"PAIRED, single-reference — never compare across refs",rate_ablation.json
+rate ablation: 240 Hz,dist,arrival,signed dt,dt_median_ms,-8.2586,ms,|lower|,floored at ~25 ms by the cross-stream ceiling (D2-5),rate_ablation.json
+rate ablation: 240 Hz,dist,arrival,perpendicular miss,perp_median_mm,20.9376,mm,lower,primary — the residual the human's loop closes,rate_ablation.json
+rate ablation: 240 Hz,dist,arrival,min gap,min_gap_mm,17.1313,mm,lower,mandatory companion to never_arrives,rate_ablation.json
+rate ablation: 26 Hz,kmp [sep],accuracy,approach RMSE,rmse_approach_mm,21.2582,mm,lower,primary,rate_ablation.json
+rate ablation: 26 Hz,kmp [sep],accuracy,frac_err,frac_err_approach,0.3271,-,lower,primary — immune to hold dilution,rate_ablation.json
+rate ablation: 26 Hz,kmp [sep],accuracy,shape r,shape_r,0.9832,-,higher,saturated ~0.97 for every learned arm,rate_ablation.json
+rate ablation: 26 Hz,kmp [sep],accuracy,pos@contact,endpoint_mm,26.6248,mm,lower,DEMOTED (§79) — conflates temporal lag as spatial error,rate_ablation.json
+rate ablation: 26 Hz,kmp [sep],arrival,never arrives,never_arrives_pct,57.0796,%,lower,"PAIRED, single-reference — never compare across refs",rate_ablation.json
+rate ablation: 26 Hz,kmp [sep],arrival,signed dt,dt_median_ms,-12.5899,ms,|lower|,floored at ~25 ms by the cross-stream ceiling (D2-5),rate_ablation.json
+rate ablation: 26 Hz,kmp [sep],arrival,perpendicular miss,perp_median_mm,15.3691,mm,lower,primary — the residual the human's loop closes,rate_ablation.json
+rate ablation: 26 Hz,kmp [sep],arrival,min gap,min_gap_mm,5.3188,mm,lower,mandatory companion to never_arrives,rate_ablation.json
+rate ablation: 26 Hz,"kmp [sep,closing]",accuracy,approach RMSE,rmse_approach_mm,21.8022,mm,lower,primary,rate_ablation.json
+rate ablation: 26 Hz,"kmp [sep,closing]",accuracy,frac_err,frac_err_approach,0.3458,-,lower,primary — immune to hold dilution,rate_ablation.json
+rate ablation: 26 Hz,"kmp [sep,closing]",accuracy,shape r,shape_r,0.9718,-,higher,saturated ~0.97 for every learned arm,rate_ablation.json
+rate ablation: 26 Hz,"kmp [sep,closing]",accuracy,pos@contact,endpoint_mm,27.9036,mm,lower,DEMOTED (§79) — conflates temporal lag as spatial error,rate_ablation.json
+rate ablation: 26 Hz,"kmp [sep,closing]",arrival,never arrives,never_arrives_pct,57.9646,%,lower,"PAIRED, single-reference — never compare across refs",rate_ablation.json
+rate ablation: 26 Hz,"kmp [sep,closing]",arrival,signed dt,dt_median_ms,-9.4895,ms,|lower|,floored at ~25 ms by the cross-stream ceiling (D2-5),rate_ablation.json
+rate ablation: 26 Hz,"kmp [sep,closing]",arrival,perpendicular miss,perp_median_mm,14.5976,mm,lower,primary — the residual the human's loop closes,rate_ablation.json
+rate ablation: 26 Hz,"kmp [sep,closing]",arrival,min gap,min_gap_mm,6.5488,mm,lower,mandatory companion to never_arrives,rate_ablation.json
+rate ablation: 26 Hz,hold,accuracy,approach RMSE,rmse_approach_mm,63.6702,mm,lower,primary,rate_ablation.json
+rate ablation: 26 Hz,hold,accuracy,frac_err,frac_err_approach,1.0,-,lower,primary — immune to hold dilution,rate_ablation.json
+rate ablation: 26 Hz,hold,accuracy,shape r,shape_r,0.0,-,higher,saturated ~0.97 for every learned arm,rate_ablation.json
+rate ablation: 26 Hz,hold,accuracy,pos@contact,endpoint_mm,103.5433,mm,lower,DEMOTED (§79) — conflates temporal lag as spatial error,rate_ablation.json
+rate ablation: 26 Hz,hold,arrival,never arrives,never_arrives_pct,100.0,%,lower,"PAIRED, single-reference — never compare across refs",rate_ablation.json
+rate ablation: 26 Hz,hold,arrival,signed dt,dt_median_ms,nan,ms,|lower|,floored at ~25 ms by the cross-stream ceiling (D2-5),rate_ablation.json
+rate ablation: 26 Hz,hold,arrival,perpendicular miss,perp_median_mm,60.7118,mm,lower,primary — the residual the human's loop closes,rate_ablation.json
+rate ablation: 26 Hz,hold,arrival,min gap,min_gap_mm,71.0901,mm,lower,mandatory companion to never_arrives,rate_ablation.json
+rate ablation: 26 Hz,dist,accuracy,approach RMSE,rmse_approach_mm,27.8016,mm,lower,primary,rate_ablation.json
+rate ablation: 26 Hz,dist,accuracy,frac_err,frac_err_approach,0.4221,-,lower,primary — immune to hold dilution,rate_ablation.json
+rate ablation: 26 Hz,dist,accuracy,shape r,shape_r,0.9563,-,higher,saturated ~0.97 for every learned arm,rate_ablation.json
+rate ablation: 26 Hz,dist,accuracy,pos@contact,endpoint_mm,36.0095,mm,lower,DEMOTED (§79) — conflates temporal lag as spatial error,rate_ablation.json
+rate ablation: 26 Hz,dist,arrival,never arrives,never_arrives_pct,68.5841,%,lower,"PAIRED, single-reference — never compare across refs",rate_ablation.json
+rate ablation: 26 Hz,dist,arrival,signed dt,dt_median_ms,-14.1866,ms,|lower|,floored at ~25 ms by the cross-stream ceiling (D2-5),rate_ablation.json
+rate ablation: 26 Hz,dist,arrival,perpendicular miss,perp_median_mm,18.9825,mm,lower,primary — the residual the human's loop closes,rate_ablation.json
+rate ablation: 26 Hz,dist,arrival,min gap,min_gap_mm,11.19,mm,lower,mandatory companion to never_arrives,rate_ablation.json
+"prop face, ref = latch",demonstration,placement,ON-FACE,on_face_pct,93.4483,%,higher,PRIMARY headline — physical hit/miss on the 50x86 mm face,prop_face.json
+"prop face, ref = latch",demonstration,placement,miss vertical,miss_vertical_pct,6.5517,%,lower,the binding axis — face is only +/-25 mm vertically,prop_face.json
+"prop face, ref = latch",demonstration,placement,miss lateral,miss_lateral_pct,0.0,%,lower,essentially zero everywhere — +/-43 mm of tolerance,prop_face.json
+"prop face, ref = latch",demonstration,placement,reach,reached_pct,75.8621,%,higher,NOT a headline — sensitive to the reference's normal term,prop_face.json
+"prop face, ref = latch",kmp,placement,ON-FACE,on_face_pct,91.7241,%,higher,PRIMARY headline — physical hit/miss on the 50x86 mm face,prop_face.json
+"prop face, ref = latch",kmp,placement,miss vertical,miss_vertical_pct,7.931,%,lower,the binding axis — face is only +/-25 mm vertically,prop_face.json
+"prop face, ref = latch",kmp,placement,miss lateral,miss_lateral_pct,0.3448,%,lower,essentially zero everywhere — +/-43 mm of tolerance,prop_face.json
+"prop face, ref = latch",kmp,placement,reach,reached_pct,37.931,%,higher,NOT a headline — sensitive to the reference's normal term,prop_face.json
+"prop face, ref = latch",kmp ungated,placement,ON-FACE,on_face_pct,91.7241,%,higher,PRIMARY headline — physical hit/miss on the 50x86 mm face,prop_face.json
+"prop face, ref = latch",kmp ungated,placement,miss vertical,miss_vertical_pct,7.931,%,lower,the binding axis — face is only +/-25 mm vertically,prop_face.json
+"prop face, ref = latch",kmp ungated,placement,miss lateral,miss_lateral_pct,0.3448,%,lower,essentially zero everywhere — +/-43 mm of tolerance,prop_face.json
+"prop face, ref = latch",kmp ungated,placement,reach,reached_pct,37.931,%,higher,NOT a headline — sensitive to the reference's normal term,prop_face.json
+"prop face, ref = latch",knn k=100,placement,ON-FACE,on_face_pct,92.069,%,higher,PRIMARY headline — physical hit/miss on the 50x86 mm face,prop_face.json
+"prop face, ref = latch",knn k=100,placement,miss vertical,miss_vertical_pct,7.931,%,lower,the binding axis — face is only +/-25 mm vertically,prop_face.json
+"prop face, ref = latch",knn k=100,placement,miss lateral,miss_lateral_pct,0.0,%,lower,essentially zero everywhere — +/-43 mm of tolerance,prop_face.json
+"prop face, ref = latch",knn k=100,placement,reach,reached_pct,41.0345,%,higher,NOT a headline — sensitive to the reference's normal term,prop_face.json
+"prop face, ref = latch",dist,placement,ON-FACE,on_face_pct,72.7586,%,higher,PRIMARY headline — physical hit/miss on the 50x86 mm face,prop_face.json
+"prop face, ref = latch",dist,placement,miss vertical,miss_vertical_pct,25.5172,%,lower,the binding axis — face is only +/-25 mm vertically,prop_face.json
+"prop face, ref = latch",dist,placement,miss lateral,miss_lateral_pct,3.7931,%,lower,essentially zero everywhere — +/-43 mm of tolerance,prop_face.json
+"prop face, ref = latch",dist,placement,reach,reached_pct,20.3448,%,higher,NOT a headline — sensitive to the reference's normal term,prop_face.json
+"prop face, ref = latch",hold,placement,ON-FACE,on_face_pct,9.6552,%,higher,PRIMARY headline — physical hit/miss on the 50x86 mm face,prop_face.json
+"prop face, ref = latch",hold,placement,miss vertical,miss_vertical_pct,88.9655,%,lower,the binding axis — face is only +/-25 mm vertically,prop_face.json
+"prop face, ref = latch",hold,placement,miss lateral,miss_lateral_pct,24.4828,%,lower,essentially zero everywhere — +/-43 mm of tolerance,prop_face.json
+"prop face, ref = latch",hold,placement,reach,reached_pct,0.0,%,higher,NOT a headline — sensitive to the reference's normal term,prop_face.json
+"prop face, ref = demo_loso",demonstration,placement,ON-FACE,on_face_pct,93.4483,%,higher,PRIMARY headline — physical hit/miss on the 50x86 mm face,prop_face.json
+"prop face, ref = demo_loso",demonstration,placement,miss vertical,miss_vertical_pct,6.5517,%,lower,the binding axis — face is only +/-25 mm vertically,prop_face.json
+"prop face, ref = demo_loso",demonstration,placement,miss lateral,miss_lateral_pct,0.0,%,lower,essentially zero everywhere — +/-43 mm of tolerance,prop_face.json
+"prop face, ref = demo_loso",demonstration,placement,reach,reached_pct,65.5172,%,higher,NOT a headline — sensitive to the reference's normal term,prop_face.json
+"prop face, ref = demo_loso",kmp,placement,ON-FACE,on_face_pct,92.7586,%,higher,PRIMARY headline — physical hit/miss on the 50x86 mm face,prop_face.json
+"prop face, ref = demo_loso",kmp,placement,miss vertical,miss_vertical_pct,6.8966,%,lower,the binding axis — face is only +/-25 mm vertically,prop_face.json
+"prop face, ref = demo_loso",kmp,placement,miss lateral,miss_lateral_pct,0.3448,%,lower,essentially zero everywhere — +/-43 mm of tolerance,prop_face.json
+"prop face, ref = demo_loso",kmp,placement,reach,reached_pct,36.8966,%,higher,NOT a headline — sensitive to the reference's normal term,prop_face.json
+"prop face, ref = demo_loso",kmp ungated,placement,ON-FACE,on_face_pct,92.7586,%,higher,PRIMARY headline — physical hit/miss on the 50x86 mm face,prop_face.json
+"prop face, ref = demo_loso",kmp ungated,placement,miss vertical,miss_vertical_pct,6.8966,%,lower,the binding axis — face is only +/-25 mm vertically,prop_face.json
+"prop face, ref = demo_loso",kmp ungated,placement,miss lateral,miss_lateral_pct,0.3448,%,lower,essentially zero everywhere — +/-43 mm of tolerance,prop_face.json
+"prop face, ref = demo_loso",kmp ungated,placement,reach,reached_pct,36.8966,%,higher,NOT a headline — sensitive to the reference's normal term,prop_face.json
+"prop face, ref = demo_loso",knn k=100,placement,ON-FACE,on_face_pct,91.7241,%,higher,PRIMARY headline — physical hit/miss on the 50x86 mm face,prop_face.json
+"prop face, ref = demo_loso",knn k=100,placement,miss vertical,miss_vertical_pct,8.2759,%,lower,the binding axis — face is only +/-25 mm vertically,prop_face.json
+"prop face, ref = demo_loso",knn k=100,placement,miss lateral,miss_lateral_pct,0.0,%,lower,essentially zero everywhere — +/-43 mm of tolerance,prop_face.json
+"prop face, ref = demo_loso",knn k=100,placement,reach,reached_pct,39.3103,%,higher,NOT a headline — sensitive to the reference's normal term,prop_face.json
+"prop face, ref = demo_loso",dist,placement,ON-FACE,on_face_pct,66.2069,%,higher,PRIMARY headline — physical hit/miss on the 50x86 mm face,prop_face.json
+"prop face, ref = demo_loso",dist,placement,miss vertical,miss_vertical_pct,32.069,%,lower,the binding axis — face is only +/-25 mm vertically,prop_face.json
+"prop face, ref = demo_loso",dist,placement,miss lateral,miss_lateral_pct,5.1724,%,lower,essentially zero everywhere — +/-43 mm of tolerance,prop_face.json
+"prop face, ref = demo_loso",dist,placement,reach,reached_pct,12.4138,%,higher,NOT a headline — sensitive to the reference's normal term,prop_face.json
+"prop face, ref = demo_loso",hold,placement,ON-FACE,on_face_pct,4.4828,%,higher,PRIMARY headline — physical hit/miss on the 50x86 mm face,prop_face.json
+"prop face, ref = demo_loso",hold,placement,miss vertical,miss_vertical_pct,95.5172,%,lower,the binding axis — face is only +/-25 mm vertically,prop_face.json
+"prop face, ref = demo_loso",hold,placement,miss lateral,miss_lateral_pct,26.2069,%,lower,essentially zero everywhere — +/-43 mm of tolerance,prop_face.json
+"prop face, ref = demo_loso",hold,placement,reach,reached_pct,0.0,%,higher,NOT a headline — sensitive to the reference's normal term,prop_face.json
+endpoint decomposition (M1/M2),kmp,accuracy,pos@contact,endpoint_mm,26.7251,mm,lower,DEMOTED (§79) — conflates temporal lag as spatial error,endpoint_decomp.json
+endpoint decomposition (M1/M2),kmp,decomposition,M1 PLACEMENT (in-plane),place_mm,16.6184,mm,lower,"PRIMARY replacement for pos@contact's spatial half — reference-free (EE-vs-EE, §82)",endpoint_decomp.json
+endpoint decomposition (M1/M2),kmp,decomposition,M1 vertical (signed),place_vert_mm,-10.7766,mm,|lower|,NEGATIVE = lands BELOW the demo contact point; the models share a systematic low bias,endpoint_decomp.json
+endpoint decomposition (M1/M2),kmp,decomposition,M1 vertical (abs),place_abs_vert_mm,11.741,mm,lower,the +/-25 mm axis — where every real miss happens,endpoint_decomp.json
+endpoint decomposition (M1/M2),kmp,decomposition,M1 vertical beyond tolerance,place_vert_beyond_pct,15.5172,%,lower,"PROXY — assumes the demo landed at the face CENTRE, ignoring per-take headroom; runs ~7 pts pessimistic. Quote place_on_face_pct instead",endpoint_decomp.json
+endpoint decomposition (M1/M2),kmp,decomposition,M1 lateral (signed),place_lat_mm,-3.4693,mm,|lower|,NEGATIVE = lands inboard of the demo contact point,endpoint_decomp.json
+endpoint decomposition (M1/M2),kmp,decomposition,M1 lateral (abs),place_abs_lat_mm,7.5908,mm,lower,the +/-43 mm axis — comfortably inside tolerance,endpoint_decomp.json
+endpoint decomposition (M1/M2),kmp,decomposition,M1 lateral beyond tolerance,place_lat_beyond_pct,1.3793,%,lower,PROXY — see the vertical row,endpoint_decomp.json
+endpoint decomposition (M1/M2),kmp,decomposition,M1 planar on-face,place_on_face_pct,91.0345,%,higher,"planar error applied to the ACTUAL demo landing — the correct budget test, unlike the centred proxies",endpoint_decomp.json
+endpoint decomposition (M1/M2),kmp,decomposition,M1 planar on-face (demo landed),place_on_face_given_demo_landed_pct,93.75,%,higher,"the model's OWN contribution — of the bumps the demonstration landed, how many survive the planar error",endpoint_decomp.json
+endpoint decomposition (M1/M2),kmp,decomposition,M2 along closing axis,along_mm,-14.6561,mm,|lower|,signed; NEGATIVE = behind the demo contact point,endpoint_decomp.json
+endpoint decomposition (M1/M2),kmp,decomposition,M2 as time (UPPER BOUND),along_ms,69.2215,ms,lower,+ = late. An UPPER bound on the temporal component — the path-match test says the deficit is not a pure delay (§87),endpoint_decomp.json
+endpoint decomposition (M1/M2),kmp,decomposition,M2 share of pos@contact,along_frac_of_endpoint,0.6737,-,lower,how much of the conflated metric was never placement at all,endpoint_decomp.json
+endpoint decomposition (M1/M2),kmp,decomposition,irrecoverable short,short_pct,48.2759,%,lower,predicted EE stalled or retreating at t* — waiting does not fix it. EE-vs-EE companion to never_arrives,endpoint_decomp.json
+endpoint decomposition (M1/M2),kmp,decomposition,path-match ratio,path_match_ratio,0.7703,-,lower,in-plane residual after matching the closing axis / place_mm. LOW = deficit behaves like a delay. `hold` = 0.00 is the positive control,endpoint_decomp.json
+endpoint decomposition (M1/M2),kmp ungated,accuracy,pos@contact,endpoint_mm,26.7251,mm,lower,DEMOTED (§79) — conflates temporal lag as spatial error,endpoint_decomp.json
+endpoint decomposition (M1/M2),kmp ungated,decomposition,M1 PLACEMENT (in-plane),place_mm,16.6184,mm,lower,"PRIMARY replacement for pos@contact's spatial half — reference-free (EE-vs-EE, §82)",endpoint_decomp.json
+endpoint decomposition (M1/M2),kmp ungated,decomposition,M1 vertical (signed),place_vert_mm,-10.7766,mm,|lower|,NEGATIVE = lands BELOW the demo contact point; the models share a systematic low bias,endpoint_decomp.json
+endpoint decomposition (M1/M2),kmp ungated,decomposition,M1 vertical (abs),place_abs_vert_mm,11.741,mm,lower,the +/-25 mm axis — where every real miss happens,endpoint_decomp.json
+endpoint decomposition (M1/M2),kmp ungated,decomposition,M1 vertical beyond tolerance,place_vert_beyond_pct,15.5172,%,lower,"PROXY — assumes the demo landed at the face CENTRE, ignoring per-take headroom; runs ~7 pts pessimistic. Quote place_on_face_pct instead",endpoint_decomp.json
+endpoint decomposition (M1/M2),kmp ungated,decomposition,M1 lateral (signed),place_lat_mm,-3.4693,mm,|lower|,NEGATIVE = lands inboard of the demo contact point,endpoint_decomp.json
+endpoint decomposition (M1/M2),kmp ungated,decomposition,M1 lateral (abs),place_abs_lat_mm,7.5908,mm,lower,the +/-43 mm axis — comfortably inside tolerance,endpoint_decomp.json
+endpoint decomposition (M1/M2),kmp ungated,decomposition,M1 lateral beyond tolerance,place_lat_beyond_pct,1.3793,%,lower,PROXY — see the vertical row,endpoint_decomp.json
+endpoint decomposition (M1/M2),kmp ungated,decomposition,M1 planar on-face,place_on_face_pct,91.0345,%,higher,"planar error applied to the ACTUAL demo landing — the correct budget test, unlike the centred proxies",endpoint_decomp.json
+endpoint decomposition (M1/M2),kmp ungated,decomposition,M1 planar on-face (demo landed),place_on_face_given_demo_landed_pct,93.75,%,higher,"the model's OWN contribution — of the bumps the demonstration landed, how many survive the planar error",endpoint_decomp.json
+endpoint decomposition (M1/M2),kmp ungated,decomposition,M2 along closing axis,along_mm,-14.6561,mm,|lower|,signed; NEGATIVE = behind the demo contact point,endpoint_decomp.json
+endpoint decomposition (M1/M2),kmp ungated,decomposition,M2 as time (UPPER BOUND),along_ms,69.2215,ms,lower,+ = late. An UPPER bound on the temporal component — the path-match test says the deficit is not a pure delay (§87),endpoint_decomp.json
+endpoint decomposition (M1/M2),kmp ungated,decomposition,M2 share of pos@contact,along_frac_of_endpoint,0.6737,-,lower,how much of the conflated metric was never placement at all,endpoint_decomp.json
+endpoint decomposition (M1/M2),kmp ungated,decomposition,irrecoverable short,short_pct,48.2759,%,lower,predicted EE stalled or retreating at t* — waiting does not fix it. EE-vs-EE companion to never_arrives,endpoint_decomp.json
+endpoint decomposition (M1/M2),kmp ungated,decomposition,path-match ratio,path_match_ratio,0.7703,-,lower,in-plane residual after matching the closing axis / place_mm. LOW = deficit behaves like a delay. `hold` = 0.00 is the positive control,endpoint_decomp.json
+endpoint decomposition (M1/M2),knn k=100,accuracy,pos@contact,endpoint_mm,25.1943,mm,lower,DEMOTED (§79) — conflates temporal lag as spatial error,endpoint_decomp.json
+endpoint decomposition (M1/M2),knn k=100,decomposition,M1 PLACEMENT (in-plane),place_mm,16.3406,mm,lower,"PRIMARY replacement for pos@contact's spatial half — reference-free (EE-vs-EE, §82)",endpoint_decomp.json
+endpoint decomposition (M1/M2),knn k=100,decomposition,M1 vertical (signed),place_vert_mm,-9.1519,mm,|lower|,NEGATIVE = lands BELOW the demo contact point; the models share a systematic low bias,endpoint_decomp.json
+endpoint decomposition (M1/M2),knn k=100,decomposition,M1 vertical (abs),place_abs_vert_mm,10.7405,mm,lower,the +/-25 mm axis — where every real miss happens,endpoint_decomp.json
+endpoint decomposition (M1/M2),knn k=100,decomposition,M1 vertical beyond tolerance,place_vert_beyond_pct,15.5172,%,lower,"PROXY — assumes the demo landed at the face CENTRE, ignoring per-take headroom; runs ~7 pts pessimistic. Quote place_on_face_pct instead",endpoint_decomp.json
+endpoint decomposition (M1/M2),knn k=100,decomposition,M1 lateral (signed),place_lat_mm,-3.8843,mm,|lower|,NEGATIVE = lands inboard of the demo contact point,endpoint_decomp.json
+endpoint decomposition (M1/M2),knn k=100,decomposition,M1 lateral (abs),place_abs_lat_mm,8.5501,mm,lower,the +/-43 mm axis — comfortably inside tolerance,endpoint_decomp.json
+endpoint decomposition (M1/M2),knn k=100,decomposition,M1 lateral beyond tolerance,place_lat_beyond_pct,2.4138,%,lower,PROXY — see the vertical row,endpoint_decomp.json
+endpoint decomposition (M1/M2),knn k=100,decomposition,M1 planar on-face,place_on_face_pct,90.3448,%,higher,"planar error applied to the ACTUAL demo landing — the correct budget test, unlike the centred proxies",endpoint_decomp.json
+endpoint decomposition (M1/M2),knn k=100,decomposition,M1 planar on-face (demo landed),place_on_face_given_demo_landed_pct,92.5781,%,higher,"the model's OWN contribution — of the bumps the demonstration landed, how many survive the planar error",endpoint_decomp.json
+endpoint decomposition (M1/M2),knn k=100,decomposition,M2 along closing axis,along_mm,-11.4656,mm,|lower|,signed; NEGATIVE = behind the demo contact point,endpoint_decomp.json
+endpoint decomposition (M1/M2),knn k=100,decomposition,M2 as time (UPPER BOUND),along_ms,66.9664,ms,lower,+ = late. An UPPER bound on the temporal component — the path-match test says the deficit is not a pure delay (§87),endpoint_decomp.json
+endpoint decomposition (M1/M2),knn k=100,decomposition,M2 share of pos@contact,along_frac_of_endpoint,0.6236,-,lower,how much of the conflated metric was never placement at all,endpoint_decomp.json
+endpoint decomposition (M1/M2),knn k=100,decomposition,irrecoverable short,short_pct,51.7241,%,lower,predicted EE stalled or retreating at t* — waiting does not fix it. EE-vs-EE companion to never_arrives,endpoint_decomp.json
+endpoint decomposition (M1/M2),knn k=100,decomposition,path-match ratio,path_match_ratio,0.8381,-,lower,in-plane residual after matching the closing axis / place_mm. LOW = deficit behaves like a delay. `hold` = 0.00 is the positive control,endpoint_decomp.json
+endpoint decomposition (M1/M2),dist,accuracy,pos@contact,endpoint_mm,37.6187,mm,lower,DEMOTED (§79) — conflates temporal lag as spatial error,endpoint_decomp.json
+endpoint decomposition (M1/M2),dist,decomposition,M1 PLACEMENT (in-plane),place_mm,24.3761,mm,lower,"PRIMARY replacement for pos@contact's spatial half — reference-free (EE-vs-EE, §82)",endpoint_decomp.json
+endpoint decomposition (M1/M2),dist,decomposition,M1 vertical (signed),place_vert_mm,-17.1592,mm,|lower|,NEGATIVE = lands BELOW the demo contact point; the models share a systematic low bias,endpoint_decomp.json
+endpoint decomposition (M1/M2),dist,decomposition,M1 vertical (abs),place_abs_vert_mm,18.1228,mm,lower,the +/-25 mm axis — where every real miss happens,endpoint_decomp.json
+endpoint decomposition (M1/M2),dist,decomposition,M1 vertical beyond tolerance,place_vert_beyond_pct,33.7931,%,lower,"PROXY — assumes the demo landed at the face CENTRE, ignoring per-take headroom; runs ~7 pts pessimistic. Quote place_on_face_pct instead",endpoint_decomp.json
+endpoint decomposition (M1/M2),dist,decomposition,M1 lateral (signed),place_lat_mm,-7.4015,mm,|lower|,NEGATIVE = lands inboard of the demo contact point,endpoint_decomp.json
+endpoint decomposition (M1/M2),dist,decomposition,M1 lateral (abs),place_abs_lat_mm,11.8985,mm,lower,the +/-43 mm axis — comfortably inside tolerance,endpoint_decomp.json
+endpoint decomposition (M1/M2),dist,decomposition,M1 lateral beyond tolerance,place_lat_beyond_pct,4.8276,%,lower,PROXY — see the vertical row,endpoint_decomp.json
+endpoint decomposition (M1/M2),dist,decomposition,M1 planar on-face,place_on_face_pct,67.931,%,higher,"planar error applied to the ACTUAL demo landing — the correct budget test, unlike the centred proxies",endpoint_decomp.json
+endpoint decomposition (M1/M2),dist,decomposition,M1 planar on-face (demo landed),place_on_face_given_demo_landed_pct,71.4844,%,higher,"the model's OWN contribution — of the bumps the demonstration landed, how many survive the planar error",endpoint_decomp.json
+endpoint decomposition (M1/M2),dist,decomposition,M2 along closing axis,along_mm,-24.7886,mm,|lower|,signed; NEGATIVE = behind the demo contact point,endpoint_decomp.json
+endpoint decomposition (M1/M2),dist,decomposition,M2 as time (UPPER BOUND),along_ms,125.9472,ms,lower,+ = late. An UPPER bound on the temporal component — the path-match test says the deficit is not a pure delay (§87),endpoint_decomp.json
+endpoint decomposition (M1/M2),dist,decomposition,M2 share of pos@contact,along_frac_of_endpoint,0.6889,-,lower,how much of the conflated metric was never placement at all,endpoint_decomp.json
+endpoint decomposition (M1/M2),dist,decomposition,irrecoverable short,short_pct,63.4483,%,lower,predicted EE stalled or retreating at t* — waiting does not fix it. EE-vs-EE companion to never_arrives,endpoint_decomp.json
+endpoint decomposition (M1/M2),dist,decomposition,path-match ratio,path_match_ratio,0.5193,-,lower,in-plane residual after matching the closing axis / place_mm. LOW = deficit behaves like a delay. `hold` = 0.00 is the positive control,endpoint_decomp.json
+endpoint decomposition (M1/M2),hold,accuracy,pos@contact,endpoint_mm,103.6762,mm,lower,DEMOTED (§79) — conflates temporal lag as spatial error,endpoint_decomp.json
+endpoint decomposition (M1/M2),hold,decomposition,M1 PLACEMENT (in-plane),place_mm,61.5703,mm,lower,"PRIMARY replacement for pos@contact's spatial half — reference-free (EE-vs-EE, §82)",endpoint_decomp.json
+endpoint decomposition (M1/M2),hold,decomposition,M1 vertical (signed),place_vert_mm,-48.9419,mm,|lower|,NEGATIVE = lands BELOW the demo contact point; the models share a systematic low bias,endpoint_decomp.json
+endpoint decomposition (M1/M2),hold,decomposition,M1 vertical (abs),place_abs_vert_mm,48.9419,mm,lower,the +/-25 mm axis — where every real miss happens,endpoint_decomp.json
+endpoint decomposition (M1/M2),hold,decomposition,M1 vertical beyond tolerance,place_vert_beyond_pct,92.069,%,lower,"PROXY — assumes the demo landed at the face CENTRE, ignoring per-take headroom; runs ~7 pts pessimistic. Quote place_on_face_pct instead",endpoint_decomp.json
+endpoint decomposition (M1/M2),hold,decomposition,M1 lateral (signed),place_lat_mm,-33.7731,mm,|lower|,NEGATIVE = lands inboard of the demo contact point,endpoint_decomp.json
+endpoint decomposition (M1/M2),hold,decomposition,M1 lateral (abs),place_abs_lat_mm,33.8303,mm,lower,the +/-43 mm axis — comfortably inside tolerance,endpoint_decomp.json
+endpoint decomposition (M1/M2),hold,decomposition,M1 lateral beyond tolerance,place_lat_beyond_pct,31.0345,%,lower,PROXY — see the vertical row,endpoint_decomp.json
+endpoint decomposition (M1/M2),hold,decomposition,M1 planar on-face,place_on_face_pct,10.6897,%,higher,"planar error applied to the ACTUAL demo landing — the correct budget test, unlike the centred proxies",endpoint_decomp.json
+endpoint decomposition (M1/M2),hold,decomposition,M1 planar on-face (demo landed),place_on_face_given_demo_landed_pct,10.5469,%,higher,"the model's OWN contribution — of the bumps the demonstration landed, how many survive the planar error",endpoint_decomp.json
+endpoint decomposition (M1/M2),hold,decomposition,M2 along closing axis,along_mm,-82.7644,mm,|lower|,signed; NEGATIVE = behind the demo contact point,endpoint_decomp.json
+endpoint decomposition (M1/M2),hold,decomposition,M2 as time (UPPER BOUND),along_ms,435.0851,ms,lower,+ = late. An UPPER bound on the temporal component — the path-match test says the deficit is not a pure delay (§87),endpoint_decomp.json
+endpoint decomposition (M1/M2),hold,decomposition,M2 share of pos@contact,along_frac_of_endpoint,0.7878,-,lower,how much of the conflated metric was never placement at all,endpoint_decomp.json
+endpoint decomposition (M1/M2),hold,decomposition,irrecoverable short,short_pct,100.0,%,lower,predicted EE stalled or retreating at t* — waiting does not fix it. EE-vs-EE companion to never_arrives,endpoint_decomp.json
+endpoint decomposition (M1/M2),hold,decomposition,path-match ratio,path_match_ratio,0.0005,-,lower,in-plane residual after matching the closing axis / place_mm. LOW = deficit behaves like a delay. `hold` = 0.00 is the positive control,endpoint_decomp.json
+"QC: train=admitted, score=all",demonstration,placement,ON-FACE,on_face_pct,93.4,%,higher,PRIMARY headline — physical hit/miss on the 50x86 mm face,qc_effect.json
+"QC: train=admitted, score=all",kmp,placement,ON-FACE,on_face_pct,92.8,%,higher,PRIMARY headline — physical hit/miss on the 50x86 mm face,qc_effect.json
+"QC: train=admitted, score=all",knn k=100,placement,ON-FACE,on_face_pct,92.1,%,higher,PRIMARY headline — physical hit/miss on the 50x86 mm face,qc_effect.json
+"QC: train=admitted, score=all",dist,placement,ON-FACE,on_face_pct,72.4,%,higher,PRIMARY headline — physical hit/miss on the 50x86 mm face,qc_effect.json
+"QC: train=admitted, score=all",hold,placement,ON-FACE,on_face_pct,9.7,%,higher,PRIMARY headline — physical hit/miss on the 50x86 mm face,qc_effect.json
+"QC: train=all, score=admitted",demonstration,placement,ON-FACE,on_face_pct,100.0,%,higher,PRIMARY headline — physical hit/miss on the 50x86 mm face,qc_effect.json
+"QC: train=all, score=admitted",kmp,placement,ON-FACE,on_face_pct,92.6,%,higher,PRIMARY headline — physical hit/miss on the 50x86 mm face,qc_effect.json
+"QC: train=all, score=admitted",knn k=100,placement,ON-FACE,on_face_pct,92.6,%,higher,PRIMARY headline — physical hit/miss on the 50x86 mm face,qc_effect.json
+"QC: train=all, score=admitted",dist,placement,ON-FACE,on_face_pct,72.4,%,higher,PRIMARY headline — physical hit/miss on the 50x86 mm face,qc_effect.json
+"QC: train=all, score=admitted",hold,placement,ON-FACE,on_face_pct,7.4,%,higher,PRIMARY headline — physical hit/miss on the 50x86 mm face,qc_effect.json

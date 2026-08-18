@@ -131,6 +131,29 @@ def main() -> int:
     ap.add_argument("--play", help="SUBJECT:SEGMENT — interactive playback")
     ap.add_argument("--save-play", help="SUBJECT:SEGMENT — export playback; "
                                         "use --fmt gif|html")
+    ap.add_argument("--take3d", help="SUBJECT:SEGMENT — static 3-D scene: the "
+                                     "CA and OA trajectories in one commit frame")
+    ap.add_argument("--play3d", help="SUBJECT:SEGMENT — rotatable 3-D playback "
+                                     "at the interaction's own speed")
+    ap.add_argument("--save-play3d", help="SUBJECT:SEGMENT — export the 3-D "
+                                          "playback (camera orbits; a file "
+                                          "cannot be dragged)")
+    ap.add_argument("--speed", type=float, default=1.0,
+                    help="playback rate multiplier; 1.0 = REAL TIME (default)")
+    ap.add_argument("--full", action="store_true",
+                    help="play the whole segment including the CA hold "
+                         "(default trims to just before OA onset)")
+    ap.add_argument("--rock", type=float, default=18.0,
+                    help="degrees the camera rocks either side of the start "
+                         "angle on a 3-D export (a file cannot be dragged); "
+                         "0 pins the camera")
+    ap.add_argument("--save", action="store_true",
+                    help="write --take3d to a PNG instead of opening a window "
+                         "(a saved 3-D view is one fixed projection)")
+    ap.add_argument("--elev", type=float, default=None, help="3-D elevation")
+    ap.add_argument("--azim", type=float, default=None, help="3-D azimuth")
+    ap.add_argument("--arms", help="comma-separated arms for the 3-D views "
+                                   "(default demo,kmp_gated)")
     ap.add_argument("--fmt", default="gif", choices=("gif", "html"),
                     help="playback export format (no MP4: ffmpeg is not "
                          "installed here)")
@@ -152,6 +175,44 @@ def main() -> int:
     if not check():
         print("\nRefusing to render from an artifact that fails the gate.")
         return 1
+
+    if args.take3d or args.play3d or args.save_play3d:
+        from viz import three_d as T3
+        spec = args.take3d or args.play3d or args.save_play3d
+        sub, seg = spec.split(":")
+        take = D.get(sub, int(seg))
+        arms = (tuple(a.strip() for a in args.arms.split(","))
+                if args.arms else T3.SCENE_ARMS)
+        cam = dict(elev=args.elev if args.elev is not None else T3.ELEV,
+                   azim=args.azim if args.azim is not None else T3.AZIM)
+        OUTDIR.mkdir(parents=True, exist_ok=True)
+        stem = f"{take.subject}_seg{take.seg:02d}_{take.rec['cell']}"
+        if args.take3d:
+            # A window by default.  A saved 3-D PNG is ONE fixed projection,
+            # which is the exact ambiguity this view exists to remove — so the
+            # file is opt-in, not the default.
+            if args.save:
+                fig = T3.figure_3d(take, arms=arms, which=args.axis, **cam)
+                p = OUTDIR / f"scene3d_{stem}.png"
+                fig.savefig(p)
+                fig.clf()
+                print(f"\n  wrote {p}   (one fixed projection — use "
+                      f"--take3d without --save to rotate it)")
+            else:
+                print(f"\n  opening 3-D scene for {take.name} — DRAG either "
+                      f"box to rotate (both cameras stay linked)")
+                T3.show_scene(take, arms=arms, which=args.axis, **cam)
+        elif args.play3d:
+            print(f"\n  opening rotatable 3-D playback for {take.name} "
+                  f"at {args.speed:g}x — DRAG to rotate")
+            T3.show(take, arms=arms, which=args.axis, speed=args.speed,
+                    full=args.full, **cam)
+        else:
+            p = OUTDIR / f"play3d_{stem}.{args.fmt}"
+            T3.save(take, p, arms=arms, which=args.axis, speed=args.speed,
+                    full=args.full, rock=args.rock, **cam)
+            print(f"\n  wrote {p}")
+        return 0
 
     if args.play or args.save_play:
         from viz import playback as PB

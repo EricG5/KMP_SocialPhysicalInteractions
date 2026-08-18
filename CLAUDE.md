@@ -75,6 +75,191 @@ Current as of **2026-08-13**.
 > **52.4 %** of takes, on every fold — a capability gap, not a margin) and it does **NOT** separate
 > the KMP from a k-NN (paired McNemar **p = 0.122**, 263/290 takes agree).
 >
+> **⚑ THE ALIGNMENT BAR IS NOW PHYSICAL (§80, 2026-08-17) — quote `on-face %`.** §79's bar was
+> the demonstration's own p90, a *statistic*, because the referent could not be fixed: `/t_ee` is
+> one point on a 3-D prop and `Observed_Hand` is one marker **above** the hand, so **neither
+> tracked point is where contact happens**. With the prop's face geometry (**50 × 86 mm**, tracked
+> point on the upper edge) and a reference offset anchored on **D2_01's three deliberate
+> contact-reference presses** (agreeing with the demo-derived offset to **5.6 mm**), contact
+> becomes a **hit/miss against a physical rectangle**.
+> ⚑ **RESOLVED (§81, 2026-08-17): the `k`-press latches are EXPORTED and the reference is now an
+> independent per-subject MEASUREMENT** — `data/D2_contact_alignment_20260817/`
+> (`d2_contact_ref_poses_v1`, 55 latches, 46 usable, all five subjects, full EE pose).
+> **Sign trap: the export stores `d_ee = EE − body`; the scorer works in `fist − EE`. They are
+> negatives.** Admission = `usable_for_offset` + `corpus_role == scoring_demos` + a declared 20 mm
+> stillness bar → 3 latches/subject (**D2_05: n = 1**, 3 dropped for motion).
+> **The result is ROBUST to the reference:** the two references differ by **5–14 mm in-face** yet
+> the demonstration's on-face rate is **93.4 % under both**; KMP 92.8 → 91.7, k-NN 91.7 → 92.1.
+> `dist` 66.2 → 72.8 % — gap narrows, holds decisively. **`reach %` rises to 75.9 %** and is now
+> better founded. **At 15 mm fist dilation the demonstration is 100.0 % on-face** — end-to-end
+> validation of face geometry + reference + axis convention.
+> ⚑ **FIXTURE REPRODUCIBILITY, open item 25 answered:** D2_01 latched across **8 donnings** —
+> within-donning sd **[3.1, 4.1, 3.2] mm**, across-donning **[4.1, 10.4, 5.3] mm**. Lateral is the
+> least reproducible axis but has ±43 mm of tolerance; the tight vertical axis reproduces to
+> 4.1 mm. **This is the floor on any per-subject reference, and it is why the demo-vs-latch deltas
+> are scatter, not a systematic landing offset.** Also newly measurable: a **per-subject
+> contact-detector bias** along the closing axis (−0.4 / +10.7 / −1.6 / −4.4 mm, D2_01–04 —
+> D2_02 fires ~11 mm early) and the **hand-frame fixture offset** (59–75 mm across subjects).
+> **THE HEADLINE TABLE — primary is the LATCH reference; the demo-derived one is the robustness
+> check, and it agrees:**
+>
+> | arm | on-face % (**latch, primary**) | on-face % (demo-derived) |
+> |---|---|---|
+> | demonstration | **93.4** | **93.4** |
+> | **kmp (gated)** | **91.7** | 92.8 |
+> | `knn k=100` | 92.1 | 91.7 |
+> | `dist` | **72.8** | 66.2 |
+> | `hold` | 9.7 | 4.5 |
+>
+> `dist` misses the prop on **more than one bump in four** (27.2 %), **on every fold**, against
+> the KMP's 8.3 %. Still **no KMP↔k-NN separation** (latch: 7 vs 8 discordant; demo-derived:
+> 11 vs 8).
+> ⚑ **EVERY miss is VERTICAL** (lateral 0.0–0.3 %): the face is ±43 mm laterally but only
+> **±25 mm vertically**, so **vertical commit placement — the axis the α finding lives on — is
+> worth more than any further lateral accuracy**, and a taller prop face buys more than a better
+> estimator. Also settled: the **~52 mm "contact separation"** carried as a fixture mystery since
+> D1 is **marker-above-hand (47–55 mm) plus a lateral term, and ~0 along the closing axis**.
+> **Caveat: quote `on-face %`, not `reach %`** — the landing test is immune to the reference's
+> normal component, the gap crossing is not.
+>
+> **⚑ METRIC AUDIT (§82) — `pos@contact` needs NO contact-offset correction, and applying one
+> would be a SECOND error.** `endpoint_mm` compares **predicted EE to demonstrated EE** — the same
+> tracked point on the same rigid prop — so the fixture offset appears in both terms and
+> **cancels exactly**. Same for `rmse_*`, `frac_err_*`, `shape_r`, hold creep, jerk and eq.26
+> covariance. Its defect is the §79 temporal/spatial **conflation**, a different problem with a
+> different fix. **The affected family is everything derived from the fist↔EE gap**:
+> `never_arrives`, `min_gap`, signed `Δt`, residual gap, §79's decomposition.
+> `experiments/d2_contact_offset.py` is the single source of truth for the offset;
+> `d2_arrival.py` takes `demo` (shipped) or `latch` (§81) into separate artifacts.
+> ⚑ **Pooled, the swap looks harmless (never% +1.1 pts, Δt +3.8 ms — inside the 25 ms ceiling).
+> PER FOLD it is not: `dist` never-arrives goes D2_02 50.9 → 100.0 % and D2_05 58.2 → 31.0 %,
+> opposite directions cancelling in the pool.** §77's pattern again. **`never_arrives` is a
+> paired, SINGLE-REFERENCE statistic — state the reference, never compare across them.** The two
+> references answer different questions: the latch says where contact *is*, the demo-derived says
+> where the *detector fires*; their difference is the §81 detector bias. **Do not silently swap.**
+> §79's pair under the latch reference: demonstration perp **15.6 → 12.5 mm**, KMP 14.5 → 15.2 —
+> the gap widens to +2.7 mm, same conclusion, no longer flattered by a pooled bar.
+> **⚑ D2_02 RESOLVED (§84) — TWO unrelated events; the contact one is BEHAVIOUR.** §82's
+> registration hypothesis is **falsified** (`robot_top` moved **0.13 mm** across the 19.8-min
+> session; deviation uncorrelated with the contact residual, |r| ≤ 0.13), and §83's follow-up
+> attribution to the *hand* body is **also wrong** — it came from a hand-vs-forearm comparison,
+> which cannot say which member moved. Scoring all ten body pairs: **every pair containing
+> `Observed_LA` steps, none without it** → the **forearm cluster** moved, at order ~28,
+> **irrelevant to the fist↔EE chain**. The contact geometry changes separately at **order ~39**,
+> and is **bimodal, not a step**: the marker→face vector rotates **37.6°** in the prop frame and
+> **47.2 mm** in the hand frame at **constant length** (66.0 → 64.2 mm) while the hand's attitude
+> moves only 11.9° — i.e. **the subject contacted with a different part of the fist**, plausibly
+> adapting to D2_02's commit sitting ~50 mm high. Ruled out with evidence: fixture slip (hand vs
+> Torso/UA/Head flat, 0.2–1.7×), detector firing early (fires at the true minimum, 0.0 mm, every
+> take), tracking dropout (max dt 4.2 ms, no flips), prop-frame artifact (steps in base too).
+> ⚑ **CORPUS-WIDE CONSEQUENCE: the marker→contact-point vector is a BEHAVIOURAL variable, not a
+> fixture constant — no per-subject calibration can fix it.** It is why **`on-face %` is robust**
+> (it asks whether face and fist *met*, independent of which part landed — D2_02's demos still
+> land 89.7 %) while **`never_arrives` swung 49 points** (a threshold on a *specific plane*).
+> ⚑ **THE BALL MODEL IS TESTED AND REJECTED (§88, 2026-08-18) — §84's recommendation is
+> WITHDRAWN; do not re-score anything under it.** §84 parked a direction-independent option —
+> model the fist as a **ball of radius ~64 mm** about the marker — for use if arrival ever became
+> load-bearing. It fails, and the reason is visible before any model is scored: **at contact the
+> marker sits 54 mm ABOVE the face's top edge and only ~4 mm off its plane**, so a marker-centred
+> ball is tangent to the plane *outside* the rectangle and can only graze its top edge in 3-D —
+> **an arrival test, not a placement test**. Measured consequence: the demonstration's takes that
+> *reached* the plane pass at **64.1 %** against **87.1 %** for takes that did not, and the
+> demonstration's own rate falls **93.4 → 69.7 %** on real successful bumps. §84's own
+> formulation (gap = plane distance − radius) fails identically because **the offset is
+> 57.7–75.5 mm IN-PLANE and only 0.1–19.9 mm along the normal** — the radius is applied on the
+> axis where the offset does not exist, declaring arrival ~64 mm early on every take. Centring the
+> ball on the *fist* restores the offset direction the proposal existed to remove and **collapses
+> to the point model + a dilation, which already ships** (0–7 discordant takes of 290; `hold`
+> exactly 0). **The per-subject-extent question is VOID, not answered** — but fist size *is*
+> already handled: the per-subject **centre** correction from the latches absorbs it (tangency
+> radius 51.2 → 68.5 mm across subjects). **Nothing in §45–§87 moves** — the primary family is
+> EE-vs-EE and immune (§82), `on-face %` is robust under both references, and arrival is already
+> demoted. **Method rule: before adopting a geometric model of a body, check where its tracked
+> point sits relative to the surface being scored** — the ball model was proposed from a
+> *magnitude* without checking the *axis* it lived on. §77's fourteenth instance.
+> **§83's "treat D2_02 as two donning segments" is WITHDRAWN** — it is not a donning event.
+> EE-vs-EE metrics are untouched (third finding in a row decided by that split).
+> **⚑ AND THE REGISTRATION CONCERN DISSOLVES (§85) — `reg_dev_mm` IS THE WRONG METRIC.** It
+> measures the **translation component** of a rigid transform, which is origin-dependent and not
+> geometric; the rotation partly compensates. Displacement of an **interaction-volume point** is
+> **2.1–2.7× smaller**, consistently: D2_02's headline p90 **18.14 → 6.73 mm**, worst take
+> corpus-wide **8.0 mm** (not 20.2), median take 0.5–1.2 mm. D2_02's 14 outlier takes share
+> near-identical deviation vectors (≈ `[−9, +8, −13]`), so the node published **two discrete
+> registration solutions**, not noise. **`notes/d2/OPEN_ITEMS.md` #1 CLOSES** — nothing needs
+> re-scoring, and field authority costs ~1 mm typically. **Read any `reg_dev_mm` as ~2.5× the
+> geometric effect.** General rule: *a quantity is only an error if it is expressed where the error
+> would be felt.*
+> **Completeness (§85): D2_02's forearm is the ONLY body-movement event in the corpus** — it is
+> flagged in 4/4 of its pairs with 0 flagged pairs without it, while D2_01/03/04/05 fail that
+> signature. D2_05's earlier "4.0×" is a **small-denominator artifact** (5.1° step on a 1.3° noise
+> floor) — **a ratio needs an absolute-magnitude companion.**
+>
+> **⚑ THE ADMISSION GATE THAT NEVER EXISTED (§86, 2026-08-17) — every D2 number in §45–§85 was
+> fitted and scored on ALL 290 segments with NO take-level QC.** Verified in code: the loader
+> computes per-take quality fields and asserts *corpus-level* counts, and **nothing downstream ever
+> filtered on them.** The gap opened because **the export arrived with the contact cut already
+> applied and that was read as the takes having been vetted** — cutting the segment decides its
+> *boundaries*, not its *quality*. Gate now built (`experiments/d2_take_qc.py`), thresholds frozen
+> and **anchored physically, never on the realized distribution**: `demo_on_face` (margin ≥ 0 on the
+> §80 face, latch reference), `no_lunge` (`ca_wait_ms > 0` — CA-led means hold *then* launch),
+> `not_too_late` (`sep_at_ca_launch ≥ 100 mm` — below one fixture-offset the human closed
+> everything). **33 of 290 rejected (11.4 %)**; instrumental QC does **not** bind (labelled fraction
+> 1.000 on every take, one stall corpus-wide) — **on D2 the QC that matters is behavioural.**
+> ⚑ **The two families are LARGELY DISJOINT — contact-only 12, coordination-only 9, both 5.** A
+> contact check alone passes **nine takes where the arm lunged at a stationary human** (up to
+> 1.58 s early): **`on-face %` is a landing test and is blind to how the landing was reached.**
+> D2_02's 13 rejects are spread across session orders 0–55, so they are **not** §84's behavioural
+> change, which starts at order ~39 — independent defects, §84 unmodified.
+> ⚑ **THE 2×2 IS THE POINT — filtering the TEST set is not a result.** Training and scoring are
+> independent choices (`experiments/d2_qc_effect.py`); **the demonstration is the control** because
+> it is not fitted, so its movement between score columns is *pure bar movement*:
+>
+> | arm | tr=all/sc=all (**shipped**) | tr=all/sc=admitted (*bar movement*) | **tr=admitted/sc=all** (*training hygiene*) |
+> |---|---|---|---|
+> | demonstration | 93.4 | **100.0** (by construction) | 93.4 (leakage check **passes**) |
+> | **kmp (gated)** | 91.7 | 92.6 | **92.8** |
+> | `knn k=100` | **92.1** | 92.6 | 92.1 |
+> | `dist` | 72.8 | 72.4 | 72.4 |
+>
+> **Every model gains far less than the demonstration** (+0.9 / +0.5 vs **+6.6**), and `dist`/`hold`
+> get *worse* — so that column removes takes the **demonstration** failed, not takes the models
+> failed. **Training hygiene helps the KMP (+1.1) and does NOTHING for the k-NN (0.0):** the KMP
+> fits a **global** map, so one lunge corrupts its hold region *everywhere*, while a k-NN at k=100
+> averages locally and outvotes outliers. **First result where the KMP's global structure is a
+> liability cleaning fixes** — mirror of §70, where the same structure buys calibrated uncertainty.
+> ⚠ **Do NOT read the ordering swap as separation** — ~2 takes in 290; McNemar p = 0.122 stands and
+> §78 binds. The carryable finding is the **asymmetry in sensitivity**, not a win.
+> **RECOMMENDATION: apply the gate to TRAINING (quote `train_admitted / score_all`); do NOT quote
+> the filtered scoring column as a headline** — it is an easier question, and if reported it travels
+> with the demonstration's row attached. **§72/§80 numbers stand; §86 amends, it does not replace.**
+> Design cost, reported per fold: D2_02 loses H 6→3, X 18→14, Z 6→4; D2_05 X 20→15 — **any per-cell
+> statistic on the filtered corpus is unbalanced there.**
+>
+> **⚑ `pos@contact` IS NOW DECOMPOSED (§87, 2026-08-17) — quote `place_mm`.** §79 demoted
+> `endpoint_mm` as conflated; §87 splits it in the **demonstrated prop frame**, EE-vs-EE, so the
+> fixture offset cancels and **no reference choice can move it** (unlike §79's fist-vs-EE pair).
+> **M1 `place_mm`** = in-plane placement, reported as a signed vert/lat pair because the face
+> tolerance is asymmetric. **M2 `along_mm`** = closing-axis displacement.
+> ⚑ **62–69 % of `pos@contact` was never placement at all**, and **the KMP's deficit against the
+> k-NN is entirely on the closing axis** — placement is a **tie** (16.6 vs 16.3 mm; vertical 11.7
+> vs 10.7), the gap is lag (−14.7 vs −11.5 mm). *"As well-placed, slightly laggier"* — still not
+> separation, §78 binds. **`short_pct` 48.3 %**: on half of takes the EE is stalled at `t*`, so the
+> shortfall is **irrecoverable**, not a delay.
+> ⚑ **THE FROZEN GATE CAME BACK VOID, NOT FAILED — and the check that caught it is general.**
+> ρ(`along_ms`, arrival Δt) = −0.09…−0.17 looks like a clean failure, but arrival **Δt takes four
+> values (0/4.17/8.33/12.50 ms) on 97.7 % of takes — exact frame-period multiples, in IDENTICAL
+> proportions for every arm including `hold`.** A quantity distributed the same for a stationary
+> arm and a fitted model carries no model signal; it measures the grid. Logged as §58's
+> *indeterminate* bucket. **New standing check: before correlating against a reference, count its
+> distinct values and confirm it differs between a real model and a null.**
+> Replaced **post-hoc** by a reference-free **path-match test** (does the prediction lie on the
+> demonstration's own earlier path?). **`hold` = 0.00 is the positive control** (the commit pose
+> *is* on that path) and **`dist` = 0.52** is the most delay-like learned arm, as a
+> separation-keyed lookup must be. **Learned arms are on a DIFFERENT PATH (KMP 0.77, k-NN 0.84)**,
+> so **`along_ms` is an UPPER BOUND on the temporal component, never "the lag"** — qualified,
+> not accepted and not withdrawn. **`on-face %` stays the primary contact headline; `pos@contact`
+> stays in the tables with DEMOTED status for §55/§72 and D1 comparability.**
+>
 > **⚑ STANDING RULE (§78) — OFFLINE NUMBERS ARE A PROXY; THE REAL-WORLD INTERACTION IS THE
 > OBJECT.** Every metric in this project scores **fidelity to a July demonstration**. The
 > object is **a robot that meets a stranger's fist in a way that works for them**, and the
@@ -3851,6 +4036,17 @@ moves track A/B/C, and **GO is untouched**.
 | **BUILT (2026-08-14):** deployment readiness — RMS jerk vs the demonstration, covariance detection operating point | `experiments/d2_deployment_readiness.py` → `notes/d2/deployment_readiness.json`. **KMP 3–6× smoother than k-NN but ×4.3 the demo — check on hardware.** Covariance usable at 79.7 % / 10 % (§71) | this workspace |
 | **BUILT (2026-08-14):** output speed-profile characterisation with an oracle `ramp` / `fist_mirror` null hierarchy, raw vs smoothed | `experiments/d2_profile_shaping.py` → `notes/d2/profile_shaping.json`. **Result: r ≈ 0 for EVERY arm (§74)** — nothing reproduces the profile, and for a bump that is largely correct. **Build the `ramp` null at the TRUE launch and analyse strictly inside it** — built inside the trimmed window its `np.gradient` step artifact carries a whole spurious correlation | this workspace |
 | **BUILT (2026-08-14):** `pos@contact` decomposed — alignment vs shortfall at the contact plane, against the **observed fist**, corrected for the expected fixture geometry `R_ee·r_bar` | `experiments/d2_contact_alignment.py` → `notes/d2/contact_alignment.json`. **§79 — the conflated metric charged temporal lag as spatial error.** Axis sensitivity (base +Y vs robot→fist) is 4.4° median and **not** load-bearing | this workspace |
+| **BUILT (2026-08-17):** contact scored against the **PROP FACE** — a physical hit/miss, not a distance. 50 × 86 mm rectangle; **two references scored on identical takes** (`latch` = primary, `demo_loso` = what it first shipped with) | `experiments/d2_prop_face.py` → `notes/d2/prop_face.json`. **§80–§81 — the alignment bar is physical and the reference is an independent measurement.** Quote **`on-face %`**, not `reach %`. **The prop's 50 mm VERTICAL extent is the binding constraint — every miss is vertical** | this workspace |
+| **BUILT (2026-08-18):** §84's ball model — fist as a ball about the marker — **tested and REJECTED** | `experiments/d2_ball_model.py` → `notes/d2/ball_model.json`. **§88 — do not re-score anything under it.** The marker sits **54 mm above the face's top edge**, so a marker-centred ball is an ARRIVAL test; the fix collapses to the point model + dilation already shipped. Runs off the frozen prediction cache behind a **reproduction gate** (reproduces `prop_face.json` to 0.0000 pt) — copy that pattern for any cached re-analysis | this workspace |
+| **BUILT (2026-08-17):** per-take **admission QC** — the gate D2 never had. Contact (demo lands on the face) + coordination (no lunge, not too late); thresholds frozen and physically anchored | `experiments/d2_take_qc.py` → `notes/d2/take_qc.json`. **§86 — 33/290 rejected; the two families are largely DISJOINT** (contact-only 12, coordination-only 9). Instrumental QC does not bind. **A loader gate proves the loader; an admission gate proves the take** | this workspace |
+| **BUILT (2026-08-17):** the 2×2 that separates *training hygiene* from *bar movement* when takes are excluded | `experiments/d2_qc_effect.py` → `notes/d2/qc_effect.json`. **Never quote a filtered TEST set as a result** — the demonstration is the control, and its +6.6 prices the easier test. Apply the gate to **training only**: KMP +1.1, k-NN 0.0 | this workspace |
+| **STANDING RULE (2026-08-17):** an export is NOT a quality-checked dataset — segmentation decides a take's boundaries, never its quality | `notes/EXPORT_IS_NOT_VETTED.md` — the §86 checklist for every future corpus. **A loader gate proves the loader; an admission gate proves the take** | this workspace |
+| **REFERENCE (2026-08-17):** complete D2 metric inventory — every metric, what it measures, its headline value, and whether it is primary / demoted / retired | `notes/d2/METRICS_INVENTORY.md`. Read the **status column first** — six metrics have been demoted or retired since first quoted | this workspace |
+| **EXPORT (2026-08-17):** the metric matrix — selected metrics × arms × **test conditions** (LOSO 240 Hz, 26 Hz, both contact references, both QC training pools) | `experiments/d2_metrics_table.py` → `notes/d2/metrics_table.csv` (long, machine-readable) + `.md` (wide, readable). **Assembled from frozen artifacts — regenerate, never hand-edit.** `kmp` is the GATED arm; `knn_full.json`'s KMP is **ungated** and is carried separately | this workspace |
+| **EXPORT (2026-08-17):** shareable one-page metric headline — **PNG + PDF** | `experiments/d2_metrics_figure.py` → `notes/d2/D2_metrics_headline.png` / `.pdf`. Rendered from `metrics_table.csv`, so it cannot drift. **Deliberately does NOT bold a per-row winner** — on the accuracy block that would manufacture a visual claim McNemar p = 0.122 does not support | this workspace |
+| **BUILT (2026-08-17):** M1/M2 — `pos@contact` decomposed into **placement** (in-plane) and **lag** (closing axis), EE-vs-EE in the prop frame, so **no reference can move it** | `experiments/d2_endpoint_decomp.py` → `notes/d2/endpoint_decomp.json`. **§87 — 62–69 % of `pos@contact` was never placement.** Quote **`place_mm`**; `along_ms` is an **UPPER BOUND** only. The frozen gate is **VOID** (arrival Δt is frame-quantised) — replaced post-hoc by a path-match test with `hold` = 0.00 as its positive control | this workspace |
+| **BUILT (2026-08-17):** single source of truth for the per-subject fixture offset, + the metric audit of what depends on it | `experiments/d2_contact_offset.py` (`latch_reference`, `donning_reproducibility`). **Returns METRES** — the export is mm. **Negate `d_ee_*`** (export is EE−body). §82 lists which metrics are structurally immune | this workspace |
+| **DATA (2026-08-17):** every `k`-press contact latch with **full EE pose** + all mocap bodies in-window — the per-subject alignment reference the corpus export stored orientation-only | `data/D2_contact_alignment_20260817/` (`d2_contact_ref_poses_v1`). Read `d_ee_*` for the prop-frame reference (**negate it** — it is EE−body) and `d_body_frame_mm` for the pose-invariant fixture offset. Filter `usable_for_offset` + `corpus_role == scoring_demos`; **judge stillness yourself** via `pos_sd_mm` | copied in |
 | Confound-guard structure for any "does X explain Y" claim on D2 (**both** guards mandatory) | `experiments/reactive_content.py` — copy the guard + dispersion-reporting structure | this workspace |
 | Stall-aware velocity repair — **D1-LEGACY, do not apply to D2 by default** | `input_ablation_posvel.stall_aware_velocity` — the sender defect it repairs is fixed at source (D2-9 #9) | this workspace |
 | Reframed 12D demos (input frame applied) — track A | `build_trajectories(["BH1_2026_06_12"])` / `["BH2_2026_06_12"]` → `(12,T)` `[Baton pos+rotvec \| Receiver_Hand pos+rotvec]` | `intprim_py3/dev/Handover/vicon_handover_loo.py` |

@@ -22,6 +22,40 @@ Companion record: `kmp_development.md` §62–§79. Workspace-local status:
 > **velocity into contact is the point**. §76 records the value ordering: **onset timing →
 > spatial adaptation → smoothness + covariance.**
 
+> ## ⚑ SUPERSEDED IN PART — 2026-08-17 (`kmp_development.md` §80–§85)
+>
+> Written when *"every question answerable on the data in hand has been answered."* That was
+> true of the data **then in hand**. Two inputs arrived since and reopened real work:
+>
+> 1. **The prop's face geometry and the marker-offset rationale** (Eric) → contact became a
+>    **physical hit/miss** against a 50 × 86 mm rectangle instead of a statistical bar.
+>    **KMP lands on the face 92.8 %** of takes against the **demonstration's own 93.4 %** and
+>    **`dist`'s 66.2 %**. ⚑ **Every miss is vertical** — the face is ±43 mm laterally but only
+>    ±25 mm vertically, so **vertical commit placement is worth more than any further lateral
+>    accuracy** (§80).
+> 2. **The `k`-press contact-latch export** (`data/D2_contact_alignment_20260817/`) → the
+>    reference offset is now an **independent per-subject measurement**, and the result **holds
+>    under it** (demonstration 93.4 % either way). It also delivered **fixture reproducibility
+>    over 8 donnings** — the re-don repeat open since D1 (§81).
+>
+> **Three things this plan should now carry:**
+>
+> * **`pos@contact` is demoted and needs NO offset correction** — it is EE-vs-EE, so the fixture
+>   cancels exactly. Only fist↔EE quantities (`never_arrives`, `min_gap`, `Δt`) depend on the
+>   offset, and they are **fold-fragile**: swapping the reference moves `dist`'s never-arrives
+>   from 50.9 → 100.0 % on one fold while the pooled figure moves 1.1 points (§82).
+> * **D2_02 is understood** — a forearm-cluster move (irrelevant) plus a **behavioural** change in
+>   where on the fist the prop lands. Registration, hand fixture and the contact detector are all
+>   exonerated (§84). **`notes/d2/OPEN_ITEMS.md` #1 closes**: `reg_dev_mm` overstates the
+>   geometric effect **2.1–2.7×**; the real worst-case is **8 mm**, typical ~1 mm (§85).
+> * **The positional-tolerance protocol has been re-sized** against the prop geometry rather than
+>   the demoted `pos@contact` pair — denser inside the face, one point past it per axis, and
+>   **power the vertical axis** (`notes/POSITIONAL_TOLERANCE_PROTOCOL.md`).
+>
+> **What has not changed:** the §72 characterisation, the §76 value ordering, the §67 Vicon
+> decision, and the hardware jerk check before any participant. Positional tolerance remains the
+> top blocker.
+
 ---
 
 ## 1. What today changed about the claim

@@ -1,0 +1,267 @@
+# D2 metric inventory — everything scored, what it means, and what it is worth
+
+*Assembled 2026-08-17 from the frozen artifacts in `notes/d2/`. Numbers are LOSO,
+5 folds, 290 takes unless stated. **This is a reference, not a results table** — where a
+metric is superseded or conflated, that is recorded here rather than fixed silently.*
+
+**Read the status column first.** Six of these metrics have been demoted, retired or scoped
+since they were first quoted, and the reason is almost never a wrong formula — it is a null,
+a scope or a reference drawn from the wrong place (`kmp_development.md` §77).
+
+---
+
+## 0. How to read the arms
+
+| arm | what it is |
+|---|---|
+| **demonstration** | the operator's kinesthetic demo — the target, and the reference bar |
+| **kmp gated** | `[sep, closing]` KMP + §57 closing-speed gate — **the deployment configuration** |
+| `knn k=100` | k-NN regressor on the same input — the estimator that matches it |
+| `dist` | 1-D lookup keyed on separation — no learning; audited near-optimal for its class (§68) |
+| `hold` | stay at commit — the zero-correction null |
+
+---
+
+## 1. Trajectory accuracy — EE vs EE
+
+**Structurally immune to the fixture offset** (§82): predicted EE compared to demonstrated
+EE, same tracked point on the same rigid prop, so the offset cancels exactly. **Do not apply
+a contact-offset correction to anything in this block.**
+
+| metric | what it measures | kmp | knn k=100 | `dist` | `hold` | status |
+|---|---|---|---|---|---|---|
+| `rmse_approach_mm` | RMS position error over the **approach window** | **20.6** | 21.8 | 29.3 | 63.7 | ✅ primary accuracy metric |
+| `frac_err_approach` | error ÷ demonstrated displacement — immune to hold dilution | **0.325** | 0.339 | 0.452 | 1.000 | ✅ mandatory companion to RMSE |
+| `shape_r` | correlation of predicted vs demonstrated displacement profile | 0.968 | 0.971 | 0.941 | 0.0 | ✅ but saturated — ~0.97 for every learned arm |
+| `rmse_all_mm` | whole-segment RMSE | — | — | — | — | ⛔ **never quote** — segment is 69–80 % hold; dominated by predicting ≈0 |
+| `endpoint_mm` (`pos@contact`) | 3-D error at the **demonstration's** contact frame | 25.6 | 24.8 | 37.5 | 103.5 | ⚠️ **DEMOTED (§79)** — *conflated*: charges temporal lag as spatial error. Kept for continuity with §55/§72 and D1 comparability only |
+
+### M1 / M2 — the decomposition that replaces `pos@contact`'s job ⚑ NEW (§87)
+
+`experiments/d2_endpoint_decomp.py` → `notes/d2/endpoint_decomp.json`. Resolves
+`p_pred − p_demo` at `t*` in the **demonstrated prop frame**. **Reference-free** — EE-vs-EE, so
+the fixture offset cancels exactly (§82) and no reference choice can move these, unlike §79's
+fist-vs-EE perp/along pair.
+
+| metric | what it measures | kmp | knn k=100 | `dist` | `hold` | status |
+|---|---|---|---|---|---|---|
+| **`place_mm`** (M1) | in-plane placement error, magnitude | **16.6** | 16.3 | 24.4 | 61.6 | ✅ **PRIMARY** — the spatial half, cleanly |
+
+**M1 broken out by axis — the pair, not the magnitude, is what to read.** The plane is the
+**demonstrated prop face** (`R_demo(t*)`), so `vert` is gravity-up and `lat` is sideways.
+Tolerance is asymmetric: **±25 mm vertical, ±43 mm lateral**.
+
+| M1 axis detail | kmp | knn k=100 | `dist` | `hold` |
+|---|---|---|---|---|
+| **vertical**, signed median (− = **below** the demo contact point) | **−10.8** | −9.2 | −17.2 | −48.9 |
+| vertical, \|median\| | 11.7 | 10.7 | 18.1 | 48.9 |
+| vertical, \|p90\| | 28.3 | 30.8 | 50.1 | 79.7 |
+| vertical, **signed p10 → p90** | **−28.1 → +4.6** | −29.1 → +6.4 | −47.9 → +4.6 | — |
+| % beyond ±25 mm vertical — ⚠️ **centred-landing PROXY** | 15.5 | 15.5 | 33.8 | 92.1 |
+| **lateral**, signed median | **−3.5** | −3.9 | −7.4 | −33.8 |
+| lateral, \|median\| | 7.6 | 8.6 | 11.9 | 33.8 |
+| lateral, \|p90\| | 23.6 | 24.2 | 35.3 | 57.9 |
+| lateral, **signed p10 → p90** | **−20.8 → +12.0** | −20.7 → +13.3 | −31.7 → +12.4 | — |
+| % beyond ±43 mm lateral — ⚠️ **centred-landing PROXY** | 1.4 | 2.4 | 4.8 | 31.0 |
+| **`place_on_face_pct`** — planar error applied to the **actual** landing | **91.0** | 90.3 | 67.9 | — |
+| `place_on_face` **given the demonstration landed** (n = 256) | **93.8** | 92.6 | 71.5 | — |
+
+**`p90` = the 90th percentile — 90 % of takes fall below it.** Quoted on the **absolute**
+error, so it is a tail statistic: the median describes a typical take, `|p90|` describes how bad
+the worst tenth gets. It earns its row because on the vertical axis the median (11.7 mm) sits
+comfortably inside the ±25 mm half-extent while `|p90|` (28.3 mm) is **past** it — the failures
+live in the tail and the median cannot see them.
+
+⚑ **The vertical tail is ONE-SIDED, which `|p90|` conceals.** Signed, the KMP runs
+**−28.1 → +4.6 mm**: essentially the entire tail is *too low*, and `|p90|` is just `|p10|` wearing
+a different name. Lateral is near-symmetric (−20.8 → +12.0). **So "vertical placement error" is
+not scatter to be tightened — it is a downward bias with a tail, and the fix is where the commit
+sits, not how precise the estimator is.**
+
+⚠️ **THE ±25 / ±43 BREACH RATES ARE A PROXY, AND THEY RUN ~7 POINTS PESSIMISTIC.** The tracked
+point `/t_ee` sits on the face's **top edge**, with the 50 mm face running in **−x** from it, so
+`FACE_CENTRE` is **25 mm below** the tracked point. Asking whether `|place_vert| > 25` implicitly
+assumes the demonstration landed at the face *centre*, which discards the per-take headroom — a
+downward model error from a demo that landed high still stays on the face. **Quote
+`place_on_face_pct` (91.0 %), which shifts the actual landing**, not the 15.5 % proxy.
+
+⚑ **But this does NOT explain the vertical bias, and cannot.** M1 and M2 are differences of the
+**same tracked point on the same rigid prop**, so any constant fixture offset — the −25 mm to the
+face centre included — appears in both terms and **cancels exactly**. The only route by which it
+could leak is the prop *attitude* differing between predicted and demonstrated pose, which is
+2.7–4.2° (§61) over a 25 mm lever ≈ **1.3 mm**. The −10.8 mm downward median is real.
+
+**Where the demonstrations actually land** (latch reference, relative to face centre): vertical
+median **−2.5 mm**, p10–p90 −18.5 → +12.8; lateral median −3.7. So the bumps sit near the face
+**centre**, i.e. ~27.5 mm *below* the tracked point, leaving **27.5 mm of upward and 22.5 mm of
+downward headroom** — near-symmetric, which is why the proxy is only mildly wrong rather than
+badly wrong.
+
+⚑ **The two axes are not interchangeable and the magnitude hides it.** Vertical error is
+~1.5× lateral in absolute terms, but against its own tolerance it breaches **11× more often**
+(15.5 % vs 1.4 %). Both signed medians are **negative** — the models land **low and slightly
+inboard** of the demonstrated contact point, a systematic bias, not scatter. This is the same
+conclusion §80 reached from the miss counts, now visible in the error itself.
+
+| **`along_mm`** (M2) | closing-axis displacement (− = behind) | **−14.7** | −11.5 | −24.8 | −82.8 | ✅ the half that was never placement |
+| `along_ms` | M2 as time (+ = late) | +69 | +67 | +126 | +435 | ⚠️ **UPPER BOUND only** — the deficit is not a pure delay |
+| `along_frac_of_endpoint` | M2 ÷ `pos@contact` | 0.67 | 0.62 | 0.69 | 0.79 | ⚑ **62–69 % of `pos@contact` was never placement** |
+| `short_pct` | EE stalled/retreating at `t*` | 48.3 | 51.7 | 63.4 | 100.0 | ✅ EE-vs-EE companion to `never_arrives` |
+| `path_match_ratio` | in-plane residual after matching the closing axis ÷ `place_mm` | 0.77 | 0.84 | **0.52** | **0.00** | ⚠️ **post-hoc** — `hold` = 0.00 is the positive control |
+
+⚑ **The KMP's `pos@contact` deficit against the k-NN is entirely on the closing axis** —
+placement is a tie (16.6 vs 16.3), the gap is lag (14.7 vs 11.5 mm). Still not separation
+(§78 binds).
+
+⚠️ **The frozen validation gate is VOID, not failed** (§87.2). Arrival `Δt` takes four values —
+0/4.17/8.33/12.50 ms — on 97.7 % of takes, in **identical proportions for every arm including
+`hold`**, so it is frame quantisation carrying no model signal. **New standing check: before
+correlating against a reference, count its distinct values and check it differs between a real
+model and a null.**
+
+---
+
+## 2. Arrival — fist vs EE
+
+**Reference-dependent.** These compare the *fist* to the *EE*, so the fixture offset sets the
+contact plane directly (§82). **`never_arrives` is a paired, single-reference statistic —
+state the reference, never compare across them.** Two artifacts exist and answer different
+questions: `arrival.json` (demo-derived — where the *detector fires*) and `arrival_latch.json`
+(latch — where contact *is*). Their difference is the §81 per-subject detector bias.
+
+| metric | what it measures | kmp | knn k=100 | `dist` | `hold` | status |
+|---|---|---|---|---|---|---|
+| `never_arrives_pct` | % of takes the predicted EE never reaches the contact plane | 50.4 | 43.8 | 84.5 | 100.0 | ⚠️ **paired only** — draw noise ~25 pts across different test sets; swings 49 pts per fold on a reference swap |
+| `dt_median_ms` | signed arrival error (+ = robot late) | +5.1 | +12.2 | −8.3 | n/a | ⚠️ **floored at ~25 ms** by the mocap↔robot ceiling (D2-5) — never claim tighter |
+| `perp_median_mm` | perpendicular miss at the meeting event | 14.6 | 15.6 | 20.9 | 60.7 | ✅ the residual the human's own loop must close |
+| `min_gap_mm` | closest approach when arrival never happens | 4.1 | 1.7 | 17.1 | 71.1 | ✅ mandatory companion to `never_arrives` |
+| `sync_ms` (90 %-of-own-final) | legacy D1 synchrony | — | — | — | — | ⛔ **RETIRED** — self-referential; *improved* off-support while everything else degraded |
+
+---
+
+## 3. Contact placement — physical hit/miss ⚑ the current headline
+
+Scored against the **50 × 86 mm prop face** (§80), latch reference (§81). This replaced §79's
+statistical bar (the demonstration's own p90) with a physical one.
+
+| metric | what it measures | demo | kmp | knn k=100 | `dist` | `hold` |
+|---|---|---|---|---|---|---|
+| **`on-face %`** | **did the bump land on the prop?** | **93.4** | **91.7** | 92.1 | **72.8** | 9.7 |
+| `miss_vertical %` | misses on the ±25 mm axis | 6.6 | 7.9 | 7.9 | 25.5 | 89.0 |
+| `miss_lateral %` | misses on the ±43 mm axis | **0.0** | 0.3 | 0.0 | 3.8 | 24.5 |
+| `reach %` | did it also close the gap? | 75.9 | 37.9 | 41.0 | 20.3 | 0.0 |
+
+* ✅ **Quote `on-face %`.** It is robust to the reference (demonstration is 93.4 % under
+  *both*), because it asks whether face and fist *met* — independent of which part of the
+  fist landed, which §84 showed is a **behavioural variable**.
+* ⚠️ **Do NOT quote `reach %` as a headline.** The landing test is immune to the reference's
+  normal component; the gap crossing is not.
+* ⚑ **Every miss is vertical.** The face is ±43 mm laterally but only **±25 mm** vertically,
+  so **vertical commit placement — the axis the α finding lives on — is worth more than any
+  further lateral accuracy**, and a taller prop face buys more than a better estimator.
+* At **15 mm** fist dilation the demonstration is **100.0 %** on-face — end-to-end validation
+  of face geometry + reference + axis convention. **The worst demonstration margin corpus-wide is
+  −14.4 mm**, so the 6.6 % "misses" are landings inside one fist-radius of an edge, scored by a
+  *point* model — not failed bumps.
+* ⛔ **REJECTED VARIANT — the ball model (§88, 2026-08-18).** Modelling the fist as a ball about
+  the marker, to make the test direction-independent and the extent per-subject, **does not
+  work**: at contact the marker sits **54 mm above the face's top edge**, so a marker-centred ball
+  is tangent to the plane outside the rectangle and becomes an *arrival* test (demonstration falls
+  to 69.7 %; takes that reached pass **less** often than takes that did not). Centring the ball on
+  the fist reintroduces the offset direction and collapses to this point model plus a dilation
+  (0–7 discordant takes of 290). **The fist-extent dilation stays global; the per-subject
+  *centre* from the latches already carries the body difference.**
+
+### §79 decomposition (retained, subordinate to `on-face %`)
+
+| metric | demo | kmp | reading |
+|---|---|---|---|
+| perpendicular alignment (mm) | 12.5 | 15.2 | *latch reference; gap +2.7 mm* |
+| along-axis shortfall (mm) | 0.0 | 4.1 | recoverable by a human still closing |
+| `aligned %` / `temporal %` / `spatial %` | 90.0 / 22.4 / 10.0 | 89.3 / 49.0 / 10.7 | **49 % of KMP takes are *aligned but short*** |
+
+---
+
+## 4. Behaviour and deployment quality ⚑ where the KMP's case actually lives
+
+**Invisible to every accuracy metric above, and found only because they were looked for**
+(§70, §71, §75). Per §76's value ordering these are rank 3 — the only place the *estimator*
+earns its keep, as opposed to the approach.
+
+| metric | what it measures | demo | kmp gated | knn k=100 | `dist` | status |
+|---|---|---|---|---|---|---|
+| `hold_drift_mm` (creep) | EE drift during the hold | 1.2–2.7 | **0.00** | 1.92 | 1.30 | ✅ **gated KMP wins** — ungated it is 5.95 (§75) |
+| `launch_err_ms` | signed launch timing error | 0 | −33 | −17 | −67 | ✅ gate *improves* it (−67 → −33) |
+| `launch_late_pct` | % launching late — the worse direction | — | 29.0 | 34.1 | 26.9 | ⚠️ stated cost of the gate |
+| **RMS jerk ratio** | command roughness ÷ demonstration | 1.0 | **4.3** | 14.7 | — | ⚑ **KMP 3–6× smoother than any k-NN** — functional, not cosmetic |
+| `speed_r` (profile shaping) | within-approach velocity-profile fidelity | — | −0.05 | +0.19 | — | ⛔ **r ≈ 0 for EVERY arm (§74)** — nothing reproduces it; a constant ramp fits best. **Largely correct for the task** — a bump needs velocity into contact |
+
+---
+
+## 5. Calibrated uncertainty ⚑ the KMP's other unique claim
+
+| metric | what it measures | kmp eq.26 | knn dist-k | knn var | status |
+|---|---|---|---|---|---|
+| **amplification** | uncertainty rise ÷ error rise, per fold | **1.18 / 1.29 / 1.21 / 3.06 / 4.65** | 0.82–1.90 | 0.69–1.20 | ⚑ **eq.26 never drops below 1; both k-NN proxies do** (§70) |
+| detection rate @ 10 % FA | flags off-support queries | **79.7 %** | — | — | ✅ usable operating point (§71) |
+| `uncertainty_rho` | correlation of predicted σ with realized error | 0.126 (p = 0.032) | 0.080 (p = 0.17) | — | ✅ only the KMP's is significant |
+
+---
+
+## 6. Mechanism results — not model scores
+
+| metric | value | status |
+|---|---|---|
+| **accommodation split** (robot share) | **0.288**, CI [0.206, 0.415] — the human does ~71 % | ✅ but **must be conditioned on `commit_height_residual`** (D2-6); vertical axis is confounded and **not interpretable** |
+| split vs displacement | **+0.144 per 100 mm** of \|δ\| | ✅ the split is **not a constant** |
+| **standoff cancellation** | **36.9 mm** per 231 mm (D1: 141.5) — **3.8× reduction**; lateral **0.2 mm** | ✅ the derived commit's central claim, confirmed. Residual confined to the frozen `reach_offset` axis |
+| **orientation** (SO(3) geodesic) | demo correction only **2.7–4.2°**; KMP 2.20° vs `dist` 2.38°, `hold` 3.45° | ⛔ **NEGATIVE (§61)** — stereotyped profile; a no-input time profile lands within **0.15°** |
+| **hesitation ratio** (H cell) | demo **0.592** vs calibrated null 1.060; bar was ≤ 0.5 | ⛔ **FAILS (§63)**; genuine sustained pauses show *none*. Metric is **degenerate as a model comparator** — `dist` "passes" at 0.033 |
+| **rate ablation** @ 26 Hz | closing-speed arrival advantage **+13.7 → −0.9** pts | ⛔ **COLLAPSES (§62)**. Scoped by the §67 decision to deploy on Vicon |
+
+---
+
+## 7. Take admission QC ⚑ NEW (§86) — the gate that never existed
+
+`experiments/d2_take_qc.py` → `notes/d2/take_qc.json`. **33/290 rejected (11.4 %).**
+
+| metric | rule | anchor | fails |
+|---|---|---|---|
+| `margin_mm` → `demo_on_face` | ≥ 0 mm | the 50 × 86 mm face, latch reference | 19 (6.6 %) |
+| `ca_wait_ms` → `no_lunge` | > 0 | CA-led: hold *then* launch | 15 (5.2 %) |
+| `sep_at_ca_launch_mm` → `not_too_late` | ≥ 100 mm | one fixture-offset | 1 (0.3 %) |
+
+⚑ **Contact and coordination failures are largely DISJOINT** — contact-only 12, coordination-only
+9, both 5. `on-face %` is a *landing* test and is blind to how the landing was reached.
+
+**Effect** (`d2_qc_effect.py`): training hygiene **KMP +1.1, k-NN 0.0**; bar movement
+**demonstration +6.6** vs models +0.9/+0.5. **Apply to training; never quote the filtered test
+set.**
+
+---
+
+## 8. Instrument / corpus health — recorded, does not bind on D2
+
+| metric | value | note |
+|---|---|---|
+| `min_labelled_frac` | **1.000** on all 290 takes | D1 gate 10 bar; passes everywhere |
+| `n_stall` | **1 take** corpus-wide, `dt_max` 33.3 ms | D2-9 #9 — sender defect fixed at source; **the repair is NOT applied** |
+| `reg_dev_mm` | p90 6.73 mm (D2_02, worst); ≤ 8.0 mm corpus-wide | ⚠️ **read any `reg_dev_mm` as ~2.5× the geometric effect** (§85) — it is the *translation component*, which is origin-dependent |
+| contact offset | −48.0 → −54.0 mm per subject | fixture constant; verified on load, never re-derived |
+| fixture reproducibility | within-donning **[3.1, 4.1, 3.2] mm**, across **[4.1, 10.4, 5.3] mm** | 8 donnings, D2_01 — **the floor on any per-subject reference** |
+
+---
+
+## 9. The rules that travel with these numbers
+
+1. **§78 — offline numbers are a proxy.** Every metric here scores *fidelity to a July
+   demonstration*. The object is a robot that meets a stranger's fist in a way that works for
+   them. **When numbers are comparable, do not decide on decimal places** — decide on
+   smoothness, predictability, competence awareness, failure behaviour.
+2. **No absolute pass/fail exists yet.** Positional task tolerance is unmeasured, so **D2
+   gates are margins over baselines, not millimetre bars.** It remains the top blocker.
+3. **Every headline is on the approach window**, with `frac_err` as companion.
+4. **The KMP and the k-NN are not separated by any accuracy metric** (McNemar p = 0.122,
+   263/290 agree). The separation is smoothness, creep and calibrated uncertainty.
+5. **`dist` is separated decisively** — misses the prop on **27.2 %** of bumps, on **every
+   fold**. That is a capability gap, not a margin.

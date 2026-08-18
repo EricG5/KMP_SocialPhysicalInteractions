@@ -61,6 +61,7 @@ Scope conditions, stated up front rather than discovered
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -69,6 +70,7 @@ from eval import d1_arrival as A
 from experiments.d1_arrival import to_base
 from experiments.d1_kmp import SUB, comparators
 from experiments.d2_baselines import demo12_d2
+from experiments.d2_contact_offset import latch_reference
 from experiments.dataset_d2 import SUBJECTS, load_d2
 from experiments.features_d2 import featurize_take, onsets
 
@@ -108,9 +110,14 @@ def demo12_sc(f: dict, m: dict) -> np.ndarray:
     return np.hstack([d, tail])
 
 
-def run(subjects=SUBJECTS) -> dict:
+def run(subjects=SUBJECTS, offset_source: str = "demo") -> dict:
+    """``offset_source``: ``"demo"`` (the contacts being scored — what W4 shipped)
+    or ``"latch"`` (the independent k-press measurement, §81)."""
+    assert offset_source in ("demo", "latch"), offset_source
+    _latch = latch_reference() if offset_source == "latch" else None
     out = dict(
         test="W4 — arrival against the observed fist (D2)",
+        offset_source=offset_source,
         frozen=dict(
             metric="eval.d1_arrival, unmodified",
             dt_sign="positive = robot LATE",
@@ -139,6 +146,15 @@ def run(subjects=SUBJECTS) -> dict:
         out["calibration"][s] = {k: v for k, v in cal.items()
                                  if not k.startswith("_")}
         r_bar = cal["_r_bar"]
+        if offset_source == "latch":
+            # The k-press latches measure this offset WITHOUT touching the
+            # contacts being scored (§81).  The demo-derived estimate above is
+            # retained in `calibration` so the two stay comparable.
+            r_bar = _latch["ref"][s]
+            out["calibration"][s]["latch_r_bar_ee_mm"] = list(
+                map(float, r_bar * 1e3))
+            out["calibration"][s]["latch_minus_demo_mm"] = list(
+                map(float, (r_bar - cal["_r_bar"]) * 1e3))
 
         segs_sc = [A.scoring_seg(sg, m) for sg, m in zip(segs, meta)]
         on = [onsets(f) for f in feats]
@@ -179,9 +195,12 @@ def run(subjects=SUBJECTS) -> dict:
 
 
 def main() -> int:
-    res = run()
+    src = sys.argv[1] if len(sys.argv) > 1 else "demo"
+    res = run(offset_source=src)
     Path("notes/d2").mkdir(parents=True, exist_ok=True)
-    Path(OUT).write_text(json.dumps(res, indent=1, default=float))
+    dest = OUT if src == "demo" else OUT.replace(".json", "_latch.json")
+    Path(dest).write_text(json.dumps(res, indent=1, default=float))
+    print(f"[offset_source={src}] -> {dest}\n")
 
     print("W4 — arrival against the observed fist (pooled over 290 takes)\n")
     print(A.header())

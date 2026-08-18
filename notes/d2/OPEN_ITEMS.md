@@ -3,27 +3,59 @@
 Workspace-local record. Anything that lands a result goes to `kmp_development.md`
 (the outbound channel); this file is for items raised and parked.
 
-## 1. D2_02 per-take registration jitter — PARKED, investigate if it bites
+## 1. D2_02 per-take registration jitter — ## CLOSED 2026-08-17 (§85). NOT a real error.
 
-**Observed.** The per-take mocap→base registration (`derivation.L2.t_base_mocap_*`,
-which is field authority and is what the node actually derived each commit at)
-deviates from its own session median by:
+> **The metric that raised this is the wrong metric.** `reg_dev_mm` measures the **translation
+> component** of a rigid transform, which is origin-dependent and **not a geometric quantity** —
+> the rotation partly compensates it. Asking instead where a point in the **interaction volume**
+> lands under each per-take registration:
+>
+> | subject | `reg_dev_mm` p90 | **actual point displacement** p90 |
+> |---|---|---|
+> | D2_01 | 3.32 mm | **1.24 mm** |
+> | **D2_02** | **18.14 mm** | **6.73 mm** |
+> | D2_03 | 6.70 mm | **2.72 mm** |
+> | D2_04 | 2.65 mm | **1.16 mm** |
+> | D2_05 | 1.99 mm | **0.96 mm** |
+>
+> **`reg_dev_mm` overstates the geometric effect by 2.1–2.7×, consistently.** Worst single take
+> corpus-wide is **8.0 mm** (not 20.2); the median take is **0.5–1.2 mm**. D2_02's 14 outlier
+> takes also share near-identical deviation vectors (≈ `[−9, +8, −13] mm`), so the node published
+> **two discrete registration solutions**, not noise — and substituting the session median moves
+> the contact geometry by under 1 mm, which is what a decomposition difference looks like.
+>
+> **So D2_02 is not "~5× the others and ~18 % of the modelled signal"; it is 6.7 mm p90 against a
+> ~100 mm correction, in family with D2_03.** Nothing needs re-scoring. Field authority (per-take
+> values) costs at most ~8 mm on one take, ~1 mm typically. **Read any existing `reg_dev_mm`
+> figure as ~2.5× the geometric effect;** the field is retained unchanged so prior manifests stay
+> reproducible.
+>
+> It was also **not** the cause of D2_02's contact anomaly — that is behavioural (§84).
 
-| subject | median | p90 | max |
-|---|---|---|---|
-| D2_01 | 1.68 mm | 3.32 mm | 16.18 mm |
-| **D2_02** | — | **18.14 mm** | — |
-| D2_03 | 1.74 mm | 6.70 mm | 15.29 mm |
-| D2_04 | — | 2.65 mm | — |
-| D2_05 | 0.99 mm | 1.99 mm | 20.24 mm |
-
-D2_02 is the outlier: its p90 is ~5× the other subjects', so the jitter is
-distributed across many takes there rather than confined to a few.
+**Original record, retained.**
 
 **Why it may matter.** The registration is an **additive output-side bias** with
 no track-C analogue (track-D invariant 3). The EE correction the model has to
 produce is only ~100 mm on D2_02, so 18 mm of registration jitter is ~18 % of
 the signal — not a rounding error on the channel being modelled.
+
+> ## ⚑ RESOLVED 2026-08-17 (§83) — NOT the cause of D2_02's contact anomaly, but partly real.
+>
+> §82 proposed that this jitter was displacing D2_02's apparent contact plane. **Falsified:**
+> registration deviation does not correlate with the per-take contact-offset residual on any
+> subject (|r| ≤ 0.13), it is an order of magnitude too small (median 1.0–2.3 mm against
+> 11.7–16.8 mm of contact scatter), and **`robot_top` moved 0.13 mm across D2_02's entire
+> 19.8-minute session**. The real cause is **behavioural** — the subject contacted with a different
+> part of the fist from order ~39 (§84). A forearm-cluster move at order ~28 is a *separate*
+> instrumentation event that does not touch the fist↔EE chain.
+>
+> **What survives, and it is new:** ~5 D2_02 takes publish a `t_base_mocap` deviating
+> **18–19.6 mm** from the session median while `robot_top` says the geometry moved 0.13 mm. So
+> **the published per-take registration is wrong on those takes**, and `robot_top` is the
+> independent check this item was parked for want of. It is a capture-side registration-solve
+> question, it affects a handful of takes, and it does **not** block anything — but "field
+> authority says use the per-take value" is no longer the end of the argument, because there is
+> now a physical measurement that contradicts the published value on specific takes.
 
 **Why it is parked rather than fixed.** Field authority says use the per-take
 value; substituting a session median would be a modelling decision, and W1's job
@@ -386,3 +418,59 @@ reactive channel.
 blocker, protocol written); facing/yaw cancellation (**no instrument exists in D2**); subjects
 6–10; α's re-freeze (capture-side decision about functional form, which this workspace reports
 and does not patch).
+
+---
+
+## Added 2026-08-17 — the admission gate (§86)
+
+**Item 6 — DECISION PENDING, not analysis.** D2 has been fitted and scored on **all 290
+segments** with no take-level admission criterion; the gate now exists
+(`experiments/d2_take_qc.py`, `notes/d2/take_qc.json`) and rejects **33/290 (11.4 %)** on three
+physically-anchored bars: `demo_on_face`, `no_lunge`, `not_too_late`. The contact and
+coordination families are **largely disjoint** (contact-only 12, coordination-only 9), so both
+earn their place — a contact check alone passes nine takes where the arm lunged at a stationary
+human.
+
+**The analysis is done; what is open is whether to refilter the corpus.** The 2×2
+(`experiments/d2_qc_effect.py`) separates the two effects:
+
+* **Training hygiene** — defensible without qualification. KMP **+1.1**, k-NN **0.0**;
+  demonstration **0.0**, which is the leakage check passing. Recommend adopting:
+  **quote `train_admitted / score_all`.**
+* **Bar movement** — the filtered *scoring* column is a **different, easier question**. The
+  demonstration moves **+6.6** (to 100.0 by construction) while models move +0.9/+0.5 and
+  `dist`/`hold` get *worse*. **Do not quote it as a headline**; if reported at all it travels
+  with the demonstration's row attached.
+
+**Blocking nothing.** §72/§80 numbers stand as shipped. The open part is a judgement call for
+Eric: post-hoc selection on a corpus whose multiple-comparisons budget was declared spent is
+defensible here *because every threshold is physical and was frozen before the first score* —
+but it is a decision, not an analysis step, and this workspace should not apply it silently.
+
+**Design cost if adopted, per fold:** D2_02 loses H 6→3, X 18→14, Z 6→4; D2_05 loses X 20→15,
+P 6→4. **Any per-cell statistic on the filtered corpus is unbalanced on those folds and must say
+so** (D2-7 level-completeness).
+
+---
+
+## Added 2026-08-17 — item 7, PLANNED NOT BUILT
+
+**Item 7 — ✅ DONE 2026-08-17 (§87).** ~~Decompose `pos@contact` into placement vs lag.~~ Built and run; M1 `place_mm` promoted as the reference-free spatial metric, M2 `along_ms` reported as an **upper bound** because the frozen gate came back **VOID** (its reference was frame quantisation) and the post-hoc path-match test says the deficit is **not a pure delay** (KMP 0.77; `hold` 0.00 validates the test).
+`notes/d2/ENDPOINT_DECOMP_PLAN.md` — definitions, thresholds, the validation gate and the
+preserved probe are all in that one file; it is self-contained for a cold pickup.
+
+Two new EE-vs-EE metrics resolved in the demonstrated prop frame: **M1 `place_mm`** (in-plane,
+signed vert/lat pair because the face tolerance is asymmetric) and **M2 `along_mm`/`along_ms`**
+(closing axis, split into recoverable `lag` vs irrecoverable `short`).
+
+**Why it is worth the 60–90 min:** the probe shows **62–69 % of `pos@contact` sits on the
+closing axis, not on placement**, and **the KMP's entire deficit against the k-NN is there**
+(16.5 vs 12.9 mm) while placement is a **tie** (16.6 vs 16.3). The conflated metric cannot say
+that.
+
+**Freeze that must be honoured on resume:** the temporal reading of the normal axis is *not*
+assumed — it is gated on Spearman ρ(`along_ms`, arrival `Δt`) ≥ 0.5 per arm, run **first**. If
+it fails, M2 ships as a signed displacement with no time reading.
+
+**Not a replacement.** `on-face %` stays the primary contact headline; `pos@contact` stays in
+the tables with its DEMOTED status for §55/§72 and D1 comparability.

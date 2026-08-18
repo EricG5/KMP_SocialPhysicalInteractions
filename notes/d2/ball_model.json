@@ -1,0 +1,845 @@
+{
+ "test": "ball-model contact \u2014 can the fist be modelled as a ball about the MARKER?",
+ "verdict": "NO \u2014 the proposal is not implementable as a placement metric on this fixture geometry.  The marker sits ~54 mm above the face's top edge, so a marker-centred ball is tangent to the plane outside the rectangle and registers hits only by grazing the top edge in 3-D \u2014 an ARRIVAL test.  Centring the ball on the fist restores the offset direction the proposal existed to remove and collapses to the point model + dilation already shipped.  The per-subject-radius question is VOID, not answered.",
+ "frozen_before_running": {
+  "question": "does the fist's EXTENT have to be measured per subject, or is it a corpus constant?",
+  "proposal": "\u00a784 \u2014 model the fist as a ball of radius R about the MARKER; contact iff the ball touches the face rectangle",
+  "criterion": "CONTACT iff min_t dist(r(t), face rectangle) <= R, with r the marker in prop coordinates",
+  "distance": "3-D point-to-rectangle: dx,dy clamped out-of-range distances in the face plane, dz = |r_z|",
+  "radius_convention": {
+   "norm": "R = ||r_ref||, the naive reading of 'fist radius'",
+   "tangency": "R = dist(r_ref -> rectangle), the radius at which the reference press is exactly tangent"
+  },
+  "radius_source": {
+   "per_subject": "R_s from that subject's own k-press latches",
+   "loso_pooled": "mean over the OTHER FOUR subjects (honest: a stranger's fist size is unknown)",
+   "pooled": "mean over all five (upper bound on the cost of pooling)"
+  },
+  "decision": "per_subject vs loso_pooled \u2014 but read the geometry and arrival-conflation diagnostics FIRST",
+  "reproduction_gate": "point-model on-face % recomputed from the cache must match prop_face.json (latch/dilate_0mm) to <0.1 pt",
+  "not_fitted": "R comes from the latch measurement only; nothing is tuned to on-face %"
+ },
+ "reproduction_gate": {
+  "passed": true,
+  "worst_abs_delta_pt": 0.0,
+  "per_arm": {
+   "demo": {
+    "cache": 93.448,
+    "prop_face": 93.448,
+    "delta_pt": 0.0
+   },
+   "kmp gated": {
+    "cache": 91.724,
+    "prop_face": 91.724,
+    "delta_pt": 0.0
+   },
+   "kmp ungated": {
+    "cache": 91.724,
+    "prop_face": 91.724,
+    "delta_pt": 0.0
+   },
+   "knn k=100": {
+    "cache": 92.069,
+    "prop_face": 92.069,
+    "delta_pt": 0.0
+   },
+   "dist": {
+    "cache": 72.759,
+    "prop_face": 72.759,
+    "delta_pt": 0.0
+   },
+   "hold": {
+    "cache": 9.655,
+    "prop_face": 9.655,
+    "delta_pt": 0.0
+   }
+  }
+ },
+ "diagnostic_1_geometry": {
+  "marker_in_prop_at_contact_median_mm": [
+   54.0,
+   -36.2,
+   -4.2
+  ],
+  "face_x_mm": [
+   -50.0,
+   0.0
+  ],
+  "face_y_mm": [
+   -58.0,
+   28.0
+  ],
+  "marker_above_top_edge_mm": 54.0,
+  "consequence": "a sphere centred on the marker is tangent to the face PLANE at the point directly below its centre, i.e. 54 mm above the rectangle \u2014 a marker-centred ball can never LAND on the face; it can only graze the top EDGE in 3-D, which is an arrival test"
+ },
+ "diagnostic_2_arrival_conflation": {
+  "demo": {
+   "reached_pct": 75.86206896551724,
+   "ball_hit_given_reached": 64.0909090909091,
+   "ball_hit_given_not_reached": 87.14285714285714
+  },
+  "kmp gated": {
+   "reached_pct": 37.93103448275862,
+   "ball_hit_given_reached": 19.090909090909093,
+   "ball_hit_given_not_reached": 23.333333333333332
+  },
+  "kmp ungated": {
+   "reached_pct": 37.93103448275862,
+   "ball_hit_given_reached": 19.090909090909093,
+   "ball_hit_given_not_reached": 23.333333333333332
+  },
+  "knn k=100": {
+   "reached_pct": 41.03448275862069,
+   "ball_hit_given_reached": 45.378151260504204,
+   "ball_hit_given_not_reached": 47.368421052631575
+  },
+  "dist": {
+   "reached_pct": 20.344827586206897,
+   "ball_hit_given_reached": 13.559322033898304,
+   "ball_hit_given_not_reached": 13.852813852813853
+  },
+  "hold": {
+   "reached_pct": 0.0,
+   "ball_hit_given_reached": null,
+   "ball_hit_given_not_reached": 0.0
+  }
+ },
+ "diagnostic_3_radius_conventions": {
+  "norm_mm": {
+   "D2_01": 66.71,
+   "D2_02": 75.45,
+   "D2_03": 57.9,
+   "D2_04": 66.87,
+   "D2_05": 64.14
+  },
+  "tangency_mm": {
+   "D2_01": 51.23,
+   "D2_02": 68.46,
+   "D2_03": 55.56,
+   "D2_04": 59.14,
+   "D2_05": 54.36
+  },
+  "tangency_mean_mm": 57.75,
+  "tangency_sd_mm": 6.62,
+  "within_subject_press_sd_mm": {
+   "D2_01": [
+    2.92,
+    1.68,
+    4.17
+   ],
+   "D2_02": [
+    6.25,
+    1.57,
+    4.35
+   ],
+   "D2_03": [
+    4.2,
+    2.66,
+    3.66
+   ],
+   "D2_04": [
+    1.14,
+    3.76,
+    6.55
+   ],
+   "D2_05": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "n_presses": {
+   "D2_01": 3,
+   "D2_02": 3,
+   "D2_03": 3,
+   "D2_04": 3,
+   "D2_05": 1
+  }
+ },
+ "diagnostic_4_collapse": {
+  "demo": {
+   "point_model_pct": 93.44827586206897,
+   "fist_centred_ball_pct": 92.41379310344827,
+   "n_discordant": 5
+  },
+  "kmp gated": {
+   "point_model_pct": 91.72413793103448,
+   "fist_centred_ball_pct": 90.6896551724138,
+   "n_discordant": 7
+  },
+  "kmp ungated": {
+   "point_model_pct": 91.72413793103448,
+   "fist_centred_ball_pct": 90.6896551724138,
+   "n_discordant": 7
+  },
+  "knn k=100": {
+   "point_model_pct": 92.06896551724138,
+   "fist_centred_ball_pct": 91.0344827586207,
+   "n_discordant": 3
+  },
+  "dist": {
+   "point_model_pct": 72.75862068965517,
+   "fist_centred_ball_pct": 73.44827586206897,
+   "n_discordant": 4
+  },
+  "hold": {
+   "point_model_pct": 9.655172413793103,
+   "fist_centred_ball_pct": 9.655172413793103,
+   "n_discordant": 0
+  }
+ },
+ "results": {
+  "norm/per_subject": {
+   "radius_mm": {
+    "D2_01": 66.71,
+    "D2_02": 75.45,
+    "D2_03": 57.9,
+    "D2_04": 66.87,
+    "D2_05": 64.14
+   },
+   "arms": {
+    "demo": {
+     "on_face_pct": 86.55172413793103,
+     "margin_median_mm": 14.328510715102563,
+     "margin_p10_mm": -2.2005120727909917,
+     "n": 290
+    },
+    "kmp gated": {
+     "on_face_pct": 63.10344827586207,
+     "margin_median_mm": 3.103393382026468,
+     "margin_p10_mm": -11.431503243471013,
+     "n": 290
+    },
+    "kmp ungated": {
+     "on_face_pct": 63.10344827586207,
+     "margin_median_mm": 3.103393382026468,
+     "margin_p10_mm": -11.431503243471013,
+     "n": 290
+    },
+    "knn k=100": {
+     "on_face_pct": 73.10344827586206,
+     "margin_median_mm": 7.625007635218267,
+     "margin_p10_mm": -10.249632175971023,
+     "n": 290
+    },
+    "dist": {
+     "on_face_pct": 36.55172413793103,
+     "margin_median_mm": -4.8526657078243645,
+     "margin_p10_mm": -33.14849954147361,
+     "n": 290
+    },
+    "hold": {
+     "on_face_pct": 0.0,
+     "margin_median_mm": -61.52819283402786,
+     "margin_p10_mm": -94.56637366947288,
+     "n": 290
+    }
+   },
+   "per_fold_on_face_pct": {
+    "D2_01": {
+     "demo": 98.27586206896551,
+     "kmp gated": 86.20689655172413,
+     "kmp ungated": 86.20689655172413,
+     "knn k=100": 91.37931034482759,
+     "dist": 55.172413793103445,
+     "hold": 0.0
+    },
+    "D2_02": {
+     "demo": 93.10344827586206,
+     "kmp gated": 84.48275862068965,
+     "kmp ungated": 84.48275862068965,
+     "knn k=100": 87.93103448275862,
+     "dist": 53.44827586206896,
+     "hold": 0.0
+    },
+    "D2_03": {
+     "demo": 70.6896551724138,
+     "kmp gated": 41.37931034482759,
+     "kmp ungated": 41.37931034482759,
+     "knn k=100": 62.06896551724138,
+     "dist": 15.517241379310345,
+     "hold": 0.0
+    },
+    "D2_04": {
+     "demo": 93.10344827586206,
+     "kmp gated": 67.24137931034483,
+     "kmp ungated": 67.24137931034483,
+     "knn k=100": 74.13793103448276,
+     "dist": 41.37931034482759,
+     "hold": 0.0
+    },
+    "D2_05": {
+     "demo": 77.58620689655173,
+     "kmp gated": 36.206896551724135,
+     "kmp ungated": 36.206896551724135,
+     "knn k=100": 50.0,
+     "dist": 17.24137931034483,
+     "hold": 0.0
+    }
+   },
+   "paired_kmp_vs_knn": {
+    "both": 179,
+    "neither": 74,
+    "kmp_only": 4,
+    "knn_only": 33
+   }
+  },
+  "norm/loso_pooled": {
+   "radius_mm": {
+    "D2_01": 66.09,
+    "D2_02": 63.91,
+    "D2_03": 68.29,
+    "D2_04": 66.05,
+    "D2_05": 66.73
+   },
+   "arms": {
+    "demo": {
+     "on_face_pct": 87.24137931034483,
+     "margin_median_mm": 14.41483589725891,
+     "margin_p10_mm": -1.505579997511296,
+     "n": 290
+    },
+    "kmp gated": {
+     "on_face_pct": 58.620689655172406,
+     "margin_median_mm": 2.491262013481581,
+     "margin_p10_mm": -12.080975100469196,
+     "n": 290
+    },
+    "kmp ungated": {
+     "on_face_pct": 58.620689655172406,
+     "margin_median_mm": 2.491262013481581,
+     "margin_p10_mm": -12.080975100469196,
+     "n": 290
+    },
+    "knn k=100": {
+     "on_face_pct": 71.72413793103448,
+     "margin_median_mm": 6.689452706594192,
+     "margin_p10_mm": -10.38352742133295,
+     "n": 290
+    },
+    "dist": {
+     "on_face_pct": 34.48275862068966,
+     "margin_median_mm": -5.896672856722859,
+     "margin_p10_mm": -32.19114081910731,
+     "n": 290
+    },
+    "hold": {
+     "on_face_pct": 0.0,
+     "margin_median_mm": -62.21024874217832,
+     "margin_p10_mm": -92.7732320367382,
+     "n": 290
+    }
+   },
+   "per_fold_on_face_pct": {
+    "D2_01": {
+     "demo": 98.27586206896551,
+     "kmp gated": 82.75862068965517,
+     "kmp ungated": 82.75862068965517,
+     "knn k=100": 91.37931034482759,
+     "dist": 55.172413793103445,
+     "hold": 0.0
+    },
+    "D2_02": {
+     "demo": 67.24137931034483,
+     "kmp gated": 29.310344827586203,
+     "kmp ungated": 29.310344827586203,
+     "knn k=100": 51.724137931034484,
+     "dist": 24.137931034482758,
+     "hold": 0.0
+    },
+    "D2_03": {
+     "demo": 96.55172413793103,
+     "kmp gated": 74.13793103448276,
+     "kmp ungated": 74.13793103448276,
+     "knn k=100": 81.03448275862068,
+     "dist": 25.862068965517242,
+     "hold": 0.0
+    },
+    "D2_04": {
+     "demo": 91.37931034482759,
+     "kmp gated": 56.896551724137936,
+     "kmp ungated": 56.896551724137936,
+     "knn k=100": 74.13793103448276,
+     "dist": 41.37931034482759,
+     "hold": 0.0
+    },
+    "D2_05": {
+     "demo": 82.75862068965517,
+     "kmp gated": 50.0,
+     "kmp ungated": 50.0,
+     "knn k=100": 60.3448275862069,
+     "dist": 25.862068965517242,
+     "hold": 0.0
+    }
+   },
+   "paired_kmp_vs_knn": {
+    "both": 168,
+    "neither": 80,
+    "kmp_only": 2,
+    "knn_only": 40
+   }
+  },
+  "norm/pooled": {
+   "radius_mm": {
+    "D2_01": 66.22,
+    "D2_02": 66.22,
+    "D2_03": 66.22,
+    "D2_04": 66.22,
+    "D2_05": 66.22
+   },
+   "arms": {
+    "demo": {
+     "on_face_pct": 89.65517241379311,
+     "margin_median_mm": 13.48478873944357,
+     "margin_p10_mm": -0.33922518520439693,
+     "n": 290
+    },
+    "kmp gated": {
+     "on_face_pct": 61.03448275862069,
+     "margin_median_mm": 2.765011518138511,
+     "margin_p10_mm": -11.953842810466112,
+     "n": 290
+    },
+    "kmp ungated": {
+     "on_face_pct": 61.03448275862069,
+     "margin_median_mm": 2.765011518138511,
+     "margin_p10_mm": -11.953842810466112,
+     "n": 290
+    },
+    "knn k=100": {
+     "on_face_pct": 73.10344827586206,
+     "margin_median_mm": 6.696013561034899,
+     "margin_p10_mm": -9.703695611095315,
+     "n": 290
+    },
+    "dist": {
+     "on_face_pct": 34.48275862068966,
+     "margin_median_mm": -6.160812346000206,
+     "margin_p10_mm": -32.250905902824634,
+     "n": 290
+    },
+    "hold": {
+     "on_face_pct": 0.0,
+     "margin_median_mm": -61.73055655626731,
+     "margin_p10_mm": -93.62203704657837,
+     "n": 290
+    }
+   },
+   "per_fold_on_face_pct": {
+    "D2_01": {
+     "demo": 98.27586206896551,
+     "kmp gated": 82.75862068965517,
+     "kmp ungated": 82.75862068965517,
+     "knn k=100": 91.37931034482759,
+     "dist": 55.172413793103445,
+     "hold": 0.0
+    },
+    "D2_02": {
+     "demo": 79.3103448275862,
+     "kmp gated": 44.827586206896555,
+     "kmp ungated": 44.827586206896555,
+     "knn k=100": 62.06896551724138,
+     "dist": 25.862068965517242,
+     "hold": 0.0
+    },
+    "D2_03": {
+     "demo": 96.55172413793103,
+     "kmp gated": 72.41379310344827,
+     "kmp ungated": 72.41379310344827,
+     "knn k=100": 77.58620689655173,
+     "dist": 24.137931034482758,
+     "hold": 0.0
+    },
+    "D2_04": {
+     "demo": 91.37931034482759,
+     "kmp gated": 58.620689655172406,
+     "kmp ungated": 58.620689655172406,
+     "knn k=100": 74.13793103448276,
+     "dist": 41.37931034482759,
+     "hold": 0.0
+    },
+    "D2_05": {
+     "demo": 82.75862068965517,
+     "kmp gated": 46.55172413793103,
+     "kmp ungated": 46.55172413793103,
+     "knn k=100": 60.3448275862069,
+     "dist": 25.862068965517242,
+     "hold": 0.0
+    }
+   },
+   "paired_kmp_vs_knn": {
+    "both": 175,
+    "neither": 76,
+    "kmp_only": 2,
+    "knn_only": 37
+   }
+  },
+  "tangency/per_subject": {
+   "radius_mm": {
+    "D2_01": 51.23,
+    "D2_02": 68.46,
+    "D2_03": 55.56,
+    "D2_04": 59.14,
+    "D2_05": 54.36
+   },
+   "arms": {
+    "demo": {
+     "on_face_pct": 69.6551724137931,
+     "margin_median_mm": 5.038884886849424,
+     "margin_p10_mm": -8.652338390175114,
+     "n": 290
+    },
+    "kmp gated": {
+     "on_face_pct": 21.72413793103448,
+     "margin_median_mm": -6.877536061215121,
+     "margin_p10_mm": -19.32985793395646,
+     "n": 290
+    },
+    "kmp ungated": {
+     "on_face_pct": 21.72413793103448,
+     "margin_median_mm": -6.877536061215121,
+     "margin_p10_mm": -19.32985793395646,
+     "n": 290
+    },
+    "knn k=100": {
+     "on_face_pct": 46.55172413793103,
+     "margin_median_mm": -1.110223390851548,
+     "margin_p10_mm": -18.650003502046715,
+     "n": 290
+    },
+    "dist": {
+     "on_face_pct": 13.793103448275861,
+     "margin_median_mm": -15.158075280620771,
+     "margin_p10_mm": -41.130898743879584,
+     "n": 290
+    },
+    "hold": {
+     "on_face_pct": 0.0,
+     "margin_median_mm": -69.5639743033853,
+     "margin_p10_mm": -102.49016847291031,
+     "n": 290
+    }
+   },
+   "per_fold_on_face_pct": {
+    "D2_01": {
+     "demo": 74.13793103448276,
+     "kmp gated": 0.0,
+     "kmp ungated": 0.0,
+     "knn k=100": 31.03448275862069,
+     "dist": 1.7241379310344827,
+     "hold": 0.0
+    },
+    "D2_02": {
+     "demo": 86.20689655172413,
+     "kmp gated": 53.44827586206896,
+     "kmp ungated": 53.44827586206896,
+     "knn k=100": 74.13793103448276,
+     "dist": 32.758620689655174,
+     "hold": 0.0
+    },
+    "D2_03": {
+     "demo": 56.896551724137936,
+     "kmp gated": 32.758620689655174,
+     "kmp ungated": 32.758620689655174,
+     "knn k=100": 60.3448275862069,
+     "dist": 15.517241379310345,
+     "hold": 0.0
+    },
+    "D2_04": {
+     "demo": 75.86206896551724,
+     "kmp gated": 20.689655172413794,
+     "kmp ungated": 20.689655172413794,
+     "knn k=100": 44.827586206896555,
+     "dist": 18.96551724137931,
+     "hold": 0.0
+    },
+    "D2_05": {
+     "demo": 55.172413793103445,
+     "kmp gated": 1.7241379310344827,
+     "kmp ungated": 1.7241379310344827,
+     "knn k=100": 22.413793103448278,
+     "dist": 0.0,
+     "hold": 0.0
+    }
+   },
+   "paired_kmp_vs_knn": {
+    "both": 61,
+    "neither": 153,
+    "kmp_only": 2,
+    "knn_only": 74
+   }
+  },
+  "tangency/loso_pooled": {
+   "radius_mm": {
+    "D2_01": 59.38,
+    "D2_02": 55.07,
+    "D2_03": 58.3,
+    "D2_04": 57.4,
+    "D2_05": 58.6
+   },
+   "arms": {
+    "demo": {
+     "on_face_pct": 67.58620689655173,
+     "margin_median_mm": 4.968530911558641,
+     "margin_p10_mm": -10.382166522380716,
+     "n": 290
+    },
+    "kmp gated": {
+     "on_face_pct": 22.758620689655174,
+     "margin_median_mm": -6.180281152133933,
+     "margin_p10_mm": -20.76653317676542,
+     "n": 290
+    },
+    "kmp ungated": {
+     "on_face_pct": 22.758620689655174,
+     "margin_median_mm": -6.180281152133933,
+     "margin_p10_mm": -20.76653317676542,
+     "n": 290
+    },
+    "knn k=100": {
+     "on_face_pct": 44.827586206896555,
+     "margin_median_mm": -1.4342684388143496,
+     "margin_p10_mm": -19.10294518839802,
+     "n": 290
+    },
+    "dist": {
+     "on_face_pct": 11.03448275862069,
+     "margin_median_mm": -14.236269981875417,
+     "margin_p10_mm": -40.94894565130178,
+     "n": 290
+    },
+    "hold": {
+     "on_face_pct": 0.0,
+     "margin_median_mm": -70.56809064458477,
+     "margin_p10_mm": -101.65826884021216,
+     "n": 290
+    }
+   },
+   "per_fold_on_face_pct": {
+    "D2_01": {
+     "demo": 94.82758620689656,
+     "kmp gated": 34.48275862068966,
+     "kmp ungated": 34.48275862068966,
+     "knn k=100": 72.41379310344827,
+     "dist": 18.96551724137931,
+     "hold": 0.0
+    },
+    "D2_02": {
+     "demo": 34.48275862068966,
+     "kmp gated": 1.7241379310344827,
+     "kmp ungated": 1.7241379310344827,
+     "knn k=100": 22.413793103448278,
+     "dist": 1.7241379310344827,
+     "hold": 0.0
+    },
+    "D2_03": {
+     "demo": 70.6896551724138,
+     "kmp gated": 46.55172413793103,
+     "kmp ungated": 46.55172413793103,
+     "knn k=100": 63.793103448275865,
+     "dist": 15.517241379310345,
+     "hold": 0.0
+    },
+    "D2_04": {
+     "demo": 72.41379310344827,
+     "kmp gated": 13.793103448275861,
+     "kmp ungated": 13.793103448275861,
+     "knn k=100": 34.48275862068966,
+     "dist": 13.793103448275861,
+     "hold": 0.0
+    },
+    "D2_05": {
+     "demo": 65.51724137931035,
+     "kmp gated": 17.24137931034483,
+     "kmp ungated": 17.24137931034483,
+     "knn k=100": 31.03448275862069,
+     "dist": 5.172413793103448,
+     "hold": 0.0
+    }
+   },
+   "paired_kmp_vs_knn": {
+    "both": 62,
+    "neither": 156,
+    "kmp_only": 4,
+    "knn_only": 68
+   }
+  },
+  "tangency/pooled": {
+   "radius_mm": {
+    "D2_01": 57.75,
+    "D2_02": 57.75,
+    "D2_03": 57.75,
+    "D2_04": 57.75,
+    "D2_05": 57.75
+   },
+   "arms": {
+    "demo": {
+     "on_face_pct": 68.27586206896552,
+     "margin_median_mm": 5.02004559801755,
+     "margin_p10_mm": -8.803968326630416,
+     "n": 290
+    },
+    "kmp gated": {
+     "on_face_pct": 17.93103448275862,
+     "margin_median_mm": -5.699731623287509,
+     "margin_p10_mm": -20.418585951892133,
+     "n": 290
+    },
+    "kmp ungated": {
+     "on_face_pct": 17.93103448275862,
+     "margin_median_mm": -5.699731623287509,
+     "margin_p10_mm": -20.418585951892133,
+     "n": 290
+    },
+    "knn k=100": {
+     "on_face_pct": 43.44827586206896,
+     "margin_median_mm": -1.7687295803911205,
+     "margin_p10_mm": -18.168438752521336,
+     "n": 290
+    },
+    "dist": {
+     "on_face_pct": 10.0,
+     "margin_median_mm": -14.625555487426226,
+     "margin_p10_mm": -40.715649044250654,
+     "n": 290
+    },
+    "hold": {
+     "on_face_pct": 0.0,
+     "margin_median_mm": -70.19529969769333,
+     "margin_p10_mm": -102.0867801880044,
+     "n": 290
+    }
+   },
+   "per_fold_on_face_pct": {
+    "D2_01": {
+     "demo": 89.65517241379311,
+     "kmp gated": 18.96551724137931,
+     "kmp ungated": 18.96551724137931,
+     "knn k=100": 62.06896551724138,
+     "dist": 12.068965517241379,
+     "hold": 0.0
+    },
+    "D2_02": {
+     "demo": 46.55172413793103,
+     "kmp gated": 3.4482758620689653,
+     "kmp ungated": 3.4482758620689653,
+     "knn k=100": 24.137931034482758,
+     "dist": 3.4482758620689653,
+     "hold": 0.0
+    },
+    "D2_03": {
+     "demo": 68.96551724137932,
+     "kmp gated": 41.37931034482759,
+     "kmp ungated": 41.37931034482759,
+     "knn k=100": 62.06896551724138,
+     "dist": 15.517241379310345,
+     "hold": 0.0
+    },
+    "D2_04": {
+     "demo": 72.41379310344827,
+     "kmp gated": 13.793103448275861,
+     "kmp ungated": 13.793103448275861,
+     "knn k=100": 39.6551724137931,
+     "dist": 13.793103448275861,
+     "hold": 0.0
+    },
+    "D2_05": {
+     "demo": 63.793103448275865,
+     "kmp gated": 12.068965517241379,
+     "kmp ungated": 12.068965517241379,
+     "knn k=100": 29.310344827586203,
+     "dist": 5.172413793103448,
+     "hold": 0.0
+    }
+   },
+   "paired_kmp_vs_knn": {
+    "both": 48,
+    "neither": 160,
+    "kmp_only": 4,
+    "knn_only": 78
+   }
+  }
+ },
+ "per_subject_vs_loso_pooled": {
+  "norm/demo": {
+   "per_subject_pct": 86.55172413793103,
+   "loso_pooled_pct": 87.24137931034483,
+   "delta_pt": -0.6896551724137945,
+   "n_discordant": 34
+  },
+  "norm/kmp gated": {
+   "per_subject_pct": 63.10344827586207,
+   "loso_pooled_pct": 58.620689655172406,
+   "delta_pt": 4.482758620689664,
+   "n_discordant": 67
+  },
+  "norm/kmp ungated": {
+   "per_subject_pct": 63.10344827586207,
+   "loso_pooled_pct": 58.620689655172406,
+   "delta_pt": 4.482758620689664,
+   "n_discordant": 67
+  },
+  "norm/knn k=100": {
+   "per_subject_pct": 73.10344827586206,
+   "loso_pooled_pct": 71.72413793103448,
+   "delta_pt": 1.379310344827589,
+   "n_discordant": 38
+  },
+  "norm/dist": {
+   "per_subject_pct": 36.55172413793103,
+   "loso_pooled_pct": 34.48275862068966,
+   "delta_pt": 2.068965517241378,
+   "n_discordant": 28
+  },
+  "norm/hold": {
+   "per_subject_pct": 0.0,
+   "loso_pooled_pct": 0.0,
+   "delta_pt": 0.0,
+   "n_discordant": 0
+  },
+  "tangency/demo": {
+   "per_subject_pct": 69.6551724137931,
+   "loso_pooled_pct": 67.58620689655173,
+   "delta_pt": 2.0689655172413723,
+   "n_discordant": 58
+  },
+  "tangency/kmp gated": {
+   "per_subject_pct": 21.72413793103448,
+   "loso_pooled_pct": 22.758620689655174,
+   "delta_pt": -1.0344827586206917,
+   "n_discordant": 71
+  },
+  "tangency/kmp ungated": {
+   "per_subject_pct": 21.72413793103448,
+   "loso_pooled_pct": 22.758620689655174,
+   "delta_pt": -1.0344827586206917,
+   "n_discordant": 71
+  },
+  "tangency/knn k=100": {
+   "per_subject_pct": 46.55172413793103,
+   "loso_pooled_pct": 44.827586206896555,
+   "delta_pt": 1.7241379310344807,
+   "n_discordant": 67
+  },
+  "tangency/dist": {
+   "per_subject_pct": 13.793103448275861,
+   "loso_pooled_pct": 11.03448275862069,
+   "delta_pt": 2.7586206896551726,
+   "n_discordant": 34
+  },
+  "tangency/hold": {
+   "per_subject_pct": 0.0,
+   "loso_pooled_pct": 0.0,
+   "delta_pt": 0.0,
+   "n_discordant": 0
+  }
+ },
+ "point_model_for_comparison": {
+  "demo": 93.45,
+  "kmp gated": 91.72,
+  "kmp ungated": 91.72,
+  "knn k=100": 92.07,
+  "dist": 72.76,
+  "hold": 9.66
+ }
+}

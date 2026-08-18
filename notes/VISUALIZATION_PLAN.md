@@ -341,3 +341,81 @@ Details in `viz/style.py`.
 **Do first:** Stage 0 and Stage 1. Between them they answer the question that prompted this —
 *what does an "aligned but short" take actually look like, and is it a bump a person would
 close?* — and everything after is breadth.
+
+---
+
+## 9. Stage 5 — the 3-D scene (added 2026-08-17, on request)
+
+**Why it was added.** Stages 1–3 are metric-shaped: every panel answers *"how does this
+take score"*. None of them answers *"where did the two hands actually go"*, and that is
+hard to reconstruct from three separate 2-D projections — a path that looks clean in
+approach × vertical can be swinging laterally, and the panel that would show it is a
+different panel. **One rotatable 3-D scene collapses that into a single view**, and being
+able to drag it is what makes finding the plane the motion lives in cheap rather than a
+guessing game about which projection to draw.
+
+`viz/three_d.py`. Same rules as the rest of `viz`: reads the gated artifact, fits
+nothing, scores nothing, produces no rows in any table.
+
+**Both parties share one origin by construction.** The fist is `sep` and the EE is
+`corr`, both already commit-relative, so the scene *is* the closing geometry rather than
+two streams posed against each other.
+
+### What the build discovered that the plan would not have
+
+* **The fist and the demonstrated EE could not share `STYLE`.** `INK_2` beside `INK` is
+  fine in the 2-D panels because they never share an axes; in one 3-D scene at 3-D line
+  widths they are indistinguishable. The fist is redrawn as a **wide pale ribbon**
+  (`FIST_3D`) — context, with black reserved for ground truth on the modelled channel.
+  The legend had to be rebuilt to match, because `style.arm_legend` reads `STYLE` and
+  would have drawn a key that disagrees with its own figure.
+* **A monotone camera orbit on export is actively harmful.** An export cannot be dragged,
+  so the camera has to move — but at 75° the orbit passes through angles where an axis
+  points at the viewer and the whole scene collapses to a vertical sliver. Replaced with
+  a **sinusoidal rock** (±18°, default), which buys parallax without ever leaving the
+  readable region and does not depend on take duration.
+* **`mplot3d` does no tick-label collision handling at all.** A padded thin axis piles
+  its labels on top of one another. Capping to 4 ticks per axis is the only fix that does
+  not distort the scale.
+* **Direction of travel is genuinely ambiguous in a static 3-D projection** and getting it
+  backwards inverts the entire reading, so the fist's start is marked and named rather
+  than inferred from the axis directions.
+* **Real-time playback needs the hold trimmed, not hidden.** Segments run 1.0–22.0 s
+  (median 2.0 s) and most of that is the CA holding still by protocol. Playback starts
+  0.75 s before OA onset by default; the trim and its cost are printed on the figure and
+  `--full` keeps everything.
+
+### Scale, handled by showing both
+
+`figure_3d` draws the scene at true isotropic scale **and** an EE-only box at the same
+camera angle with its magnification printed. Neither is "the" view — a single autoscaled
+box makes the EE a smudge, and an EE-scaled box hides the approach. Axes are isotropic
+everywhere; thin axes are **padded, never stretched**, because stretching one would turn a
+few mm of lateral wobble into something that reads as the dominant motion.
+
+### Gate
+
+Same as Stage 4 — plays end to end, refits nothing — plus the update loop exercised over
+every frame of five takes spanning four subjects and four cells, with arm toggling, clean.
+Real-time arithmetic verified: 37 frames × 33.3 ms = 1.23 s wall for a 1.17 s window.
+
+| # | Deliverable | Gate | status |
+|---|---|---|---|
+| **5** | `viz/three_d.py` — static scene + EE detail; rotatable real-time playback; GIF/HTML export | isotropic axes, real-time interval derived from the capture clock, update loop clean across subjects/cells | **✓ PASSED** |
+
+### Amendment (2026-08-17) — the 3-D views open WINDOWS, files are opt-in
+
+A saved 3-D PNG is **one fixed projection**, which is precisely the ambiguity this view
+exists to remove — so `--take3d` opens a draggable window and `--save` is the opt-in
+fallback. `--play3d` already behaved this way.
+
+Two things this surfaced:
+
+* **`viz.figures` calls `matplotlib.use("Agg")` at import time, and it is imported
+  lazily from inside `three_d`** (`_classify`). Forcing TkAgg first and *then* touching
+  `figures` silently reset the backend to Agg — the figure built, nothing raised, and no
+  window appeared. `_pyplot` now imports `figures` **before** forcing the backend, so the
+  ordering cannot be got wrong by accident.
+* **The static figure has two 3-D axes and its title claims "same camera".** Dragging one
+  would have desynced them and made the printed magnification factor wrong, so the
+  cameras are **linked** — verified in both directions.

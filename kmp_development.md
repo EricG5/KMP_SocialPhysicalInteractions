@@ -4457,6 +4457,18 @@ in the commit frame.
 
 ### Placement — the primary quantitative result
 
+> **SUPERSEDED AS THE HEADLINE by §80–§81 — contact is now scored against the PROP FACE.**
+> The physical criterion, under the **independent `k`-press latch reference** (primary):
+> **the KMP lands on the prop face on 91.7 % of takes with an unseen person, against the
+> demonstration's own 93.4 %**, `knn` 92.1 % and **`dist` 72.8 %** — which misses the prop on
+> **more than one bump in four, on every fold**. The demo-derived reference gives 92.8 / 93.4 /
+> 91.7 / 66.2 %: the two differ by 5–14 mm in-face and agree on every conclusion.
+> **Every miss is vertical** — the face is
+> ±43 mm laterally but only ±25 mm vertically. Robust to the reference: the independent `k`-press
+> latch and the demo-derived offset differ by 5–14 mm in-face and give the **same 93.4 %** for the
+> demonstration (§81). **`pos@contact` needs no offset correction** — it is EE-vs-EE, so the
+> fixture cancels exactly (§82).
+>
 > **AMENDED by §79 — `pos@contact` is CONFLATED and demoted.** It is the full 3-D error at the
 > *demonstration's* contact frame, so it charges **temporal lag as spatial error**. The headline
 > pair is now **perpendicular alignment 15.5 mm** (the demonstration's own is 14.9 mm) and
@@ -4941,3 +4953,1101 @@ cleanly.
 **Method rule earned, and it is the §77 pattern in a new place:** *a Euclidean error at a fixed
 time index silently charges temporal error as spatial error.* Whenever two agents converge along
 a known axis, decompose before quoting.
+
+# Phase 19 — the contact metric, made physical (2026-08-17)
+
+## 80. CONTACT SCORED AGAINST THE PROP FACE — the alignment bar is now physical ⚑ metric change
+
+`experiments/d2_prop_face.py` → `notes/d2/prop_face.json`.
+**Physical context supplied by Eric (2026-08-17); it is what makes this possible.**
+
+### What was missing, and it was missing from every alignment number in the project
+
+Every alignment figure so far compared two **tracked points**: `/t_ee`, a single point on a 3-D
+prop, and `Observed_Hand`, a single marker that sits **above** the subject's hand. Neither point
+is where contact happens. So a point-to-point distance — `pos@contact`, and §79's perpendicular
+error too — cannot answer the question that actually matters: **did the prop face and the fist
+meet, or did the robot miss?** §79 caught the *temporal/spatial* conflation and was right to; it
+could not fix the referent, so it had to score alignment against **the demonstration's own p90**.
+That is a statistical bar, and it fails ~10 % of successful demonstrations by construction.
+
+Two pieces of physical information remove the guesswork:
+
+1. **The prop face.** From the tracked tool point, in the prop frame, the front face extends
+   **+28 / −58 mm in prop y** and **−50 mm in prop x** — a **50 × 86 mm rectangle** with the
+   tracked point on its **upper edge**, offset laterally.
+2. **A normal offset between the two tracked points**, taken from configurations where the prop
+   and fist are known to be correctly related, rather than assumed zero.
+
+### The axis check corroborates the spec rather than assuming it
+
+Across all 290 takes, at contact, the prop frame sits (mean, 3.4–3.9° from ideal):
+
+```
+prop +x -> base +X   gravity UP        <- the face's 50 mm extent
+prop +y -> base -Z   LATERAL           <- the face's 86 mm extent
+prop +z -> base +Y   toward the user   <- the FACE NORMAL
+```
+
+**The face is exactly perpendicular to the closing direction**, which is what a bump target should
+be — and it means the along/across split now comes from the **prop's own attitude per take**.
+That **retires §79's axis sensitivity arm**: the face normal is a property of the fixture, not a
+choice between base +Y and the robot→fist bearing.
+
+### The reference offset, and the external anchor that breaks the circularity
+
+The marker→contact-patch offset is unobservable, so it is calibrated by asserting that a
+reference configuration places the patch at the face centre. The reference is drawn
+**leave-one-subject-out** — the mean contact offset of the four *training* subjects — so **a
+held-out subject never calibrates its own bar.**
+
+It has an independent anchor. **`D2_01_Calibration` contains three deliberate contact-reference
+presses** (the operator holding the prop against the subject's fist to latch the contact
+attitude): 5.5–12.1 s each, EE moving, fist held. Their offset is **[49.9, −32.9, −2.1] mm**
+against D2_01's demo-derived **[47.1, −36.8, −4.9] mm** — **agreement 5.6 mm**. That is the
+end-to-end check D2-3 demands: an independently computed quantity, not a count or a label.
+
+Two things the offsets themselves settle. The vertical term is **47–55 mm across five subjects**
+— tight, and exactly the "marker sits above the hand" constant. The **face-normal term is ~0**
+(−8 to +11 mm): at contact the fist and the prop face really are coplanar. **The 52 mm "contact
+separation" that has been carried as a mysterious fixture constant since D1 is almost entirely
+marker-above-hand plus a lateral term, and almost nothing along the closing axis.**
+
+> ### ⚑ THE PER-SUBJECT ALIGNMENT PRESS EXISTS AND IS **NOT IN THE EXPORT** (corrected 2026-08-17)
+>
+> **Raised by Eric: each demo bag has an initial `k`-press section in which the OA and CA are held
+> in a contact-appropriate aligned pose, recorded specifically to supply this offset per person.
+> It was NOT used here — for any subject — because the export does not contain it.** What was used
+> instead: the **live demo contacts** for all five subjects, with D2_01's calibration-bag presses
+> as the only external anchor. Established, not assumed:
+>
+> * The demo exports retain **take windows plus sync-tap windows, and nothing else**. The
+>   `segment_idx == -1` region present in D2_02–05 (9–29 s) is **100 % `is_sync_tap_window`** —
+>   clock alignment, not the press. D2_01 has no such region because it recorded no sync taps.
+> * The press fires a `/commit_event` with **no `/cell_label` in front of it** — it is precisely
+>   the **one unpaired event per bag** that D2-1's pairing rule discards. Every bag: 58 segments,
+>   `n_unpaired_commit_events` = 1. **The filter that makes take recovery correct is the filter
+>   that drops the press.**
+> * `contact_ref` proves the presses happened — **3 latch reps per subject, `window_s` 3.0,
+>   ~284 samples each** — but the export saved **only the latched quaternion**. There are **no
+>   positions and no timestamp**, so the window cannot even be located in the streams that do
+>   cover it.
+> * The three genuine held presses used as the anchor (5.5–12.1 s at 58–62 mm, `r` sd 4–12 mm)
+>   are in **`D2_01_Calibration`**, found by searching that bag geometrically.
+>   **⚠ CORRECTED BY §81: those three holds are NOT the latches.** The contact-latch export shows
+>   `D2_01_Calibration` rep1–3 with the fist **1105–1118 mm** from the prop — flagged
+>   `usable_for_offset: false`, orientation-only. The close holds were some other deliberate
+>   placement in the same bag. They happened to agree with the demo contacts to 5.6 mm, which is
+>   why the anchor was not misleading — but **it was not the instrument it was labelled as.**
+>
+> **Consequence.** The reference offset rests on the live demos for 4 of 5 subjects, which is the
+> circularity this metric was meant to break — broken only for D2_01, where the independent press
+> agrees to **5.6 mm**. **`on-face %` is the least exposed number to this** (it uses only the two
+> in-face coordinates, and the LOSO reference means no subject calibrates its own bar), but the
+> honest statement is that **the corpus already contains the right measurement and this workspace
+> cannot reach it.**
+>
+> **The fix is capture-side and cheap, and it is a RE-EXPORT, not a re-record — same shape as
+> §65:** retain the unpaired-commit / `contact_ref` latch windows (positions **and** timestamps,
+> both streams), or ship the latch `t` so the existing windows can be cut here. Until then this
+> stays a one-subject anchor. **Do not record new presses for subjects 6–10 before fixing the
+> export — five sessions' worth already exist and are being thrown away at the window filter.**
+
+### The criterion
+
+With `r(t) = R_ee(t)ᵀ (p_fist(t) − p_EE(t))` the marker in prop coordinates and `m` the
+calibrated marker→patch offset:
+
+```
+gap(t)  = (r − m)_z          along the face normal; 0 = touching
+landing = (r − m)_{x,y}      at the gap crossing, else at minimum gap
+CONTACT <=> landing inside the 50 × 86 mm rectangle
+```
+
+**The tolerance is the prop's actual dimensions, and it is asymmetric: ±25 mm vertical against
+±43 mm lateral.** No previous metric in this project could express that, because a scalar
+perpendicular error discards the direction of the miss.
+
+### Results — LOSO, 290 takes, fist dilation 0 mm (primary)
+
+| arm | **on-face %** | miss % | miss vert % | miss lat % | \|vert\| med | \|lat\| med | reach % |
+|---|---|---|---|---|---|---|---|
+| **demonstration** | **93.4** | 6.6 | 6.6 | **0.0** | 8.0 mm | 10.1 mm | 65.5 |
+| **kmp (gated)** | **92.8** | 7.2 | 6.9 | **0.3** | 10.3 mm | 6.7 mm | 36.9 |
+| `knn k=100` | 91.7 | 8.3 | 8.3 | 0.0 | 9.1 mm | 6.2 mm | 39.3 |
+| `dist` | **66.2** | **33.8** | 32.1 | 5.2 | 19.2 mm | 13.9 mm | 12.4 |
+| `hold` | 4.5 | 95.5 | 95.5 | 26.2 | 50.9 mm | 32.9 mm | 0.0 |
+
+Dilating the rectangle for the fist's own extent (a fist is not a point): at **15 mm**, demo
+99.7 / KMP 98.6 / `dist` 88.3; at **30 mm**, demo 100 / KMP 99.3 / `dist` 95.9.
+
+### Four findings
+
+1. **The KMP lands on the prop face on 92.8 % of takes; the demonstration itself manages
+   93.4 %.** *(These are the **demo-derived** reference. Under §81's independent latch reference —
+   now the primary — it is KMP **91.7 %** against the demonstration's **93.4 %**. The two agree on
+   every conclusion; that agreement is the point of §81.)* That is a **physical** statement about whether a bump would have happened, and it
+   replaces §79's "perpendicular alignment 15.5 mm vs 14.9 mm" — same conclusion, but now in
+   units anyone can act on. Per fold the KMP beats the demonstration on 2 of 5.
+2. **`dist` misses the face on 1 take in 3** (33.8 %), on **every fold** (15.5 / 27.6 / 50.0 /
+   27.6 / 48.3 %). §79 reported 52.4 % against a statistical bar and called it a capability gap;
+   the physical criterion agrees and states it plainly: **a scalar-keyed lookup misses the prop
+   on a third of bumps.** This remains the strongest evidence that a learned reactive map earns
+   its place.
+3. ⚑ **EVERY miss is vertical — the lateral axis is essentially never the problem.** Lateral
+   misses are 0.0 % for the demonstration and the k-NN, **0.3 %** for the KMP. The face is
+   ±43 mm laterally against ±25 mm vertically, while the errors are 6–10 mm in both. **The prop's
+   50 mm vertical extent is the binding constraint on this task**, and that is the same axis the
+   α finding lives on (D2-6: preferred bump height uncorrelated with stature, commit-height
+   residual a mandatory covariate). Two consequences: **vertical commit placement is worth more
+   than any further lateral accuracy**, and a taller prop face buys more than a better estimator.
+4. **It still does NOT separate the KMP from a k-NN.** Paired on the same takes: 258 both on
+   face, 13 neither, **11 KMP-only, 8 k-NN-only** — discordant *n* = 19 and balanced. Consistent
+   with §79 (p = 0.122), §69 and §75. **The KMP's case remains smoothness and calibrated
+   uncertainty**, exactly as §72 and §76 have it.
+
+### Caveats, stated rather than discovered
+
+* ⚑ **`on-face %` is robust to the reference; `reach %` measures FIXTURE DONNING, not the model.**
+  The landing test uses only the two in-face coordinates, so an error in the reference's *normal*
+  component cannot move it. The gap crossing uses that component directly — and the demonstration's
+  per-fold reach rate is a **deterministic function of the sign of that subject's own donning
+  residual**, not of anything the bump did:
+
+  | | D2_01 | D2_02 | D2_03 | D2_04 | D2_05 |
+  |---|---|---|---|---|---|
+  | own face-normal offset | −4.9 | **+10.8** | −6.3 | −8.0 | **+9.2** mm |
+  | residual vs its LOSO reference | −6.3 | **+13.3** | −8.0 | −10.2 | **+11.3** mm |
+  | demonstration `reach %` | 91.4 | **12.1** | 94.8 | 98.3 | **31.0** |
+
+  The two subjects whose fixture sat ~10 mm proud of the others "never arrive" on their own
+  successful bumps. **`reach %` is therefore uninterpretable across subjects under a pooled or
+  LOSO reference — quote `on-face %`.** It also puts a number on open item 25: the hand
+  fixture's face-normal offset spans **~19 mm across five donnings**, which is the error bar the
+  overdue re-don repeat was supposed to supply. That dispersion is a *donning* property; it does
+  not touch `on-face %`, and it is a further reason to record a contact-reference press per
+  subject.
+* **The demonstration's 6.6 % is the metric's floor**, as §79's 10.0 % was. That it drops to
+  0.3 % under a 15 mm dilation says the residue is fist extent, not misplacement.
+* **Not interchangeable with §79's millimetres.** Different reference (LOSO vs pooled) and
+  different axis (prop normal vs base +Y). §79's decomposition stands; **this replaces its bar.**
+* **The vertical/lateral assignment was read off the spec, not measured.** Scored both ways:
+  swapped, demo 4.8 / KMP 4.1 / `dist` 27.9 %. **Same ordering, same magnitude class — not
+  load-bearing** (though finding 3 would invert, so confirm the assignment before quoting it).
+
+### Consequence for how results are reported
+
+**The headline placement result is now:** *the KMP puts the prop on the fist on **92.8 %** of
+bumps with an unseen person, against the demonstration's own **93.4 %**, while a non-learned
+distance lookup manages **66.2 %**.* `pos@contact` stays demoted (§79); §79's alignment/shortfall
+pair stays as the millimetre-level decomposition; **this is the pass/fail layer above both.**
+
+**Method rule earned, and it is §77's pattern once more — the null/scope/configuration was drawn
+from the wrong place, never the formula:** *when a metric compares two tracked points, check
+first whether either point is where the physics happens.* Both were proxies here, and the fix
+was two numbers off a drawing plus one recording in which the fixture was deliberately placed.
+It also **retires an arbitrary bar**: the tolerance was a statistic until the prop's dimensions
+were available, and a physical bar was reachable the whole time.
+
+**This does not close the positional-tolerance study.** That measures what a *person* accepts;
+this measures whether the *prop* would have touched them. They are different questions, and
+`on-face %` is a necessary condition for the bump, not evidence that it felt right.
+
+# Phase 20 — the contact latches, exported (2026-08-17)
+
+## 81. THE `k`-PRESS LATCHES ARRIVE — the reference is now an independent measurement, and the result holds
+
+`data/D2_contact_alignment_20260817/` (`d2_contact_ref_poses_v1`, **55 latches, 46 usable,
+all five subjects**) → re-run of `experiments/d2_prop_face.py` → `notes/d2/prop_face.json`.
+**Eric exported the full EE pose for every `k`-press**, which is exactly what §80 said was
+missing and could not be reached from the corpus export.
+
+### First, a correction to §80
+
+§80's external anchor was three held close approaches found geometrically in
+`D2_01_Calibration`. **They are not the latches.** The export shows that bag's rep1–3 with the
+fist **1105–1118 mm** from the prop — `usable_for_offset: false`, orientation-only, exactly as
+the node always claimed. The holds were some other deliberate placement in the same recording.
+They agreed with the demo contacts to 5.6 mm, so the anchor was not *wrong*; it was **not the
+instrument it was labelled as**, and §80 is amended accordingly.
+
+### The reference, measured rather than inferred
+
+Admission is the export's own `usable_for_offset` **plus** `corpus_role == scoring_demos`
+(a subject's latches are not all from its released bag) **plus** a declared stillness bar of
+**20 mm** max body position sd — declared here because the export deliberately leaves stillness
+a judgement rather than a hidden threshold. That yields 3 latches per subject, except D2_05
+where 3 of 4 are dropped for motion (body sd 114–140 mm) leaving **n = 1**.
+
+**Sign trap, recorded because it is the D2-3 pattern:** the export stores
+`d_ee = (EE contact face) − (body origin)`; the scorer works in `r = fist − EE`. They are
+negatives, and inverting it displaces the reference by twice the offset while leaving every
+count and label intact.
+
+| subject | latch `r` [up, lat, norm] mm | demo-derived `r` | in-face Δ |
+|---|---|---|---|
+| D2_01 | [51.0, −42.7, −4.5] | [47.1, −36.8, −4.9] | 7.1 mm |
+| D2_02 | [68.5, −31.7, +0.1] | [54.5, −29.9, +10.8] | 14.0 mm |
+| D2_03 | [55.4, −16.3, −4.7] | [52.8, −20.6, −6.3] | 5.0 mm |
+| D2_04 | [59.0, −31.2, −3.6] | [50.7, −41.4, −8.0] | 13.2 mm |
+| D2_05 | [50.6, −34.0, +19.9] *(n=1)* | [54.1, −29.4, +9.2] | 5.8 mm |
+
+**Demo minus latch is mean [−5.0, −0.4, −1.3] mm, sd [5.8, 6.0, 7.0]** — *scatter, not a
+systematic landing offset*, and of the same magnitude as the fixture's own reproducibility
+(below). The deliberately-aligned pose and the actual bumps agree to within how well the
+fixture can be re-donned.
+
+### ⚑ The headline: the result is ROBUST to the reference
+
+Both references scored on identical takes, LOSO, 290 takes, 0 mm dilation:
+
+| arm | on-face % (**latch**) | on-face % (demo-LOSO) | Δ | reach % (latch) | reach % (demo) |
+|---|---|---|---|---|---|
+| **demonstration** | **93.4** | **93.4** | **+0.0** | **75.9** | 65.5 |
+| **kmp (gated)** | **91.7** | 92.8 | −1.0 | 37.9 | 36.9 |
+| `knn k=100` | 92.1 | 91.7 | +0.3 | 41.0 | 39.3 |
+| `dist` | **72.8** | 66.2 | +6.6 | 20.3 | 12.4 |
+| `hold` | 9.7 | 4.5 | +5.2 | 0.0 | 0.0 |
+
+**The references differ by 5–14 mm in-face and the demonstration's on-face rate does not move at
+all (93.4 % both ways).** The KMP moves −1.0 points, the k-NN +0.3 — both inside fold noise.
+**§80's conclusions stand under an independent reference**, which is the check that licenses
+them. What does move is `dist`, from 66.2 → 72.8 %; the capability gap narrows but holds
+decisively (**27.2 % miss against the KMP's 8.3 %**, and on every fold).
+
+**`reach %` improves materially and is now better founded** — the demonstration reaches the face
+plane on **75.9 %** against 65.5 %. §80 showed the LOSO reference made reach a deterministic
+function of fixture donning; a per-subject measured plane removes that. It is still the weaker
+half of the metric and `on-face %` remains the number to quote.
+
+**End-to-end validation, and it is the strongest one available:** at a 15 mm fist dilation the
+demonstration is **100.0 %** on-face under the independent reference. **Every demonstrated bump
+lands on the modelled prop face** once the fist's own extent is allowed. Face geometry, latch
+reference and axis convention are mutually consistent with the physics.
+
+### ⚑ Fixture reproducibility — open item 25 answered by a side door
+
+D2_01 latched in **8 separate bags**, i.e. 8 donnings. That is the re-don repeat that has been
+open since D1 and "five sessions overdue", arriving as a by-product:
+
+| | up | lateral | normal |
+|---|---|---|---|
+| **within**-donning sd | 3.1 | 4.1 | 3.2 mm |
+| **across**-donning sd | **4.1** | **10.4** | **5.3** mm |
+
+So the hand fixture reproduces to **~3–4 mm within a donning** and **4–10 mm across donnings**,
+with **lateral the least reproducible axis**. Two consequences: this is the floor on how well
+*any* per-subject reference can be known, and it is **why the demo-minus-latch deltas above must
+not be read as a systematic landing offset** — they are the same size. Note the axis ordering is
+fortunate: the least reproducible axis (lateral, 10.4 mm) is the one with ±43 mm of face
+tolerance, while the tight axis (vertical, ±25 mm) reproduces to 4.1 mm.
+
+### Two further things the latch export makes measurable
+
+1. **A per-subject contact-detector bias along the closing axis.** The latch normal is a *true*
+   contact plane, so the demos' normal deviation from it is how far short or proud the detected
+   contact frame fires: **−0.4 / +10.7 / −1.6 / −4.4 mm** for D2_01–04. Three of four sit within
+   a few mm; **D2_02 fires ~11 mm early**. That is a *detector* property, not a model error, and
+   it was previously invisible because the plane was estimated from the detections themselves.
+   D2_05's is not readable at n = 1.
+2. **The fixture offset in the hand's OWN frame** (`d_body_frame_mm`, invariant to how the fist
+   was held): **59.3 / 74.9 / 58.0 / 67.1 / 74.0 mm** across subjects. This is the
+   marker-to-contact-surface distance as a per-subject anatomical constant, and it spans ~17 mm —
+   real variation in hand size and how the marker plate sits, now measured rather than absorbed.
+
+### Caveats
+
+* **Three latches per subject in the released bag, and D2_05 has one.** D2_05 is also the
+  different-commit-rule subject and is the worst fold for every arm (KMP 32.8 % miss, demonstration
+  12.1 %). **That fold's number is the least trustworthy in the table** and should be conditioned
+  on, not pooled.
+* **Per-subject reference is measurement calibration, not enrollment.** It never touches the model
+  — D2-9 #7 is about the input channel, and the latch is an instrument constant. But it *is*
+  per-subject information used in scoring, so it is declared, and the `demo_loso` arm is retained
+  precisely so the dependence can be read.
+* **KMP vs k-NN is, if anything, more clearly a tie**: 259 both on face, 16 neither, **7 KMP-only,
+  8 k-NN-only**. Consistent with §69, §75, §79 and §80.
+
+### What this closes
+
+The reference offset is no longer estimated from the data being scored — for any subject. That
+was the last circular quantity in the contact metric, and it was closed by a re-export of
+recordings that already existed, exactly as §80 predicted. **Method note worth keeping:** the
+fix was not a better estimator, it was **asking the capture side for a measurement that had
+already been made** — the same shape as §65, and the opposite outcome.
+
+## 82. METRIC AUDIT — which error metrics depend on the contact offset, and which cannot
+
+**Raised by Eric: "do the error metrics need updating — e.g. `pos@contact` to account for the
+contact offset?"** The answer splits cleanly, and half of it is a *don't*.
+
+### `pos@contact` needs NO offset correction — and applying one would be a second error
+
+`endpoint_mm = ‖pred[:, −1] − true[:, −1]‖` compares the **predicted EE to the demonstrated EE**.
+Both terms are **the same tracked point on the same rigid prop**, so the fixture offset appears
+in both and **cancels exactly**. The same holds for `rmse_*`, `frac_err_*`, `shape_r`, `sync_ms`,
+hold creep, RMS jerk and the eq. 26 covariance — every one is EE-vs-EE or EE-only.
+
+**`pos@contact`'s defect is the temporal/spatial conflation §79 identified, not a missing
+offset.** They are different problems with different fixes, and adding an offset to an
+already-cancelling quantity would inject the very bias the metric currently avoids.
+
+### The affected family is everything derived from the fist↔EE gap
+
+`g(t) = (p_fist − p_EE)·û − s₀` with `s₀ = (R_EE·r̄)·û`. `r̄` sets the contact plane directly, so
+it drives **`never_arrives`, `min_gap`, signed `Δt`, the residual-gap figure**, §79's
+alignment/shortfall decomposition, and §80/§81's prop-face metric (already on the latch).
+Consumers: `d2_arrival`, `d2_kmp`, `d2_predictions`, `d2_contact_alignment`, `nref_sweep`.
+
+`experiments/d2_contact_offset.py` is now the **single source of truth** for the fixture offset,
+and `d2_arrival.py` takes `demo` (shipped) or `latch` (§81), writing to separate artifacts.
+
+### ⚑ Pooled it looks robust. Per subject it is not — and that is §77's pattern again
+
+| | pooled Δ (latch − demo) |
+|---|---|
+| `never_arrives` | +0.1 to +1.1 points |
+| `min_gap` | +2.0 to +3.8 mm |
+| signed `Δt` | +0.3 to +3.8 ms — **inside the ~25 ms cross-stream ceiling** |
+| perpendicular miss | −0.3 to +1.1 mm |
+
+That reads as a metric insensitive to its reference. **It is not.** Per fold, `dist`:
+
+| fold | never-arrives, demo ref | latch ref |
+|---|---|---|
+| D2_01 | 77.6 % | 79.6 % |
+| **D2_02** | **50.9 %** | **100.0 %** |
+| D2_03 | 61.1 % | 72.0 % |
+| D2_04 | 81.6 % | 84.1 % |
+| **D2_05** | **58.2 %** | **31.0 %** |
+
+**D2_02 and D2_05 swing 49 and 27 points in opposite directions and cancel in the pool.** A
+~10 mm shift in the contact plane is enough to do it, because `never_arrives` is a **binary
+threshold on that plane** and the median shortfall is only a few mm.
+
+**This puts a number on a caveat §77 already carried.** `never_arrives` was flagged as a
+threshold on a plane uncertain by 11.6–17.5 mm; the measured consequence is **up to 50 points of
+fold-level movement**. It is confirmed as a **paired, single-reference** statistic — never
+comparable across references, test sets or corpora.
+
+### The two references answer different questions — do NOT silently swap
+
+* the **latch** says where contact physically *is*;
+* the **demo-derived** offset says where the *contact detector fires*.
+
+Their difference is precisely the per-subject detector bias of §81. For *"did the robot reach the
+person"* the latch is the right plane; for continuity with W4 and §72 the demo-derived one is
+what shipped. **Both are retained** (`notes/d2/arrival.json`, `notes/d2/arrival_latch.json`);
+swapping silently would move a fold-level headline by up to 50 points.
+
+### §79's headline pair under the per-subject latch reference
+
+| arm | perp median (latch) | perp median (demo-derived) |
+|---|---|---|
+| demonstration | **12.5 mm** | 15.6 mm |
+| kmp (gated) | **15.2 mm** | 14.5 mm |
+| `knn k=100` | 14.7 mm | 12.8 mm |
+| `dist` | 23.5 mm | 26.5 mm |
+
+**The demonstration improves (15.6 → 12.5 mm)** because a per-subject measured reference removes
+the pooling error from its own contacts; the model arms barely move. So the KMP-minus-demonstration
+alignment gap **widens from ~+0.6 mm to +2.7 mm** — still small, still the same conclusion (*the
+model aligns with the person about as well as the operator did*), but no longer flattered by a
+reference that pooled the demonstration's own scatter into its bar.
+
+### A connection worth following: D2_02
+
+D2_02 is simultaneously (a) the subject whose latch-vs-demo offset differs most (**17.9 mm** on
+the closing axis), (b) the fold whose arrival swings 49 points, and (c) the holder of the
+corpus's worst per-take registration jitter — **p90 18.14 mm**, ~5× every other subject
+(`notes/d2/OPEN_ITEMS.md` #1, parked since W1). Those three numbers are the same size.
+**Hypothesis, not a result:** the registration jitter is displacing D2_02's apparent contact
+plane, and it would explain why its detector appears to fire ~11 mm early. It **upgrades the
+parked registration item from cosmetic to load-bearing** and is worth one targeted check before
+D2_02 is used in any absolute-contact claim.
+
+### What to quote
+
+Unchanged: **`on-face %` (§80/§81)** for placement, and it is the most reference-robust number
+in the set — it uses only the two *in-face* coordinates, so the plane's position cannot move it.
+`pos@contact` stays demoted and **uncorrected**. `never_arrives` stays a paired comparator with
+its reference stated. **Method rule earned:** *check whether a metric's two terms are the same
+physical point before "correcting" it — and check reference sensitivity per fold, never pooled.*
+
+## 83. D2_02, first pass — §82's registration hypothesis FALSIFIED (correct), hand-body attribution WRONG
+
+> **⚠ CORRECTED BY §84.** The falsification of §82 below is sound and stands. **The positive
+> attribution — "the hand rigid body changed frame" — is wrong**, and wrong by a method error worth
+> keeping: it was inferred from a **hand-versus-forearm** comparison, which cannot say *which of the
+> two* moved. It was the **forearm** (`Observed_LA`), at a **different time**, and it does not touch
+> the contact geometry at all. The prescription "treat D2_02 as two donning segments" is also
+> withdrawn — it is not a donning event. Read §84 for the diagnosis; read this section for the
+> falsification and for the error.
+
+§82 closed by proposing that D2_02's registration jitter was displacing its apparent contact
+plane. **That hypothesis is wrong, and it is worth recording how it died** — it was the
+right-shaped guess (three numbers of the same size) and it still failed every direct test.
+
+### Three independent falsifications
+
+1. **The mechanism should be 1:1 and it is not.** A registration error displaces the *fist*
+   relative to the *EE* exactly, so per-take registration deviation must appear in the per-take
+   contact-offset residual. Regressed, in the prop frame, per subject: correlation of the
+   magnitudes is **0.10 / 0.13 / −0.06 / −0.09 / −0.05** — nothing, on any subject, and the
+   per-axis slopes are inconsistent in sign (−3.43 to +1.38 where the hypothesis demands +1).
+2. **It is an order of magnitude too small.** Median per-take registration deviation is
+   **1.0–2.3 mm**; median contact-offset residual is **11.7–16.8 mm**. D2_02's headline 18.14 mm
+   is a **p90**, not a typical take.
+3. ⚑ **`robot_top` says the robot never moved.** Tracked continuously as the registration-drift
+   monitor (D2-4), its pose shifts by **0.13 mm across D2_02's entire 19.8-minute session**
+   (D2_01 0.11 mm, D2_03 0.11 mm). The physical mocap↔base geometry was stable throughout.
+
+### What actually happened: the hand marker body changed frame partway through
+
+Expressing the hand's pose in its **own forearm's** frame during the hold — a quantity anatomy
+cannot step — and scanning for a single changepoint:
+
+| subject | best split (order) | step | within-segment noise | ratio | variance explained |
+|---|---|---|---|---|---|
+| D2_01 | 21 | 1.9° | 2.2° | 0.9× | 4.6 % |
+| **D2_02** | **28** | **18.5°** | **3.9°** | **4.7×** | **64.6 %** |
+| D2_03 | 24 | 5.1° | 3.4° | 1.5× | 8.0 % |
+| D2_04 | 12 | 6.7° | 4.1° | 1.6× | 15.3 % |
+| D2_05 | 13 | 5.1° | 1.3° | 4.0× | 14.2 % |
+
+**D2_02 splits into two donning regimes at realized order ~28**, and a single changepoint
+explains **two-thirds of the variance**. No other subject comes close on variance explained.
+Comparing its two halves directly: the fixture offset **in the hand's own frame** changes by
+**44.2 mm** (magnitude preserved, 65.1 → 63.0 mm — so the body's frame *rotated* rather than the
+plate travelling), the prop-frame contact offset steps **~34 mm along the contact normal**, and
+the hand-vs-prop attitude at contact moves **+10.1°**. D2_01's control values are 5.7 mm and
+−1.3°.
+
+**This is track C's failure mode returning**: `fb0709`'s observed plate fell three times in-bag
+and had to be split into five donning segments. The precedent and the handling both exist.
+
+### It explains every D2_02 anomaly at once
+
+* the **highest contact-offset dispersion in the corpus** (17.5 mm median, 37.5 p90) — two
+  regimes pooled into one median;
+* the **17.9 mm latch-vs-demo disagreement on the closing axis** (§81) — the latches are recorded
+  at session start, so they measure **regime 1 only**, while the demo median pools both;
+* the **49-point arrival swing** when the reference is swapped (§82) — a plane calibrated on one
+  regime applied to both;
+* the apparent **~11 mm early contact detector** (§81) — not a detector property at all.
+
+### The registration outliers are real but are a SEPARATE, smaller issue
+
+Four or five D2_02 takes carry a published `t_base_mocap` deviating **18–19.6 mm** from the
+session median while `robot_top` says the geometry moved 0.13 mm. **The published per-take
+registration is wrong on those takes, and `robot_top` is the evidence** — which is new: W1 parked
+this as "field authority says use the per-take value" with no independent check available. There
+now is one. This is a **capture-side registration-solve question**, not the cause of the contact
+anomaly, and it does not block anything.
+
+### What this changes
+
+**D2_02 must be treated as two donning segments**, not one subject, in anything that uses an
+absolute fist↔EE relationship — the contact reference, arrival, `never_arrives`, the prop-face
+landing. It does **not** affect EE-vs-EE metrics (§82): `pos@contact`, RMSE, `frac_err`,
+smoothness and covariance are untouched, because the fixture never enters them. **That is the
+second time in three sections that the EE-vs-EE / fist-vs-EE split has decided what a finding
+does and does not touch** — it is the right first question to ask of any new defect.
+
+**Method note.** The hypothesis was generated from three numbers of the same magnitude and killed
+by asking what mechanism would have to be true and testing it directly. **§77's catalogue gains a
+companion rule: a coincidence of magnitudes is a reason to look, never a reason to believe** —
+and the corpus carried its own control (`robot_top`) the whole time.
+
+## 84. D2_02 RESOLVED — two independent events, and the contact one is BEHAVIOUR, not instrumentation
+
+Continuation of §83, which got the falsification right and the attribution wrong.
+
+### The method error in §83, because it is a general one
+
+§83 compared the hand's pose **to the forearm's**, saw an 18.5° step, and concluded the *hand*
+moved. **A relative measurement cannot attribute motion to either of its two members.** Scoring
+all ten body pairs settles it immediately:
+
+| pair | step @ order 28 | ratio |
+|---|---|---|
+| Hand vs **LA** | 18.5° | **4.7×** |
+| Hand vs UA | 3.6° | 1.1× |
+| Hand vs Torso | 0.9° | 0.4× |
+| Hand vs Head | 0.9° | 0.2× |
+| **LA** vs UA | 20.6° | **4.3×** |
+| **LA** vs Torso | 25.7° | **6.3×** |
+| **LA** vs Head | 23.7° | **4.2×** |
+| UA / Torso / Head, pairwise | 1.2–5.6° | 0.3–1.9× |
+
+**Every pair containing `Observed_LA` steps; no pair without it does.** The **forearm cluster**
+moved, not the hand. **Rule: to attribute a relative change, score every pair — the member common
+to all the moving pairs is the one that moved.**
+
+### D2_02 has TWO unrelated events
+
+**1. `Observed_LA` changed frame at realized order ~28.** Instrumentation. It invalidates D2_02's
+forearm- and elbow-derived quantities after that point — and touches **nothing** in this
+workspace's model path, because the forearm is not in the fist↔EE chain. (The two-segment arm
+model was already retired on independent grounds.)
+
+**2. The contact geometry changes at order ~39 — a different event, and behavioural.** Running the
+changepoint on the quantity that actually matters, the **prop-frame contact offset**:
+
+| subject | split @ order | step | ratio | variance explained |
+|---|---|---|---|---|
+| D2_01 | 24 | 6.3 mm | 0.6× | 3.0 % |
+| **D2_02** | **46** | **39.6 mm** | **3.1×** | **35.1 %** |
+| D2_03 | 18 | 14.4 mm | 0.7× | 11.8 % |
+| D2_04 | 25 | 11.3 mm | 1.2× | 14.0 % |
+| D2_05 | 12 | 14.1 mm | 1.1× | 9.4 % |
+
+and it is **bimodal rather than a step** — from ~order 39 the takes alternate between two modes,
+the second becoming dominant (44 takes in mode 1, 14 in mode 2).
+
+### What it is: where on the fist the prop lands
+
+Between the two modes, with the offset magnitude **preserved** (66.0 → 64.2 mm):
+
+* prop-frame offset: `[57.7, −30.2, 8.4]` → `[34.5, −29.2, 45.3]` — rotated **37.6°**
+* **hand**-frame offset: `[5.8, −17.1, 63.4]` → `[7.5, −54.0, 33.9]` — moved **47.2 mm**
+* true relative hand↔prop attitude change: only **11.9°** — far too small to rotate a 65 mm vector
+  by 40° (that would give ~13 mm, against 47 observed)
+
+**The vector from the marker to the contact face rotates around the fist at constant length.** A
+fist is roughly a ball ~64 mm in radius about a marker sitting above the hand, so this is the
+subject **contacting the prop with a different part of their fist** — plausibly an adaptation to
+D2_02's commit sitting ~50 mm high (α residual +50.5 mm, D2-6), which is the one thing that
+session had to fight all the way through.
+
+**Everything else is ruled out with evidence, not argument:**
+
+| candidate | evidence against |
+|---|---|
+| registration | `robot_top` moved **0.13 mm** across the 19.8-min session; deviation uncorrelated with the contact residual (\|r\| ≤ 0.13) |
+| hand fixture slip | hand vs Torso / UA / Head flat at **both** changepoints (0.2–1.7×) |
+| contact detector firing early | fires at the true minimum on **every** take (contact-minus-min separation = **0.0 mm**) |
+| tracking dropout / body re-solve | max `dt` **4.2 ms**, max angular step 2.25°/frame, no flips |
+| a prop-frame artifact | the step is present in **base** coordinates too (43.5 mm, 3.6×) |
+
+### ⚑ This is a corpus-wide property, not a D2_02 defect — and it explains the metric behaviour
+
+**The marker→contact-point vector is a BEHAVIOURAL variable, not a fixture constant.** D2_02 is
+the extreme case; `calibrate_contact_surface`'s own docstring already said it — *"most of the
+scalar spread is direction, not magnitude — it is where on the fist the prop lands"*. **No
+per-subject calibration can fix this, because it is not a calibration error.**
+
+That is exactly why the two metrics behaved as they did (§82):
+
+* **`on-face %` is robust** — it asks whether the prop face and the fist *met*, a question
+  independent of *which part* of the fist landed. D2_02's demonstrations still land on the face
+  **89.7 %** of the time straight through the mode change.
+* **`never_arrives` swung 49 points** — it is a threshold on a *specific plane*, and the plane's
+  position depends on the contact point.
+
+> **⚠ RETRACTED BY §88 (2026-08-18) — the ball model was TESTED and it does not work.** The
+> paragraph below is retained because the reasoning is instructive and the radius figures are
+> correct; **the recommendation in it is withdrawn.** The offset it treats as a radius is
+> **57.7–75.5 mm in-plane and only 0.1–19.9 mm along the face normal**, so applying it as a
+> normal-direction gap term declares arrival ~64 mm early on every take, the demonstration
+> included. §85's rule, applied to §84's own proposal: *a quantity is only an error if it is
+> expressed where the error would be felt.* **Do not re-score anything under the ball model.**
+
+**A direction-independent alternative exists** and is worth considering if arrival is ever
+load-bearing: model the fist as a **ball of radius ~64 mm** about the marker, so the gap is
+marker-to-face-plane distance minus the radius, with no direction term. The radius is strikingly
+consistent **between** subjects (60.1 / 65.2 / 58.6 / 68.5 / 64.6 mm — spread of the medians only
+**3.6 mm**), but its **within**-subject sd is 8–15 mm, comparable to the existing noise floor. So
+it buys **robustness, not precision** — worth it for `never_arrives`, not a headline change.
+
+### Handling — §83's prescription is withdrawn
+
+**Do NOT treat D2_02 as two donning segments.** It is not a donning event, and splitting it would
+segment a *behavioural* distribution the corpus is supposed to contain.
+
+| metric class | action |
+|---|---|
+| EE-vs-EE (`pos@contact`, RMSE, `frac_err`, smoothness, covariance) | **none** — the fixture never enters (§82). Third finding in a row decided by this split. |
+| `on-face %` (§80/§81) | **none** — robust by construction |
+| arrival / `never_arrives` / `min_gap` | state the limit; D2_02's rate is **not comparable across references**. ~~Optionally re-score under the ball model~~ — **withdrawn, §88** |
+| D2_02 forearm/elbow quantities after order 28 | invalid — unused here |
+
+**Method rules earned, both general:** *to attribute a relative change, score every pair.* And
+*run the changepoint on the quantity you care about, not on a proxy for it* — §83 scanned
+hand-vs-forearm attitude and found order 28, which turned out to be a real but **irrelevant**
+event; the contact offset's own changepoint is at 39–46.
+
+## 85. Plan close — the forearm move is unique to D2_02, and the registration concern dissolves
+
+The two items left open by §84, both now run.
+
+### Item 1 — no other subject has a body that moved
+
+Every body pair, every subject, scored at each subject's strongest candidate changepoint. The
+diagnostic signature of a body having moved is **flagged in all of its own pairs, and in no pair
+without it** (§84's rule):
+
+| subject | candidate split | verdict |
+|---|---|---|
+| D2_01 | order 7 | **no** — 5 pairs flagged but diffuse; best common member is in 3/4 of its pairs with **2 flagged pairs without it**. Steps 3–10°, SS 23 %. |
+| **D2_02** | order 28 | **YES — `Observed_LA`**, flagged in **4/4** of its pairs, **0** flagged pairs without it. Steps 18.5–25.7°, SS 65 %. |
+| D2_03 | order 7 | **no** — nothing flagged; max ratio 1.6×. |
+| D2_04 | order 12 | **no** — nothing flagged; max ratio 2.9×. |
+| D2_05 | order 13 | **no** — 2 pairs flagged sharing **no common member**; steps 4.2–5.1°, SS 14 %. |
+
+**D2_02's forearm cluster is the only body-movement event in the corpus.**
+
+**D2_05's earlier 4.0× is a small-denominator artifact**, and it is worth recording as a rule.
+Its hand-vs-forearm series has an unusually *low* within-segment noise floor (**1.3°** against
+3.4–4.1° elsewhere), so a **5.1°** step — trivial in absolute terms, 14 % of variance — clears a
+4× ratio bar that means something quite different on a noisier series. **A ratio needs an
+absolute-magnitude companion**, exactly as `frac_err` accompanies RMSE elsewhere in this project.
+
+### Item 2 — ⚑ the registration concern DISSOLVES, and the metric that raised it is the wrong one
+
+D2_02's 14 outlier takes (deviation > 15 mm) turn out to share **almost identical deviation
+vectors** — all ≈ `[−9, +8, −13] mm`. That is not jitter; the node published **two discrete
+registration solutions** across the session, 44 takes on one and 14 on the other.
+
+Substituting the session median barely moves the contact geometry (outlier takes 14.9 → 14.0 mm
+residual; controls 14.2 → 13.6). **An 18 mm registration difference that displaces nothing is the
+signature of a decomposition difference, not a geometric error** — the two solutions differ in
+their (R, t) split while agreeing about where points actually are.
+
+Confirmed directly, by asking where a point in the **interaction volume** lands under each
+per-take registration rather than how long the translation vector is:
+
+| subject | `reg_dev_mm` (translation-vector deviation) p90 | **actual displacement of an interaction-volume point** p90 | ratio |
+|---|---|---|---|
+| D2_01 | 3.32 mm | **1.24 mm** | 0.37 |
+| **D2_02** | **18.14 mm** | **6.73 mm** | 0.37 |
+| D2_03 | 6.70 mm | **2.72 mm** | 0.41 |
+| D2_04 | 2.65 mm | **1.16 mm** | 0.44 |
+| D2_05 | 1.99 mm | **0.96 mm** | 0.48 |
+
+Worst single take corpus-wide: **8.0 mm**, not the 20.2 mm `reg_dev_mm` reports. Median take:
+**0.5–1.2 mm**.
+
+**`reg_dev_mm` overstates the geometric effect by 2.1–2.7×, consistently.** It measures the
+**translation component of a rigid transform**, which is origin-dependent and not a geometric
+quantity — the rotation partly compensates it. **The right metric is the displacement of a
+representative point where the work happens.** This is the same family as the commit-frame axis
+permutation and the prop-frame-vs-base checks: *a quantity is only an error if it is expressed
+where the error would be felt.*
+
+**Consequence: `notes/d2/OPEN_ITEMS.md` #1 closes.** D2_02's registration is not "~5× the other
+subjects' and ~18 % of the modelled signal"; it is **6.7 mm p90 against a ~100 mm correction**,
+in family with D2_03. Nothing in the corpus needs re-scoring for it, and the W1 decision to
+follow field authority (per-take values) costs at most ~8 mm on one take and ~1 mm typically.
+**Read any existing `reg_dev_mm` figure as ~2.5× the geometric effect**; the field is retained
+unchanged so prior manifests stay reproducible.
+
+### Where D2_02 finally lands
+
+Three candidate causes were raised across §82–§85 and **all three are now closed as non-causes**:
+registration (a decomposition artifact worth ~7 mm, §85), the hand fixture (flat against Torso,
+UA and Head at both changepoints, §84), and the contact detector (fires at the true minimum on
+every take, §84). The forearm cluster genuinely moved (§84) and is genuinely irrelevant to the
+fist↔EE chain. **What remains is the behavioural finding: from order ~39 the subject contacted
+the prop with a different part of the fist**, and that is a property of the interaction, not a
+defect in the recording. It is the extreme case of something the corpus has everywhere —
+**the marker→contact-point vector is behavioural, not a fixture constant** — and it is why
+`on-face %` is robust and `never_arrives` is not.
+
+---
+
+## 86. THE ADMISSION GATE THAT NEVER EXISTED — per-take QC on contact and coordination ⚑ method gap closed
+
+**Eric's question, 2026-08-17:** the demonstration itself scores **93.4 % on-face** (§80–§81),
+so ~1 bump in 15 the operator's own contact would have missed the prop. *"Has any passing
+criteria been implemented for the demos before being deemed good for the KMP? The
+demonstrations are bound to have poor trials and therefore need to be checked and not assumed
+that everything is perfect."*
+
+**Answer: no, and it is a real gap.** Every D2 number in §45–§85 was fitted and scored on **all
+290 segments** with **no take-level admission criterion of any kind**. Verified in code, not
+assumed: `dataset_d2.load_d2` computes per-take quality *fields* — `n_stall`, `labelled_frac`,
+`hold_frac`, travel distances, the reproduced contact separation — and `verify()` asserts
+**corpus-level** counts, but **no downstream consumer ever filters on any of them.** `d2_kmp.py`
+and `d2_loso.py` both take `load_d2` output whole.
+
+**How the gap opened, because the mechanism is more interesting than the omission.** Track C had
+`fistbump_qc.py` with a per-take manifest and explicit rejects; D1 had `d1_protocol_check.py`
+scoring gates 1–10. D2 has had neither — because **the export arrived with the contact cut
+already applied**, and that was tacitly read as the takes having been vetted. **Cutting the
+segment is not the same as judging it.** The capture side decided *where the take ends*; nobody
+decided *whether the take is any good*. The W1 gate was written to prove the loader was right
+(and it did — it caught the inverted registration), and a loader gate answers a different
+question from an admission gate.
+
+### 86.1 The two failure families, and they are genuinely different
+
+Frozen before running, into `notes/d2/take_qc.json`; every bar anchored on **protocol or fixture
+geometry**, never on the realized distribution — a threshold read off the data it filters is
+§77's failure mode wearing a QC costume.
+
+| gate | rule | anchor | family |
+|---|---|---|---|
+| `demo_on_face` | face margin ≥ 0 mm | the **50 × 86 mm** prop face (§80) under the latch reference (§81) — the bump landed on the prop or it did not | contact |
+| `no_lunge` | `ca_wait_ms > 0` | **CA-led protocol**: the arm holds its offer until the human is approaching, so launching *before* OA onset is a demonstrated lunge | coordination |
+| `not_too_late` | `sep_at_ca_launch ≥ 100 mm` | **fixture**: marker 47–55 mm above the hand, face 50 mm tall — below ~100 mm the fist is already within one fixture-offset of the face and the human has closed everything | coordination |
+
+**Result: 33 of 290 rejected (11.4 %)** — `demo_on_face` 19 (6.6 %), `no_lunge` 15 (5.2 %),
+`not_too_late` 1 (0.3 %).
+
+⚑ **The families are LARGELY DISJOINT, and that is the finding that justifies both gates:
+contact-only 12, coordination-only 9, both 5.** A contact check alone would pass **nine takes in
+which the two agents were visibly uncoordinated** — the arm lunging at a stationary human, up to
+**1.58 s** before the fist began closing — because a lunge that happens to land on the prop still
+scores as a hit. **`on-face %` is a landing test; it is blind to how the landing was reached.**
+Eric's instinct that coordination needed a separate check was correct, and the overlap number is
+what proves it rather than asserts it.
+
+**Instrumental QC does not bind and never did.** `min_labelled_frac` is **1.000** on all 290
+takes, exactly **one** take contains a stall, `dt_max` 33.3 ms. Recorded so *"checked"* is
+distinguishable from *"assumed"* — but **the QC that matters on D2 is behavioural, not
+instrumental.** This is the opposite of D1, where the sender stall was the whole story.
+
+**Distribution of the rejects** — spread, not clustered: D2_01 3, D2_02 13 (22.4 %), D2_03 5,
+D2_04 4, D2_05 8. By cell Z 18.2 %, H 16.7 %, X 13.3 %, P 10.0 %, N 8.0 %, S 6.7 %.
+
+⚑ **D2_02's 13 rejections are NOT §84's behavioural change**, checked because it would have been
+the obvious confound: they fall at session orders 0, 3, 10, 11, 12, 16, 25, 28, 33, 34, 37, 50, 55
+— **spread across the whole session**, where §84's contact-geometry change begins at order ~39.
+Independent defects. §84 stands unmodified.
+
+### 86.2 The 2×2 — does exclusion change conclusions, or only make the test easier?
+
+**The tempting next step is the trap.** Re-run the headline table on the survivors and quote the
+better number: filtering the test set removes the takes every arm finds hardest, so **every arm
+improves and the improvement says nothing about any of them.** Training and scoring are
+independent choices, so run both (`experiments/d2_qc_effect.py` → `notes/d2/qc_effect.json`):
+
+**on-face %, latch reference**
+
+| arm | tr=all / sc=all *(shipped)* | tr=all / sc=admitted *(bar movement)* | tr=admitted / sc=all *(training hygiene)* | tr=admitted / sc=admitted |
+|---|---|---|---|---|
+| **demonstration** | 93.4 | **100.0** | 93.4 | 100.0 |
+| **kmp (gated)** | 91.7 | 92.6 | **92.8** | 93.8 |
+| `knn k=100` | **92.1** | 92.6 | 92.1 | 92.6 |
+| `dist` | 72.8 | 72.4 | 72.4 | 72.0 |
+| `hold` | 9.7 | 7.4 | 9.7 | 7.4 |
+| *n* | 290 | 257 | 290 | 257 |
+
+**The demonstration is the control, and it works in both directions.** It is not fitted, so
+(a) its **+6.6** between score columns is **pure bar movement** — and it is 100.0 *by
+construction*, since the contact gate defines it; and (b) its **0.0** between training columns is
+the leakage check, which **passes**.
+
+**Read the off-diagonals, never the corner.**
+
+* **Bar movement:** demo **+6.6**, KMP **+0.9**, k-NN **+0.5**, `dist` **−0.4**, `hold` **−2.3**.
+  **Every model gains far less than the demonstration does** — so the filter is overwhelmingly
+  removing takes the *demonstration* failed, not takes the *models* failed. Those are largely
+  different takes. `dist` and `hold` get **worse**, which is the giveaway that this column is not
+  measuring model quality at all.
+* **Training hygiene:** KMP **+1.1**, k-NN **0.0**, `dist` −0.4, `hold` 0.0.
+
+⚑ **Training hygiene helps the KMP and does nothing for the k-NN, and the mechanism is
+structural.** The KMP fits a **global** smooth map, so a single lunge demonstration — EE moving
+while the fist is stationary — corrupts the hold region of that map *everywhere*. A k-NN at
+k = 100 averages **locally** and a handful of outliers are simply outvoted. **This is the first
+result in the project where the KMP's global-fit structure is a liability that cleaning fixes**,
+and it is the mirror image of §70's finding that the same structure is what buys calibrated
+uncertainty.
+
+**Do not overclaim the direction change.** Shipped, KMP 91.7 < k-NN 92.1; with clean training,
+KMP 92.8 > k-NN 92.1. **That is a swing of about two takes out of 290 and it does not separate
+the two estimators** — §79's McNemar result (p = 0.122) is unaffected, and **§78's rule binds:
+when offline numbers are this close, do not decide on decimal places.** What is worth carrying is
+not the ordering but the **asymmetry in sensitivity**: the KMP is the arm that *responds* to
+training quality, which is a statement about the estimator, not a win over the other one.
+
+### 86.3 What this does and does not license
+
+**Reported, not gated:** segment duration (median 1.99 s, max **21.96 s**) and EE travel (min
+18.2 mm). A long segment is usually the operator waiting; a small EE travel is **correct** on the
+Z (δ = 0) cell. **Gating either would delete a designed condition and call it cleaning.**
+
+**Exclusion is applied per TAKE, never within a take.** Dropping frames inside a take is sample
+selection — the trap `CLAUDE.md` flags for the parked-fist degeneracy: it leaves a biased
+remainder and changes the input distribution without changing the protocol.
+
+**The design cost is real and is reported per fold.** Levels are balanced within subject (D2-7),
+and the gate breaks that unevenly: D2_02 loses H 6→3, X 18→14, Z 6→4; D2_05 loses X 20→15,
+P 6→4. **Any per-cell statistic on a filtered corpus is unbalanced on those folds** and must say
+so.
+
+⚑ **RECOMMENDATION, and the two halves are not the same decision.**
+
+1. **Apply the gate to TRAINING.** It is defensible without qualification: the fit should not
+   learn from a demonstrated lunge or a bump that missed the prop, the demonstration control
+   proves no leakage, and it is the only cell in the 2×2 that measures anything about the model.
+   **Quote `train_admitted / score_all`** — clean fit, untouched test.
+2. **Do NOT quote the filtered SCORING column as a headline.** It is a **different, easier
+   question**, and the demonstration's +6.6 is the measure of how much easier. If it is reported
+   at all it travels with the demonstration's row attached, so the reader can price it.
+
+**And the honest caveat that outranks both:** this is post-hoc selection on a corpus whose
+multiple-comparisons budget was declared spent. The gate is defensible because **every threshold
+is physical and was frozen before the first score** — but *whether* the corpus is refiltered is a
+capture/decision call, not something this workspace should apply silently. **The shipped §72/§80
+numbers stay as they are; §86 is the amendment, not a replacement.**
+
+**Standing rule earned (§77 catalogue, fourteenth instance — and the first that is an *absent*
+check rather than a wrong null):** *an export that arrives pre-segmented has had its **boundaries**
+decided, not its **quality** judged. A loader gate proves the loader; an admission gate proves the
+take. Build both, and never let the first stand in for the second.*
+
+---
+
+## 87. M1/M2 — `pos@contact` DECOMPOSED into placement and lag ⚑ new metrics, and a void gate
+
+Implements `notes/d2/ENDPOINT_DECOMP_PLAN.md`, whose definitions and thresholds were frozen
+before a line was written. `experiments/d2_endpoint_decomp.py` → `notes/d2/endpoint_decomp.json`.
+**Nothing was refitted** — same LOSO harness, one extra projection per take. `endpoint_mm`,
+`d2_arrival.py` and `d1_metrics.py` are untouched, so every §55/§72 number stays reproducible.
+
+**Eric's proposal, and the frame already existed.** `pos@contact` is a full 3-D distance, so an
+aligned-but-lagging output is charged the same as a misaligned one (§79's conflation). Resolving
+`p_pred − p_demo` in the **demonstrated prop frame** splits it: in-plane = placement, normal =
+the closing axis, where a timing error shows up as distance.
+
+### 87.1 The results
+
+| arm | `pos@contact` | **M1 place** | \|vert\| | \|lat\| | **M2 along** | M2 as ms | M2 ÷ endpoint | short % | path-match |
+|---|---|---|---|---|---|---|---|---|---|
+| **kmp gated** | 26.7 | **16.6** | 11.7 | 7.6 | **−14.7** | +69 | 0.67 | 48.3 | 0.77 |
+| kmp ungated | 26.7 | 16.6 | 11.7 | 7.6 | −14.7 | +69 | 0.67 | 48.3 | 0.77 |
+| `knn k=100` | 25.2 | **16.3** | 10.7 | 8.6 | **−11.5** | +67 | 0.62 | 51.7 | 0.84 |
+| `dist` | 37.6 | 24.4 | 18.1 | 11.9 | −24.8 | +126 | 0.69 | 63.4 | **0.52** |
+| `hold` | 103.7 | 61.6 | 48.9 | 33.8 | −82.8 | +435 | 0.79 | 100.0 | **0.00** |
+
+⚑ **62–69 % of `pos@contact` was never placement at all.** The conflation §79 named is not a
+rounding term; it is most of the metric.
+
+⚑ **The KMP's `pos@contact` deficit against the k-NN is entirely on the closing axis.**
+Placement is a **tie** — 16.6 vs 16.3 mm, and on the axis that binds (vertical, ±25 mm of face)
+the KMP is 11.7 against 10.7. The whole 1.5 mm endpoint gap is 14.7 vs 11.5 mm of lag.
+**"As well-placed, slightly laggier" is a different and more actionable statement than "less
+accurate", and the conflated metric could not express it.** It also does not change §78's ruling:
+these are ~1 mm differences on 290 takes and still do not separate the two estimators.
+
+**Every arm sits *behind* the demonstrated contact point** — the EE-vs-EE echo of §79's
+"aligned but short" (49 %). Here it is `short %`: on **48.3 %** of takes the gated KMP's EE is
+stalled or retreating at `t*`, so the shortfall is **irrecoverable**, not a delay.
+
+### 87.2 ⚑ THE FROZEN GATE IS **VOID**, NOT FAILED — its reference was frame quantisation
+
+The plan pre-registered: *Spearman ρ(`along_ms`, arrival `Δt`) ≥ 0.5, per arm; on failure the
+temporal reading is withdrawn.* Realized ρ = **−0.09 to −0.17**. Taken at face value that is a
+clean failure. **It is not, and the check that caught it is a one-line sanity read on the
+reference itself:**
+
+> Arrival `Δt` takes **four values — 0, 4.17, 8.33, 12.50 ms — on 97.7 % of takes**, which are
+> exact multiples of the 4.167 ms frame period, **in identical proportions for every arm
+> including `hold`.** sd 6.3–7.0 ms, entirely inside the ~25 ms cross-stream ceiling.
+
+**A quantity that is distributed identically for a stationary arm and a fitted model carries no
+model signal.** `Δt` here is measuring *which frame the gap crossing lands in*, because `t*` is
+by construction the closest-approach frame the contact cut was defined on. Correlating against it
+tests the grid, not the hypothesis. Recorded as **VOID** — §58's *indeterminate* bucket, the rule
+this project earned precisely so a real effect is not forced into a wrong label by a broken test.
+
+**This is §77's fourteenth instance and the third whose defect is the *reference*, not the
+formula.** New standing check, cheap and general: **before correlating against a reference
+quantity, count its distinct values and check it differs between a real model and a null.** If
+`hold` and the KMP have the same distribution, the reference is instrumentation.
+
+### 87.3 The post-hoc replacement — and it has a working positive control
+
+Declared post-hoc, therefore **weaker than a pre-registered gate**, and labelled so everywhere.
+
+**The path-match test.** If the closing-axis deficit is a *delay*, the prediction at `t*` should
+lie on the demonstration's **own earlier path** — so matching on the normal axis alone ought to
+collapse the in-plane residual too. Ratio = in-plane residual at the matched time ÷ `place_mm`.
+Reference-free: two EE trajectories, no fist, no gap plane, no contact offset.
+
+**Two arms validate the test by construction, and both behave exactly as they must:**
+
+* **`hold` → 0.00.** The commit pose *is* on the demonstration's path (the demo starts there),
+  so matching back must find it exactly, residual 0. **Positive control, passed.**
+* **`dist` → 0.52, the most delay-like learned arm.** A separation-keyed lookup returns a point
+  *on the training path*, re-parameterised by distance — so it should land on the path at the
+  wrong time, and it does. **The test recovers a property of `dist` that follows from its
+  definition and was not put in by hand.**
+
+**The learned arms are on a DIFFERENT PATH: KMP 0.77, k-NN 0.84.** Matching out the closing-axis
+offset removes only ~23 % of the KMP's planar error. Two consequences:
+
+1. **M1 is mostly genuine placement — which is exactly the job it was built for.** The demo's EE
+   moves in all three axes during the approach, so a pure time lag would contaminate the in-plane
+   error too; the ratio says it largely does not.
+2. **M2's deficit is NOT a pure delay.** `along_ms` is therefore reported as an **upper bound on
+   the temporal component**, never as "the lag". The temporal interpretation is **qualified, not
+   accepted and not withdrawn** — which is the honest third answer the void gate left available.
+
+### 87.4 Status and scope
+
+**M1 `place_mm` is promoted** to the reference-free spatial metric: EE-vs-EE, so the fixture
+offset cancels exactly (§82) and **no reference choice can move it** — unlike §79's perp/along
+pair, which is fist-vs-EE and shifts when the reference is swapped. Reported as a **signed
+vert/lat pair as well as a magnitude**, because the face tolerance is asymmetric (±25 vs ±43 mm)
+and a scalar hides the axis that binds.
+
+**`place_on_face_pct`** (planar error alone, latch reference, evaluated at `t*`) is **91.0 %** for
+the gated KMP against `on-face %` 91.7 — so the planar channel accounts for essentially all of
+the on-face result, and the event choice contributes little.
+
+**Not a replacement.** `on-face %` remains the primary contact headline — it asks the physical
+question and is robust to the reference. `pos@contact` stays in the tables with DEMOTED status
+for §55/§72 continuity and D1 comparability. **Adding a better metric is not licence to delete
+the one every prior number was quoted in.**
+
+**One deviation from the plan, recorded rather than substituted silently.** The plan defined the
+lag/short split as "the trajectory crosses the plane later in the segment", but the scoring
+segment **ends** at `t*` (`scoring_seg` appends the contact frame last), so there is no "later".
+The observable used is the predicted EE's **velocity along +z at `t*`** — still advancing ⇒ lag,
+stalled ⇒ short. It is an observable of the prediction, not a yardstick between arms, so it does
+not reintroduce the self-referential defect that retired `sync_ms`.
+
+**⚑ §87 AMENDMENT (2026-08-17) — the face-centre offset, checked after Eric flagged it.** `/t_ee`
+sits on the face's **top edge** and the 50 mm face runs in **−x** from it, so `FACE_CENTRE` is
+**25 mm below** the tracked point. Two consequences, and they point in opposite directions:
+
+* **M1 and M2 are EXACTLY invariant to it, so it cannot explain the vertical bias.** Both are
+  differences of the **same tracked point on the same rigid prop**, so a constant fixture offset
+  appears in both terms and cancels — the §82 argument, applied to a second offset. The only
+  leakage route is the prop *attitude* differing between predicted and demonstrated pose, which
+  is 2.7–4.2° (§61) over a 25 mm lever ≈ **1.3 mm**. **The −10.8 mm downward median is real.**
+* ⚠ **One derived statistic WAS wrong.** The `|place_vert| > 25` breach rate assumes the
+  demonstration landed at the face *centre*, discarding per-take headroom — a downward model
+  error from a demo that landed high still stays on the face. It runs **~7 points pessimistic**
+  (15.5 % vs the correct 9.0 % off-face). **Demoted to a labelled proxy; quote
+  `place_on_face_pct` = 91.0 %**, which shifts the actual landing.
+
+**Measured landing distribution, which is why the proxy is only mildly wrong:** demos land at a
+vertical median **−2.5 mm** from face centre (p10–p90 −18.5 → +12.8), i.e. ~27.5 mm *below* the
+tracked point — **27.5 mm of upward and 22.5 mm of downward headroom**, near-symmetric.
+
+**New: the model's own contribution.** Of the bumps the demonstration landed (n = 256 at `t*`),
+the gated KMP's planar error keeps **93.8 %** on the face, k-NN 92.6 %, `dist` 71.5 %. *(The
+n = 256 is evaluated at `t*`; §80's 93.4 % demo rate is at the gap-crossing instant — different
+events, and §80's remains the headline.)*
+
+**And the bias is not the estimator's.** A −10.8 / −9.2 / −17.2 mm downward median shared by a
+KMP, a k-NN **and** a non-learned lookup is a property of the geometry all three inherit, not of
+any of them. It points at **commit height** — the axis the α finding lives on (D2-6) — which is
+the same conclusion §80 reached from the miss counts.
+
+---
+
+## 88. The ball model — TESTED and REJECTED ⚑ §84's recommendation withdrawn
+
+**Why this was run.** Eric, 2026-08-18: fists differ in size, so the per-subject contact latches
+(§81) ought to inform the *acceptable contact region* per subject, not just its centre. That is
+exactly §84's parked proposal — **model the fist as a ball of radius ~64 mm about the marker**,
+making the contact test direction-independent and the extent per-subject-measurable. §84
+recommended it for `never_arrives`; §80's fist-extent dilation (0/15/30 mm) is currently
+**global**, which is the gap the proposal would close.
+
+**It does not work, and the reason is visible before any model is scored.**
+`experiments/d2_ball_model.py` → `notes/d2/ball_model.json`.
+
+**Method note — it runs off the frozen prediction cache, with a reproduction gate.** Rather than
+refitting, it reads `notes/d2/predictions/` and **first reproduces §80/§81's point-model on-face
+% from that cache**. Agreement is exact (worst |Δ| = **0.0000 pt** across all six arms), so the
+ball numbers are scored on the same artifact the headline was. *A cheap gate that makes a cached
+re-analysis trustworthy: reproduce the shipped number before computing the new one.*
+
+### 88.1 Four diagnostics, in the order that localises the failure
+
+**1. The marker is outside the face.** At contact the marker sits, in the prop frame, at median
+**[54.0, −36.2, −4.2] mm**, and the face's top edge is at `x = 0`. **The marker is 54 mm *above*
+the rectangle** — and only ~4 mm off its plane. A sphere centred there is tangent to the face
+**plane** at the point directly below its centre, i.e. 54 mm above the face. **A marker-centred
+ball can never *land* on the face.** It registers a hit only by grazing the rectangle's top
+*edge* in 3-D.
+
+**2. So it measures arrival, not placement.** Scored as a 3-D overlap test, on the demonstration:
+
+| | ball-hit rate |
+|---|---|
+| takes that **reached** the face plane | **64.1 %** |
+| takes that **did not** reach | **87.1 %** |
+
+**A placement metric cannot pass non-arriving takes more often than arriving ones.** This is the
+§79/§87 conflation returning through a new door — the ball charges along-axis distance as spatial
+miss. The demonstration's own on-face rate falls **93.4 → 69.7 %** on takes that were real,
+successful bumps.
+
+**3. Neither radius convention rescues it.** Scored under both the naive `R = ‖r_ref‖`
+(66.2 ± 6.3 mm) and the geometrically correct tangency radius `R = dist(r_ref → rectangle)`
+(57.8 ± 6.6 mm) — demonstration **86.6 %** and **69.7 %** respectively, against 93.4 % shipped.
+
+**4. ⚑ And §84's own formulation fails on its own terms, for the same reason.** §84 defined the
+gap as *marker-to-face-**plane** distance minus the radius*. Decomposed, the marker→contact
+offset is:
+
+| | in-plane ‖(x,y)‖ | along-normal ‖z‖ |
+|---|---|---|
+| D2_01…05 | **57.7 / 75.5 / 57.7 / 66.8 / 61.0 mm** | **4.5 / 0.1 / 4.7 / 3.6 / 19.9 mm** |
+
+**The offset is essentially entirely in-plane**, so a radius applied along the normal is applied
+on the axis where the offset does not exist. At the demonstration's own closest approach the
+marker is a median **2.0 mm** from the plane, so §84's gap is **−63.5 mm** — arrival declared
+~64 mm early on **every** take, `hold` and `dist` included. This is §85's rule turned on §84:
+*a quantity is only an error if it is expressed where the error would be felt.*
+
+### 88.2 The fix collapses to what already ships
+
+Centring the ball on the **fist** rather than the marker requires the offset `m` — the
+direction-dependence the proposal existed to remove. And a sphere is tangent to the plane
+directly below its centre, so once `m` is applied the test *is* the point model, dilated by the
+ball's in-plane footprint. **Verified rather than argued:**
+
+| arm | point model (§80/§81) | fist-centred ball | discordant |
+|---|---|---|---|
+| demonstration | 93.4 | 92.4 | 5/290 |
+| kmp (gated) | 91.7 | 90.7 | 7/290 |
+| `knn k=100` | 92.1 | 91.0 | 3/290 |
+| `dist` | 72.8 | 73.4 | 4/290 |
+| `hold` | 9.7 | 9.7 | **0/290** |
+
+The 0–7 take discordance is the **evaluation-instant rule** (`argmin |c_z|` vs first plane
+crossing), not the solid model. **A fist-centred ball is `on-face %` plus a dilation — which is
+already the 0/15/30 mm sensitivity in `prop_face.json`.**
+
+### 88.3 The per-subject-extent question is VOID, not answered
+
+Reported anyway, because a void result and a null result are different things (§58): per-subject
+vs LOSO-pooled radius moves each arm by **−1.0 to +2.8 points** with 34–71 discordant takes. Those
+are two settings of a metric that does not measure the intended quantity, so **the numbers carry
+no signal about fist extent** and must not be quoted as evidence that extent does or does not
+matter.
+
+**What survives from the premise, and it is already handled.** Fist size *does* vary — tangency
+radius **51.2 → 68.5 mm** across the five subjects — and the **per-subject centre correction from
+the latches absorbs it** (§81; `d2_prop_face.py` takes `latch["ref"][s]` per subject, not a
+pooled offset). What this corpus cannot support is a *direction-independent extent* term, because
+on this fixture the marker is not inside the fist in the direction of the face.
+
+### 88.4 What does not change
+
+**Nothing.** No number in §45–§87 moves, and the reason is §82: the primary accuracy family is
+**EE-vs-EE** — `rmse_approach`, `frac_err`, `place_mm`, `along_mm`, `shape_r`, hold creep, jerk,
+eq.26 covariance — and the fixture offset cancels exactly in all of it. The one
+reference-dependent headline, **`on-face %`, is already documented as robust** (93.4 % under both
+references, §81). Arrival, the family §84 scoped the proposal to, is already demoted:
+`never_arrives` is **paired-only** and `reach %` is **not a headline** (§80).
+
+**So this section exists to retract an instruction, not to record a result.** §84 carried a live
+"optionally re-score under the ball model"; leaving a wrong next-step in the outbound record is
+the one cost that staying silent would not have paid. The evidence stays workspace-local
+(`experiments/d2_ball_model.py`, `notes/d2/ball_model.json`).
+
+**Method rule earned, and it generalises past this corpus:** *before adopting a geometric model
+of a body, check where its tracked point sits relative to the surface being scored.* The ball
+model was proposed from a **magnitude** (‖offset‖ ≈ 64 mm, consistent between subjects to 3.6 mm)
+without checking the **axis** that magnitude lived on. The magnitude was right and the conclusion
+was wrong — the fourteenth instance of §77's pattern, and again not a wrong formula.
