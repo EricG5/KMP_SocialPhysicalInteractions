@@ -6066,14 +6066,22 @@ factors such as arm length or stature matter at all **given that the frame is co
 | **89.1** | `notes/d2/loso.json` (§62) | 5 folds | shipped; re-read and exported here |
 | **89.2** | `experiments/d2_ntrain_curve.py` → `notes/d2/ntrain_curve.json` | **145 fits** | **NEW** |
 | **89.3** | `experiments/d2_body_covariates.py` → `notes/d2/body_covariates.json` | 290 takes / 5 bodies | **NEW** |
-| | `experiments/d2_cross_user_figure.py` → `notes/d2/D2_cross_user.png` / `.pdf` | — | **NEW** |
+| **89.6** | `experiments/d2_ntrain_curve_jackknife.py` → `notes/d2/ntrain_curve_jackknife.json` | **140 fits** | **NEW** |
+| | `experiments/d2_cross_user_tables.py` → `notes/d2/D2_cross_user_tables.png` / `.pdf` | T1–T5 | **NEW — the sheet to cite** |
+| | `experiments/d2_cross_user_figure.py` → `notes/d2/D2_cross_user.png` / `.pdf` | 3 panels | **NEW** |
 
-Both new scripts are **beyond W1–W7**, so the corpus-fatigue rule binds: definitions and
+**⚑ CITE FROM THE SHEET, NOT FROM THIS PROSE.** `notes/d2/D2_cross_user_tables.png` / `.pdf`
+carries every number below as T1 (unseen-body cost) · T2 (person curve, **with the k-NN column**)
+· T3 (bodies-vs-takes) · T4 (mechanism + cliff test) · T5 (corpus jackknife). It renders from the
+gated artifacts, so it cannot drift from the JSON; **regenerate, never hand-edit.**
+
+**All three new scripts are beyond W1–W7**, so the corpus-fatigue rule binds: definitions and
 thresholds are frozen into the output JSON *before* the run and the exploratory label travels
-with the numbers. Both carry a **reproduction gate** — the curve's `k = 4` point **is** the
-shipped LOSO fold and reproduces `prop_face.json` on-face % to **0.0000 pt** on all three arms
-and `loso.json` approach RMSE to **0.033 mm**; the covariate script reproduces `prop_face.json`
-from the frozen prediction cache before computing anything new (§88's pattern).
+with the numbers. Each carries a **gate** — the curve's `k = 4` point **is** the shipped LOSO fold
+and reproduces `prop_face.json` on-face % to **0.0000 pt** on all three arms and `loso.json`
+approach RMSE to **0.033 mm**; the covariate script reproduces `prop_face.json` from the frozen
+prediction cache before computing anything new (§88's pattern); the jackknife is a **sibling** of
+the curve script, which is unmodified, so §89.2's numbers stay reproducible independently.
 
 ### 89.1 What an unseen body costs — the LOSO table, and the honest form of it
 
