@@ -535,3 +535,27 @@ body that mattered was not fixed by more bodies.
 
 **Cite from `notes/d2/D2_cross_user_tables.png` / `.pdf`** — the k-NN column is carried in T2 on
 purpose.
+
+
+### ⚑ THE n = 6 TEST IS BLOCKED ON A SUBJECT, NOT ON COMPUTE (raised 2026-08-18, §89.6)
+
+§89.5 proposed re-running the curve at n = 6 and described it as cheap. **The compute is cheap
+(7 min, parallel); the sixth body is a recording session.** The corpus on disk is five and this
+workspace is offline by design, so **the prediction — coverage and covariance move, accuracy does
+not — remains untested and cannot be tested here.** It is the cheapest available check on §89 and
+it should be run on the *first* new subject, before subjects 7–10 are booked.
+
+**What was run instead (§89.6):** a corpus jackknife, 140 fits. The plateau's **shape** is robust
+(4 of 5 four-body sub-corpora flatten by k = 2; the exception steps *downward*, so it is not a
+still-rising curve). Its **level** is not — 7.76 points of span, with **dropping D2_05 putting the
+curve at 97.0 %** and rising only +1.4 pts from one body to three. **The pooled 91.7 % is four easy
+bodies near 97 % plus one at 67 %.**
+
+⚠ **This bounds composition-dependence downward only** — every sub-corpus is smaller than the real
+one, so it is *not* evidence the curve stays flat at 5, 6 or 10 bodies.
+
+**Recruitment consequence, sharper than §89's:** subjects 6–10 are worth recruiting for bodies
+**unlike the corpus**, not for more of the ones already at 97 %. Combined with the §89.3
+collinearity finding, the target profile is a body that is **both** far from the corpus centre
+**and** breaks the stature/preferred-height ordering — e.g. a tall subject with a low preferred
+bump height. Calibration step 2 screens for this in 2 seconds.

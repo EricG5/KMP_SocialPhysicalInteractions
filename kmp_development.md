@@ -6404,3 +6404,61 @@ collinearity rather than by noise, and D2_05's failure is confounded between sta
 commit rule. **§78 binds throughout — these are offline proxies for fidelity to a July
 demonstration, and the object is a robot that meets a stranger's fist in a way that works for
 them.**
+
+### 89.6 Is the plateau a five-body artifact? — the corpus jackknife ⚑ §89.5's warning is now PRICED
+
+§89.5 argued the k = 2 plateau is flattered by four subjects who were never the stressor. That was
+an argument. **This measures it.** `experiments/d2_ntrain_curve_jackknife.py` →
+`notes/d2/ntrain_curve_jackknife.json`, 140 fits, thresholds frozen before the run.
+
+**First, the correction this section exists because of.** §89.5 proposed *"run the curve again at
+n = 6"* and called it cheap. **The compute is cheap; the sixth body is not.** The corpus on disk is
+five subjects and a sixth is a recording session in the capture workspace — this workspace is
+offline by design. **The n = 6 prediction stands untested and is not testable here.** What *is*
+available is a jackknife on the corpus: drop each body, rebuild the entire curve over the
+remaining four (LOSO within them, k = 1..3), and ask whether the plateau depends on which bodies
+you happen to have.
+
+| body dropped | k=1 | k=2 | k=3 | rise k1→k3 | step k2→k3 | within-fold sd | step ÷ sd | shape |
+|---|---|---|---|---|---|---|---|---|
+| D2_01 | 85.1 % | 89.2 | 89.7 | +4.6 | +0.43 | 3.05 | 0.14 | stable |
+| D2_02 | 87.2 | 90.5 | 89.2 | +2.0 | −1.29 | 3.57 | 0.36 | stable |
+| D2_03 | 89.5 | 93.7 | 91.4 | +1.9 | **−2.30** | 1.89 | **1.21** | **not stable** |
+| D2_04 | 84.5 | 88.6 | 90.1 | +5.6 | +1.44 | 4.22 | 0.34 | stable |
+| **D2_05** | **95.5** | **96.6** | **97.0** | **+1.4** | +0.43 | 1.35 | 0.32 | stable |
+
+**⚑ THE SHAPE IS ROBUST; THE LEVEL IS NOT, AND THE DIFFERENCE IS THE WHOLE FINDING.**
+
+**Shape — robust.** Four of five sub-corpora flatten by k = 2 with the k = 2 → k = 3 step well
+inside their own within-fold spread. The one exception (drop D2_03) steps **−2.30 points, i.e.
+downward**, so it is *not* evidence that the curve is still rising — it is non-monotonicity at
+n = 3 training bodies. **No four-body sub-corpus shows a curve still climbing at k = 3.**
+
+**Level — not robust, and one body carries it.** The k = 3 plateau spans **7.76 points** across
+sub-corpora. **Dropping D2_05 puts the curve at 97.0 %**, against 89.2–91.4 % for every other
+drop — and it rises only **+1.4 points from one training body to three**, the flattest curve in
+the set. ⚑ **So the pooled 91.7 % is four easy bodies sitting near 97 % plus one at 67 %, and
+§89.5's claim is now a measurement rather than an argument: among mutually similar bodies a
+SINGLE training body already reaches 95.5 %.** The cross-user question does not live in the mean;
+it lives entirely in D2_05.
+
+**And the free one-step check points the same way.** Does the full curve's k = 1..3 predict its own
+k = 4? Two extrapolators, both declared before looking: continuing the **last step** predicts
+91.21 against an observed 91.72 — error **+0.52**, inside the 0.95 within-fold spread. Continuing
+the **mean step** predicts 93.02 — error **−1.29**, *outside* it. ⚑ **Extrapolating the early rise
+OVER-predicts.** The frozen conjunction (both within) therefore **fails** on the `natural` arm and
+passes on `volume_matched`; recorded as failed rather than re-specified. The direction matters
+more than the verdict: **naive optimism about what more bodies buy is precisely the error this
+curve punishes.**
+
+**⚑ WHAT THIS STILL CANNOT DO, stated because the result is the kind that invites over-reading in
+the other direction.** Every sub-corpus here is **smaller** than the real one, so the jackknife
+bounds the plateau's dependence on corpus composition **downward only**. A four-body curve that
+flattens is consistent with a real plateau *and* with a plateau that breaks at k = 5. **It is not
+evidence that the curve stays flat at five, six or ten bodies.**
+
+**Net effect on §89.** Nothing in §89.1–89.4 moves. §89.5's second mis-citation warning is
+**strengthened and quantified**: quoting "saturates at two bodies" without D2_05 attached now
+misstates a measured 7.76-point spread, not merely an intuition. And the recruitment implication
+sharpens — **subjects 6–10 are worth recruiting for the bodies that are UNLIKE the corpus, not for
+more of the ones already at 97 %.**

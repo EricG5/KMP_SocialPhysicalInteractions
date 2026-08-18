@@ -429,3 +429,26 @@ makes the difference visible. Added:
 - **New:** `experiments/d2_cross_user_tables.py` → `notes/d2/D2_cross_user_tables.png` / `.pdf` —
   T1–T4, the sheet to cite. Rendered from the gated artifacts; **T2 carries the k-NN column on
   purpose**.
+
+
+## G. Added after "re-run the curve" — the corpus jackknife (§89.6)
+
+**Correction recorded first:** §89.5 said *"run the curve again at n = 6 ... cheap, 7 minutes"*.
+That conflated compute cost with data cost. **The corpus is five subjects; a sixth is a recording
+session in the capture workspace.** The n = 6 prediction is not testable here and is now logged in
+`OPEN_ITEMS` as blocked on a subject.
+
+- The curve was re-run as asked and reproduces **bit-identically** (draws, curves, saturation and
+  gate all identical; gate 0.0000 pt).
+- **New:** `experiments/d2_ntrain_curve_jackknife.py` → `notes/d2/ntrain_curve_jackknife.json`,
+  140 fits, thresholds frozen before the run. Sibling of `d2_ntrain_curve.py`, which is unmodified.
+- `kmp_development.md` **§89.6** — shape robust / level not; the 7.76-point span; the
+  drop-D2_05 curve at 97.0 %; the one-step extrapolation check (mean-step over-predicts).
+- `CLAUDE.md` status block + reuse row; `METRICS_INVENTORY` §8b (jackknife row, rules 4–5);
+  `OPEN_ITEMS` (n=6 blocked, sharpened recruitment target).
+- **T5** added to `notes/d2/D2_cross_user_tables.png` / `.pdf`.
+
+**Method note:** the frozen extrapolation criterion required *both* naive extrapolators to land
+within the within-fold spread. On the `natural` arm one does and one does not, so it is recorded
+as **failed** rather than re-specified after seeing the answer — §58's rule about not retro-fitting
+a bar, and the failure direction (early-rise extrapolation over-predicts) is the useful part.

@@ -245,6 +245,21 @@ Current as of **2026-08-13**.
 > 10.18 mm scatter); the recruitment axis measured rather than argued (bodies ≈ 19–31× takes);
 > calibrated competence transferring across bodies. **And run the curve again at n = 6** — if
 > accuracy moves, the plateau was a five-body artifact.
+> ⚑ **AND THE PLATEAU IS NOW JACKKNIFED (§89.6, 140 fits) — SHAPE robust, LEVEL not.** First, a
+> correction: §89.5 said "re-run the curve at n = 6, it's cheap". **The compute is cheap; the sixth
+> body is a recording session.** The corpus is five and this workspace is offline — **the n = 6
+> prediction is NOT testable here.** What is: drop each body, rebuild the whole curve over the
+> other four. **4 of 5 sub-corpora flatten by k = 2** (the exception steps *downward*, so it is not
+> a still-rising curve). But the k = 3 plateau **spans 7.76 points**, and **dropping D2_05 puts it
+> at 97.0 %** against 89.2–91.4 for every other drop, rising only **+1.4 pts from one body to
+> three**. ⚑ **The pooled 91.7 % is four easy bodies near 97 % plus one at 67 % — §89.5's warning
+> is now a MEASUREMENT.** Among mutually similar bodies **one** training body already reaches
+> 95.5 %. Free one-step check: last-step extrapolation predicts k=4 to **+0.52** (inside the 0.95
+> spread), **mean-step over-predicts by −1.29 (outside)** — *extrapolating the early rise
+> over-predicts, which is exactly the optimism to avoid.* ⚠ **Every sub-corpus is SMALLER than the
+> real one, so this bounds composition-dependence DOWNWARD only** and is **not** evidence the curve
+> stays flat at 5, 6 or 10 bodies. **Recruit for bodies UNLIKE the corpus, not for more of the ones
+> already at 97 %.**
 > **Reference sheet: `notes/d2/D2_cross_user_tables.png` / `.pdf` (T1–T4) and
 > `notes/d2/D2_cross_user.png` / `.pdf`.** Both render from the gated artifacts — regenerate,
 > never hand-edit.
@@ -4119,6 +4134,7 @@ moves track A/B/C, and **GO is untouched**.
 | **BUILT (2026-08-17):** contact scored against the **PROP FACE** — a physical hit/miss, not a distance. 50 × 86 mm rectangle; **two references scored on identical takes** (`latch` = primary, `demo_loso` = what it first shipped with) | `experiments/d2_prop_face.py` → `notes/d2/prop_face.json`. **§80–§81 — the alignment bar is physical and the reference is an independent measurement.** Quote **`on-face %`**, not `reach %`. **The prop's 50 mm VERTICAL extent is the binding constraint — every miss is vertical** | this workspace |
 | **BUILT (2026-08-18):** D2 **person curve** — performance vs number of training BODIES, two arms (`natural` = all takes from k bodies; `volume_matched` = 58 takes, k bodies) | `experiments/d2_ntrain_curve.py` → `notes/d2/ntrain_curve.json`. **§89.2 — saturates at TWO bodies; BODIES buy ~19–30× more than TAKES.** 145 fits, parallel (BLAS pinned to 1 thread — 16-way threading thrashes on fits this size). **The `k=4` natural point IS the shipped LOSO fold and gates against it** (0.0000 pt). ⚑ **Draw the saturation null WITHIN fold** — the pooled spread is 10.9 pts and is dominated by *which body is tested*, the within-fold spread is 0.95 | this workspace |
 | **BUILT (2026-08-18):** does body geometry reach a commit-relative model? — the A1→A2→A3 chain (n=290) plus the n=5 covariate question | `experiments/d2_body_covariates.py` → `notes/d2/body_covariates.json`. **§89.3 — NO IDENTITY CLIFF** (residual span 7.97 mm < within-subject scatter 10.18 mm). It is **unlikeness to the corpus, not stature**, that moves queries off-support (\|Δheight\| ρ=+0.90 vs linear ρ=+0.40). ⚑ **At n=5 the covariates are rank-collinear (max \|ρ\|=0.90) — NOT IDENTIFIED**; exact permutation over all 120 orderings + jackknife, never an asymptotic p | this workspace |
+| **BUILT (2026-08-18):** is the k=2 plateau a five-body artifact? — **corpus jackknife**, drop each body and rebuild the whole curve | `experiments/d2_ntrain_curve_jackknife.py` → `notes/d2/ntrain_curve_jackknife.json`, 140 fits. **§89.6 — SHAPE robust (4/5 flatten by k=2), LEVEL not (7.76 pt span, driven by D2_05).** Sibling of `d2_ntrain_curve.py`, which is NOT modified. ⚠ **Bounds composition-dependence DOWNWARD only** — every sub-corpus is smaller than the real one | this workspace |
 | **EXPORT (2026-08-18):** cross-user **reference tables** T1–T4 — unseen-body cost, person curve (**with the k-NN column**), bodies-vs-takes, mechanism + cliff test | `experiments/d2_cross_user_tables.py` → `notes/d2/D2_cross_user_tables.png` / `.pdf`. **This is the sheet to cite for §89.** Rendered from `loso.json` / `ntrain_curve.json` / `body_covariates.json` / `prop_face.json`, so it cannot drift. **The k-NN column is carried deliberately** — without it T2 reads as a KMP-specific generalization result, which §89.5 says it is not | this workspace |
 | **EXPORT (2026-08-18):** cross-user one-page figure — person curve, support-distance degradation, cliff test | `experiments/d2_cross_user_figure.py` → `notes/d2/D2_cross_user.png` / `.pdf`. Rendered from the two gated artifacts, so it cannot drift. **Deliberately NO error bars on the curve** — the pooled spread would show fold identity while looking like sampling noise; per-subject lines are drawn instead | this workspace |
 | **BUILT (2026-08-18):** §84's ball model — fist as a ball about the marker — **tested and REJECTED** | `experiments/d2_ball_model.py` → `notes/d2/ball_model.json`. **§88 — do not re-score anything under it.** The marker sits **54 mm above the face's top edge**, so a marker-centred ball is an ARRIVAL test; the fix collapses to the point model + dilation already shipped. Runs off the frozen prediction cache behind a **reproduction gate** (reproduces `prop_face.json` to 0.0000 pt) — copy that pattern for any cached re-analysis | this workspace |

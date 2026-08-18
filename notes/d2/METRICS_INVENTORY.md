@@ -267,6 +267,7 @@ and magnitudes, not pass/fail.
 | **bodies-vs-takes** | the two arms differenced at k = 4 | **bodies +3.19 pts / −2.33 mm; 4× takes +0.17 pts / −0.08 mm** | the recruitment answer: **~19–30× in favour of people over repetitions** |
 | **support-distance quintiles** | error and contact by distance-to-support quintile | on-face 96.6 / 100.0 / 98.3 / 89.7 / **74.1 %** | primary shape test. **Smooth and back-loaded** — the whole cost is in the top fifth |
 | **identity-cliff residual span** | per-subject mean residual after removing the support-distance trend, vs within-subject scatter | **7.97 mm span < 10.18 mm scatter → NO CLIFF** | primary. *A body costs no more than its queries being off-support* |
+| **corpus jackknife** (`ntrain_curve_jackknife.json`) | rebuild the whole curve with each body dropped | **shape robust** (4/5 flatten by k = 2); **level spans 7.76 pts**; dropping D2_05 → **97.0 %** | primary robustness check on the curve. ⚠ **Bounds composition-dependence DOWNWARD only** — every sub-corpus is smaller than the real one |
 | per-subject covariate ρ | body geometry → fold performance | best **ρ = ±0.90, exact p = 0.083** | ⛔ **NOT IDENTIFIED at n = 5** — covariates are rank-collinear (max \|ρ\| = 0.90). Report as a hypothesis for subjects 6–10, never a finding |
 
 **⚑ CITE FROM THE SHEET, NOT FROM MEMORY: `notes/d2/D2_cross_user_tables.png` / `.pdf`** (T1
@@ -279,7 +280,7 @@ k = 100 tracks the KMP at every point on the person curve (−0.5 → +1.7 pts, 
 **The KMP-specific cross-user metric is `cov_ratio`** — eq.26 rises 2.63× / 5.31× on the stature
 extremes and never drops below amplification 1 on any fold, while both k-NN proxies do (§70).
 
-**Four rules specific to this family:**
+**Five rules specific to this family:**
 
 1. ⚑ **Draw the saturation null WITHIN fold.** The pooled spread across draws at k = 3 is
    **10.9 points** and is dominated by *which body is being tested* (D2_05 sits ~25 points below
@@ -291,10 +292,15 @@ extremes and never drops below amplification 1 on any fold, while both k-NN prox
 3. ⚑ **The demonstration is the control.** It is not fitted, so a covariate that orders it is
    ordering the **corpus**, not the estimator. Head height orders the model at ρ = −0.90 but the
    de-tautologised target (model minus demonstration) only at −0.40, fragile.
-4. ⚑ **Never quote the saturation without D2_05 attached.** The curve is flat because four of five
-   subjects are at 93–100 % from a *single* training body and the fifth is never rescued
-   (64.2 → 71.8 → 70.3 → 67.2). *Absence of a stressor plus failure on the one real stressor is
-   not a generalization result.*
+4. ⚑ **Never quote the saturation without D2_05 attached — and this is now MEASURED, not argued
+   (§89.6).** The curve is flat because four of five subjects are at 93–100 % from a *single*
+   training body and the fifth is never rescued (64.2 → 71.8 → 70.3 → 67.2). The corpus jackknife
+   prices it: the k = 3 plateau **spans 7.76 points**, and **dropping D2_05 puts it at 97.0 %**
+   against 89.2–91.4 for every other drop. *Absence of a stressor plus failure on the one real
+   stressor is not a generalization result.*
+5. ⚑ **Do not extrapolate the early rise.** On the full curve, continuing the *mean* step
+   over-predicts k = 4 by 1.29 pts (outside the 0.95 within-fold spread); continuing the *last*
+   step lands inside it. Optimism about what more bodies buy is the error this curve punishes.
 
 ---
 

@@ -202,7 +202,55 @@ def build():
         "jackknife) against linear head height ρ = +0.40 (fragile). At n = 5 the "
         "body covariates are RANK-COLLINEAR (max |ρ| = 0.90) and NOT IDENTIFIED."]
 
-    return [t1, t2, t3, t4]
+    # ---- T5 ---------------------------------------------------------------
+    jk_path = Path("notes/d2/ntrain_curve_jackknife.json")
+    if not jk_path.exists():
+        return [t1, t2, t3, t4]
+    J = json.loads(jk_path.read_text())
+    t5 = dict(
+        title="T5   Is the plateau a five-body artifact?   ·   corpus "
+              "jackknife — drop each body, rebuild the whole curve",
+        cols=["body dropped from the corpus", "k=1", "k=2", "k=3",
+              "rise k1→k3", "step k2→k3", "within-fold sd", "step ÷ sd",
+              "shape"],
+        widths=[.230, .085, .085, .085, .105, .105, .120, .090, .095],
+        rows=[], emph=[], notes=[])
+    for d in SUBJECTS:
+        b = J["sub_corpora"][d]
+        c = b["cells"]
+        t5["rows"].append([
+            f"{d}   (curve over the other 4)",
+            f"{c['1']['on_face_pct']:.1f} %", f"{c['2']['on_face_pct']:.1f} %",
+            f"{c['3']['on_face_pct']:.1f} %", f"{b['rise_k1_to_k3']:+.1f} pts",
+            f"{b['k2_to_k3_step']:+.2f} pts",
+            f"{b['within_fold_spread_at_k2']:.2f}",
+            f"{b['step_over_spread']:.2f}",
+            "stable" if b["shape_stable"] else "NOT stable"])
+    t5["emph"] = [SUBJECTS.index("D2_05")]
+    L = J["level"]
+    E = J["extrapolation"]["natural"]
+    t5["notes"] = [
+        f"SHAPE is robust — 4 of 5 sub-corpora flatten by k=2. The exception "
+        f"(drop D2_03) steps −2.30 pts, i.e. DOWNWARD, so it is not evidence "
+        f"the curve is still rising.",
+        f"LEVEL is not — the k=3 plateau spans {L['span_pts']} pts across "
+        f"sub-corpora, and the driver is one body. WITHOUT THE STRESSOR "
+        f"(drop D2_05) the curve sits at "
+        f"{L['without_the_stressor']['plateau']:.1f} % and rises only "
+        f"{L['without_the_stressor']['rise_k1_to_k3']:+.1f} pts from one body to "
+        f"three. The pooled 91.7 % is four easy bodies near 97 % plus one at "
+        f"67 %.",
+        f"One-step extrapolation on the full curve (no new fits): k=1..3 "
+        f"{E['k123']} → last-step predicts {E['predict_last_step']} "
+        f"(err {E['err_last_step']:+.2f}, within the {E['within_fold_spread_at_k3']} "
+        f"spread); mean-step predicts {E['predict_mean_step']} "
+        f"(err {E['err_mean_step']:+.2f}, OUTSIDE). Extrapolating the early rise "
+        f"OVER-predicts — naive optimism about more bodies is the error to avoid.",
+        "⚠ Every sub-corpus is SMALLER than the real one, so this bounds the "
+        "plateau's dependence on composition DOWNWARD only. It cannot show the "
+        "curve stays flat at 5, 6 or 10 bodies. THE n = 6 PREDICTION REQUIRES A "
+        "SUBJECT, NOT COMPUTE."]
+    return [t1, t2, t3, t4, t5]
 
 
 def draw(fig, tables):
