@@ -3,10 +3,120 @@
 This file provides guidance to Claude Code (claude.ai/code) when working in the
 **KMP development / falsification** workspace. Companion to `kmp_development.md`
 (the workspace's **outbound** decision record) and the eBIP `KNOWLEDGE_TRANSFER.md`.
-Current as of **2026-08-13**.
+Current as of **2026-08-19**.
 
-> ## STATUS (2026-08-13) — THE D2 CORPUS EXISTS. Read this, then **D2 CORPUS —
-> AS RECORDED**, then **CURRENT FOCUS (2026-08-13)**.
+**Reading order:** **CURRENT FOCUS (2026-08-19)** immediately below → the **STATUS /
+RESULTS RECORD** block → **D2 CORPUS — AS RECORDED** (the loader is written against it).
+Everything after that is historical, and every superseded section carries a banner.
+
+---
+
+# CURRENT FOCUS (2026-08-19) — ALL THREE WORK ORDERS CLOSED. Offline work is DONE.
+
+> **Read this section first.** Everything below the STATUS block is the accumulated
+> results record and the corpus contract — reference material, not a task list.
+
+**Context that sets the scope.** Submission deadlines are mid-September. **W8, W9 and W10
+have all run and all three are written up (`kmp_development.md` §90, §91, §92). There is no
+open offline work order.** What remains is capture-side, live, or writing. The
+corpus-fatigue budget is now spent twice over — **anything further is pre-registered before
+it is run or it does not get quoted.**
+
+**The three contributions the write-up rests on, and how well each is NOW supported:**
+
+| # | Contribution | Support | State |
+|---|---|---|---|
+| **1** | **The commit-relative framing is what enables cross-user transfer** | §89 (identity cost +0.52 mm, no identity cliff) **+ §90, which measured it within D2** | ✅ **CLOSED — and it is now the paper's strongest claim.** The output frame is worth **14×** the input frame (output spread 40.6 mm vs input 3.1 mm); the commit frame is the only one that **normalises bodies** as well as cancelling stance |
+| **2** | **Input/output spec development** — `[sep]` vs `[sep, closing]`, and at what sensing rate | §55 / §62 / §74; the rate ablation is the honest bound | ✅ unchanged. **Not a headline on its own** — it is evidence for the *design-process* contribution; presenting it as a third independent claim invites §62 as a rebuttal |
+| **3** | **A dynamic contact interaction, recreated** | §72 / §80 / §81 placement; §70 covariance | ⚠️ **NARROWED by §91 and §92.** The estimator's behavioural case is withdrawn (§91) and the arm **arrives stopped** (§92). A live feasibility run is the remaining evidence, and it is **capture-side** |
+
+## What the three work orders returned — read these before writing anything
+
+**W8 → §90. The frame ablation, full 3×3 input × output grid, F1 gate 20/20 per fold.**
+⚑ **The effect localises almost entirely on the OUTPUT side** — track C §25 replicated within
+D2, on a corpus where the commit genuinely moves with the person. Two things a reviewer will
+ask, both now answered: **cancelling stance and normalising bodies are different properties,
+and only the commit frame does both**; and **pre-registered prediction 2 was falsified** (`origin`
+did not sit between) and is recorded as such. ⛔ **Still cannot separate the frame from the
+derived commit** — on D2 they are one mechanism. **State that limit rather than let a reviewer
+find it.**
+
+**W9 → §91. The k-NN through the §57 gate.** ⚑ **The uncomfortable outcome landed, exactly as
+pre-registered.** Gated, the k-NN matches the KMP on creep (**both 0.00**) and *beats* it on
+launch (**−25.0 vs −33.3 ms**). **`hold_drift_mm` is now NON-DISCRIMINATING and must be retired
+from the comparison** — the gate takes every arm to zero, so it prices the gate, not the
+estimator. The smoothness claim also narrows: swept over the same `k` grid, **`k=2000` is 11 %
+smoother for +0.08 mm of RMSE**, inside the 0.5 mm noise floor. **The estimator's case is now
+calibrated uncertainty ALONE** (§70) — which is coherent, and it is the case to write.
+
+**W10 → §92. Terminal closing velocity** (new metric, added past the budget by request).
+⚑ **The arm arrives already stopped**: `v_star` **+0.009 m/s** against the demonstration's
+**+0.160**, stalled on **50 %** of takes and *retreating* on **42 %**. **It is a PHASE fault,
+not a weak map** — the arms carry **1.32–1.62×** the demonstration's peak speed and spend it
+early, reaching maximum extension before `t*` and backing off (2.79 mm median, > 2 mm on 55 %
+of takes, against the demonstration's 0.00). The robot supplies **44 %** of the demonstrated
+0.368 m/s closing rate, so what is withdrawn is substantial. **A better estimator does not fix
+it — the k-NN is worse.**
+
+## The three things to do next, in order — none of them is an offline run
+
+1. **Write it up.** Contribution 1 is now measured (§89 + §90). Contribution 3 must be written
+   in its narrowed form: *smoothness as a direction, calibrated uncertainty as the estimator's
+   claim, and a working system as the existence proof* — **not** as a behavioural win over a
+   k-NN, which §91 withdrew.
+2. ⚑ **Put the terminal-velocity question to the live trial explicitly.** §92 leaves a genuine
+   design fork and **this table cannot decide it**: either (a) add a **terminal velocity term to
+   the deployment controller** — a seam decision, DMP/KMP handover — or (b) accept that the
+   human's 0.208 m/s carries the bump and say so, which retires *"the robot meets you"* as a
+   claim. **Participants will not volunteer this**; it has to be asked.
+3. **Two hardware checks in the first hour, no participant in the room:** the KMP's commanded
+   **×4.3 RMS jerk** (§71) and, now, whether the commanded **back-off at contact** survives
+   execution on a compliant arm at all (§92). Both are commanded-vs-executed questions and
+   neither is answerable offline.
+
+## Standing traps that still bind on anything further
+
+- ⚑ **A suppression rule applied to one arm must be applied to EVERY arm before any column is
+  read** (§91). If it improves every arm to the same value, the metric is non-discriminating and
+  is retired, not quoted.
+- ⚑ **When a comparison has two axes, both must be swept over the same grid** (§91). Accuracy at
+  `k ≤ 2000` against smoothness at `k ≤ 500` is two experiments sharing an axis label.
+- ⚑ **A ratio metric hides the axis it was normalised on** (§92). §74's `decel_ratio` read for
+  days as "the model decelerates more than the demonstration" when the truth is that it
+  *accelerates harder and stops sooner*. **Report numerator and denominator, not the quotient.**
+- ⚑ **`on-face %` cannot rank frames** (§90.6, §77 instance 15) — a landing test is blind to an
+  arm that never reaches the plane.
+- **Every cached re-analysis runs behind a reproduction gate** (§88's pattern; §91 and §92 both
+  do, and §92's reproduces §87 to 0.000e+00).
+
+
+## NOT this workspace, and not before the deadline
+
+- **Positional task tolerance** — still the top blocker on any *absolute* reading, still
+  ~1 day, ≥8 participants, no robot, no KMP. Protocol `notes/POSITIONAL_TOLERANCE_PROTOCOL.md`.
+  **Capture-side.**
+- **Live feasibility run with unseen users** — the strongest available supplement. Gated on
+  ethics approval and on an independent safety envelope; neither is this workspace's. Scope
+  it as a **feasibility demonstration, not a user study**: on-face rate, covariance firing
+  rate, F/T false-trigger rate during approach, incident record. Underpowered subjective
+  measures on a handful of people are worse than none.
+- **Subjects 6–10; a sixth body for the n=6 curve check; OA-led capture** — all capture-side
+  and all after the deadline. **OA-led is explicitly off:** it dissolves the DMP/KMP seam and
+  requires a commit predictor built from partial motion, because the arm cannot traverse from
+  rest inside a human's raise-to-contact window. A different piece of work, not a capture
+  variant.
+- **A GP / kernel-ridge uncertainty arm** — affects one sentence's attribution wording
+  (*"a kernelised estimator with a calibrated predictive variance"* rather than *"the KMP's
+  eq.26 covariance is uniquely…"*). Cheap insurance, not deadline work.
+- **Any new metric.** The apparatus is already more thorough than the venue expects, and the
+  budget is declared spent.
+
+
+> ## STATUS / RESULTS RECORD — the accumulated D2 findings (2026-08-13 → 2026-08-18)
+>
+> **This block is the results record, not a task list.** It grew by accretion as each
+> phase landed and each correction was made; read it for *what is established and at
+> what strength*, and take direction from **CURRENT FOCUS** above.
 >
 > **Five subjects are recorded, exported and verified.** `exports/D2_corpus_20260812/`
 > — **290 take segments / 288 distinct conditions across 5 subjects**, 2.7 GB distilled
@@ -534,7 +644,7 @@ alone are 7.8 M messages per session and the training segment is a few seconds o
 | **B. HR deployment dataset** (section near end) | rosbag2, robot EE FK + RGB-D hand | HR Variant A (position-input KMP, 10 demos) built + tuned 2026-07-02: nested-CV ≈ 25 mm, beats kNN (38 mm) and naive-mean (58 mm). |
 | **C. Fist-bump Vicon dataset** | rosbag2 via vicon bridge, 5 sessions `FB*` (07-07 → 07-10), 98 demos, 5 subjects | **CLOSED for new analysis.** 5-subject LOSO DONE (GO, asymmetric); §22 scaling + §23 reactive-content audits DONE; commit-relative re-analysis DONE (`kmp_development.md` §25). **Multiple-comparisons budget spent — do not re-open.** |
 | **D1. CA-led kinesthetic pilot** | `D1_pilot_Initial_Calibration/` + `D1_1_Demos` (1 subject, **62 takes**, world-fixed preset commit, 2026-07-31) | **CLOSED as a data question, RETAINED as the comparator.** Calibration pipeline C0/C1/C2 built and run; registration 1.378 mm; protocol battery scored; KMP fitted (`kmp_development.md` §30–§33). Its four limits are what D2 was built to fix. **D1 remains the only corpus where a D1↔D2 delta is measurable — keep it loadable.** |
-| **D2. CA-led cross-subject corpus** (**ACTIVE — the live track**) | `exports/D2_corpus_20260812/` — 5 subjects, **290 take segments**, derived commit, robot-side coverage; + 5 calibration bags | **RECORDED, EXPORTED, MODELLED, AND ALL OFFLINE WORK CLOSED (2026-08-14).** W1–W7, three agenda items and five queue items are complete or diagnosed. Loader → featurizer → baselines → KMP → LOSO all built and run. **Quote `kmp_development.md` §72** (as amended by §74–§79); §55 is superseded. See **D2 CORPUS — AS RECORDED** for the corpus contract, which is unchanged. |
+| **D2. CA-led cross-subject corpus** (**ACTIVE — the live track**) | `exports/D2_corpus_20260812/` — 5 subjects, **290 take segments**, derived commit, robot-side coverage; + 5 calibration bags | **RECORDED, EXPORTED, MODELLED; ALL OFFLINE WORK CLOSED 2026-08-19.** W1–W7, three agenda items, five queue items and **W8/W9/W10** complete or diagnosed; contact scored against the prop face (§80–§81), `pos@contact` decomposed (§87), take-level QC built (§86), cross-user measured (§89), **frame ablation run within D2 (§90), the k-NN gated fairly (§91), terminal contact velocity measured (§92)**. **Quote `kmp_development.md` §72** as amended by §74–§92; §55 is superseded. ⚑ **No offline work order is open.** See **D2 CORPUS — AS RECORDED** for the corpus contract, which is unchanged. |
 
 Track A's invariants (1–8) are scoped to the BH1/BH2 handover data; track C, track D
 (calibration) and **track D2 (modelling)** each have their own invariant block. The
@@ -1161,56 +1271,30 @@ it. The protocol names the uncomfortable outcome explicitly: **if `dist`'s 34 mm
 inside tolerance, the spatial margin buys nothing perceptible and the whole case for the
 KMP rests on timing.** That is a real possible result and the study is powered for it.
 
-## NEXT SESSION QUEUE (written 2026-08-13) — **CLOSED 2026-08-14**
+## NEXT SESSION QUEUE (written 2026-08-13) — **CLOSED 2026-08-14, TRIMMED 2026-08-18**
 
-> ## THE QUEUE IS CLOSED (2026-08-14). Items 1–4 RAN; item 5 is BLOCKED AT THE EXPORT.
+> **All five items are closed and none of their specifications binds anything now.**
+> Outcomes, with the gates each was built against, are in `kmp_development.md` §61–§73:
+> **1** orientation — **NEGATIVE** (§61), a stereotyped profile, the map adds ~0.3° on a
+> 3.4° correction; **2** H-cell hold/go — **FAILS its frozen ≤0.5 bar** (§63), demo ratio
+> 0.592 against a calibrated null of 1.060, and the *genuine* sustained hesitations show
+> none at all; **3** D1↔D2 delta — **done**, the margin over `dist` is preserved and
+> slightly larger on D2 (§64); **4** rate ablation — **the closing-speed arrival advantage
+> COLLAPSES at 26 Hz** (+13.7 → −0.9 pts, §62), scoped by the §67 Vicon decision;
+> **5** calibration reader — **BLOCKED AT THE EXPORT and deliberately not built** (§65),
+> one writer gap per bag rather than five; the fix is capture-side.
 >
-> **Nothing in this table is outstanding analysis.** Retained for the specifications each item
-> was built against. Outcomes — full record `kmp_development.md` §61–§73:
+> **The two negatives compound and should be read together.** Item 1 found the orientation
+> channel to be a stereotyped profile carrying little learned content, which made item 2
+> the **last pre-registered probe of reactive content beyond position and timing** — and it
+> failed its bar. That is why the KMP's case rests on **smoothness and calibrated
+> uncertainty** (§70, §71, §75) rather than on any further reactive channel, and why §76
+> puts the estimator's own contribution at rank 3.
 >
-> | # | Outcome |
-> |---|---|
-> | 1 | **DONE — negative** (§61). Orientation is a stereotyped profile; the map adds ~0.3° on 3.4°. |
-> | 2 | **DONE — FAILS the frozen ≤0.5 bar** (§63). Demo ratio **0.592** against a calibrated null of **1.060**: real differentiation, better than D1's ~1.0, short of the bar. The *genuine* sustained hesitations (≥250 ms) show **none at all**. The metric is also **degenerate as a model comparator** — `dist` "passes" at 0.033 by construction. Only **11 of 30** takes carry an instrument, because under CA-led capture a pause before launch is absorbed by the hold already in progress. |
-> | 3 | **DONE** (§64). Assembled from frozen artifacts. The within-corpus margin over `dist` is **preserved and slightly larger** on D2 (frac_err +0.111 → +0.166). Nothing is identified — every confound moves together. |
-> | 4 | **DONE — the closing-speed arrival advantage COLLAPSES** at 26 Hz (+13.7 → −0.9 points, §62). Placement untouched. Scoped by the **§67 Vicon decision**. |
-> | 5 | **BLOCKED AT THE EXPORT, not built** (§65). The six-step structure is absent — **1 writer gap per bag, not 5**, and still-episode counts range 5–11, so no fallback segmentation has ground truth. Building one would manufacture `functional_reach_mean` for W7's regression. **Fix is capture-side**: re-export preserving writer segments, or ship `calibration_manifest.json`. |
->
-> **Four follow-ups then closed the estimator question** (§68–§72): `dist` audited as
-> near-optimal for its class; a k-NN regressor matches or beats the KMP on accuracy and arrival;
-> the KMP wins **command smoothness** (3–6×) and **calibrated uncertainty** (79.7 % detection at
-> 10 % false alarms). **The corpus-fatigue budget on D2 is now genuinely spent.**
->
-> **One hardware check is outstanding and it is the only thing that could invalidate a live
-> session:** the KMP's commanded correction is **×4.3 the demonstration's RMS jerk** (§71) —
-> best of every arm tested, but not proven executable. Check it in the first hour on the arm.
-
-Full statement `kmp_development.md` **§60**; workspace-local copy `notes/d2/OPEN_ITEMS.md`.
-**Items 1–2 are gaps in W1–W7, not new work** — both are pre-registered *in this file* and were
-simply not executed, so neither needs a fresh threshold freeze. **Items 3–5 are beyond the seven
-declared work orders, so the corpus-fatigue rule binds**: freeze thresholds into the output JSON
-before running, or the result does not get quoted.
-
-| # | Item | Est. | Status |
-|---|---|---|---|
-| **1** | ~~The ORIENTATION half of the output has never been scored.~~ **DONE 2026-08-13 — NEGATIVE RESULT, `kmp_development.md` §61.** The channel is real but tiny (demonstrated **2.7–4.2° at contact**) and **dominated by a stereotyped profile**: KMP 2.20° vs `dist` 2.38°, `const` 3.00°, `hold` 3.45°, and a leakage-flagged **no-input** time profile lands within **0.15°** of the learned map. Margin over the best legitimate baseline ≈ **0.3° on a 3.4° correction (~8 %)**. Frozen bar met pooled (0.669 ≤ 0.7) but **2 of 5 folds fail** — recorded as *bar met, substantively marginal*, the §58 intermediate bucket. **Nothing in §55's position numbers changes** (though §55 itself is superseded by §72, and the *timing* half of "position + timing" did not survive §62). Two side results: **no orientation creep** (§57's gate covers this channel unmodified), and carrying orientation costs position **25.6 → 26.4 mm** at contact, inside the identity band. **Parked, not claimed:** within-subject R² on *assigned* `[δ, d]` reaches **0.72** on the axis about the approach direction — task content the frozen input spec does not extract — but heterogeneous (0.15–0.72), δ/bearing confounded by design, and ~half the correction is a per-subject constant. | done | was pre-registered |
-| **2** | **DONE 2026-08-14 — FAILS the frozen bar (§63).** ~~The input ablation was never scored on the H CELL.~~ W5 scored it pooled. The two-part test specified in the HESITATIONS section — *in-training* (EE speed during hesitation ÷ EE speed at matched separation, **pass ≤ 0.5**) and *held-out* — has only ever had its second half run, on D1, where it was void because the first was never true. **D2 is the first corpus where the first half is answerable**, and it is the sharpest remaining test of the velocity channel. 30 takes. | ~45–75 min | pre-registered, threshold frozen |
-| **3** | **DONE 2026-08-14 (§64) — margin over `dist` preserved and slightly larger on D2; nothing identified.** ~~D1 ↔ D2 delta, model side, never computed.~~ **Hazard: the label dialect** — D1 emits its label 12–62 µs *after* the commit event, D2 7.5 s *before*, so the D2 pairing rule silently drops a D1 take. | ~60–90 min | freeze first |
-| **4** | **DONE 2026-08-14 (§62) — the closing-speed arrival advantage COLLAPSES (+13.7 → −0.9 pts).** ~~26 Hz / 50 ms rate ablation, still decision-gating.~~ **D2 is a Vicon corpus, so this is a simulated bound, not a measurement.** If the closing-speed channel collapses at deployment rate, the arrival result is a **Vicon-only claim** and the contribution rests on placement + covariance honesty instead. | ~45–60 min | freeze first |
-| **5** | **BLOCKED AT THE EXPORT 2026-08-14 (§65) — not built, deliberately: 1 writer gap per bag, not 5.** ~~Calibration-export reader (C0/C1/C2 on the five D2 calibration bags).~~ Blocks W7's `functional_reach_mean` regression and the independent α evidence. `dataset_calibration.py` reads **bags**; D2 ships **exports**, and the calibration exports carry no `/commit_event` (exported `--full`) so the take-window filter empties them silently. **Head height must NOT be substituted** — reach shape is orthogonal to stature (§22), so the proxy would manufacture a null. | ~2–3 hrs | freeze first |
-
-**ALL FIVE ARE CLOSED (items 1–4 ran; item 5 is blocked capture-side).** The two negatives
-compound and are worth reading together: item 1 found the orientation channel to be a
-**stereotyped profile** carrying little learned content, which made item 2 — the H-cell hold/go
-test — **the last pre-registered probe of reactive content beyond position and timing**. Item 2
-then **failed its frozen bar**. That is why the KMP's case rests on **smoothness and calibrated
-uncertainty** (§70, §71, §75) rather than on any further reactive channel, and why §76's value
-ordering puts the estimator's own contribution at rank 3.
-
-**Capture tasks, not analysis tasks — they do not belong in this queue:** positional task
-tolerance (top blocker, protocol written); **facing/yaw cancellation, for which no instrument
-exists in D2 at all**; subjects 6–10; and α's re-freeze, which is a capture-side decision about
-functional form that this workspace reports and does not patch.
+> ⚑ **One hardware check is still outstanding and it is the only thing that could
+> invalidate a live session:** the KMP's commanded correction is **×4.3 the demonstration's
+> RMS jerk** (§71) — best of every arm tested, but **not proven executable on the arm**.
+> Check it in the first hour, with no participant in the room.
 
 ## What the corpus can and cannot establish
 
@@ -2587,265 +2671,35 @@ origin-height into a small measured-body vector. **A dense-skeleton input would 
 offline and hurt live** — treat any offline-only skeleton win as a diagnostic, not
 a deployment recommendation.
 
-## Settled interaction-structure decision (2026-07-22): the OBSERVED agent LEADS
+## July-2026 capture-structure planning — REMOVED 2026-08-18 (executed, reversed, or overtaken)
 
-> **REVERSED BY WHAT WAS RECORDED (2026-08-13). This decision did not survive, and the
-> reversal is deliberate rather than an oversight.** Both D1 and D2 are
-> **controlled-agent-led**: the robot presents a derived offer and holds, and the human
-> approaches from rest. The reasoning that replaced OA-leading: it **matches deployment**;
-> it keeps the rest→commit traverse out of the training segment **without filtering**;
-> and D1 measured **genuine mutual convergence under CA-led capture** — an
-> experimenter-imposed commit displacement is absorbed ≈50/50 at r ≈ 0.9, so the
-> controlled side already co-adapts without inverting the lead.
+> **Five sections were deleted here.** None of them binds anything now; recorded so the
+> deletion is legible rather than silent.
 >
-> **What actually fixed the mean-locking problem this section was written to solve was
-> not the lead — it was the commit.** Track C's controlled side was a constant-output
-> regressor because it was pinned to a fixed reference with standoff clamped. D2 breaks
-> that by making the **commit itself the perturbation instrument** (lateral/vertical/
-> oblique δ, stratified back-off `d`, per-take derived placement from the live body), so
-> the controlled output varies for a *measured, exogenously assigned* reason. **The
-> diagnosis in this section stands; the prescription was replaced by a better one.**
->
-> Read everything below for its diagnosis of the track-C defect — that content is intact
-> and is why D2 exists. **Do not read it as a description of how any corpus in this
-> project was captured.**
-
-> **AMENDED (2026-07-29) by the ARCHITECTURE UPDATE.** OA-leading **stands** — it is
-> still the structural fix for §23. Three things change. (i) **Capture modality is
-> settled as kinesthetic**, not human–human: the paragraph below argues for
-> human–human because the CA anticipates with zero operator lag, but a human CA's
-> timing is calibrated to a *human* arm and is **robot-infeasible**, and retargeting
-> it requires time-scaling that destroys the thing it was captured for. Kinesthetic
-> gives lagged-but-feasible timing; human–human timing (e.g. §23's launch-distance
-> distribution) is retained as a **measured reference**, and the demonstrated-vs-human
-> timing gap is itself a goal-(2) contribution. (ii) The **MOVER-vs-RECEIVER question
-> below is answered**: the robot actively meets, but the meet is **decomposed** — DMP
-> to a commit pose, KMP for the contact segment. (iii) The required output variance is
-> no longer varying *meeting point* (the DMP absorbs that) but **post-commit target
-> motion** — see the next section's amendment.
-
-Direct consequence of the reactive-content audit. In the 5-subject corpus the
-controlled agent raised to a fixed reference and the observed agent moved to meet it
-— which prescribed **both** sides (CA → a constant; OA → "move toward the fixed
-fist") and left almost no observed-input-driven variance in the output. Fixing the
-CA start also throws away the one thing human–human capture uniquely buys: a
-controlled side that **anticipates naturally with zero operator lag** (§16). The last
-set therefore paid the human–human capture cost without collecting its benefit.
-
-**Next set inverts the lead: the observed agent INITIATES and drives the meeting
-geometry; the controlled agent starts from a NEUTRAL REST and reacts.** The observed
-agent's varying start position, approach angle, height, and speed become the reactive
-signal — precisely what a deployed robot must respond to — and the controlled agent's
-contact pose and timing now genuinely depend on the observed input, restoring the
-output variance the audit found missing. Because the controlled side is a freely
-anticipating human, this is also the argument to keep **human–human** capture for the
-next set rather than backdrive (the anticipation is the point; §16).
-
-**Stage the un-prescribing by CLAIM, not all at once** (asymmetric-gate discipline —
-detonating every control simultaneously yields uninterpretable data). Retain one
-standardized/frontal cell for continuity with the frozen n=5 thresholds, then add
-cells that each introduce ONE controlled source of variance tied to a specific
-contribution: varying meeting point → placement reactivity + the §21 #1 positional
-tolerance; approach angle → the regime where Variant B earns its margin (§20
-limitation 3); speed/timing → `[pos,vel]` and anticipation (§16, §19). **Un-clamp
-standoff and add shoulder/upper-arm markers throughout** (§22 verdict). The concrete
-staged sequence is maintained in `deployment_and_publication_plan.md` (EXTERNAL) and
-reproduced for the capture crew in the next-capture protocol doc.
-
-**One decision sits upstream of the whole protocol: is the robot the MOVER or the
-RECEIVER at deployment?** If deployment is "human walks up and bumps the robot's
-stationary offered fist," the robot is a passive receiver, a geometric offer-and-hold
-policy suffices, and the KMP has no job (the §15 "static handover is deprioritized"
-logic applies to a static bump too). The reactive KMP earns its place only if the
-robot **actively meets a varying, moving human fist** — interception with timing. If
-a single bump is too brief to carry that even after un-prescribing, the **high five**
-(a swing trajectory: DMP approach + KMP contact segment, §15) or a meet-in-motion
-bump holds more reactive content and is the better vehicle for the reactivity claim.
-Settle the robot's role first; the protocol falls out of it.
-
-## Making the meeting-point variation the RIGHT variance (2026-07-22)
-
-> **AMENDED (2026-07-29) by the ARCHITECTURE UPDATE — the required variance moved.**
-> Under the DMP/KMP seam, **meeting-point variation is absorbed by the DMP** (the goal
-> is set from the observed fist at commit), so it no longer supplies the *learned*
-> component's variance. What the KMP needs is **post-commit target motion** —
-> present-then-adjust. Two reasons this is an improvement, not a loss: it is an
-> instruction that **does not fight participant habit** (unlike asking someone to keep
-> changing where they find it comfortable to bump, which yields between-person spread
-> and near-zero within-person spread — the worst case for the within-subject gate);
-> and it makes the reactive signal a **live, moving** target rather than a
-> once-per-take endpoint choice. The "early predictability / not endpoint-following"
-> argument below is **still the right test** and transfers directly: the discriminating
-> property is now whether the *correction* tracks the observed motion after commit.
-> Keep varying the meeting point anyway — it is what stratifies the commit pose and
-> the back-off distance `d` — but score it as coverage, not as reactivity.
-
-Varied meeting point is the strongest, most task-appropriate variance source for the
-OA-leading set — it is exactly the axis a deployed robot must react to. Two conditions
-keep it from quietly collapsing back toward the near-delta problem the audit flags:
-
-- **Enforce it; don't hope for it.** Left free, an OA gravitates to one comfortable
-  meeting point → back to near-delta. Drive it with a per-take cue (a reached-toward
-  target / marker / called zone). The variance must be imposed, not assumed.
-- **Endpoint variation is necessary but NOT sufficient — the CA *trajectory* must
-  depend on the observed input, not just its endpoint.** Moving the contact location
-  tests whether the CA *lands* right; the reactive claim needs the CA's *whole reach*
-  shaped by the observed approach. If the CA merely servos to wherever the fist ends
-  up, that is endpoint-following — which a settle-and-drive geometric policy also does
-  (§15) and which does NOT justify a KMP. The discriminating property is **early
-  predictability**: the meeting point must be inferable from the OA's *early* approach
-  so there is anticipatory signal to learn, not just a moving target to chase. Design
-  the OA cue so commit-direction is legible early, and verify offline on the new data
-  that CA-trajectory-shape depends on observed-approach features *before* contact, not
-  only at it. This is the line between "the KMP earns its place" and "a geometric
-  policy would have done this."
-
-**Cross-user reach profile enters through the OBSERVED channel, and this framework
-SAMPLES it rather than solving it — which is correct.** Anatomical reach differences
-(arm length, build) reach the model only by shifting/scaling the OA fist trajectory in
-`interaction_origin` (the one-level-hierarchy point: no back-channel from the body
-except via the fist). So different OA reach profiles surface as exactly the offset /
-reach-shape variance §22 found the head-origin does not cancel. Unlike the 5-subject
-set — where reach-profile variance lived on both sides, confounded, and largely
-designed out — the OA-leading set **deliberately samples** it across subjects. That is
-the cross-user stressor the last corpus lacked, and it is a feature.
-
-- **Identifiability guard: stratify the meeting-point grid WITHIN each subject.** If
-  tall people happen to get bumped at high meeting points, "reaches high because tall"
-  and "reaches high because the target was high" are confounded. Give every subject the
-  *same* meeting-point envelope, so reach-profile is the residual *after* meeting point
-  is accounted for — identifiable, not entangled. This is the fist-bump analogue of the
-  §22 discipline (measure the body; don't let stature ride on the task variable).
-
-## Capture modality reconsidered — full-cycle transfer vs anticipation, and a hybrid rig (2026-07-22)
-
-A full CA reach-from-rest cycle is hard to transfer human→robot: retargeting human
-kinematics onto the KUKA's 7-DoF structure (joint limits, link geometry, redundancy)
-accumulates error over a long trajectory. This reopens the modality question — but the
-resolution is *scoping*, not a straight human-human-vs-kinesthetic pick:
-
-- **The reactive model does not consume the full cycle.** rest→raise→approach→contact→
-  recoil decomposes: the **raise/approach** (rest → interaction-ready) is single-agent,
-  partner-uncoupled → **DMP**, reconstructed to arrive on time, never imitated, needing
-  no demonstration in the reactive model; the **interactive contact segment** (the only
-  part that must react to the observed fist) is short and local. KMP replaces the
-  interactive segment only (standing invariant), so the hard full-reach retarget is
-  largely a problem the reactive model doesn't have.
-- **The open empirical question that decides modality: how short can the interactive
-  segment be and still contain the reactivity?** If the CA commits to the meeting point
-  *early* (during approach), a short contact segment cuts off the very anticipation you
-  want → more of the reach must go into the KMP → back toward the retarget problem. If
-  the reaction is late/local (CA converges only near contact), a short segment suffices
-  and the decomposition is clean. This is answerable **offline** — from the
-  reactive-content audit and from *where in the CA trajectory the meeting-point
-  dependence lives* — and should be checked BEFORE committing a modality, because it
-  sets how much trajectory you are asking to transfer.
-- **Kinesthetic teaching trades retarget-tractability for anticipation.** Demonstrating
-  in robot joint space is already-feasible and smooth (FK), sidestepping retarget
-  entirely — but reintroduces the operator lag and off-equilibrium mid-move
-  contamination §16 flags, and partially gives up the freely-anticipating CA that
-  motivated keeping human–human. Scoped to the short contact segment the lag is more
-  tolerable, and §16's hindsight-relabel / DMP-anticipation decomposition is the
-  mitigation if it bites.
-
-**The hybrid recording rig (if kinesthetic is chosen).** Kinesthetic teaching also
-unlocks a recording structure that directly attacks the §22 missing-measurement
-problem. Record **simultaneously** (co-execution, not sequential — §14):
-
-- **Vicon → OA hand + head** — the precise, fast input channel; preserves
-  `interaction_origin` construction from `Hat_Observed` unchanged. Keep Vicon here.
-- **Robot joint positions → FK EE pose** — the controlled/output stream. Already in
-  robot kinematics → **no retargeting**, feasible and smooth by construction.
-- **Skeleton-tracker camera → OA body geometry** (shoulder / torso → arm length, origin
-  height). The §22 marker the corpus lacked, obtained **markerlessly** — and
-  **deployment-realistic**, since the deployed system tracks the human markerless anyway.
-
-Caveats, so the rig doesn't import the track-B failure modes:
-
-- **Skeleton = coarse BODY geometry, NOT a hand replacement.** Markerless is
-  noise-dominated for fast precise hand pose (track-B lesson: RGB-D hand ~20–26 Hz,
-  dropouts, re-solve flips). Body joints are slower/coarser → robust *for anthropometric
-  scalars*. Use skeleton to extract **≤1–2 zero-enrollment scalars** (arm length,
-  shoulder/origin height) feeding the runtime-admissible normalization — **never** a
-  dense runtime skeleton input (runtime-admissibility filter: a dense-skeleton win
-  offline hurts live). Keep the precise input on Vicon.
-- **Async multi-stream handling (track-B invariants apply).** Vicon (~240 Hz), FK
-  (1 kHz), skeleton (~20–30 Hz) on one bag-receive clock with native timestamps
-  retained; build correspondences at export; **smooth the noisy channels (hand,
-  skeleton), never the FK**; never interpolate orientation across a tracker dropout.
-- **This is a modality shift, not just an added sensor.** It converts capture from
-  "human–human, retarget later" to "human–robot co-execution, no retarget" — closer to
-  deployment sensing, at the cost of the CA no longer being a freely anticipating human.
-  Weigh against the segment-length answer above: if reactivity is late/local, the
-  co-execution lag matters less and the hybrid rig is attractive; if reactivity is
-  early, human–human capture (accepting the retarget) may preserve more of the
-  anticipation the claim rests on.
-
-## What a better-informed recording set needs (the aspects the current corpus lacks)
-
-The corpus's uniformity is the ceiling. A definitive cross-user set must
-deliberately introduce the variance the current one designed out — **under the
-OA-leading structure above** (the CA reacts from neutral; the OA drives the
-variance). In rough priority:
-
-1. **Un-clamp standoff** — vary interpersonal distance across stratified cells (the
-   axis invariant 7 clamped). The biggest missing cross-user axis.
-2. **Within-person behavioural variety** — each person performs *genuinely
-   different* approaches (varied meeting points, heights, speeds), not one habitual
-   motion repeated. Reps-per-condition feed the eq.26 covariance; *variety across
-   conditions* feeds coverage. Need both — reps of an identical motion do not buy
-   generalization.
-3. **Stature / arm-length stratification** — recruit deliberately across the
-   body-geometry axis that breaks the baseline (§21 #2); 1–2 extreme-stature people
-   likely buy more than any modeling change.
-4. **Body tracking** — make arm-length normalization and torso-based "square-to-user"
-   computable (impossible now: only hand + head are tracked). Either add shoulder/torso
-   Vicon rigid bodies, or — if the kinesthetic path is taken — a **skeleton-tracker
-   camera** for coarse body geometry (see "Capture modality reconsidered"); the camera
-   route doubles as deployment-realistic markerless body sensing, but feeds ≤1–2
-   scalars, not a dense runtime input.
-5. **Approach-angle variation** — non-frontal bumps, the regime where Variant B is
-   predicted to earn its margin over A (§21 #3); pre-register that prediction.
-
-**Data source (settled 2026-07-21; revisited 2026-07-22):** the better set may be
-**human–human OR human–robot.** Human–human retargeted is the fidelity gold standard,
-but robot-backdrive demos are acceptable despite their lag/inertia timing imperfection,
-**because the research contribution is cross-user generalization via imitation
-learning, not faithful human–human reproduction.** Prioritize the coverage axes
-above (standoff, stature, within-person variety, angle, body tracking) over
-human–human timing fidelity — a useful cross-user result on imperfect-timing data
-beats an unsuccessful technique constrained to pure human–human capture. **Modality
-caveat (2026-07-22):** retargeting a *full* CA reach cycle human→robot is nontrivial
-(different kinematics); the trade against kinesthetic teaching and a Vicon+skeleton+FK
-hybrid rig is worked in "Capture modality reconsidered" above — settle it against the
-segment-length question before capture.
-
-## September scope (offline; small HRI baseline only if it comes free)
-
-Target = an **offline** cross-user generalization result: the offset/scale diagnosis
-+ a representation that measurably improves cross-user transfer (**especially on the
-stressor/outlier cases**), demonstrated on offline data, which then **motivates** a
-future full user study. The **reactive-content audit** belongs to this offline core
-— a clean existing-data result quantifying why the corpus cannot demonstrate
-reactivity, which motivates the OA-leading recapture with no new data. A **small
-human–robot baseline** (n=1 or a handful,
-qualitative "the offline-selected representation drives the real arm at all," a few
-points) is an acceptable feasibility closer **only if arm integration is trivial
-enough not to jeopardize the offline core** — it is not a user study and must not be
-scoped as one. No live-mocap / robot / safety-envelope work otherwise (workspace
-stays offline).
-
-## Honest risk on the September timeline
-
-If the decomposition returns "offset, like handover," the relational encoding likely
-does most of the work and a strong result is reachable on current data. If it
-returns "scale / body-geometry," current data can only *diagnose* and partially
-address it (head-height), and the strong result waits on the better set — still a
-paper (mechanism-first diagnosis + definitive-set spec is publishable in your usual
-style), but thinner. **This is exactly why the offset/scale decomposition runs
-first** — it tells you which September you are writing before you commit effort.
-
----
+> * **"Settled interaction-structure decision (2026-07-22): the OBSERVED agent LEADS" —
+>   REVERSED, deliberately.** Both D1 and D2 are **controlled-agent-led**: the robot
+>   presents a derived offer and holds, the human approaches from rest. The reasoning that
+>   replaced it — CA-led **matches deployment**; it keeps the rest→commit traverse out of
+>   the training segment **without filtering**; and D1 measured **genuine mutual convergence
+>   under CA-led capture** (robot_share 0.448 at r 0.822), so the controlled side already
+>   co-adapts without inverting the lead.
+>   ⚑ **OA-led stays off the table, and the reason is now architectural rather than
+>   preferential:** it dissolves the DMP/KMP seam (the KMP would have to cover the traverse
+>   the DMP owns), it needs a **commit predictor** built from partial motion, and the arm
+>   cannot traverse from rest inside a human's raise-to-contact window. That is a separate
+>   piece of work, not a capture variant. Any future attempt should first **measure the two
+>   numbers that decide feasibility**: the human raise-onset→contact duration distribution,
+>   and the LBR's traverse time under deployment-safe limits.
+> * **"Making the meeting-point variation the RIGHT variance"** and **"Capture modality
+>   reconsidered"** — both written before the seam was settled. Superseded by the
+>   **ARCHITECTURE UPDATE (2026-07-29)** section below, which is the current statement.
+> * **"What a better-informed recording set needs"** — executed as D2. Its surviving content
+>   is now the capture-side list: recruit bodies **unlike** the corpus and chosen to **break**
+>   the stature / preferred-bump-height collinearity (§89.3); fix **α's functional form**
+>   (D2-6), which is where the tall-body loss lives; and re-export calibration preserving the
+>   writer segments (§65).
+> * **"September scope"** and **"Honest risk on the September timeline"** — the July
+>   timeline is overtaken. See **CURRENT FOCUS (2026-08-18)** at the top of this file.
 
 ## What track A is for (BH1/BH2 handover POC — paused, kept for resume)
 
@@ -4135,6 +3989,9 @@ moves track A/B/C, and **GO is untouched**.
 | **BUILT (2026-08-18):** D2 **person curve** — performance vs number of training BODIES, two arms (`natural` = all takes from k bodies; `volume_matched` = 58 takes, k bodies) | `experiments/d2_ntrain_curve.py` → `notes/d2/ntrain_curve.json`. **§89.2 — saturates at TWO bodies; BODIES buy ~19–30× more than TAKES.** 145 fits, parallel (BLAS pinned to 1 thread — 16-way threading thrashes on fits this size). **The `k=4` natural point IS the shipped LOSO fold and gates against it** (0.0000 pt). ⚑ **Draw the saturation null WITHIN fold** — the pooled spread is 10.9 pts and is dominated by *which body is tested*, the within-fold spread is 0.95 | this workspace |
 | **BUILT (2026-08-18):** does body geometry reach a commit-relative model? — the A1→A2→A3 chain (n=290) plus the n=5 covariate question | `experiments/d2_body_covariates.py` → `notes/d2/body_covariates.json`. **§89.3 — NO IDENTITY CLIFF** (residual span 7.97 mm < within-subject scatter 10.18 mm). It is **unlikeness to the corpus, not stature**, that moves queries off-support (\|Δheight\| ρ=+0.90 vs linear ρ=+0.40). ⚑ **At n=5 the covariates are rank-collinear (max \|ρ\|=0.90) — NOT IDENTIFIED**; exact permutation over all 120 orderings + jackknife, never an asymptotic p | this workspace |
 | **BUILT (2026-08-18):** is the k=2 plateau a five-body artifact? — **corpus jackknife**, drop each body and rebuild the whole curve | `experiments/d2_ntrain_curve_jackknife.py` → `notes/d2/ntrain_curve_jackknife.json`, 140 fits. **§89.6 — SHAPE robust (4/5 flatten by k=2), LEVEL not (7.76 pt span, driven by D2_05).** Sibling of `d2_ntrain_curve.py`, which is NOT modified. ⚠ **Bounds composition-dependence DOWNWARD only** — every sub-corpus is smaller than the real one | this workspace |
+| **BUILT (2026-08-19):** W8 — the within-D2 **frame ablation**, full **3×3 input × output** grid (`commit` / `origin` / `base`), same folds, same gate, same frozen hyperparameters | `experiments/features_d2_frames.py` (three frames, in/out independent) + `experiments/d2_frame_ablation.py` → `notes/d2/frame_ablation.json`, **594 fits**. **§90 — the OUTPUT frame is worth 14× the input frame** (output spread 40.6 mm vs input 3.1 mm); only the commit frame **normalises bodies** as well as cancelling stance. **F1 gate reproduces `loso.json` 20/20 per fold.** ⚠ **`on-face %` CANNOT rank frames** (§90.6) — a landing test is blind to an arm that never reaches the plane. ⛔ Cannot separate the frame from the derived commit — on D2 they are one mechanism | this workspace |
+| **BUILT (2026-08-19):** W9 — the **k-NN through the §57 gate**, plus a jerk-vs-accuracy **Pareto over `k`** | `experiments/d2_w9_gated_knn.py` → `notes/d2/w9_gated_knn.json`; post-hoc mask, **no refit**, two reproduction gates (12/12 and 4/4). **§91 — the KMP's behavioural wins are WITHDRAWN**: gated, creep is **0.00 for every arm** (retire it — it prices the gate, not the estimator) and the k-NN *beats* the KMP on launch (−25.0 vs −33.3 ms). `k=2000` is **11 % smoother for +0.08 mm** RMSE. **Sweep both axes over the same `k` grid** or the frontier's endpoint is an artifact | this workspace |
+| **BUILT (2026-08-19):** W10 — **terminal closing velocity**: how fast is the EE still closing when the fists meet? | `experiments/d2_contact_velocity.py` → `notes/d2/contact_velocity.json`; runs off the prediction cache, **no refit**, reproduces §87's `v_pred_mps` to **0.000e+00**. **§92 — the arm arrives ALREADY STOPPED** (`v_star` +0.009 vs the demo's +0.160; stalled 50 %, retreating 42 %) and it is a **PHASE fault** — peak speed is **1.32×** the demo's. ⚑ **Never quote `v_star` without `v_peak`** — measured at the demo's `t*`, it charges lag as a velocity deficit (§79's conflation). **COMMANDED, not executed** | this workspace |
 | **EXPORT (2026-08-18):** cross-user **reference tables** T1–T4 — unseen-body cost, person curve (**with the k-NN column**), bodies-vs-takes, mechanism + cliff test | `experiments/d2_cross_user_tables.py` → `notes/d2/D2_cross_user_tables.png` / `.pdf`. **This is the sheet to cite for §89.** Rendered from `loso.json` / `ntrain_curve.json` / `body_covariates.json` / `prop_face.json`, so it cannot drift. **The k-NN column is carried deliberately** — without it T2 reads as a KMP-specific generalization result, which §89.5 says it is not | this workspace |
 | **EXPORT (2026-08-18):** cross-user one-page figure — person curve, support-distance degradation, cliff test | `experiments/d2_cross_user_figure.py` → `notes/d2/D2_cross_user.png` / `.pdf`. Rendered from the two gated artifacts, so it cannot drift. **Deliberately NO error bars on the curve** — the pooled spread would show fold identity while looking like sampling noise; per-subject lines are drawn instead | this workspace |
 | **BUILT (2026-08-18):** §84's ball model — fist as a ball about the marker — **tested and REJECTED** | `experiments/d2_ball_model.py` → `notes/d2/ball_model.json`. **§88 — do not re-score anything under it.** The marker sits **54 mm above the face's top edge**, so a marker-centred ball is an ARRIVAL test; the fix collapses to the point model + dilation already shipped. Runs off the frozen prediction cache behind a **reproduction gate** (reproduces `prop_face.json` to 0.0000 pt) — copy that pattern for any cached re-analysis | this workspace |

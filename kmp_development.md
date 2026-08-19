@@ -54,6 +54,15 @@ invariants for all tracks).
 > **not applicable** to a CA-led recording, since the DMP pre-positions the robot and there is no OA
 > presentation hold by construction (§30.5).
 >
+> **⚑ NEWEST WORK (2026-08-18), and it changes what to quote from §72.** **§90** is the
+> **within-D2 frame ablation** — contribution 1 becomes a measurement rather than an assertion:
+> the **output** frame is worth **14×** the input frame, and bodies are **3× less dispersed** in
+> the commit frame than within-subject scatter. **§91** scores the **k-NN through the same §57
+> gate** and withdraws the KMP's behavioural claims: creep → 0 for *every* gated arm, launch is a
+> tie the KMP does not win, and `knn k=2000` is **smoother** than the KMP at equal accuracy.
+> **§72 now carries three withdrawal banners — read them before quoting it.** Net: **the estimator
+> case rests on calibrated uncertainty alone; the framing case is stronger and now measured.**
+>
 > **And three more superseded by Phase 9:** (4) the arrival **synchrony** statistic used throughout
 > §31/§34–§37 is **self-referential** and is replaced by the observed-fist metric (§39) — the
 > comparator ordering survives, the verifiability did not; (5) "**bearing** is the expensive axis"
@@ -4503,9 +4512,14 @@ modelling can drive much lower.**
    error** on an unfamiliar body (amplification 1.18–4.65, never below 1), where both k-NN
    proxies drop below 1. As a runtime detector it gives **79.7 % detection at a 10 % false-alarm
    threshold** (×26 median separation, lift ×8).
-4. **Command smoothness (§71).** The KMP's commanded correction is **3–6× smoother** than any
-   k-NN arm (×4.3 the demonstration's RMS jerk vs ×7.1–27.5). The seam is justified by
-   **fluidity, not accuracy** (§32), and this is the axis that carries it.
+4. ~~**Command smoothness (§71).** The KMP's commanded correction is **3–6× smoother** than any
+   k-NN arm (×4.3 the demonstration's RMS jerk vs ×7.1–27.5).~~ ⚑ **WITHDRAWN BY §91 — DO NOT
+   QUOTE.** That figure was measured on a `k` grid that **stopped at 500**, while the *accuracy*
+   comparison in the same table already used `k` up to 2000. At **k = 2000 the k-NN is ×3.64
+   against the KMP's ×4.08 — smoother than the KMP** — at an accuracy cost of +0.08 mm, inside
+   the 0.5 mm noise floor. The KMP is **not strictly dominated but not separated**: it sits *on*
+   a frontier the k-NN traces out by itself. The seam is still justified by **fluidity, not
+   accuracy** (§32); what is withdrawn is the claim that the *estimator* is what delivers it.
 
 ### Contact is genuinely mutual (§52)
 
@@ -4521,14 +4535,22 @@ launch timing.** The `dist` baseline is near-optimal for its class (within 0.6 %
 irreducible 1-D bound, §68), so the margin over it is real — but it measures *what a
 scalar-keyed lookup cannot do*, **not what learning buys**.
 
-> **AMENDED by §75.** The paragraph below was written against the **ungated** KMP. In the
-> deployment configuration the KMP also wins **hold creep** (0.00 vs 1.92 mm) and **ties launch
-> timing**, and leads approach RMSE (21.0 vs 21.8 mm). The estimator is better supported than
-> §69 concluded. **The framing-first argument is unchanged.** See also §76 for the value
+> **AMENDED by §75, then ⚑ LARGELY WITHDRAWN BY §91.** §75 corrected the paragraph below for
+> scoring the **ungated** KMP — but it left the **k-NN ungated**, so it compared a gated arm
+> against an ungated one. Scored through the **same** gate: **creep is 0.00 mm for the KMP, the
+> k-NN *and* `dist`** — it is a property of the gate, not of any estimator, and is
+> **non-discriminating in the deployment configuration**. Launch timing does not rescue it
+> either: gated, the k-NN is at **−25.0 ms against the KMP's −33.3** (|launch| 66.7 vs 83.3),
+> i.e. a tie the KMP does not win. **Quote neither the creep win nor the launch tie.** What
+> survives from §75 is its *rule* — score the configuration you intend to deploy — which §91
+> simply applies to both arms. **The framing-first argument is unchanged, and §90 has now
+> measured it.** See also §76 for the value
 > ordering, and §74 — profile shaping is reproduced by *nothing*, and for a bump that is
 > largely correct, since velocity into contact is the point.
 
-**The KMP's defensible advantages are smoothness and calibrated uncertainty.** Both are
+**The KMP's defensible advantages are smoothness and calibrated uncertainty.** ⚑ **AMENDED BY
+§91: smoothness is NOT separated from a k-NN at k = 2000, so the estimator case rests on
+CALIBRATED UNCERTAINTY ALONE.** The sentence below stands with "smoother" struck: Both are
 invisible in every accuracy metric and both were found only because they were looked for. The
 honest claim: *a simpler regressor reproduces the demonstrations at least as accurately, but the
 KMP produces a markedly smoother command and is the only arm with a calibrated notion of its own
@@ -4715,7 +4737,7 @@ determines which results are load-bearing and which are supporting.**
 |---|---|---|---|
 | **1** | **Onset timing** — when to begin moving | **Supported.** Launch error −33 ms, \|err\| 83 ms, against a ~25 ms ceiling. Late on ~34 %. | **No** — k-NN ties exactly |
 | **2** | **Spatial adaptation to an intermediate point** | **Well supported.** 25.6 mm at contact on an unseen body (~2 mm identity cost), robot absorbing 29 % of an imposed displacement, standoff cancelling 3.8×. | **No** — k-NN within ~1 mm |
-| **3** | **Smoothness + covariance** — motion predictable for a human who is closing the gap, and low-confidence output catchable | **Supported.** 3–6× smoother than any k-NN; zero creep gated; covariance usable at 79.7 % / 10 %. | **YES — both** |
+| **3** | **Smoothness + covariance** — motion predictable for a human who is closing the gap, and low-confidence output catchable | ⚑ **AMENDED BY §91.** ~~3–6× smoother than any k-NN; zero creep gated~~ — **both withdrawn**: creep is 0.00 for *every* gated arm (a gate property), and `knn k=2000` is **smoother** than the KMP at equal accuracy. **Covariance survives intact**: usable at 79.7 % / 10 %, amplification never below 1 where both k-NN proxies drop below it. | ⚑ **COVARIANCE ONLY** |
 
 **The ordering is inverted relative to where the KMP-specific evidence sits**, and that is worth
 stating plainly rather than discovering in review. Ranks 1 and 2 are **properties of the
@@ -6470,3 +6492,529 @@ evidence that the curve stays flat at five, six or ten bodies.**
 misstates a measured 7.76-point spread, not merely an intuition. And the recruitment implication
 sharpens — **subjects 6–10 are worth recruiting for the bodies that are UNLIKE the corpus, not for
 more of the ones already at 97 %.**
+
+---
+
+## 90. W8 — THE WITHIN-D2 FRAME ABLATION ⚑ contribution 1 becomes a measurement, and it localises on the OUTPUT side
+
+**Why this exists.** Eric, 2026-08-18: contribution 1 — *the commit-relative framing is what
+enables cross-user transfer* — was **asserted from a different corpus**. The one within-project
+number touching it, standoff cancellation **141.5 → 36.9 mm**, is a **D1↔D2** comparison and is
+confounded with subjects, commit rule, coverage, take count and take duration. **The frame had
+never been varied with everything else held fixed.** This is that run: same corpus, same folds,
+same §57 gate, same input spec, same frozen hyperparameters — only the frame changes.
+
+| | artifact | scale | status |
+|---|---|---|---|
+| **90.1** | `experiments/features_d2_frames.py` — three frames, independent in/out | 290 takes gated | **NEW** |
+| **90.2** | `experiments/d2_frame_ablation.py` → `notes/d2/frame_ablation.json` | **594 fits** (18 arms × 33 folds) | **NEW** |
+| | model-free half: standoff-by-frame + target-dispersion-by-frame | 30 P-cell / 290 takes | **NEW, and the more robust half** |
+
+**Design.** The **full 3×3 input × output grid** — because input frame and output frame are
+independent choices (D2-9 #4) and varying them silently together is how a frame result becomes
+uninterpretable — plus **F2b** (`origin` input *plus the commit pose as three extra input
+dimensions*) at each output frame. Three conditions: `loso` (body unseen), `control`
+(volume-matched, same seed and construction as `d2_loso`), `within` (5-fold inside one body).
+Sensitivities: fixed bandwidth, and a velocity channel anchored on each frame's own origin.
+
+**⚑ THE F1 GATE PASSES 20/20, PER FOLD.** `commit→commit` reproduces `loso.json` approach RMSE
+(ungated) and `prop_face.json` on-face % (gated, plus the `demo` and `hold` rows) to the digit on
+every fold. Checked **per fold, not pooled** — a pooled agreement can hide two folds cancelling,
+which is §77's pattern and has fired twice on this corpus already. The frame machinery is gated
+separately: registration recovered exactly, cross-body round-trip and un-framing round-trip both
+**0.0000 µm** over all 290 takes and all nine (in, out) pairs. That exactness is what licenses
+comparing arms at all — RMSE differences are then model differences, not coordinate differences.
+
+### 90.1 The result: the OUTPUT frame is what matters, by 14×
+
+Every arm is un-framed to base and re-expressed as displacement-from-commit before scoring, so
+`frac_err`'s commit-and-hold denominator is identical everywhere. **Paired per fold**, because
+every arm sees the same folds and fold difficulty cancels — §89.2's lesson, and it is what makes
+these readable despite a control-draw spread of **0.98–16.8 mm** across arms (0.98 mm on
+`commit→commit`, rising with the output frame's error — the badly-framed arms are noisy as
+well as wrong, which is itself consistent with the mechanism in 90.2).
+
+| arm | appr mm | frac_err | pos@c | id cost | d_sup R | cov R | worse than F1 on |
+|---|---|---|---|---|---|---|---|
+| **`commit→commit`** (shipped) | **21.4** | **0.332** | **26.6** | **+0.65** | 1.65 | 2.35 | — |
+| `origin+c→commit` (F2b) | 22.3 | 0.342 | 28.0 | +1.77 | 2.08 | 3.73 | **3/5** (+0.85) |
+| `origin→commit` | 23.8 | 0.372 | 32.3 | +0.63 | 3.62 | 3.06 | **4/5** (+2.34) |
+| `base→commit` | 24.5 | 0.394 | 31.2 | +1.55 | 6.40 | 15.31 | **5/5** (+3.11) |
+| `origin+c→origin` | 29.5 | 0.479 | 40.4 | +4.97 | 2.08 | 3.66 | 5/5 (+8.1) |
+| `origin→origin` | 50.5 | 0.811 | 43.0 | +8.29 | 3.62 | 2.04 | 5/5 (+29.0) |
+| `base→base` | 52.2 | 0.895 | 42.3 | +9.02 | 6.40 | 6.16 | 5/5 (+30.8) |
+| `origin→base` | 66.1 | 1.129 | 63.2 | +13.47 | 3.62 | 1.91 | 5/5 (+44.7) |
+| `base→origin` | 71.7 | 1.165 | 73.8 | +20.00 | 6.40 | 6.03 | 5/5 (+50.3) |
+| `commit→base` | 73.0 | 1.215 | 71.7 | +6.24 | 1.65 | 1.61 | 5/5 (+51.5) |
+| `commit→origin` | 80.5 | 1.301 | 84.9 | +14.31 | 1.65 | 1.63 | 5/5 (+59.1) |
+
+**Mean approach RMSE by OUTPUT frame** (averaged over inputs): `commit` **23.2**, `base` 63.8,
+`origin` 67.6 → **spread 44.3 mm**.
+**By INPUT frame, output held commit-relative:** `commit` **21.4**, `origin` 23.8, `base` 24.5 →
+**spread 3.1 mm**.
+
+> ⚑ **The output frame is worth 14× the input frame.** This is **track C §25 replicated within
+> D2** (input-only +14.9 mm, *hurts*; output-only −24.1 mm) — and it removes the caveat that
+> weakens the track-C version, whose CA reference was **pinned**. D2's commit is genuinely
+> body-derived. **The general principle earned on track C — *spend frame quality on the OUTPUT
+> side first* — now has a second, independent confirmation on a corpus built to test it.**
+
+### 90.2 Mechanism: support and error are DIFFERENT axes, and the output frame is why
+
+**Distance-to-support is a pure function of the INPUT frame** — identical to the digit across all
+three output frames for a given input (1.65 / 3.62 / 6.40 for commit / origin / base). Error is a
+function of the **output** frame. So the pre-registered mechanism prediction 4 (*the ranking
+appears in support before it appears in error*) is not so much confirmed as **refined into
+something sharper**:
+
+> **The input frame decides how far off-support the queries land. The output frame decides what
+> being off-support costs.**
+
+And the cost is small when the output frame is right. `base→commit` sits **6.4× further
+off-support** than the control and its eq.26 covariance rises **15.3×** — the model is loudly
+aware it is out of its depth — yet its identity cost is **+1.55 mm**.
+
+**⚑ The reason is in the estimator, and it was found by reading it rather than by fitting.**
+`KMP.predict_mean` is `k @ Kinv @ Y`; off-support the Gaussian kernel row `k → 0`, so **the
+prediction decays to the OUTPUT FRAME'S ORIGIN**. With a commit-relative output that origin is
+*zero correction* — **"stay at the offer", which is exactly the `hold` baseline and the safest
+available fallback**. With a `base` output it is the **robot's own base**; with `origin`, the
+person's floor point. So the commit-relative output frame is not a re-parameterisation: **it makes
+the estimator's off-support failure mode benign.** That is a far stronger and more articulable
+claim than "it cancels stance", it is pre-registered as prediction 5, and the covariance/identity
+-cost dissociation above is its signature.
+
+### 90.3 F2b — on the INPUT side it is the commit as INFORMATION, not as a frame
+
+`origin→commit` 23.8 → `origin+c→commit` **22.3** (worse than F1 on 3/5 folds, +0.85 mm), against
+F1's 21.4. **Adding the commit pose as three constant input dimensions recovers ~60 % of the
+input-side gap.** On the output side F2b helps far more in absolute terms (`origin→origin` 50.5 →
+`origin+c→origin` 29.5) but **never recovers F1**, because the output frame's origin is the thing
+doing the work and no input dimension can supply it.
+
+⚑ **One caution that must travel with it:** F2b's identity cost is *higher* than plain `origin`
+(+1.77 vs +0.63) even though its absolute error is lower. The commit-pose dimensions carry body
+information, which helps within the corpus and transfers slightly worse. **Do not present F2b as a
+free improvement.**
+
+### 90.4 Transfer, or just accuracy? ⚑ the two sides answer differently
+
+| arm | within (1 body) | control (volume-matched) | loso | id cost |
+|---|---|---|---|---|
+| `commit→commit` | **18.8** | 20.8 | 21.4 | **+0.65** |
+| `origin→commit` | 22.8 | 23.1 | 23.8 | +0.63 |
+| `base→commit` | 22.5 | 23.0 | 24.5 | +1.55 |
+| `origin→origin` | 36.1 | 42.2 | 50.5 | +8.29 |
+| `base→base` | 38.8 | 43.2 | 52.2 | +9.02 |
+
+⚠ `within` trains on ~46 takes against 232, so it is **not** volume-matched; the clean cross-user
+contrast is `id cost = loso − control`.
+
+> **On the INPUT side the frame buys ACCURACY, not TRANSFER.** Identity costs are +0.65 / +0.63 /
+> +1.55 — flat, and inside the control-draw spread (0.98–4.01 mm). The commit input frame is
+> better at every condition *including within a single body*, which is a real result but is **not
+> a cross-user result**.
+> **On the OUTPUT side it buys both.** Identity costs go +0.65 → +8.29 / +9.02 / +20.00, an order
+> of magnitude outside the noise floor.
+
+**This is the sentence the write-up needs, and it is more precise than the one it replaces:** the
+commit-relative framing's cross-user contribution is carried by the **output** frame; the input
+frame contributes accuracy that is largely present within a single body too.
+
+### 90.5 The model-free half — and it separates two mechanisms that were being argued as one
+
+Neither of these fits anything. Both are properties of the *target*, computed before an estimator
+exists, which makes them the more robust half of this section.
+
+**(a) What each frame cancels — D1's 141.5 mm statistic, recomputed in three frames on the same 30
+P-cell takes.** Both §23 guards apply. The `commit` row reproduces `standoff_cancellation.json`
+(36.9 mm) and the `base` row its absolute-contact control (197.3 mm) — two free gates.
+
+| frame | mm per 231 mm stance shift | CI95 | within-level scatter |
+|---|---|---|---|
+| `commit` | 36.9 | [22.7, 52.8] | 28.9 |
+| `origin` | **24.5** | [3.3, 50.4] | 39.2 |
+| `base` | 197.3 | [185.1, 208.6] | 81.5 |
+| *D1, PRESET commit* | *141.5* | | *24.7–37.0* |
+
+⚑ **PRE-REGISTERED PREDICTION 2 IS FALSIFIED, and recorded as such.** `origin` was predicted to sit
+*between* `commit` and `base`. It does not — it cancels standoff **at least as well as `commit`**.
+On reflection this is obvious and should have been predicted: **both frames anchor on the torso**,
+`origin` directly and `commit` through the derivation rule, so both cancel stance by construction.
+The CIs overlap heavily at n = 30, so the honest reading is **"`commit` and `origin` are
+indistinguishable on standoff; `base` is not"**.
+
+**(b) Does the frame normalise BODIES?** Ratio of between-subject to within-subject dispersion of
+the target. Dimensionless, therefore — unlike distance-to-support — genuinely comparable across
+frames. ~1 means the frame leaves identity in the quantity the model must produce.
+
+| frame | between-subject sd | within-subject sd | **ratio** |
+|---|---|---|---|
+| `commit` | 11.3 mm | 34.7 mm | **0.32** |
+| `origin` | 52.6 mm | 57.8 mm | **0.91** |
+| `base` | 41.5 mm | 61.0 mm | 0.68 |
+
+> ⚑ **CANCELLING STANCE AND NORMALISING BODIES ARE DIFFERENT PROPERTIES, AND ONLY THE COMMIT FRAME
+> DOES BOTH.** In the commit frame, between-subject spread is **three times smaller** than
+> within-subject spread — bodies are very nearly indistinguishable in the quantity the model must
+> produce. In the `origin` frame they are not, and **`origin` is the WORST of the three — worse
+> than no normalisation at all.** That is track C §25's mechanism, reproduced on D2: a
+> person-anchored frame re-expresses a world-stereotyped output through five per-person frames and
+> **manufactures cross-person variance that is not physically there.**
+
+This is the cleanest statement of contribution 1 the corpus can produce, and it owes nothing to an
+estimator, a fold structure or a hyperparameter. **It also explains 90.1**: the output frame
+dominates because the output frame is where body identity either is or is not removed.
+
+### 90.6 ⚑ METHOD FINDING — `on-face %` CANNOT RANK FRAMES (§77, instance 15)
+
+`base→base` posts the **highest on-face % in the grid — 96.6 %** — above the shipped arm's 91.7
+and above **the demonstration's own 93.4**, while being **52.2 mm** on approach RMSE against the
+shipped 21.4. On D2_05, the fold nothing rescues, it scores **94.8 %** against the demonstration's
+87.9.
+
+**Diagnosis, and it is decisive:** its `reach %` is **23.8** against the demonstration's 75.9, so
+on ~76 % of takes it is scored at **minimum gap** rather than at a plane crossing — and there it
+sits vertically **dead-centre (2.1 mm)** because it predicts near the **mean EE position**.
+`on-face %` is a **placement** test and is blind to along-axis shortfall by construction (§86's
+"blind to how the landing was reached", §87's `along_mm`), **and the frames differ mainly ALONG the
+closing axis.**
+
+> **CONSEQUENCE: `on-face %` must not be used to rank frames.** W8's headline metrics are approach
+> RMSE, `frac_err` and `pos@contact`. Wherever on-face appears it travels with `reach %` attached.
+> **This is the zero-correction hazard arriving inside the contact metric** — the landing test
+> rewards in-plane regression to the mean, and would have produced a confidently wrong ranking.
+> Nothing in §80–§88 moves: on-face remains correct for the question it was built for (did the
+> face and the fist meet, on arms that all reach), and D2's shipped arms all reach at comparable
+> rates. It fails only when arms differ in *whether they arrive*, which is new to W8.
+
+**A second harness finding, same shape.** `d2_deadband.apply_variant` implements the §57 gate as
+`pred * armed` — multiply by zero until the closing speed fires. Zero means "stay at commit" **only
+in the commit frame**; in a `base` output frame it commands the arm into its own base throughout
+the hold. Reusing it would have made every `base`-output arm fail for a reason with nothing to do
+with the frame. `d2_frame_ablation.apply_gate` holds **the commit pose expressed in the output
+frame** and provably reduces to the shipped one when that frame is commit-relative — which is what
+the 20/20 F1 gate confirms. **General rule: a baseline or a suppression rule that encodes "do
+nothing" as a literal zero is frame-dependent, and silently wrong the moment the frame changes.**
+
+### 90.7 Sensitivities, and what this cannot establish
+
+**Fixed bandwidth changes nothing material** — `commit` 21.4 → 21.4, `origin` 50.5 → 50.6, `base`
+52.2 → 52.4. ⚑ Note the work order's trap is stated the wrong way round: `fit_reactive_kmp` leaves
+`kh=None`, which sets the bandwidth from a **per-fit median heuristic**, so the *shipped* behaviour
+is already per-arm-scaled — the arm to quote. The fixed arm is the extra one, and **the ranking is
+not a bandwidth artifact.**
+
+**The `vel:own` arm on `origin` is degenerate and is not a frame result** — anchoring closing speed
+on the person's own origin makes the fist *open* rather than close, so the §57 gate barely arms and
+the arm is largely the `hold` baseline. Reported, not read.
+
+**CANNOT: separate the frame from the derived commit.** On D2 they are the same mechanism — the
+frame is anchored *on* the derived commit pose. Separating them needs a preset-commit arm, and D1
+is the only such corpus, which reintroduces exactly the corpus confound this ablation exists to
+remove. **State this in the write-up rather than let a reviewer find it.**
+
+**CANNOT: close open item 23 (facing / yaw cancellation).** Between-subject torso yaw spans only
+**~7°** on D2 and within-subject sd is 2–3°, so `origin`'s yaw cancellation has almost nothing to
+cancel; what separates `origin` from `base` here is overwhelmingly floor-**position** anchoring.
+Yaw cancellation remains untested **on two corpora**.
+
+**CANNOT** say anything about frames not tested, about transfer to the handover track, or about
+n > 5 bodies. The P-cell arm is **30 takes and underpowered**; a direction and an interval, not a
+coefficient. **This is beyond W1–W7, so the exploratory label travels with every number.**
+
+---
+
+## 91. W9 — THE k-NN THROUGH THE §57 GATE ⚑ the behavioural case is withdrawn; the estimator case is now calibrated uncertainty ALONE
+
+**Why this exists.** §75 corrected §69 by scoring the **gated** KMP — and left the k-NN
+**ungated**. The §57 gate reads only the **input** closing speed and never touches the model's
+output, so it wraps a k-NN, a lookup table or a GP identically. **The comparison therefore scored
+one arm in its deployment configuration and the other in a configuration nobody would deploy** —
+§75's own rule applied in one direction only. It is the first thing a reviewer says, and it is a
+post-hoc mask on cached predictions, not a refit.
+
+| | artifact | cost | status |
+|---|---|---|---|
+| **91.1** | `experiments/d2_w9_gated_knn.py` → `notes/d2/w9_gated_knn.json` | post-hoc mask, **no refit** | **NEW** |
+| **91.2** | same script, part B — k-NN swept over `k`, jerk + accuracy together | KD-tree only, **no KMP fitted** | **NEW** |
+
+**Two reproduction gates, both PASS** (§88's pattern — *any cached re-analysis runs behind a
+reproduction gate*): the **ungated** creep / launch / late / RMSE recomputed from the frozen
+prediction cache reproduce `knn_full.json` (**12/12**), and the **ungated** jerk reproduces
+`deployment_readiness.json` (**4/4**). Two further free checks fell out: applying the gate post-hoc
+to `kmp_ungated` reproduces the cached `kmp_gated` arm exactly, and the demonstration's own creep
+comes out at **2.18 mm**, inside §54's measured 1.2–2.7 mm hold.
+
+### 91.1 The pre-registered uncomfortable outcome FIRES — and the reason is worse than expected
+
+| arm | config | creep mm | launch ms | \|launch\| ms | late % | appr mm | pos@c |
+|---|---|---|---|---|---|---|---|
+| *demonstration* | — | *2.18* | *0.0* | *0.0* | *0.0* | — | — |
+| `kmp` | ungated | 5.96 | −66.7 | 108.3 | 29.0 | 21.1 | 26.0 |
+| **`kmp`** | **gated** | **0.00** | **−33.3** | **83.3** | 34.1 | 21.0 | 26.0 |
+| `knn k=100` | ungated | 1.92 | −33.3 | 66.7 | 34.1 | 21.8 | 24.8 |
+| **`knn k=100`** | **gated** | **0.00** | **−25.0** | **66.7** | 35.2 | 21.8 | 24.8 |
+| `dist` | gated | **0.00** | −66.7 | 100.0 | 27.9 | 29.3 | 37.5 |
+
+> ⚑ **CREEP → 0 IS A PROPERTY OF THE GATE, NOT OF ANY ESTIMATOR.** The gate holds the output at
+> the commit until the input closing speed fires, so pre-launch creep is **zero by construction for
+> every arm** — the KMP, the k-NN *and* `dist` all land on 0.00. §75's headline ("the gate takes
+> creep 5.95 → **0.00 mm**, beating the k-NN's 1.92") compared a **gated** arm against an
+> **ungated** one. Gated against gated, the metric is **non-discriminating in the deployment
+> configuration** and cannot support a comparison at all.
+
+**And launch timing does not rescue it.** Gated, the k-NN's signed launch error is **−25.0 ms**
+against the KMP's −33.3, and its **|launch| is 66.7 ms against 83.3** — the k-NN is *better on
+both*. ⚠ These are frame-quantised medians (§87: arrival Δt takes frame-period multiples on 97.7 %
+of takes), so an 8.3 ms gap is two frames and **is not a separation either way**. The honest
+reading is a **tie the KMP does not win**.
+
+> **⚑ §75's "the KMP takes creep to 0.00 and ties on launch" IS WITHDRAWN as a comparison.** §75
+> was right that gating improves the KMP and right to insist on scoring the deployment
+> configuration; it was wrong to read a gated-vs-ungated difference as a win over the k-NN. **The
+> KMP's only behavioural advantages outside smoothness are gone.** This was pre-registered as the
+> uncomfortable outcome, with the ungated table already pointing at it, and it is recorded as
+> fired.
+
+### 91.2 The smoothness arm — ⚑ the grid was truncated, and it was doing the work
+
+The claim under test was "**command smoothness 3–6× better than any k-NN**". Two problems, and the
+second is the one that matters:
+
+1. The jerk ratio is **monotone in `k`** while **`k=500` had the best approach RMSE of any arm**,
+   so scoring smoothness at k=100 and accuracy at k=500 lets the competitor be represented by
+   whichever setting is weaker on the axis in question.
+2. ⚑ **The frozen grid used `k` up to 2000 for ACCURACY but only up to 500 for JERK.** The two axes
+   of one comparison were drawn from **different grids**, and jerk was still falling at the jerk
+   grid's endpoint. A Pareto computed on that is a **truncation**, whose extreme point is an
+   artifact of where the grid stopped. §77's pattern in a new costume: not a wrong formula, a
+   *configuration* drawn from the wrong place.
+
+Extending the grid so the competitor gets its best shot (**declared as an extension**, k = 5000 /
+10 000 / 20 000; gated throughout, jerk over the approach window):
+
+| arm | jerk | × demo | appr mm |
+|---|---|---|---|
+| *demonstration* | *31.7* | *1.00* | — |
+| **`kmp` (gated)** | **129.4** | **4.08** | **20.86** |
+| `knn k=20` | 801.5 | 25.28 | 23.73 |
+| `knn k=100` | 428.3 | 13.51 | 21.76 |
+| `knn k=500` | 209.0 | 6.59 | **20.75** |
+| **`knn k=2000`** | **115.4** | **3.64** | 20.94 |
+| `knn k=5000` | 68.1 | 2.15 | 23.02 |
+| `knn k=10000` | 40.4 | 1.27 | 25.18 |
+| `knn k=20000` | 37.5 | 1.18 | 28.97 |
+
+**Accuracy genuinely turns** (best at k=500, degrading to 29.0 mm by k=20 000), so the k-NN cannot
+be made arbitrarily smooth for free — that much of the smoothness argument survives. But:
+
+> ⚑ **THE KMP IS NOT STRICTLY DOMINATED, AND IT IS NOT SEPARATED EITHER.** `knn k=2000` is **11 %
+> smoother** than the KMP while giving up **+0.08 mm** of approach RMSE — inside the **0.5 mm**
+> control-draw noise floor (W8 measured 0.98 mm on this arm). The KMP is wedged between `k=500`
+> (−0.11 mm, 62 % rougher) and `k=2000` (+0.08 mm, 11 % smoother) by margins it cannot be told
+> apart from. **It sits ON a frontier the k-NN traces out by itself, not above it.** §78 decision
+> rule 1 binds verbatim: *when offline numbers are comparable, do not decide on decimal places.*
+>
+> **"3–6× smoother than any k-NN" is WITHDRAWN as written.** At k=2000 the k-NN is ×3.64 against
+> the KMP's ×4.08 — **smoother than the KMP**. The claim was true of the grid it was measured on
+> and false of the grid the accuracy claim already used.
+
+⚑ **And the fallback argument fails too.** One might hope the k-NN needs a *different* `k` per axis
+— k=500 for accuracy, k=2000 for smoothness — leaving "one model, no per-axis tuning" as the KMP's
+advantage. It does not: **`k=2000` alone matches or beats the KMP on both axes** within the noise
+floor. That argument is not available.
+
+### 91.3 What is left, and it is a narrower and more defensible case
+
+Putting §89.5 and W9 together, arm by arm:
+
+| axis | status after W9 |
+|---|---|
+| approach RMSE / on-face / placement | **matched** by a k-NN (§89.5, McNemar p = 0.122; §87 placement a tie) |
+| hold creep | **non-discriminating** — a gate property, 0.00 for every arm |
+| launch timing | **no separation**; gated, the k-NN is marginally better and both are frame-quantised |
+| command smoothness | **not separated** — `k=2000` is smoother at equal accuracy |
+| **calibrated uncertainty** | ⚑ **still KMP-only.** §70: eq.26 never drops below amplification 1 on any fold while **both** k-NN proxies do. §89.5: cov rises **2.63× / 5.31×** on the two stature extremes, i.e. exactly where the body is unlike the training set. §71: usable at **79.7 % detection / 10 % false alarms**. |
+
+> **⚑ THE ESTIMATOR CASE NOW RESTS ON CALIBRATED UNCERTAINTY ALONE.** That is §76 rank 3, narrowed
+> further than §75 anticipated, and it is the case to write. It is still a real case — *on an
+> unfamiliar body the accuracy is matched by a simpler estimator; the self-knowledge is not* — and
+> it is the one an unseen-user deployment actually needs. But it must be written as **one** claim,
+> not four.
+
+**This strengthens the paper rather than weakening it, and the reason is structural.** Every
+behavioural advantage that dissolves under a fair comparison is an advantage that was never
+carrying the contribution. What survives is **contribution 1 — the framing — which §90 has just
+converted from an assertion into a measurement** (the output frame is worth 14× the input frame;
+bodies are 3× less dispersed in the commit frame than within-subject scatter). **The project's own
+standing bet, "bet on the framing, not the kernel", is now the position the evidence forces rather
+than the position it started from.** §89.5's first mis-citation warning is upgraded accordingly:
+the cross-user result is a result about the **commit-relative framing plus the derived commit**,
+and the KMP-specific part of it is the **covariance**, full stop.
+
+**Two method rules earned, both general:**
+
+1. ⚑ **A suppression rule applied to one arm must be applied to every arm before any column is
+   read.** A gate, deadband or filter that improves arm A is not evidence about arm A until arm B
+   has it too — and if it improves every arm to the same value, the metric it targets is
+   **non-discriminating** and must be retired from the comparison, not quoted.
+2. ⚑ **When a comparison has two axes, both axes must be swept over the same grid.** Accuracy at
+   k ≤ 2000 against smoothness at k ≤ 500 is not a Pareto frontier; it is two different
+   experiments sharing an axis label. **Check the grid before reading the frontier — the endpoint
+   is a choice, and here it was the whole result.**
+
+---
+
+## 92. W10 — TERMINAL CLOSING VELOCITY ⚑ the arm arrives ALREADY STOPPED, and it is a PHASE fault, not a weak map
+
+**The question (Eric, 2026-08-19).** A fist bump is not a placement task that happens to end
+in touch — **the impact is the point**. Every D2 metric to date scores *where* the EE ended up
+(`pos@contact`, `place_mm`, `on-face %`) or *when* it got there (arrival `Δt`, `along_ms`).
+**None asks how fast it was still moving when the fists met.** An arm that is perfectly placed
+but already stopped delivers a dead bump: the human supplies the whole contact and the robot
+reads as a target rather than a partner.
+
+⚑ **This is a NEW METRIC, added past the declared budget by explicit request.** CURRENT FOCUS
+says to add none. The corpus-fatigue clause therefore binds in full: arms, windows, thresholds
+and six predictions were frozen into `experiments/d2_contact_velocity.py` before the run, and
+**the exploratory label travels with every number below.** No refit — it runs off the frozen
+prediction cache behind a reproduction gate, which **reproduces §87's `v_pred_mps` to
+0.000e+00 m/s on all 290 takes** (identical grid, identical window, independent code path).
+
+| | artifact | cost | status |
+|---|---|---|---|
+| **92.1** | `experiments/d2_contact_velocity.py` → `notes/d2/contact_velocity.json` | post-hoc, **no refit** | **NEW** |
+| **92.2** | same script — the back-off diagnostic (own max extension vs `t*`) | same pass | **NEW** |
+
+**Why §74 and §87 did not already answer it.** §74 reported a **`decel_ratio`** (`v_contact /
+v_peak`) — demonstration 0.724, KMP 0.424 — which is **a ratio with no absolute-magnitude
+companion**, the exact reading error §85 caught on D2_05's "4.0×". A ratio of 0.42 is equally
+consistent with 0.20 m/s and 0.02 m/s into the meet, and those are different systems. §87
+computes the closing-axis speed at `t*` but uses it only to *classify* takes `lag` vs `short`,
+stating explicitly that it is "an observable of the prediction, not a yardstick for comparing
+arms". **W10 supplies the magnitudes and turns the observable into a yardstick, which that
+sentence warns against — so it never quotes the terminal speed alone.**
+
+### The conflation guard, and why the pair is the metric
+
+`v_star` is measured at **`t*`, the DEMONSTRATION's contact instant**, and the learned arms are
+late and short (§87: `short_pct` 48.3 %). **A merely late arm scores a low `v_star` even if it
+would have driven through contact a moment later** — §79's temporal/spatial conflation in new
+clothes. So `v_star` is read against the arm's **own peak** closing speed `v_peak`, which is
+timing-free, and the pair separates two diagnoses with different fixes:
+
+* `v_peak` low → the map produces a **low-energy approach** (a magnitude fault);
+* `v_peak` fine, `v_star` ≈ 0 → the arm **spends its speed too early and arrives stopped**
+  (a **phase** fault).
+
+Axis = demonstrated prop **+z** at `t*` (face normal, toward the human), so this is EE-vs-EE on
+the same tracked point of the same rigid prop: **the fixture offset cancels exactly (§82) and
+no contact-reference choice can move any number here.** Speed is always a least-squares slope
+over a window, never a one-frame gradient (§74's lost result), with duplicate contact stamps
+dropped and edge frames trimmed from the peak.
+
+### The table — 100 ms window, LOSO, all 290 takes
+
+| arm | `v_star` m/s | `v_peak` m/s | decel | ÷demo `v_star` | ÷demo `v_peak` | stalled % | retreating % | `v_star` at `t*`−25 ms |
+|---|---|---|---|---|---|---|---|---|
+| **demonstration** | **+0.160** | 0.216 | 0.862 | 1.00 | 1.00 | 13.4 | 10.7 | +0.180 |
+| **kmp (gated)** | **+0.009** | 0.284 | 0.031 | **0.05** | **1.32** | **50.3** | **42.1** | +0.036 |
+| kmp (ungated) | +0.009 | 0.283 | 0.033 | 0.05 | 1.31 | 50.3 | 42.1 | +0.036 |
+| `knn k=100` | +0.025 | 0.349 | 0.078 | 0.16 | **1.62** | 44.8 | 37.2 | +0.078 |
+| `dist` | −0.002 | 0.240 | −0.010 | −0.01 | 1.11 | **65.2** | 43.4 | +0.010 |
+| `hold` | −0.000 | 0.000 | — | 0.00 | 0.00 | 100.0 | 0.0 | +0.000 |
+
+**P1 passes exactly** — `hold` returns 0.000 on every fold, so the pipeline is sound.
+**P2 passes** — the demonstration carries a real +0.160 m/s into the meet.
+**P3 passes and is not the result** — every learned arm is slower, partly by the §87 lag.
+⚑ **P4, the mechanism prediction, PASSES and is the finding.** The learned arms are **not**
+short of speed: the KMP peaks at **1.32×** and the k-NN at **1.62×** the demonstration's own
+peak. **They carry ample speed and spend it before the meet.** The deficit is **phase, not
+magnitude** — and that is a different fix from "the map is too gentle".
+**P5 passes** — `dist` is worst (65.2 % stalled): a separation-keyed lookup must decelerate as
+separation closes, by construction.
+
+### ⚑ The positional mechanism, measured rather than inferred
+
+A negative commanded velocity at the meet is not a windowing artifact. Each arm's own maximum
+extension along +z is reached **before** `t*`, and it then backs off:
+
+| arm | back-off from own max at `t*` | p90 | takes backing off > 2 mm | net +z travel |
+|---|---|---|---|---|
+| demonstration | **0.00 mm** | 2.37 | **11.4 %** | 82.8 mm |
+| **kmp (gated)** | **2.79 mm** | 18.44 | **55.2 %** | 64.3 mm |
+| `knn k=100` | 5.47 mm | 21.48 | 62.8 % | 67.0 mm |
+| `dist` | 3.26 mm | 15.29 | 63.1 % | 54.2 mm |
+
+**The learned arms reach out, peak early, and are creeping backwards at the moment of contact
+on more than half of takes.** The demonstration does not — its median back-off is exactly zero.
+This reconciles with §87 rather than contradicting it: the arm is **short in position**
+(`along_mm` −14.7 mm) *and* **reversing in velocity**, because it overshot its own trajectory's
+timing rather than its extent.
+
+### ⚑ How much this matters — the context that bounds it, and P6 FAILED
+
+**P6 predicted the human would supply most of the meet, bounding how much the robot's terminal
+velocity could matter. It is wrong, and is recorded as a failed prediction rather than
+retro-fitted.** At `t*` the fist closes at **0.208 m/s** against the demonstration's EE at
+**0.160 m/s** — a closing **rate** of 0.368 m/s of which **the robot supplies 44 %**.
+*(Sign trap, caught on the first run: the axis points toward the human, so the EE closes at +z
+and the fist at −z. Read unnegated it returns a confident "human retreating at −0.208 m/s" —
+§77's pattern on an axis rather than on a null.)*
+
+**So the robot's contribution to the impact is nearly half of it in the demonstration, and the
+model withdraws essentially all of that.** This is the sharpest form yet of §78's rule: the
+KMP's `on-face %` is 91.7 against the demonstration's 93.4 and its `place_mm` is a tie with the
+k-NN — **the arm lands in the right place and arrives dead**, and no accuracy metric in the
+corpus can see it. It joins hold creep, command smoothness and calibrated uncertainty as the
+**fourth** real-world property found only because it was looked for.
+
+### Robustness, and the one fold that breaks the pattern
+
+* **The ~25 ms cross-stream ceiling (D2-5) does not overturn it.** Re-read at `t*`−25 ms the
+  gap narrows but the ordering and the conclusion hold (KMP +0.036 vs demonstration +0.180).
+* **Window sweep 50 / 100 / 150 ms** — KMP −0.018 / +0.009 / +0.038 against the demonstration's
+  +0.143 / +0.160 / +0.170. **An order of magnitude at every window.** 50 ms is only 3 samples
+  on the 60 Hz grid and is reported, not quoted.
+* ⚑ **D2_05 is the ONLY fold where the KMP drives in** — `v_star` **+0.218 m/s**, 7 % stalled,
+  against 57–71 % stalled on the other four. **It is also the fold with the worst `on-face %`
+  (67.2, §89.1) and the one recorded under the different, constant-height commit rule.**
+  Confounded exactly as §89 found it, and **this corpus cannot separate the two** — do not read
+  it as "the constant-height rule fixes terminal velocity", but it is the first place that
+  hypothesis has any signal at all and it is cheap to test at subjects 6–10.
+* **`decel_ratio` here is 0.862 for the demonstration against §74's 0.724.** Not a
+  contradiction: §74 uses 3-D speed on the `w` grid, W10 the closing-axis component on the `a`
+  grid. **Different quantities with the same name — quote the grid with the ratio.**
+
+### What this can and cannot establish
+
+* **Can:** that the commanded trajectory arrives at the meet with ~5 % of the demonstrated
+  closing speed while carrying 1.32× its peak; that the cause is phase and back-off, not a weak
+  map; that no arm in the comparator set escapes it (**the k-NN is no better — §78 binds and
+  this is not a separation**); and that the robot's share of the demonstrated closing rate is
+  44 %, so what is being withdrawn is substantial.
+* **Cannot: say anything about EXECUTED velocity.** These are **commanded** trajectories. What
+  a compliant arm under position control actually does at contact is a hardware question,
+  unmeasured, and sits in the same bucket as §71's unverified ×4.3 jerk. **Nothing here is an
+  impact-force claim.**
+* **Cannot** say what terminal velocity *feels* like a fist bump. That is a live-trial question
+  (§78), and it is now a second reason — alongside positional tolerance — that the live run is
+  the gating item.
+* **Cannot** be scored past `t*`: the segment ends there, so "it would have driven through a
+  moment later" is untestable on this corpus. That is precisely why `v_peak` is carried.
+
+**Consequence, and it is a design one, not a scoring one.** The obvious fix is not a better
+estimator — the k-NN is worse. It is either (a) **a terminal velocity term in the deployment
+controller**, which is a seam decision and belongs with the DMP/KMP handover, or (b) **accepting
+that the human's 0.208 m/s carries the bump** and saying so, which is defensible but retires
+"the robot meets you" as a claim. ⚑ **Decide it against the live trial, not against this
+table** — and put the question to the trial explicitly, because it is not one the participants
+will volunteer.
+
+**Method rule earned, and it is general:** ⚑ **a ratio metric hides the axis it was normalised
+on.** §74's `decel_ratio` was correct, published, and read for four days as "the model
+decelerates more than the demonstration" — when the truth is that the model *accelerates harder
+and stops sooner*. §85 already said a ratio needs an absolute-magnitude companion; this is the
+same rule biting on a different quantity. **Report the numerator and denominator, not only the
+quotient.**

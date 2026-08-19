@@ -1,11 +1,12 @@
 # D2 metric inventory — everything scored, what it means, and what it is worth
 
-*Assembled 2026-08-17 from the frozen artifacts in `notes/d2/`. Numbers are LOSO,
+*Assembled 2026-08-17, amended 2026-08-19 (§90–§92) from the frozen artifacts in `notes/d2/`. Numbers are LOSO,
 5 folds, 290 takes unless stated. **This is a reference, not a results table** — where a
 metric is superseded or conflated, that is recorded here rather than fixed silently.*
 
-**Read the status column first.** Six of these metrics have been demoted, retired or scoped
-since they were first quoted, and the reason is almost never a wrong formula — it is a null,
+**Read the status column first.** Nine of these metrics have been demoted, retired or scoped
+since they were first quoted — most recently `hold_drift_mm` and `launch_err_ms`, which §91
+withdrew as KMP wins once the gate was applied to every arm, and the reason is almost never a wrong formula — it is a null,
 a scope or a reference drawn from the wrong place (`kmp_development.md` §77).
 
 ---
@@ -182,19 +183,56 @@ statistical bar (the demonstration's own p90) with a physical one.
 
 ---
 
-## 4. Behaviour and deployment quality ⚑ where the KMP's case actually lives
+## 4. Behaviour and deployment quality ⚑ AMENDED BY §91 — most of this block is now a TIE
 
 **Invisible to every accuracy metric above, and found only because they were looked for**
 (§70, §71, §75). Per §76's value ordering these are rank 3 — the only place the *estimator*
 earns its keep, as opposed to the approach.
 
+⚑ **§91 (W9) rescored this block with the §57 gate applied to EVERY arm, and the KMP's
+behavioural wins are WITHDRAWN.** The gate reads only the **input** closing speed, so it wraps
+a k-NN, a lookup or a GP identically; scoring the gated KMP against an ungated k-NN was §75's
+own rule applied in one direction only. **All values below are the GATED configuration for
+every arm — the deployment configuration, scored fairly.**
+
+| metric | what it measures | demo | kmp gated | knn k=100 **gated** | `dist` **gated** | status |
+|---|---|---|---|---|---|---|
+| `hold_drift_mm` (creep) | EE drift during the hold | 2.18 | **0.00** | **0.00** | **0.00** | ⛔ **NON-DISCRIMINATING (§91)** — the gate takes *every* arm to exactly 0. Retire it from the comparison; it prices the **gate**, not the estimator |
+| `launch_err_ms` | signed launch timing error | 0 | −33.3 | **−25.0** | −66.7 | ⛔ **WITHDRAWN as a KMP win (§91)** — gated, the k-NN is *better*. Read the ~25 ms ceiling (D2-5): this is one frame |
+| `launch_late_pct` | % launching late — the worse direction | — | 34.1 | 35.2 | 27.9 | ⚠️ stated cost of the gate; no separation |
+| **RMS jerk ratio** | command roughness ÷ demonstration | 1.0 | **4.3** | 13.5 | — | ⚠️ **NARROWED (§91)** — true at k=100, but jerk is **monotone in k**. See the Pareto row |
+| **jerk/accuracy Pareto** | both axes swept over the same `k` grid | — | 4.3 × / 20.86 mm | `k=2000`: **3.64 ×** / 20.94 mm | — | ⚑ **KMP is NOT strictly dominated but is NOT separated.** `k=2000` is **11 % smoother** for **+0.08 mm** RMSE — inside the 0.5 mm control-draw floor |
+| `speed_r` (profile shaping) | within-approach velocity-profile fidelity | — | −0.05 | +0.19 | — | ⛔ **r ≈ 0 for EVERY arm (§74)** — nothing reproduces it; a constant ramp fits best |
+
+**What survives this block:** smoothness as a *direction* (every k-NN setting that matches the
+KMP's accuracy is rougher or barely smoother), and nothing else. **The estimator's case now
+rests on calibrated uncertainty alone** (§5 below), which is §91's own conclusion.
+
+---
+
+## 4b. Terminal closing velocity ⚑ NEW (§92, W10) — the arm arrives ALREADY STOPPED
+
+**A fist bump's contact is the point.** Nothing above asks how fast the EE was still moving
+when the fists met. Axis = demonstrated prop **+z** at `t*` (toward the human), EE-vs-EE, so
+the fixture offset cancels exactly (§82) and **no contact reference can move these numbers**.
+100 ms LSQ window; `hold` is the positive control at exactly 0.
+
 | metric | what it measures | demo | kmp gated | knn k=100 | `dist` | status |
 |---|---|---|---|---|---|---|
-| `hold_drift_mm` (creep) | EE drift during the hold | 1.2–2.7 | **0.00** | 1.92 | 1.30 | ✅ **gated KMP wins** — ungated it is 5.95 (§75) |
-| `launch_err_ms` | signed launch timing error | 0 | −33 | −17 | −67 | ✅ gate *improves* it (−67 → −33) |
-| `launch_late_pct` | % launching late — the worse direction | — | 29.0 | 34.1 | 26.9 | ⚠️ stated cost of the gate |
-| **RMS jerk ratio** | command roughness ÷ demonstration | 1.0 | **4.3** | 14.7 | — | ⚑ **KMP 3–6× smoother than any k-NN** — functional, not cosmetic |
-| `speed_r` (profile shaping) | within-approach velocity-profile fidelity | — | −0.05 | +0.19 | — | ⛔ **r ≈ 0 for EVERY arm (§74)** — nothing reproduces it; a constant ramp fits best. **Largely correct for the task** — a bump needs velocity into contact |
+| **`v_star`** | closing speed at `t*` — *the meeting instant* | **+0.160** | **+0.009** | +0.025 | −0.002 | ⚠️ **never quote alone** — measured at the *demonstration's* `t*`, so a merely late arm scores low (§79's conflation) |
+| **`v_peak`** | the arm's own maximum closing speed — **timing-free** | 0.216 | **0.284** (1.32 ×) | 0.349 (1.62 ×) | 0.240 | ✅ **the guard that makes `v_star` readable.** The arms are *not* short of speed |
+| `stalled_pct` | % of takes with `v_star` ≤ 0.01 m/s | 13.4 | **50.3** | 44.8 | 65.2 | ✅ half of all takes arrive dead |
+| `retreating_pct` | % with `v_star` < −0.01 m/s | 10.7 | **42.1** | 37.2 | 43.4 | ✅ the commanded arm is *reversing* at the meet |
+| `backoff_mm` | own max extension reached **before** `t*`, then withdrawn | **0.00** | 2.79 (p90 18.4) | 5.47 | 3.26 | ✅ the **positional mechanism**; > 2 mm on **55 %** of takes vs the demo's 11 % |
+| *context* | fist closes at **0.208 m/s**; closing **rate** 0.368 m/s | — | — | — | — | ✅ **the robot supplies 44 %** of the demonstrated closing rate — so what is withdrawn is substantial |
+
+⚑ **The diagnosis is PHASE, not magnitude:** the arms carry 1.3–1.6× the demonstration's peak
+speed and spend it before the meet. **A better estimator does not fix this — the k-NN is no
+better** (§78 binds; this is not a separation). Robust to the 50/100/150 ms window sweep and to
+the ±25 ms cross-stream ceiling. **D2_05 is the only fold that drives in** (`v_star` +0.218,
+7 % stalled) and it is the fold on the different commit rule — **confounded, not attributable.**
+⛔ **COMMANDED, not executed.** Nothing here is an impact-force claim; what a compliant arm does
+at contact is hardware, unmeasured, and sits beside §71's unverified ×4.3 jerk.
 
 ---
 
