@@ -335,7 +335,24 @@ travel with it: §75 withdrew §69's "the machinery does not earn its place" (it
 plus smoothness and calibrated uncertainty** — not with placement, because §69 showed a k-NN
 matches the KMP there.
 
-## 20. A few segments carry post-peak EE motion — RAISED 2026-08-15 (from the viz)
+## 20. A few segments carry post-peak EE motion — ## CLOSED 2026-08-19 (§92.5). Trigger satisfied; nothing re-scored.
+
+> **The 26 takes DO behave anomalously in a per-take statistic — §92's terminal closing velocity.**
+> Recomputing this item's statistic from the prediction cache reproduces **26 / 290 = 9.0 %**
+> exactly. **100 % of them are "stalled" in §92** (demonstration `v*` ≤ 0.01 m/s) and 92.3 % back
+> off > 2 mm, against 4.9 % / 3.4 % for every other take — so they are **two thirds of the
+> demonstration's whole stalled population**.
+>
+> **Consequence: the demonstration baseline is CLEANER than §92 reported.** Excluding them the
+> demonstration stalls on **4.9 %** of takes (not 13.4 %) while the gated KMP moves only 50.3 →
+> 46.2 %. **The contrast widens; §92's conclusion is strengthened, not qualified.**
+>
+> **Parking reasons 1–3 hold unchanged. Nothing is re-scored, no take is excluded from any frozen
+> number, and the "clean" column is a diagnostic on the DEMONSTRATION only** — §86's rule binds
+> (*filtering the test set is not a result*), and the models' stalls are not caused by the cut.
+
+**Original record, retained.**
+
 
 **Observed while building the playback layer** (`notes/VISUALIZATION_PLAN.md` Stage 4),
 which is exactly the class of thing a figure is for: the gap curve on

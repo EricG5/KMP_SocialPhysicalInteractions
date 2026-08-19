@@ -7019,6 +7019,43 @@ and stops sooner*. §85 already said a ratio needs an absolute-magnitude compani
 same rule biting on a different quantity. **Report the numerator and denominator, not only the
 quotient.**
 
+### 92.5 ⚑ AMENDMENT (2026-08-19) — two thirds of the demonstration's "stalled" takes are OPEN ITEM 20, and the contrast WIDENS
+
+§92 reported the demonstration as stalled on **13.4 %** of takes and §93 checked that this was
+not QC, not off-face and not one subject. It is none of those — **it is `notes/d2/OPEN_ITEMS.md`
+item 20**, raised 2026-08-15 from the visualisation layer: on a minority of takes the
+demonstrated EE peaks well before the inherited contact cut fires.
+
+Recomputing item 20's own statistic here reproduces it **exactly — 26 / 290 = 9.0 %**, which is
+a free reproduction gate on a number derived from a different pipeline. And the association is
+total:
+
+| | demonstration stalled | back-off > 2 mm |
+|---|---|---|
+| item-20 takes (n = 26) | **100.0 %** | 92.3 % |
+| all others (n = 264) | **4.9 %** | 3.4 % |
+
+**All 26 item-20 takes are stalled, and they are two thirds of the whole stalled population.**
+Excluding them:
+
+| arm | `v*` all | `v*` clean | stalled, all | **stalled, clean** |
+|---|---|---|---|---|
+| **demonstration** | +0.160 | +0.170 | 13.4 % | **4.9 %** |
+| **kmp (gated)** | +0.009 | +0.017 | 50.3 % | **46.2 %** |
+| `knn k=100` | +0.025 | +0.030 | 44.8 % | 42.4 % |
+| `dist` | −0.002 | −0.003 | 65.2 % | 64.4 % |
+
+⚑ **This strengthens §92 rather than qualifying it.** The demonstration's residual stall was
+mostly an artifact of where the cut fires, so the true baseline is **cleaner** than reported —
+the operator drives into contact on **95 %** of takes — while the model's stall barely moves.
+**The gap goes from 13.4 vs 50.3 to 4.9 vs 46.2.**
+
+**Item 20 is CLOSED by this**: its stated trigger was *"if D2_03 seg00 or the 26 behave
+anomalously in any per-take statistic"*, and they do — but its parking reasons hold unchanged.
+**Nothing is re-scored and no take is excluded from any frozen number.** The clean column is a
+**diagnostic on the demonstration**, not a filtered result: §86's rule binds — *filtering the
+test set is not a result* — and the models' own stalls are not caused by the cut.
+
 ---
 
 ## 93. W11 SCOPING PROBE — the demonstration does NOT stop, and the fault is in the OUTPUT parameterisation
