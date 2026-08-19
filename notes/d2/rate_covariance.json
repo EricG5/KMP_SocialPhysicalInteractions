@@ -1,0 +1,222 @@
+{
+ "test": "W12 \u2014 does the rate output keep the eq.26 covariance gate?",
+ "frozen_before_running": {
+  "label": "EXPLORATORY \u2014 beyond the declared budget, pre-registered.",
+  "question": "does the RATE output keep the eq.26 covariance gate (\u00a770)?",
+  "why_it_blocks": "after \u00a791 the estimator's only unique claim is calibrated uncertainty; a rate output that loses it is a net loss however good its terminal velocity",
+  "p6_correction": "\u00a794's P6 said covariance is not comparable across targets. True of MAGNITUDES, false of the GATE: amplification is a ratio of ratios, so units cancel. Correcting my own pre-registration rather than dropping it.",
+  "replicates": "d2_knn_covariance.py \u2014 same folds, N_CONTROL, SEED",
+  "alpha": 0.1,
+  "gating": "BOTH channels scored GATED in the result (\u00a791). The ungated position error is carried ONLY to reproduce knn_covariance.json, which scores that arm ungated \u2014 the same gated-vs-ungated mismatch that broke \u00a794's first gate.",
+  "gate": "amplification = uncertainty rise / error rise, vs volume-matched controls. >1 means the arm warns faster than it degrades. A RISE ALONE IS NOT THE RESULT.",
+  "uncomfortable_outcome": "if the rate channel drops below 1 on any fold, the alpha family is NOT adoptable on this evidence and \u00a794's frontier is a curve nobody should walk"
+ },
+ "folds": {
+  "D2_01": {
+   "appr_kmp_mm": 20.39606265898832,
+   "appr_kmp_ungated_mm": 20.560976863318068,
+   "appr_rate_mm": 21.05618824706687,
+   "kmp_eq26": 0.03999577764026374,
+   "rate_eq26": 0.025799793192294862,
+   "n_test": 58,
+   "n_train": 232
+  },
+  "D2_02": {
+   "appr_kmp_mm": 20.08983318074484,
+   "appr_kmp_ungated_mm": 20.08983318074484,
+   "appr_rate_mm": 19.732197065483756,
+   "kmp_eq26": 0.0424846927067124,
+   "rate_eq26": 0.06721071832127445,
+   "n_test": 58,
+   "n_train": 232
+  },
+  "D2_03": {
+   "appr_kmp_mm": 24.717662205638756,
+   "appr_kmp_ungated_mm": 24.717662205638756,
+   "appr_rate_mm": 25.070289543008066,
+   "kmp_eq26": 0.049347767766075856,
+   "rate_eq26": 0.09167105497419836,
+   "n_test": 58,
+   "n_train": 232
+  },
+  "D2_04": {
+   "appr_kmp_mm": 18.023367980930363,
+   "appr_kmp_ungated_mm": 18.023367980930363,
+   "appr_rate_mm": 19.062675009617987,
+   "kmp_eq26": 0.09067096798234475,
+   "rate_eq26": 0.13620550718935087,
+   "n_test": 58,
+   "n_train": 232
+  },
+  "D2_05": {
+   "appr_kmp_mm": 23.91260613615455,
+   "appr_kmp_ungated_mm": 23.91260613615455,
+   "appr_rate_mm": 21.252056801168802,
+   "kmp_eq26": 0.18266754774751925,
+   "rate_eq26": 0.24478507109841008,
+   "n_test": 58,
+   "n_train": 232
+  }
+ },
+ "controls": {
+  "runs": [
+   {
+    "appr_kmp_mm": 21.24621407846662,
+    "appr_kmp_ungated_mm": 21.24621407846662,
+    "appr_rate_mm": 20.095692332782217,
+    "kmp_eq26": 0.03131344409771031,
+    "rate_eq26": 0.027837223719868742,
+    "n_test": 58,
+    "n_train": 232
+   },
+   {
+    "appr_kmp_mm": 20.824261373947156,
+    "appr_kmp_ungated_mm": 20.824261373947156,
+    "appr_rate_mm": 22.009926814302233,
+    "kmp_eq26": 0.04571451927645409,
+    "rate_eq26": 0.06650250003735314,
+    "n_test": 58,
+    "n_train": 232
+   },
+   {
+    "appr_kmp_mm": 20.266662619297044,
+    "appr_kmp_ungated_mm": 20.743463313374363,
+    "appr_rate_mm": 19.595527246606192,
+    "kmp_eq26": 0.02620879228398265,
+    "rate_eq26": 0.03300024773127852,
+    "n_test": 58,
+    "n_train": 232
+   }
+  ],
+  "mean": {
+   "appr_kmp_mm": 20.779046023903607,
+   "appr_rate_mm": 20.567048797896884,
+   "kmp_eq26": 0.03441225188604902,
+   "rate_eq26": 0.04244665716283347
+  }
+ },
+ "gate": {
+  "D2_01": {
+   "err_ratio_kmp": 0.9815687705549757,
+   "err_ratio_rate": 1.023782675578618,
+   "ratio_kmp_eq26": 1.16225400687824,
+   "ratio_rate_eq26": 0.6078168439347753
+  },
+  "D2_02": {
+   "err_ratio_kmp": 0.9668313529713579,
+   "err_ratio_rate": 0.9594082874691046,
+   "ratio_kmp_eq26": 1.2345804293015772,
+   "ratio_rate_eq26": 1.5834160523746623
+  },
+  "D2_03": {
+   "err_ratio_kmp": 1.1895474978593474,
+   "err_ratio_rate": 1.2189541527986099,
+   "ratio_kmp_eq26": 1.434017393848085,
+   "ratio_rate_eq26": 2.159676664820288
+  },
+  "D2_04": {
+   "err_ratio_kmp": 0.8673818788502998,
+   "err_ratio_rate": 0.9268551456720067,
+   "ratio_kmp_eq26": 2.6348455277669127,
+   "ratio_rate_eq26": 3.208862989300679
+  },
+  "D2_05": {
+   "err_ratio_kmp": 1.1508038486774699,
+   "err_ratio_rate": 1.03330609121431,
+   "ratio_kmp_eq26": 5.308212561979242,
+   "ratio_rate_eq26": 5.766886898993433
+  }
+ },
+ "amplification": {
+  "D2_01": {
+   "kmp_eq26": 1.1840780205559165,
+   "rate_eq26": 0.5936971375211556
+  },
+  "D2_02": {
+   "kmp_eq26": 1.2769346230936216,
+   "rate_eq26": 1.6504089792174663
+  },
+  "D2_03": {
+   "kmp_eq26": 1.205515035279107,
+   "rate_eq26": 1.7717456065610533
+  },
+  "D2_04": {
+   "kmp_eq26": 3.0376995323667084,
+   "rate_eq26": 3.4620976150206584
+  },
+  "D2_05": {
+   "kmp_eq26": 4.6126127993745945,
+   "rate_eq26": 5.581005423297527
+  }
+ },
+ "min_amplification": {
+  "position": 1.1840780205559165,
+  "rate": 0.5936971375211556
+ },
+ "verdict": "RATE FAILS THE GATE \u2014 not adoptable on this evidence",
+ "reproduction_gate": {
+  "checks": [
+   {
+    "check": "D2_01 appr_kmp_ungated_mm",
+    "want": 20.56097686330393,
+    "got": 20.560976863318068,
+    "ok": true
+   },
+   {
+    "check": "D2_01 kmp_eq26",
+    "want": 0.0399957739555179,
+    "got": 0.03999577764026374,
+    "ok": true
+   },
+   {
+    "check": "D2_02 appr_kmp_ungated_mm",
+    "want": 20.089833180677807,
+    "got": 20.08983318074484,
+    "ok": true
+   },
+   {
+    "check": "D2_02 kmp_eq26",
+    "want": 0.042484690602568875,
+    "got": 0.0424846927067124,
+    "ok": true
+   },
+   {
+    "check": "D2_03 appr_kmp_ungated_mm",
+    "want": 24.71766220574078,
+    "got": 24.717662205638756,
+    "ok": true
+   },
+   {
+    "check": "D2_03 kmp_eq26",
+    "want": 0.04934776791677864,
+    "got": 0.049347767766075856,
+    "ok": true
+   },
+   {
+    "check": "D2_04 appr_kmp_ungated_mm",
+    "want": 18.023367980820552,
+    "got": 18.023367980930363,
+    "ok": true
+   },
+   {
+    "check": "D2_04 kmp_eq26",
+    "want": 0.09067096807344521,
+    "got": 0.09067096798234475,
+    "ok": true
+   },
+   {
+    "check": "D2_05 appr_kmp_ungated_mm",
+    "want": 23.912606136055075,
+    "got": 23.91260613615455,
+    "ok": true
+   },
+   {
+    "check": "D2_05 kmp_eq26",
+    "want": 0.1826675465828309,
+    "got": 0.18266754774751925,
+    "ok": true
+   }
+  ],
+  "passed": true
+ }
+}

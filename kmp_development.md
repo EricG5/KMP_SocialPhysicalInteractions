@@ -7336,3 +7336,86 @@ configurations rather than as a question.**
 metrics still mean what they meant.** Three metrics that agree across estimators — `pos@contact`,
 approach RMSE and `on-face %` — **split in direction** the moment the output parameterisation
 changed. *A metric set validated on one family of models is not thereby validated on another.*
+
+---
+
+## 95. W12 — DOES THE RATE OUTPUT KEEP THE CALIBRATED UNCERTAINTY? ⚑ NO. The α family is not adoptable.
+
+**The blocking question W11 left open.** §94's α family buys terminal velocity and a 4×
+smoothness improvement at a real placement cost. Whether that trade is even *available* turns
+on the one thing §94 deliberately did not score: after §91 withdrew the behavioural wins,
+**calibrated uncertainty is the estimator's entire remaining unique claim** (§70 — eq.26 never
+drops below amplification 1 on any fold, while both k-NN proxies do).
+
+| | artifact | cost | status |
+|---|---|---|---|
+| **95.1** | `experiments/d2_rate_covariance.py` → `notes/d2/rate_covariance.json` | 16 KMP fits, 8 splits | **NEW** |
+
+> ⚑ **A correction to my own pre-registration, recorded rather than quietly dropped.** §94's P6
+> said the covariance is "not comparable across arms with different targets". **That is true of
+> the MAGNITUDES and false of the GATE.** §70's amplification is a **ratio of ratios** — fold ÷
+> volume-matched control, for both uncertainty and error — so the (m/s)² vs m² unit difference
+> **cancels exactly**. The gate was runnable all along; P6 over-stated the obstacle and deferred
+> a decidable question. *Check whether a unit mismatch survives the statistic before declaring a
+> comparison impossible.*
+
+**Replicates `d2_knn_covariance.py` exactly** — same folds, same `N_CONTROL = 3`, same
+`SEED`, same volume-matched controls — at **α = 0.10**, §94's named hypothesis point, not
+re-selected here. **Reproduction gate 10/10 PASS.**
+
+### 95.1 The result — the uncomfortable outcome, and it was pre-registered
+
+| fold | err ratio (pos) | cov ratio (pos) | **AMP pos** | err ratio (rate) | cov ratio (rate) | **AMP rate** |
+|---|---|---|---|---|---|---|
+| **D2_01** | 0.98 | 1.16 | **1.18** | 1.02 | **0.61** | ⛔ **0.59** |
+| D2_02 | 0.97 | 1.23 | 1.28 | 0.96 | 1.58 | 1.65 |
+| D2_03 | 1.19 | 1.43 | 1.21 | 1.22 | 2.16 | 1.77 |
+| D2_04 | 0.87 | 2.63 | 3.04 | 0.93 | 3.21 | 3.46 |
+| D2_05 | 1.15 | 5.31 | 4.61 | 1.03 | 5.77 | 5.58 |
+| **minimum** | | | **1.18** | | | ⛔ **0.59** |
+
+⚑ **The rate output FAILS the gate.** On D2_01 its predicted covariance *falls* to 0.61× the
+control while its error *rises* to 1.02× — **the arm gets no worse and reports itself more
+confident, on the one fold where it should be most cautious.** The position arm holds at 1.18
+on the same fold and above 1 everywhere, reproducing §70 exactly.
+
+**On the other four folds the rate channel is not merely adequate but better than position**
+(1.65 / 1.77 / 3.46 / 5.58 against 1.28 / 1.21 / 3.04 / 4.61). **That is what makes this a
+clean failure rather than a weak arm:** the gate is *"above 1 on EVERY fold"*, precisely because
+a warning system is worth what it does in its worst case, not on average. **An arm that warns
+beautifully four times in five and goes quiet on the fifth is the failure mode the gate exists
+to catch.**
+
+### 95.2 What it decides
+
+⛔ **The α family is NOT adoptable on this evidence, and §94's frontier is a curve nobody should
+walk yet.** This is the answer to the trade-off question posed in §94 and it does **not** come
+from the placement cost — 18 points of on-face % was a price that could have been argued about.
+**It comes from the property the whole estimator case now rests on.** A rate-integrated command
+that is smoother, faster into contact, and *unable to tell when it is out of its depth on an
+unfamiliar body* is not a better system for this task; §78's ordering puts competence awareness
+above decimal places on accuracy, and this is that ordering biting.
+
+**Three things it does not decide, stated so the door is not closed by overreach:**
+
+1. **α = 0.10 only.** The frontier was not swept here. It is possible the failure is α-dependent
+   — the pure-rate arm might behave differently, in either direction. **One point was scored
+   because one point was named; scoring the sweep to find a passing α would be selecting the
+   configuration on the gate it must pass.**
+2. **D2_01 is the fold that has been anomalous throughout** — §92's lowest demonstration terminal
+   velocity (+0.072 against the corpus's +0.160), and the fold that broke both §94's and this
+   module's first reproduction gate. **The corpus cannot say whether the rate channel has a
+   general blind spot or D2_01 has a specific one**, and at n = 5 it will not be able to.
+   ⚑ **This is a falsifiable prediction for subject 6: if the rate output's amplification is
+   below 1 on a new body too, the failure is general.**
+3. **It says nothing about a rate output with a different uncertainty construction** — a GP or
+   kernel-ridge arm with its own predictive variance is the standing cheap-insurance item in
+   CLAUDE.md, and it is untouched by this.
+
+**Method note.** ⚑ **The same gated-vs-ungated mismatch broke this module's first gate as broke
+§94's** — `knn_covariance.json` scores the position arm **ungated**, and scoring it gated moves
+D2_01 by 0.165 mm and nothing else. Both channels are gated in the **result** (§91's rule); the
+ungated position error is carried **solely** to reproduce the reference. *Twice in two work
+orders, the reference table stored a different configuration from the one under test. Check
+which configuration a table holds before gating against it — it is now the most common way a
+gate fails in this workspace for a reason that is not a real defect.*
