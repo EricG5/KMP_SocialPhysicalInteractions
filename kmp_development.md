@@ -7151,3 +7151,150 @@ insufficiency, boundary bias, output parameterisation — were separated by **mo
 a time on a fixed estimator**, and the most plausible of the three was the one that died.
 *A mechanism that explains the observation is not thereby the mechanism; it has to be the one
 left standing after the others are given their chance to fail.*
+
+---
+
+## 94. W11 — OUTPUT PARAMETERISATION ⚑ the trade-off is REAL and steep, and the rate family buys smoothness nobody asked for
+
+**Why this exists (Eric, 2026-08-19).** §93 ended by cautioning that nobody has shown a
+0.16 m/s meet *reads* better than a 0.01 m/s one. **That caution was over-weighted and the
+push-back was right:** terminal velocity is in the ground truth, so reproducing it is a
+fidelity question in its own right — and, the operative point, *if a different output framing
+buys terminal velocity but costs `pos@contact` or `on-face %`, that is a design trade-off that
+has to be measured rather than assumed away.* **This work order measures it.**
+
+| | artifact | cost | status |
+|---|---|---|---|
+| **94.1** | `experiments/d2_output_param.py` → `notes/d2/output_param.json` | **50 KMP fits**, 10 arms × 5 folds | **NEW** |
+
+⚑ **THE DILUTION MECHANISM, found by reading the code.** §93 inferred it; here is the concrete
+form. `correspondence_gmr_reference` picks its `n_ref = 120` reference inputs with
+`np.linspace` over the **concatenated sample index** — uniformly over pooled training *frames*.
+The segment is 69–80 % hold, so reference points are allocated in proportion to frame density
+and the terminal region receives only its frame share. **The KMP was never given the reference
+points to represent the terminal region.**
+
+**Held fixed:** input `[sep, closing]`, LOSO folds, the §57 gate **on every arm** (§91's rule),
+`KMP_KW`, hold subsampling. **Varied:** the output parameterisation only.
+
+**Reproduction gate — four checks, all PASS.** A0 reproduces the cached `kmp_gated` approach
+RMSE to **4.1e-10 mm on all 290 takes**, and §87's `place_mm`, `endpoint_mm` and
+`place_on_face_pct` **exactly**.
+
+> ⚑ **The gate's first version FAILED, and the reason is worth more than the gate.** It compared
+> A0 against `loso.json`'s `folds[s]["windowed"]` — which is the **`kmp_ungated`** arm. The two
+> coincide on four folds and differ by 0.165 mm on D2_01, so it read as harness drift when it was
+> a **configuration mismatch**. **§75/§91's own pattern, biting inside the gate built to catch
+> it.** *Check which configuration a reference table stores before gating against it.*
+
+### 94.1 The frontier
+
+`x_t = x_{t-1} + v̂_t·dt + α·(p̂_t − x_{t-1})`, gated; **α = 0 is pure rate**, α → 1 anchors on
+the position prediction. A0 is the shipped position arm; A1 replicates terminal frames in the
+pooled training set to test §93's dilution hypothesis directly.
+
+| arm | `v*` m/s | final-80 ms mm | back-off | stalled % | appr RMSE | `place_mm` | **on-face %** | `pos@c` | **jerk ×demo** |
+|---|---|---|---|---|---|---|---|---|---|
+| **A0 position (shipped)** | +0.009 | 0.93 | 2.79 | 50.3 | **20.97** | 16.62 | **91.0** | 26.73 | 4.38 |
+| A1 terminal-weight | +0.001 | 0.38 | 3.39 | 54.8 | 22.86 | **15.65** | **91.7** | **24.85** | 5.49 |
+| **α = 0.00 (pure rate)** | **+0.100** | **7.63** | 0.00 | **24.5** | **20.61** | 20.99 | 72.8 | 30.33 | 1.81 |
+| α = 0.05 | +0.085 | 6.38 | 0.00 | 24.1 | 20.90 | 19.63 | 77.9 | 27.41 | 1.50 |
+| **α = 0.10** | +0.063 | 4.93 | 0.00 | 25.5 | 20.84 | 18.90 | 78.6 | **1.15** | |
+| α = 0.15 | +0.046 | 3.13 | 0.00 | 29.3 | 20.93 | 18.17 | 79.3 | 25.96 | 1.17 |
+| α = 0.25 | +0.018 | 0.95 | 0.00 | 45.2 | 21.31 | 17.40 | 81.7 | 25.57 | 1.41 |
+| α = 0.60 | +0.000 | 0.00 | 1.37 | 62.4 | 22.60 | 18.38 | 83.1 | 28.53 | 2.41 |
+| α = 1.00 | −0.000 | 0.00 | 2.41 | 68.6 | 23.17 | 18.86 | 83.1 | 30.28 | 3.25 |
+| *demonstration* | *+0.160* | *12.51* | *0.00* | *13.4* | — | — | ***93.4*** | — | *1.00* |
+
+*(`creep` is **0.00 mm for every arm** and is omitted — the gate halts integration during the
+hold, so drift never accumulates. §91's non-discriminating-metric rule applies: it prices the
+gate, not the parameterisation.)*
+
+### 94.2 ⚑ P4 CONFIRMED — the trade-off is real, monotone, and steep
+
+**Both axes move monotonically in α and in opposite directions.** Terminal velocity runs
++0.100 → 0.000 as α goes 0 → 1; on-face runs 72.8 % → 83.1 % over the same sweep. **No member
+of the family is best on both.** Concretely: **pure rate buys 63 % of the demonstration's
+terminal velocity, eliminates the back-off entirely, and halves the stalled rate — and costs
+18.2 points of on-face %.**
+
+⚑ **And the ceiling matters more than the slope: the entire rate family tops out at 83.1 %
+on-face against the shipped arm's 91.0 %.** Anchoring recovers placement only part-way, because
+at large α the command becomes `p̂ + v̂·dt` — the position prediction plus a persistent one-step
+lead, which is itself a placement error. **So this is not a frontier that touches the shipped
+point.** On this corpus, terminal velocity is bought at a placement cost that does not go to
+zero.
+
+### 94.3 ⚑ FOUR OF SIX PREDICTIONS FALSIFIED — recorded, not retro-fitted
+
+* **P1 FALSIFIED.** A1 (terminal weighting) did **not** improve terminal velocity — +0.001
+  against A0's +0.009, marginally *worse* — and cost 1.9 mm of approach RMSE. **§93's dilution
+  finding does not transfer to this implementation:** restricting the *training window* helped
+  (§93.3, +0.009 → +0.103), but *replicating terminal frames inside a whole-segment fit* does
+  not, because the GMM/GMR still averages them against everything else. **Reference allocation
+  was the wrong lever; the target was.** *A mechanism confirmed in a probe is not thereby
+  confirmed in the system.*
+  ⚑ **But A1 is the best placement arm in the table** — `place_mm` 15.65, `pos@c` 24.85,
+  on-face 91.7 — so terminal weighting buys *placement*, which is not what it was built for and
+  is worth its own look.
+* **P2 FALSIFIED.** The rate arm's creep is **0.00**, not the worst. The gate halts integration
+  during the hold, so the drift P2 predicted never gets started. **The §57 gate turns out to be
+  what makes a rate output viable at all.**
+* **P3 FALSIFIED in its strong form.** α = 0.15 does not recover A2's velocity at A0's
+  placement; it is a genuine midpoint on both axes. There is no free lunch on this curve.
+* **P5 FALSIFIED, and this is the finding nobody ordered.** I predicted jerk would **rise** on
+  the rate arms — differentiate the demonstration, re-integrate the prediction, amplify noise
+  twice. **It falls, hard: 4.38× → 1.15× at α = 0.10, against the demonstration's own 1.00.**
+  Integration is a **low-pass filter**, and predicting a rate and integrating it produces a
+  command far smoother than predicting position directly. ⚑ **This nearly retires §71's
+  outstanding hardware risk** — the shipped arm's unverified ×4.3 commanded jerk becomes ×1.15.
+
+### 94.4 ⚑ THE TWO CONTACT METRICS RANK THESE ARMS IN OPPOSITE DIRECTIONS
+
+`pos@contact` says α = 0.05–0.25 is **better** than the shipped arm (25.57–27.41 against 26.73);
+**`on-face %` says it is much worse** (77.9–81.7 against 91.0). **They disagree in direction on
+the same comparison** — and this is exactly why §79 demoted `pos@contact` and §80 replaced it
+with a physical hit/miss. The demoted metric **flatters the new arm**, because a rate-integrated
+command trades in-plane placement for closing-axis advance and `endpoint_mm` sums the two into
+one number. **Quote `on-face %`. Had this run been scored on `pos@contact`, W11 would have
+reported a free win.**
+
+**Same trap on the accuracy column:** the pure-rate arm has the **best approach RMSE in the
+table** (20.61) while having the **worst on-face %** (72.8). A reader who selects on RMSE adopts
+the arm that misses the prop most often.
+
+### 94.5 What this settles, and what it does not
+
+**Settles:** the trade-off Eric posed hypothetically is **real, monotone and measurable** on this
+corpus; it is **steep** (≈ 18 points of on-face for 63 % of the demonstrated terminal velocity);
+and the rate family **cannot reach the shipped arm's placement at any α**. It also settles that
+the *output* is the effective lever and the **input spec is not** (§93.2), and that a rate output
+is **not** blocked by drift (the gate handles it) or by roughness (it improves it 4×).
+
+**Does not settle — and these are the reasons this is not a recommendation to switch:**
+
+1. ⛔ **The eq.26 covariance is NOT comparable across arms with different targets** (P6, frozen
+   in advance): position and rate have different units, so the `var_trace` column is recorded but
+   **not compared**. After §91 the covariance is the estimator's **entire** remaining claim, so a
+   rate output cannot be adopted until its calibrated-uncertainty behaviour is scored on §70's
+   amplification test. **That is the blocking item, not the placement cost.**
+2. **COMMANDED, not executed** (§92) — no impact-force claim, and the jerk improvement is also
+   commanded-side.
+3. **α is a free parameter fitted to nothing.** The sweep is a frontier, not a tuned choice;
+   picking a point on it is a design decision, and picking it on these numbers would be tuning on
+   the test set.
+4. **n = 5 folds**, and §78 binds: **whether 40 % of the demonstrated terminal velocity reads
+   better than 6 % is a live-trial question.** What W11 supplies is the **price list** for that
+   decision, which is what was missing.
+
+**If one point had to be named** — and it should be named as a *hypothesis for the trial*, not a
+recommendation — it is **α ≈ 0.10**: 7× the shipped terminal velocity (+0.063 vs +0.009), no
+back-off, approach RMSE unchanged (20.84 vs 20.97), **jerk 1.15× the demonstration against the
+shipped 4.38×**, at a cost of **12.4 points of on-face %**. **Whether that trade is worth taking
+is exactly what the live trial is for, and it can now be put to it as a concrete pair of
+configurations rather than as a question.**
+
+**Method rule earned:** ⚑ **when a new arm changes the shape of the output, re-check which
+metrics still mean what they meant.** Three metrics that agree across estimators — `pos@contact`,
+approach RMSE and `on-face %` — **split in direction** the moment the output parameterisation
+changed. *A metric set validated on one family of models is not thereby validated on another.*
