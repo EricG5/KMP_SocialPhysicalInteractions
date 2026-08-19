@@ -7018,3 +7018,136 @@ decelerates more than the demonstration" — when the truth is that the model *a
 and stops sooner*. §85 already said a ratio needs an absolute-magnitude companion; this is the
 same rule biting on a different quantity. **Report the numerator and denominator, not only the
 quotient.**
+
+---
+
+## 93. W11 SCOPING PROBE — the demonstration does NOT stop, and the fault is in the OUTPUT parameterisation
+
+**Two questions from Eric, 2026-08-19, both raised against §92.** First a correctness
+challenge — *are the demonstrations also coming to a stop before contact? They should not be.*
+Second a design question — *should a different input/output structure be investigated to better
+match the demos on impact and speed?*
+
+⚑ **This section is a SCOPING PROBE, not a result.** It scores **only the terminal 200 ms on
+the closing axis** and says **nothing** about placement, smoothness, creep or eq.26 covariance —
+the four properties any change to the output parameterisation would put at risk. It exists to
+decide whether a work order is worth writing. **Do not quote it as a model comparison.**
+
+| | artifact | cost | status |
+|---|---|---|---|
+| **93.1** | `experiments/d2_output_param_probe.py` → `notes/d2/output_param_probe.json` | cache only, **no KMP fitted** | **NEW** |
+
+### 93.1 The correctness challenge — answered, and §92 survives it
+
+**No. The demonstration does not stop, and the challenge was the right one to make:** had it
+been stalling, §92 would have been measuring the **contact detector**, not the model.
+
+Pooled median profile along the closing axis, relative to each arm's own position at `t*`:
+
+| lag from `t*` | demonstration | kmp gated | knn | `dist` |
+|---|---|---|---|---|
+| −240 ms | −42.4 mm | −22.6 | −25.9 | −11.5 |
+| −160 ms | −27.5 mm | −8.3 | −13.8 | −2.5 |
+| −80 ms | **−12.5 mm** | −0.9 | −1.8 | +0.3 |
+| −40 ms | −5.7 mm | **+0.6** | +0.3 | +0.2 |
+
+⚑ **The demonstration advances 12.5 mm in its final 80 ms and is still moving into the frame
+the detector fires on. The models are flat from ~150 ms out**, and the KMP is marginally
+*behind* its own maximum by −40 ms. Separation over the same window runs 25.9 → −0.6 mm.
+
+**Three checks that the stalled 13.4 % of demonstration takes are not an artifact:** they are
+**not** QC rejects (13.6 % stalled among admitted vs 12.1 % among rejected — §86's gate does not
+sort on this), **not** takes where the demonstration missed the face (14.0 % on-face vs 5.3 %
+off-face, i.e. the wrong direction), and **not** concentrated in one subject (D2_02 and D2_03 sit
+at 24 %, D2_05 at 0 %). **80 % of demonstration takes are still closing at ≥ 0.05 m/s.**
+
+> ⚑ **One precision correction to §92, and it matters for how the number is quoted.** `v_star` is
+> a least-squares slope over the final **100 ms**, so it is an *average over the approach into
+> contact*, **not the instantaneous velocity at the contact sample**. Measured over the final
+> 40 ms the closing rate is 0.221 m/s against 0.388 m/s over 100 ms — there **is** genuine
+> terminal deceleration, as there must be near a closest-approach detection. **The demonstration
+> is decelerating into contact and still arriving with substantial speed; those are compatible.**
+> The §92 comparison is unaffected — the same estimator is applied to every arm — but "closing at
+> 0.160 m/s at contact" should read "**averaged over the final 100 ms**".
+
+### 93.2 Is the terminal speed recoverable from the input the model already has? ⚑ YES
+
+The §68 move — **audit the bound before blaming the estimator.** Terminal frames binned on the
+model's own input `[|sep|, closing]`, within-bin variance of the demonstrated velocity:
+
+* variance explained by the input: **39.4 %** — most of the take-to-take scatter is *not*
+  predictable, and the irreducible sd for **any** stateless map on this input is **0.075 m/s**;
+* but the **conditional mean is +0.153 m/s — the demonstrated value.**
+
+⚑ **So the input spec is NOT the bottleneck.** A map on `[sep, closing]` can produce the right
+terminal speed *on average*; the shipped KMP returns **+0.009**. **Any proposal to add input
+channels has to beat that finding first** — and it also means §90's framing contribution and
+§62's rate bound are untouched by whatever is done here.
+
+### 93.3 Where it goes — and boundary bias is FALSIFIED
+
+Input, estimator (k-NN k=100) and training window held identical; **only the output
+parameterisation varies.** LOSO, terminal velocity in m/s:
+
+| fold | demonstration | **position** output, differentiated | **velocity** output | local-*linear* |
+|---|---|---|---|---|
+| D2_01 | +0.184 | −0.004 | +0.106 | +0.100 |
+| D2_02 | +0.171 | +0.137 | +0.190 | +0.190 |
+| D2_03 | +0.218 | +0.289 | +0.180 | +0.170 |
+| D2_04 | +0.188 | +0.090 | +0.189 | +0.188 |
+| D2_05 | +0.162 | +0.001 | +0.191 | +0.190 |
+| **pooled** | **+0.184** | **+0.103** | **+0.171** | +0.168 |
+
+*(the shipped whole-segment KMP's realised `v_star` is **+0.009**.)*
+
+⚑ **The obvious hypothesis is FALSIFIED and is recorded as such.** Local-constant estimators
+under-shoot at the edge of their domain, so boundary bias was the natural explanation — but
+**local-linear adds nothing** (+0.168 vs +0.171). It is not an edge effect.
+
+**Two separate causes, and the probe separates them because only one thing moved at a time:**
+
+1. **Whole-segment dilution.** Restricting the *training window* to the terminal region, with
+   the position output unchanged, moves +0.009 → **+0.103**. The terminal frames are a few
+   percent of a segment that is 69–80 % hold, so the fit barely sees them.
+2. **The position parameterisation.** At the same window, predicting **velocity** rather than
+   position gives **+0.171** — and, more tellingly, it is **stable across folds** (0.106–0.191)
+   where the position output swings from **−0.004 to +0.289**. **Smoothing a position field
+   preserves position and destroys its terminal derivative.**
+
+### 93.4 The answer to the design question, and what it would cost
+
+**Yes — investigate the OUTPUT, not the input.** That is the narrow, evidence-backed form:
+
+* ⛔ **Do not add input channels.** §93.2 shows the existing input carries the terminal speed.
+* ✅ **The candidate is a rate-aware output** — predict the correction *and* its rate, or a
+  hybrid position output with a terminal-velocity term, or terminal-region re-weighting in the
+  fit (which §93.3 shows is worth ~half the gap on its own and is by far the cheapest thing to
+  try first).
+
+⚑ **The four risks that make this a work order rather than a change, and they are the reason
+this section is not a recommendation to adopt anything:**
+
+1. **Commanding an arm from a velocity output requires INTEGRATION, and integration drift is
+   why the position output was chosen.** The §57 gate exists to stop drift during the hold; a
+   rate output puts that back on the table at the other end of the segment.
+2. **Every property the estimator's case now rests on is unscored here.** After §91 that case is
+   **calibrated uncertainty alone** — and eq.26 covariance on a rate output is a different
+   quantity. A fix that buys terminal velocity and loses the covariance is a net loss.
+3. **`place_mm`, creep and jerk are unmeasured by this probe.** A rate output that arrives fast
+   and misses the face is worse than what ships.
+4. **n = 5 folds, and D2_01 is an outlier in every column** — exactly as it is in §92, where its
+   demonstration median is +0.072 against the corpus's +0.160. **The corpus cannot say why.**
+
+**Recommended sequencing, if it is taken up:** terminal re-weighting first (cheapest, no
+architecture change, and it is worth roughly half the gap), then the rate-aware output as W11
+proper — **pre-registered, and scored on the full §92 + §80 + §70 set, not on terminal velocity
+alone.** ⚑ **And it stays a deadline-side judgement:** §78 binds, the object is a live
+interaction, and **whether a 0.16 m/s meet actually reads better than a 0.01 m/s one is a
+live-trial question this table cannot answer.** Fixing a number that no one has yet shown to
+matter is the failure mode this project has caught fourteen times.
+
+**Method note, and it is why the probe was built this way:** three candidate causes — input
+insufficiency, boundary bias, output parameterisation — were separated by **moving one thing at
+a time on a fixed estimator**, and the most plausible of the three was the one that died.
+*A mechanism that explains the observation is not thereby the mechanism; it has to be the one
+left standing after the others are given their chance to fail.*
