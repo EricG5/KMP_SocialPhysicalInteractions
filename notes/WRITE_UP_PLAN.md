@@ -133,9 +133,32 @@ rather than embarrassing:
   itself *more confident* where it should be most cautious (§95). **So the trade-off is
   measured, the frontier is drawn, and the arm is not adoptable on this evidence.**
 
+⚑ **And branch B was tried too, so the limitation is CHARACTERISED rather than merely
+reported** (§96). Three mechanically unrelated interventions were run on the position output:
+
+| intervention | terminal velocity | on-face % |
+|---|---|---|
+| **narrower kernel** (`kh`×2…×16) | ⛔ **falls** (+0.009 → −0.001) | 91.0 → 83.4 |
+| **local-linear** position field | +0.038 (best at any cost) | ⛔ **74.8** (47 takes lost, 0 gained) |
+| **causal progress input** | +0.027, back-off 2.79 → 2.05 mm | 89.0 (−2.1) |
+
+**This is the sentence the paper should carry:** *a conditional-mean estimator commanded in
+position cannot deliver the demonstrated terminal velocity without surrendering contact
+placement — shown across three independent interventions, and inherited by every estimator in
+the comparison (k-NN stalls on 44.8 % of takes, `dist` on 65.2 %).* **The best arm that holds
+placement reaches 17 % of the demonstrated terminal velocity; the best at any cost reaches 24 %
+and destroys placement.**
+
+**The named mechanism:** averaging over demonstrations that arrive at slightly different moments
+flattens the terminal gradient. `E[v|s]` = **+0.153 m/s** but `∇E[p|s]·ṡ` = **+0.009** — *the
+derivative of the regression is not the regression of the derivative.* §93.2's 61 % of
+terminal-velocity variance unexplained by the input **is** that arrival jitter, so the mechanism
+has quantitative backing; it has not been isolated by a dedicated experiment (see §96.5).
+
 **Frame it as the paper's own honest boundary:** *the system meets the person in the right place
-and arrives without momentum; we measured what it would cost to fix that and the fix costs the
-one property we are claiming.* That is a contribution, not a defect.
+and arrives without momentum; we measured what it would cost to fix that, across two families
+and four interventions, and every route costs either contact placement or the calibrated
+uncertainty we are claiming.* That is a contribution, not a defect.
 
 ---
 
@@ -201,6 +224,6 @@ W11 predictions were falsified**, as was §90's prediction 2, §91's comfortable
 
 **§72** is the consolidated table, as amended by §74–§95. **§55 is superseded.** Then: §89
 (cross-user), §90 (frames), §91 (the fair k-NN), §80/§81 (contact), §87 (decomposition),
-§92 (terminal velocity), §94/§95 (the trade-off and why it is not taken).
+§92 (terminal velocity), §94/§95 (the trade-off and why it is not taken), **§96 (branch B — the tension is structural)**.
 `notes/d2/METRICS_INVENTORY.md` carries every metric's **status** — read that column first;
 nine metrics have been demoted, retired or scoped since first quoted.
