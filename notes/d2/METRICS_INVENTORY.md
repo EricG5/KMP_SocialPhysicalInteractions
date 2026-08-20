@@ -234,6 +234,38 @@ the ±25 ms cross-stream ceiling. **D2_05 is the only fold that drives in** (`v_
 ⛔ **COMMANDED, not executed.** Nothing here is an impact-force claim; what a compliant arm does
 at contact is hardware, unmeasured, and sits beside §71's unverified ×4.3 jerk.
 
+### ⚑ Can it be fixed? Two families, four interventions, and a structural answer (§94–§96)
+
+**Every route to terminal velocity costs either contact placement or calibrated uncertainty.**
+`v*` in m/s, `on-face %` against the §81 latch reference; all LOSO, all gated.
+
+| intervention | family | `v*` | **on-face %** | verdict |
+|---|---|---|---|---|
+| **shipped (position output)** | — | +0.009 | **91.0** | the reference |
+| rate output, α = 0.00 (§94) | A: change the command | **+0.100** | 72.8 | ⛔ fails the covariance gate (§95, amplification **0.59**) |
+| rate output, α = 0.10 (§94) | A | +0.063 | 78.6 | ⛔ same gate; jerk 4.38 → **1.15** |
+| narrower kernel `kh`×4 (§96) | B: steepen the field | ⛔ **+0.001** | 88.6 | ⛔ over-smoothing is **not** the cause |
+| local-linear field (§96) | B | +0.038 | ⛔ **74.8** | ⛔ 47 takes lost, 0 gained |
+| joint [p; v] output (§96) | B | +0.014 | 89.7 | pre-registered **null** — block-diagonal kernel |
+| **causal progress input (§96)** | C: change the input | **+0.027** | **89.0** | ✅ keeps the covariance gate at **1.02** (vs 1.18) — but needs §89 re-run |
+| *demonstration* | — | *+0.160* | *93.4* | *the target* |
+
+⚑ **The structural finding:** three mechanically unrelated interventions move terminal velocity
+and placement in **opposite directions**, and every conditional-mean estimator in the comparison
+inherits the pathology (k-NN stalls 44.8 %, `dist` 65.2 %). **The best arm that holds placement
+reaches 17 % of the demonstrated terminal velocity; the best at any cost reaches 24 % and
+destroys placement.** Mechanism: `E[v|s]` = +0.153 m/s but `∇E[p|s]·ṡ` = +0.009 — *the derivative
+of the regression is not the regression of the derivative.*
+
+⚑ **The mechanism is MEASURED, not asserted (§97).** Reducing within-subject arrival jitter in
+the training set raises terminal velocity with a **monotone dose–response** (Δ`v*` +0.0319 /
++0.0249 / +0.0193 as the `c_ref` spread is cut 30.2 → 22.9 → 18.0 → 14.5 mm), outside the
+volume-matched control draw range at every level. **But it explains ~54 % at most** — a linear
+extrapolation to zero jitter reaches +0.087 against the demonstration's +0.160, and §89.6's own
+lesson says such extrapolations over-predict. **The residue is not identified.**
+⛔ **Not a deployment option:** the jitter-filtered arm is *worse* on approach RMSE at every
+level (+2.25 / +1.87 / +0.95 mm). It is a probe, not a configuration.
+
 ---
 
 ## 5. Calibrated uncertainty ⚑ the KMP's other unique claim

@@ -149,11 +149,17 @@ the comparison (k-NN stalls on 44.8 % of takes, `dist` on 65.2 %).* **The best a
 placement reaches 17 % of the demonstrated terminal velocity; the best at any cost reaches 24 %
 and destroys placement.**
 
-**The named mechanism:** averaging over demonstrations that arrive at slightly different moments
-flattens the terminal gradient. `E[v|s]` = **+0.153 m/s** but `∇E[p|s]·ṡ` = **+0.009** — *the
-derivative of the regression is not the regression of the derivative.* §93.2's 61 % of
-terminal-velocity variance unexplained by the input **is** that arrival jitter, so the mechanism
-has quantitative backing; it has not been isolated by a dedicated experiment (see §96.5).
+**The named mechanism, and it is MEASURED (§97), not asserted:** averaging over demonstrations
+that arrive at slightly different moments flattens the terminal gradient. `E[v|s]` =
+**+0.153 m/s** but `∇E[p|s]·ṡ` = **+0.009** — *the derivative of the regression is not the
+regression of the derivative.* A dose–response on training-set arrival jitter confirms it:
+cutting the spread 30.2 → 14.5 mm raises `v*` monotonically (+0.0319 / +0.0249 / +0.0193 against
+volume-matched controls, outside their draw range at every level).
+
+⚠️ **Quote the bound with it: jitter explains at most ~54 %.** Linear extrapolation to zero
+jitter reaches +0.087 against the demonstration's +0.160, and §89.6 showed such extrapolations
+over-predict. **The residue is not identified — say so.** And ⛔ **the jitter-filtered arm is
+worse on approach RMSE at every level; it is a probe, never a configuration.**
 
 **Frame it as the paper's own honest boundary:** *the system meets the person in the right place
 and arrives without momentum; we measured what it would cost to fix that, across two families
@@ -205,6 +211,10 @@ W11 predictions were falsified**, as was §90's prediction 2, §91's comfortable
    parameterisation changed (§94.4).
 6. Check **which configuration** a reference table stores before gating against it — gated vs
    ungated broke two consecutive reproduction gates for no real defect (§95).
+7. **A volume-matched control needs multiple draws, read against their spread** — §97's first
+   run returned the opposite verdict on a single draw per cell.
+8. **Put a degenerate cell in every comparison**, where the arms must agree exactly. It is the
+   only thing that catches a nuisance variable nobody thought to control (§97).
 
 ---
 
@@ -224,6 +234,6 @@ W11 predictions were falsified**, as was §90's prediction 2, §91's comfortable
 
 **§72** is the consolidated table, as amended by §74–§95. **§55 is superseded.** Then: §89
 (cross-user), §90 (frames), §91 (the fair k-NN), §80/§81 (contact), §87 (decomposition),
-§92 (terminal velocity), §94/§95 (the trade-off and why it is not taken), **§96 (branch B — the tension is structural)**.
+§92 (terminal velocity), §94/§95 (the trade-off and why it is not taken), **§96 (branch B — the tension is structural), §97 (the mechanism, measured)**.
 `notes/d2/METRICS_INVENTORY.md` carries every metric's **status** — read that column first;
 nine metrics have been demoted, retired or scoped since first quoted.

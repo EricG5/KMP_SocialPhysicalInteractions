@@ -7553,3 +7553,97 @@ interventions.* That is a stronger and more general statement than any of the in
 progress input with a small α** — is exactly the post-hoc arm-hunting the rule was frozen to
 prevent. If it is taken up it is **W14, pre-registered from scratch**, and it must carry §89's
 re-run in its cost estimate.
+
+---
+
+## 97. W13c — IS ARRIVAL JITTER THE MECHANISM? ⚑ YES, with a monotone dose–response — and it explains about HALF
+
+**Why this exists.** §96.5 explained the terminal-velocity/placement tension by *averaging over
+demonstrations that arrive at slightly different moments flattens the terminal gradient*. That
+was an **assertion with circumstantial support**: §93.2's "61 % of terminal-velocity variance is
+unexplained by the input" is *consistent* with arrival jitter but equally consistent with genuine
+terminal deceleration the map is correctly reproducing, or with compression in the `n_ref = 120`
+reference. **This isolates it.** It changes no recommendation — it decides whether the paper may
+name a mechanism or must say *"we do not know why"*.
+
+| | artifact | cost | status |
+|---|---|---|---|
+| **97.1** | `experiments/d2_jitter_mechanism.py` → `notes/d2/jitter_mechanism.json` | 100 fits (dose × control draws × folds) | **NEW** |
+
+**Design — a dose–response, not a single comparison.** Per take, the arrival-phase scalar is
+`c_ref` = ‖correction‖ at the first frame where `|sep| < 150 mm`; two takes at the same input
+with different `c_ref` are at different points in their own approach, and that dispersion **is**
+the jitter the conditional mean averages over. **`tight`** keeps the fraction `f` of each
+subject's takes closest to that subject's own median `c_ref`; **`random`** keeps `f` at random,
+**volume-matched by construction**. ⚑ **Stratified WITHIN subject**, so body composition is
+identical in both arms and the §89 cross-user result cannot leak in.
+
+### 97.1 The result — supported on every pre-registered criterion
+
+| `f` | n train | `c_ref` sd (the dose) | `tight` `v*` | `random` `v*` [draw range] | **Δ`v*`** | Δ RMSE |
+|---|---|---|---|---|---|---|
+| 0.25 | 48 | **14.5 mm** | **+0.0552** | +0.0233 [+0.0118, +0.0338] | **+0.0319** | +2.25 |
+| 0.50 | 94 | 18.0 mm | +0.0532 | +0.0283 [+0.0232, +0.0400] | **+0.0249** | +1.87 |
+| 0.75 | 140 | 22.9 mm | +0.0408 | +0.0215 [+0.0186, +0.0260] | **+0.0193** | +0.95 |
+| 1.00 | 188 | 30.2 mm | +0.0206 | +0.0206 [exact] | **0.0000** | 0.00 |
+
+* **P1 CONFIRMED.** Δ`v*` is **monotone in the dose** (+0.0319 > +0.0249 > +0.0193), and `tight`
+  lies **outside the control draw range at all three fractions**.
+* **P4 CONFIRMED** — the `random` arm is flat in `f` (0.0233 / 0.0283 / 0.0215 / 0.0206), so the
+  effect is **not** training-set size.
+* **P3 CONFIRMED, and it matters for how this is read.** `tight` is **worse** on approach RMSE at
+  every fraction (+2.25 / +1.87 / +0.95 mm). ⚑ **The `v*` gain is NOT "a better model"** — it is
+  a targeted probe of one gradient, bought by training on a less diverse set. **Nobody should
+  deploy a jitter-filtered training set.**
+* **Consistency check PASSES exactly** (Δ = 0.00e+00 at `f = 1.00`).
+
+**So §96.5's mechanism stands, and it is now measured rather than asserted:** *averaging over
+demonstrations with different arrival phase flattens the terminal gradient of the learned
+position field.*
+
+### 97.2 ⚑ But it explains about HALF, and the honest bound says so
+
+The dose–response is roughly linear at **0.0022 m/s per mm** of `c_ref` sd removed. Extrapolating
+from the full corpus (dose 30.2 mm, `v*` +0.0206) to **zero** jitter gives ≈ **+0.087 m/s** —
+about **54 %** of the demonstration's +0.160.
+
+⚠️ **That is an extrapolation past the sampled range, and this project has already measured what
+such extrapolations do:** §89.6 found that extrapolating the early rise of the person curve
+**over-predicts**. So **treat 54 % as an UPPER BOUND on jitter's share.** Even perfect temporal
+alignment of the demonstrations would leave roughly half the terminal-velocity deficit standing.
+
+**The residue is not identified**, and the paper should say so. The live candidates — none tested
+— are genuine within-take deceleration the map reproduces correctly, compression in the 120-point
+GMR reference, and the §57 gate's effect near contact.
+
+### 97.3 ⚑ THE METHOD FINDING — the first run said the opposite, and it was underpowered
+
+**The first version of this test drew ONE random control per (fraction, fold) and returned
+"MECHANISM NOT SUPPORTED".** The dose–response was non-monotone (+0.038 / +0.007 / +0.015) and
+the frozen verdict would have **withdrawn a mechanism that is real**.
+
+The cause is exactly the failure this workspace has catalogued fifteen times: **the control arm's
+own draw-to-draw spread was as large as the effect.** With five draws it is now visible —
+±0.011 at `f = 0.25` — and it is comparable to the Δ being measured. §51 and §89.1 both say a
+volume-matched control needs **multiple draws**; **I used one, and would have published the
+negative.**
+
+⚑ **A second, separate defect surfaced through the `f = 1.00` consistency check, which is the
+only reason it was caught.** At `f = 1.00` both arms hold the **same set of takes in a different
+order**, and they disagreed by −1.7e-3. That is not a selection bug:
+**`correspondence_gmr_reference` picks its reference inputs by `np.linspace` over the
+CONCATENATED sample index, so the fit depends on the ORDER the demos are passed in.** Indices are
+now sorted in both arms and the check passes exactly.
+
+> **Two standing rules, both general:**
+> 1. **A volume-matched control needs multiple draws, and the effect must be read against their
+>    SPREAD, not their mean.** A single draw is a null with an unknown variance.
+> 2. ⚑ **Put a degenerate cell in every comparison** — a setting where the two arms *must* agree
+>    exactly. It costs one extra fit and it is the only thing that catches a nuisance variable
+>    nobody thought to control. Here it exposed **order-dependence in the reference construction**
+>    that has been present in every KMP fit in this project.
+
+**Does the order-dependence invalidate anything?** No. Every frozen result loads takes in the
+same deterministic order from the same loader, so it is a *constant*, not a variance — and §96's
+reproduction gate reproduces the shipped arm to 4.1e-10 mm. **It is a latent hazard for any
+future analysis that re-orders demos, and it is now recorded.**

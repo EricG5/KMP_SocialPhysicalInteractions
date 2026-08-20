@@ -1,0 +1,143 @@
+{
+ "test": "W13c \u2014 is arrival jitter the mechanism? dose-response",
+ "frozen_before_running": {
+  "label": "EXPLORATORY \u2014 W13c, pre-registered. Tests the MECHANISM claimed in \u00a796.5; changes no recommendation either way.",
+  "claim_under_test": "averaging over demonstrations that arrive at different moments flattens the terminal gradient (\u00a796.5)",
+  "why_not_already_shown": "\u00a793.2's 61 % unexplained variance is CONSISTENT with jitter but equally consistent with genuine terminal deceleration or with n_ref compression. Not isolated.",
+  "design": "dose-response over 4 tightness levels, volume-matched random control, stratified WITHIN subject so body composition is identical",
+  "arrival_phase_scalar": "||correction|| at the first frame where |sep| < 150.0 mm",
+  "predictions": [
+   "P1 tight raises v* above random, and the gap GROWS as f falls.",
+   "P2 \u2691 if not, \u00a796.5's mechanism is WRONG and is withdrawn \u2014 the tension stays real but its cause becomes unidentified, and the paper must say 'we do not know why'. Named before the run.",
+   "P3 tight is no better, probably worse, on approach RMSE \u2014 less diverse training. A v* gain is NOT 'a better model'.",
+   "P4 random is flat in f apart from volume. If random also rises, the effect is training-set SIZE and P1 is confounded."
+  ],
+  "consistency_check": "at f = 1.0 both arms are the same training set and must agree EXACTLY once demo order is canonicalised",
+  "power": "\u2691 The FIRST run drew ONE random control per (fraction, fold) and the control arm's own draw-to-draw spread in v* (~0.023) came out as large as the effect (~0.007-0.038) \u2014 the test could not resolve its own question. This is \u00a751/\u00a789's lesson (a volume-matched control needs MULTIPLE draws) and it was made again here. The control is now 5 draws per cell and the tight arm is read against their SPREAD.",
+  "order_dependence": "\u2691 The first run's f=1.0 check failed by -1.7e-3, which is not a bug in selection: at f=1.0 both arms hold the same SET in a different ORDER, and correspondence_gmr_reference picks reference inputs by np.linspace over the CONCATENATED sample index \u2014 so the fit depends on demo order. Indices are now sorted in both arms, which removes order as a nuisance variable at every fraction."
+ },
+ "arms": {
+  "tight f=0.25": {
+   "v_star": 0.05519315866010521,
+   "rmse_approach_mm": 24.26579498199058,
+   "dose_cref_sd_mm": 14.510267188994334,
+   "n_train": 48,
+   "n_scored": 290
+  },
+  "random f=0.25": {
+   "v_star": 0.023298695706908606,
+   "v_star_draws": [
+    0.018614923553552237,
+    0.033829858734566565,
+    0.019030448146508352,
+    0.03323847819317308,
+    0.011779769906742801
+   ],
+   "v_star_sd": 0.00874695353823838,
+   "v_star_lo": 0.011779769906742801,
+   "v_star_hi": 0.033829858734566565,
+   "rmse_approach_mm": 22.01506318495139,
+   "dose_cref_sd_mm": 29.025853817029247,
+   "n_train": 48,
+   "n_draws": 5
+  },
+  "tight f=0.50": {
+   "v_star": 0.05319786877248186,
+   "rmse_approach_mm": 23.32369250082376,
+   "dose_cref_sd_mm": 17.98619863359432,
+   "n_train": 94,
+   "n_scored": 290
+  },
+  "random f=0.50": {
+   "v_star": 0.028325730288077576,
+   "v_star_draws": [
+    0.02315713094527356,
+    0.039985397707651,
+    0.027642869912820844,
+    0.024993118897735617,
+    0.02585013397690686
+   ],
+   "v_star_sd": 0.0060060542383250405,
+   "v_star_lo": 0.02315713094527356,
+   "v_star_hi": 0.039985397707651,
+   "rmse_approach_mm": 21.456967522583994,
+   "dose_cref_sd_mm": 30.24768327444202,
+   "n_train": 94,
+   "n_draws": 5
+  },
+  "tight f=0.75": {
+   "v_star": 0.04084082436685947,
+   "rmse_approach_mm": 22.20923429391746,
+   "dose_cref_sd_mm": 22.875144581657857,
+   "n_train": 140,
+   "n_scored": 290
+  },
+  "random f=0.75": {
+   "v_star": 0.021513676165207624,
+   "v_star_draws": [
+    0.025993007335678556,
+    0.022453111776303426,
+    0.02183704337677749,
+    0.018576404950867043,
+    0.01870881338641161
+   ],
+   "v_star_sd": 0.0027403040251087105,
+   "v_star_lo": 0.018576404950867043,
+   "v_star_hi": 0.025993007335678556,
+   "rmse_approach_mm": 21.256204438838207,
+   "dose_cref_sd_mm": 30.30622453794095,
+   "n_train": 140,
+   "n_draws": 5
+  },
+  "tight f=1.00": {
+   "v_star": 0.02061136695530949,
+   "rmse_approach_mm": 21.36372712118796,
+   "dose_cref_sd_mm": 30.24085521221923,
+   "n_train": 188,
+   "n_scored": 290
+  },
+  "random f=1.00": {
+   "v_star": 0.02061136695530949,
+   "v_star_draws": [
+    0.02061136695530949
+   ],
+   "v_star_sd": 0.0,
+   "v_star_lo": 0.02061136695530949,
+   "v_star_hi": 0.02061136695530949,
+   "rmse_approach_mm": 21.36372712118796,
+   "dose_cref_sd_mm": 30.24085521221923,
+   "n_train": 188,
+   "n_draws": 1
+  }
+ },
+ "deltas": {
+  "0.25": {
+   "d_dose": -14.515586628034914,
+   "d_v_star": 0.0318944629531966,
+   "d_rmse": 2.2507317970391902
+  },
+  "0.50": {
+   "d_dose": -12.261484640847701,
+   "d_v_star": 0.024872138484404283,
+   "d_rmse": 1.8667249782397661
+  },
+  "0.75": {
+   "d_dose": -7.431079956283092,
+   "d_v_star": 0.019327148201651847,
+   "d_rmse": 0.9530298550792544
+  },
+  "1.00": {
+   "d_dose": 0.0,
+   "d_v_star": 0.0,
+   "d_rmse": 0.0
+  }
+ },
+ "consistency_f1_ok": true,
+ "monotone": true,
+ "tight_outside_control_range": {
+  "0.25": true,
+  "0.50": true,
+  "0.75": true
+ },
+ "verdict": "MECHANISM SUPPORTED"
+}
