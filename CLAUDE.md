@@ -58,21 +58,32 @@ of takes, against the demonstration's 0.00). The robot supplies **44 %** of the 
 0.368 m/s closing rate, so what is withdrawn is substantial. **A better estimator does not fix
 it — the k-NN is worse.**
 
-## The three things to do next, in order — none of them is an offline run
+## The three things to do next — ALL THREE ARE NOW PROVISIONED WITH ARTIFACTS
 
-1. **Write it up.** Contribution 1 is now measured (§89 + §90). Contribution 3 must be written
-   in its narrowed form: *smoothness as a direction, calibrated uncertainty as the estimator's
-   claim, and a working system as the existence proof* — **not** as a behavioural win over a
-   k-NN, which §91 withdrew.
-2. ⚑ **Put the terminal-velocity question to the live trial explicitly.** §92 leaves a genuine
-   design fork and **this table cannot decide it**: either (a) add a **terminal velocity term to
-   the deployment controller** — a seam decision, DMP/KMP handover — or (b) accept that the
-   human's 0.208 m/s carries the bump and say so, which retires *"the robot meets you"* as a
-   claim. **Participants will not volunteer this**; it has to be asked.
-3. **Two hardware checks in the first hour, no participant in the room:** the KMP's commanded
-   **×4.3 RMS jerk** (§71) and, now, whether the commanded **back-off at contact** survives
-   execution on a compliant arm at all (§92). Both are commanded-vs-executed questions and
-   neither is answerable offline.
+> **Written 2026-08-19. None of these is an offline run, and two of them cannot be executed
+> from this workspace at all.** The specs exist so the lab session is a data question, not
+> simultaneously a design question.
+
+1. **Write it up → `notes/WRITE_UP_PLAN.md`.** Organised **by claim, not by section**, because
+   this project's recurring failure is a correct number quoted without the scope that makes it
+   true. Every claim carries the sentence to write, the artifact, and **the sentence that must
+   not be written**. Contribution 1 is now a measurement (§89 + §90); **contribution 3 must be
+   written in its narrowed form** — smoothness as a direction, calibrated uncertainty as the
+   estimator's claim, a working system as the existence proof — **not** as a behavioural win
+   over a k-NN, which §91 withdrew. It also carries the **statistical-hygiene paragraph**
+   (§92–§95 are past the budget and labelled exploratory) and the six method rules earned.
+2. **Two hardware checks, first hour, no participant → `notes/HARDWARE_CHECKS_FIRST_HOUR.md`.**
+   Both are the same question: **COMMANDED ≠ EXECUTED**, which offline work structurally cannot
+   answer. (a) Is the ×4.3 RMS jerk executable (§71)? ⚑ **Frozen reading rule: a heavily
+   filtered controller passes a jerk plot by DISCARDING the command** — read jerk and tracking
+   error together. (b) Does §92's commanded back-off at contact survive a compliant arm? That
+   decides whether §92 is a **disclosure** or a **defect**.
+3. **The live trial → `notes/LIVE_TRIAL_PROTOCOL.md`.** Feasibility demonstration, **explicitly
+   not a user study**; objective measures only, **no Likert scales at n ≈ 8**. ⚑ It carries the
+   **terminal-velocity fork** with a four-step **unprompted-first** questioning order, and
+   records **at which step** the participant raises it — *a property nobody mentions until step
+   4 is a different finding from one raised at step 1.* Gated on ethics and an independent
+   safety envelope, and on check 2 above.
 
 ## Standing traps that still bind on anything further
 
@@ -3992,6 +4003,10 @@ moves track A/B/C, and **GO is untouched**.
 | **BUILT (2026-08-19):** W8 — the within-D2 **frame ablation**, full **3×3 input × output** grid (`commit` / `origin` / `base`), same folds, same gate, same frozen hyperparameters | `experiments/features_d2_frames.py` (three frames, in/out independent) + `experiments/d2_frame_ablation.py` → `notes/d2/frame_ablation.json`, **594 fits**. **§90 — the OUTPUT frame is worth 14× the input frame** (output spread 40.6 mm vs input 3.1 mm); only the commit frame **normalises bodies** as well as cancelling stance. **F1 gate reproduces `loso.json` 20/20 per fold.** ⚠ **`on-face %` CANNOT rank frames** (§90.6) — a landing test is blind to an arm that never reaches the plane. ⛔ Cannot separate the frame from the derived commit — on D2 they are one mechanism | this workspace |
 | **BUILT (2026-08-19):** W9 — the **k-NN through the §57 gate**, plus a jerk-vs-accuracy **Pareto over `k`** | `experiments/d2_w9_gated_knn.py` → `notes/d2/w9_gated_knn.json`; post-hoc mask, **no refit**, two reproduction gates (12/12 and 4/4). **§91 — the KMP's behavioural wins are WITHDRAWN**: gated, creep is **0.00 for every arm** (retire it — it prices the gate, not the estimator) and the k-NN *beats* the KMP on launch (−25.0 vs −33.3 ms). `k=2000` is **11 % smoother for +0.08 mm** RMSE. **Sweep both axes over the same `k` grid** or the frontier's endpoint is an artifact | this workspace |
 | **BUILT (2026-08-19):** W10 — **terminal closing velocity**: how fast is the EE still closing when the fists meet? | `experiments/d2_contact_velocity.py` → `notes/d2/contact_velocity.json`; runs off the prediction cache, **no refit**, reproduces §87's `v_pred_mps` to **0.000e+00**. **§92 — the arm arrives ALREADY STOPPED** (`v_star` +0.009 vs the demo's +0.160; stalled 50 %, retreating 42 %) and it is a **PHASE fault** — peak speed is **1.32×** the demo's. ⚑ **Never quote `v_star` without `v_peak`** — measured at the demo's `t*`, it charges lag as a velocity deficit (§79's conflation). **COMMANDED, not executed** | this workspace |
+| **BUILT (2026-08-19):** W12 — does the **rate output keep the eq.26 covariance gate** (§70)? | `experiments/d2_rate_covariance.py` → `notes/d2/rate_covariance.json`; replicates `d2_knn_covariance.py` exactly (same folds, controls, seed), reproduction gate **10/10**. **§95 — IT FAILS: amplification 0.59 on D2_01**, covariance falling while error rises, so the §94 α family is **not adoptable**. ⚑ Corrects §94's own P6: amplification is a **ratio of ratios**, so the (m/s)² vs m² units **cancel** — the gate was runnable all along | this workspace |
+| **BUILT (2026-08-19):** W11 — the **output-parameterisation frontier**, α swept 0→1 over `x_t = x_{t-1} + v̂·dt + α(p̂ − x)` | `experiments/d2_output_param.py` → `notes/d2/output_param.json`, 50 fits; gate reproduces the cached `kmp_gated` to **4.1e-10 mm** on 290 takes and §87's placement family exactly. **§94 — the trade-off is REAL and steep**: pure rate buys 63 % of the demonstrated terminal velocity and **4× smoothness**, costing **18.2 pts** of on-face %. ⚑ **`pos@contact` and `on-face %` rank these arms in OPPOSITE directions** — the demoted metric flatters the new arm | this workspace |
+| **BUILT (2026-08-19):** W11 scoping probe — where §92's stalled arrival comes from | `experiments/d2_output_param_probe.py` → `notes/d2/output_param_probe.json`; cache only. **§93 — the demonstration does NOT stop** (12.5 mm in its final 80 ms) and **the input is not the bottleneck** (conditional mean +0.153 m/s). Boundary bias **falsified** | this workspace |
+| **SPEC (2026-08-19), not runnable here:** the write-up plan, the two commanded-vs-executed hardware checks, and the live feasibility trial | `notes/WRITE_UP_PLAN.md`, `notes/HARDWARE_CHECKS_FIRST_HOUR.md`, `notes/LIVE_TRIAL_PROTOCOL.md`. **The last two are ROS2-workspace / lab tasks** — this workspace consumes their results | this workspace |
 | **EXPORT (2026-08-18):** cross-user **reference tables** T1–T4 — unseen-body cost, person curve (**with the k-NN column**), bodies-vs-takes, mechanism + cliff test | `experiments/d2_cross_user_tables.py` → `notes/d2/D2_cross_user_tables.png` / `.pdf`. **This is the sheet to cite for §89.** Rendered from `loso.json` / `ntrain_curve.json` / `body_covariates.json` / `prop_face.json`, so it cannot drift. **The k-NN column is carried deliberately** — without it T2 reads as a KMP-specific generalization result, which §89.5 says it is not | this workspace |
 | **EXPORT (2026-08-18):** cross-user one-page figure — person curve, support-distance degradation, cliff test | `experiments/d2_cross_user_figure.py` → `notes/d2/D2_cross_user.png` / `.pdf`. Rendered from the two gated artifacts, so it cannot drift. **Deliberately NO error bars on the curve** — the pooled spread would show fold identity while looking like sampling noise; per-subject lines are drawn instead | this workspace |
 | **BUILT (2026-08-18):** §84's ball model — fist as a ball about the marker — **tested and REJECTED** | `experiments/d2_ball_model.py` → `notes/d2/ball_model.json`. **§88 — do not re-score anything under it.** The marker sits **54 mm above the face's top edge**, so a marker-centred ball is an ARRIVAL test; the fix collapses to the point model + dilation already shipped. Runs off the frozen prediction cache behind a **reproduction gate** (reproduces `prop_face.json` to 0.0000 pt) — copy that pattern for any cached re-analysis | this workspace |
