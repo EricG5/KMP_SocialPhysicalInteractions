@@ -670,6 +670,16 @@ alone are 7.8 M messages per session and the training segment is a few seconds o
 >   and copied in. It carries direction, scope decisions, invariants and gates.
 >   **Treat it as authoritative and do not edit it to record progress** — an edit
 >   here is overwritten on the next copy-in, and the project never sees it.
+> ⚑ **SPLIT 2026-08-20 — the outbound record is now TWO files, and §-numbering is global across
+> both.** `kmp_development.md` holds the **LIVE** sections (standing rules, current D2 results,
+> the deployment configuration, open capture-side items — 35 sections);
+> `kmp_development_archive.md` holds tracks A/B/C, D1, Tier 0/1, W1–W7 as-run and **every
+> superseded or withdrawn section, banners intact** (63 sections). **Both open with the same
+> §-INDEX**, so any `§NN` resolves from either. **The split is by STATUS, not chronology** —
+> the hazard was that the most-cited sections included superseded ones (§55 is cited 36 times and
+> is superseded by §72; §69 was withdrawn by §75). ⚑ **New work appends to the LIVE file from
+> §99. Never renumber, never restart numbering in the archive.**
+>
 > - **`kmp_development.md` is OUTBOUND.** It is the **workspace's** development and
 >   decision record, written *here*, and attached back to the claude.ai project. It
 >   is how completed work, results and mechanism findings travel back. When a track
