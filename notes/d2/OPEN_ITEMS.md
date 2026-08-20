@@ -576,3 +576,32 @@ one, so it is *not* evidence the curve stays flat at 5, 6 or 10 bodies.
 collinearity finding, the target profile is a body that is **both** far from the corpus centre
 **and** breaks the stature/preferred-height ordering — e.g. a tall subject with a low preferred
 bump height. Calibration step 2 screens for this in 2 seconds.
+
+
+### ⚑ PARKED FOR THE NEXT CORPUS — the terminal-velocity trade's three recovery routes (2026-08-20, §98)
+
+**Not open work; a deliberate park.** §92–§97 measured the terminal-velocity/placement trade in
+full: the arm arrives stopped (`v*` +0.009 vs the demonstration's +0.160), no intervention across
+two families and four arms fixes it without cost, and arrival jitter is a confirmed mechanism
+explaining ≤ 54 %.
+
+⚑ **The cost is 18.3 points of `on-face %` — 53 discrete misses out of 290 — and NOT
+millimetres.** The rate arm is *better* on approach RMSE (20.61 vs 20.97 mm) and 4× smoother.
+Anyone re-reading these tables through `pos@contact` alone will reach the opposite conclusion.
+
+**That cost is measured with a frozen partner trajectory and a fixed 50 × 86 mm face. Live,
+neither holds.** Three routes could recover it; the corpus can settle **none**:
+
+| # | route | evidence needed | cost |
+|---|---|---|---|
+| 1 | the human's own loop closes it (they do ~71 %, §72) — ⚠ but `on-face %` is **in-plane** (§87), so this is *placement*, **not** §79's recoverable "aligned but short" 49 % | live trial; the terminal-velocity fork in `LIVE_TRIAL_PROTOCOL.md` already specifies it | live |
+| 2 | positional tolerance is wider than the face | `POSITIONAL_TOLERANCE_PROTOCOL.md` | ~1 day, no robot |
+| 3 | ⚑ **a taller contact face** — §81 measured that *every* miss is vertical (±43 mm lateral vs **±25 mm vertical**); if the α arms' *extra* misses are vertical too, much of the cost is a **fixture** property | miss-direction decomposition of the α arms from the cached `output_param.json` per-take margins | **cheap, offline — the only one answerable here** |
+
+**Why route 3 was not run anyway:** it is a fifth exploratory pass on the same 290 takes, past a
+budget already declared spent twice over, to sharpen a claim the paper is not making. **Run it
+against the new corpus, pre-registered.**
+
+⛔ **And do not write that a faster meet reads better.** Nobody has measured it — which is exactly
+why §92 is a *disclosure* and not a defect. If a live trial finds participants do not notice an
+arm arriving stopped, the whole trade is moot and the shipped configuration is simply correct.

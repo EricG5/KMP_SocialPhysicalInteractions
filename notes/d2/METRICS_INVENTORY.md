@@ -266,6 +266,39 @@ lesson says such extrapolations over-predict. **The residue is not identified.**
 ⛔ **Not a deployment option:** the jitter-filtered arm is *worse* on approach RMSE at every
 level (+2.25 / +1.87 / +0.95 mm). It is a probe, not a configuration.
 
+### ⚑ THE COST IS NOT MILLIMETRES — read this before quoting the trade (§98)
+
+**Across the α family the placement metrics barely move and approach RMSE *improves*.** The cost
+is **discrete contact misses**, and it is visible only because `on-face %` exists:
+
+| arm | `v*` (frac of demo) | **on-face %** (Δ, ≈ takes of 290) | approach RMSE | `place_mm` | jerk ÷ demo |
+|---|---|---|---|---|---|
+| **shipped (position)** | +0.009 (5 %) | **91.0** | 20.97 | 16.62 | 4.38 |
+| progress input | +0.027 (17 %) | 89.0 (−2.1, **6**) | 21.04 (+0.08) | 16.86 (**+0.24**) | 4.65 |
+| α = 0.10 | +0.063 (39 %) | 78.6 (−12.4, **36**) | 20.84 (**−0.13**) | 18.90 (+2.28) | 1.15 |
+| α = 0.00 | **+0.100 (63 %)** | 72.8 (−18.3, **53**) | **20.61 (−0.36)** | 20.99 (+4.37) | **1.81** |
+
+⚑ **Reading `pos@contact` or approach RMSE alone would have adopted the WORSE system** — §94.4's
+metric-validity rule in its sharpest form.
+
+### ⚑ AND THE COST IS AN *OFFLINE* COST — three routes could recover it (§98)
+
+The 18.3 points are scored with a **frozen partner trajectory** and a **fixed 50 × 86 mm face**.
+Neither holds live. **Name all three routes; commit to none:**
+
+1. **The human's own loop** (they do ~71 % of the accommodating, §72). ⚠ **Weaker than it
+   sounds:** `on-face %` is built **in-plane** (§87), so this residue is *placement*, not §79's
+   recoverable "aligned but short" 49 %. **Do not transfer §79's result here.** → live trial.
+2. **Positional tolerance wider than the face.** Unmeasured; still the top blocker. → 1 day, no
+   robot.
+3. ⚑ **A taller contact face.** §81: **every miss is vertical**; the face is ±43 mm lateral but
+   only **±25 mm vertical**. If the α arms' *extra* misses are vertical too, much of the cost is
+   a **fixture** property. → cheap offline check on cached margins, **PARKED for the next
+   corpus (2026-08-20), pre-register it.**
+
+⛔ **Do not write that a faster meet reads better** — nobody has measured it, which is why §92 is
+a disclosure and not a defect.
+
 ---
 
 ## 5. Calibrated uncertainty ⚑ the KMP's other unique claim

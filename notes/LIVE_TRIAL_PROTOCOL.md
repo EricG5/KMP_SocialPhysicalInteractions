@@ -76,6 +76,16 @@ against the demonstration's **+0.160**, stalled on 50 % of takes and retreating 
 robot supplies **44 %** of the demonstrated 0.368 m/s closing rate, and the model withdraws
 essentially all of it (§92). **A fist bump's contact is the point.**
 
+⚑ **AND THIS TRIAL IS ALSO ROUTE 1 OF §98, so record what it needs for that too.** §94–§96
+priced the fix: buying terminal velocity costs **18.3 points of `on-face %` — 53 discrete misses
+out of 290** (approach RMSE actually *improves*, so the cost is misses, not millimetres). That
+cost is measured with a **frozen partner trajectory**; live, the human is still closing. **So add
+one objective measure to §2: on takes where the robot's placement is off, does the participant
+re-aim and still make contact, and in which direction?** ⚠ **`on-face %` is an in-plane test
+(§87), so this is *placement*, not §79's recoverable "aligned but short" residue — do not assume
+the 49 % transfers.** If humans absorb vertical misplacement freely, the α frontier reopens; if
+they do not, the shipped configuration is confirmed and §98's route 1 closes.
+
 **The fork this trial must resolve, and the offline tables cannot:**
 
 * **(a)** the meet feels **inert** — the human does all the work and notices — in which case a

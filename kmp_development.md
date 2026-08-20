@@ -7647,3 +7647,94 @@ now sorted in both arms and the check passes exactly.
 same deterministic order from the same loader, so it is a *constant*, not a variance — and §96's
 reproduction gate reproduces the shipped arm to 4.1e-10 mm. **It is a latent hazard for any
 future analysis that re-orders demos, and it is now recorded.**
+
+---
+
+## 98. ⚑ THE TERMINAL-VELOCITY TRADE-OFF IS AN OFFLINE TRADE-OFF — parked for the next corpus
+
+**Why this exists (Eric, 2026-08-20).** §92–§97 priced the terminal-velocity/placement trade
+across two families and four interventions and concluded that no arm is adoptable. That
+conclusion is correct **as an offline conclusion**, and the distinction is load-bearing enough
+to record as its own section rather than as a caveat inside §94: **every number in the trade is
+fidelity to a July demonstration, and the object is a robot that meets a stranger's fist in a
+way that works for them** (§78). The cost side of the trade — `on-face %` — is scored against a
+*fixed* prop face with a *frozen* partner trajectory. **Neither of those is fixed live.**
+
+### 98.1 What the trade actually costs, stated precisely
+
+⚑ **The currency is NOT millimetres, and this is the first thing to get right.** Across the α
+family the *placement* metrics barely move and the approach RMSE **improves**:
+
+| arm | `v*` (frac of demo) | **on-face %** (Δ, ≈ takes) | approach RMSE | `place_mm` | jerk ÷ demo |
+|---|---|---|---|---|---|
+| **shipped (position)** | +0.009 (5 %) | **91.0** | 20.97 | 16.62 | 4.38 |
+| B4 progress input | +0.027 (17 %) | 89.0 (−2.1, **6**) | 21.04 (+0.08) | 16.86 (**+0.24**) | 4.65 |
+| α = 0.10 | +0.063 (39 %) | 78.6 (−12.4, **36**) | 20.84 (**−0.13**) | 18.90 (+2.28) | 1.15 |
+| α = 0.00 (pure rate) | **+0.100 (63 %)** | 72.8 (−18.3, **53**) | **20.61 (−0.36)** | 20.99 (+4.37) | **1.81** |
+
+**Pure rate is better on approach RMSE, 4× smoother, carries 63 % of the demonstrated terminal
+velocity — and misses the prop on 53 more takes out of 290.** So the trade is not "millimetre
+accuracy for velocity"; it is **discrete contact misses for velocity**, and it is only visible
+at all because `on-face %` exists. §94.4's rule in its sharpest form: *the demoted metric
+flatters the new arm, and reading `pos@contact` alone would have adopted a worse system.*
+
+### 98.2 ⚑ Three routes could recover that cost, and this corpus can settle NONE of them
+
+**The 18.3-point cost is measured under two assumptions that only hold offline: the partner
+trajectory is frozen (§the arrival metric's coupled-counterfactual scope condition), and the
+contact face is 50 × 86 mm.** Relax either and the cost changes. Three branches, and they are
+**different mechanisms with different evidence requirements** — the paper should name all three
+and commit to none:
+
+1. **The human's own loop closes it.** The acceptance bar has been *"good enough that the
+   human's own loop closes the residual"* since track A, and the human does **~71 %** of the
+   accommodating (§72 finding 5). ⚠ **But this is weaker than it first sounds and the reason is
+   §87:** `on-face %` is built **in-plane**, precisely so the closing axis cannot launder into
+   it. So the residual the α arms add is **placement**, not §79's "aligned but short" 49 % —
+   and those are absorbed differently. A shortfall is closed by a human who was *still closing
+   anyway*; a vertical misplacement must be absorbed by re-aiming. **Do not transfer §79's
+   result to this question.** *Live evidence required.*
+2. **Positional tolerance is wider than the face.** Unmeasured, and it is the standing top
+   blocker (`notes/POSITIONAL_TOLERANCE_PROTOCOL.md`). If a person accepts ±40 mm vertically,
+   most of the α family's extra misses are inside tolerance and the trade nearly vanishes.
+   *Capture-side, no robot, ~1 day.*
+3. ⚑ **A taller contact face.** §81 measured that **every miss is vertical** (lateral 0.0–0.3 %)
+   because the face is ±43 mm laterally but only **±25 mm vertically**, and concluded a taller
+   prop face buys more than a better estimator. **If the α arms' *extra* misses are vertical
+   too, a large part of the 18.3 points is a FIXTURE property, not a model property** — and it
+   is bought back with hardware rather than with tolerance or with the human. *This is the only
+   one of the three that is answerable offline, from the cached margins.*
+
+### 98.3 What is parked, and what would settle it
+
+⚑ **PARKED 2026-08-20 by explicit decision — more data is being collected and this belongs to
+that corpus, not to a re-mine of D2.** The corpus-fatigue budget is spent twice over and §94's
+frontier already sits past it; running the miss-direction check now would be a fifth exploratory
+pass on the same 290 takes to sharpen a claim the paper is not making.
+
+**For the next corpus, in cost order:**
+
+* **(cheap, offline) Miss-direction decomposition of the α arms.** Are the *extra* misses
+  vertical, and how many sit within a hypothetical taller face? Answerable from the cached
+  per-take margins in `output_param.json`. **Pre-register it** — it is a new question on
+  existing data and the standing rule binds.
+* **(capture-side) Positional task tolerance**, unchanged and still the top blocker on any
+  absolute reading. It is what converts branch 2 from a hope into a number.
+* **(live) The terminal-velocity fork in `notes/LIVE_TRIAL_PROTOCOL.md`**, which already carries
+  the four-step unprompted-first questioning order and records **at which step** a participant
+  raises the stopped arrival. That is branch 1's instrument and it is already specified.
+* **(live, and it is the real question) Does a faster meet READ better?** Nothing offline can
+  answer it. §92 is a **disclosure** precisely because no evidence exists either way — and if a
+  live trial finds that participants do not notice an arm arriving stopped, the entire trade
+  becomes moot and the shipped configuration is simply correct.
+
+### 98.4 The framing consequence for the write-up
+
+**Write the limitation three-branched, not hedged.** *"We chose placement over velocity"* is
+weaker and less true than *"the offline trade costs contact placement; three distinct routes
+could recover it — the human's own loop, task tolerance wider than our fixture, or a taller
+contact face — and we name what would decide each."* The second says **what experiment settles
+it**, which is the difference between a limitation and a research direction. ⚑ **It is also the
+honest form:** the project's own standing rule (§78) says the offline tables are outranked by
+positional tolerance and a live trial the moment either exists, and §92–§97 are exactly the kind
+of result that rule was written for.

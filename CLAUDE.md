@@ -11,16 +11,21 @@ Everything after that is historical, and every superseded section carries a bann
 
 ---
 
-# CURRENT FOCUS (2026-08-19) — ALL THREE WORK ORDERS CLOSED. Offline work is DONE.
+# CURRENT FOCUS (2026-08-20) — ALL WORK ORDERS CLOSED. Offline work is DONE.
 
 > **Read this section first.** Everything below the STATUS block is the accumulated
 > results record and the corpus contract — reference material, not a task list.
 
-**Context that sets the scope.** Submission deadlines are mid-September. **W8, W9 and W10
-have all run and all three are written up (`kmp_development.md` §90, §91, §92). There is no
-open offline work order.** What remains is capture-side, live, or writing. The
-corpus-fatigue budget is now spent twice over — **anything further is pre-registered before
-it is run or it does not get quoted.**
+**Context that sets the scope.** Submission deadlines are mid-September. **W8–W13c have all
+run and all are written up (`kmp_development.md` §90–§98). There is no open offline work
+order.** What remains is capture-side, live, or writing. The corpus-fatigue budget is now
+spent several times over — **anything further is pre-registered before it is run or it does
+not get quoted**, and the terminal-velocity follow-ups are **parked for the next corpus**
+(§98.3), not run here.
+
+⚑ **More data is being collected (Eric, 2026-08-20).** Anything the D2 tables leave open —
+above all §98's three routes for recovering the terminal-velocity trade — belongs to **that**
+corpus, pre-registered, and **not** to a further re-mine of these 290 takes.
 
 **The three contributions the write-up rests on, and how well each is NOW supported:**
 
@@ -28,7 +33,7 @@ it is run or it does not get quoted.**
 |---|---|---|---|
 | **1** | **The commit-relative framing is what enables cross-user transfer** | §89 (identity cost +0.52 mm, no identity cliff) **+ §90, which measured it within D2** | ✅ **CLOSED — and it is now the paper's strongest claim.** The output frame is worth **14×** the input frame (output spread 40.6 mm vs input 3.1 mm); the commit frame is the only one that **normalises bodies** as well as cancelling stance |
 | **2** | **Input/output spec development** — `[sep]` vs `[sep, closing]`, and at what sensing rate | §55 / §62 / §74; the rate ablation is the honest bound | ✅ unchanged. **Not a headline on its own** — it is evidence for the *design-process* contribution; presenting it as a third independent claim invites §62 as a rebuttal |
-| **3** | **A dynamic contact interaction, recreated** | §72 / §80 / §81 placement; §70 covariance | ⚠️ **NARROWED by §91 and §92.** The estimator's behavioural case is withdrawn (§91) and the arm **arrives stopped** (§92). A live feasibility run is the remaining evidence, and it is **capture-side** |
+| **3** | **A dynamic contact interaction, recreated** | §72 / §80 / §81 placement; §70 covariance | ⚠️ **NARROWED by §91 and §92, then CHARACTERISED by §94–§98.** The estimator's behavioural case is withdrawn (§91) and the arm **arrives stopped** (§92) — but the fix is now priced across **two families and four interventions** (§94/§96), the mechanism is **measured** (§97, ~54 %), and §98 names the **three routes that could recover the cost live**. **Write it three-branched, not hedged.** A live feasibility run is the remaining evidence, and it is **capture-side** |
 
 ## What the three work orders returned — read these before writing anything
 
@@ -109,7 +114,14 @@ it — the k-NN is worse.**
   a hazard for anything that re-orders demos).
 - ⚑ **A metric set validated on one family of models is not thereby validated on another**
   (§94.4) — `pos@contact`, approach RMSE and `on-face %` split in *direction* the moment the
-  output parameterisation changed.
+  output parameterisation changed. ⚑ **Sharpest form (§98.1): the rate arm is BETTER on
+  approach RMSE and misses the prop on 53 more takes.** Reading the demoted metric alone would
+  have adopted the worse system. **State the cost in the currency that moves** — here, discrete
+  misses, not millimetres.
+- ⚑ **An offline cost is measured under offline assumptions — name them before calling it a
+  trade-off** (§98.2). `on-face %` freezes the partner trajectory *and* the 50 × 86 mm face;
+  live, neither holds. A limitation that names **what experiment would settle it** is a research
+  direction; one that does not is an excuse.
 
 
 ## NOT this workspace, and not before the deadline
@@ -132,6 +144,16 @@ it — the k-NN is worse.**
   eq.26 covariance is uniquely…"*). Cheap insurance, not deadline work.
 - **Any new metric.** The apparatus is already more thorough than the venue expects, and the
   budget is declared spent.
+- ⚑ **The terminal-velocity trade-off's three recovery routes (§98) — PARKED 2026-08-20 for the
+  NEXT corpus, by explicit decision.** §92–§97 priced the trade offline; the cost is **18.3 pts
+  of `on-face %` = 53 discrete misses**, NOT millimetres (approach RMSE *improves* on the rate
+  arm). That cost is scored with a **frozen partner** and a **fixed 50 × 86 mm face**, and
+  neither holds live. Three routes could recover it — the human's own loop, tolerance wider than
+  the fixture, or **a taller contact face** (§81: *every* miss is vertical; ±43 mm lateral vs
+  ±25 mm vertical). ⚑ **Only the third is answerable offline** — a miss-direction decomposition
+  of the α arms from the cached `output_param.json` margins — and it is **deliberately not run
+  here**: it would be a fifth exploratory pass on the same 290 takes. **Pre-register it against
+  the new corpus.** ⛔ **Never write that a faster meet reads better** — nobody has measured it.
 
 
 > ## STATUS / RESULTS RECORD — the accumulated D2 findings (2026-08-13 → 2026-08-18)

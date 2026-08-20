@@ -166,6 +166,33 @@ and arrives without momentum; we measured what it would cost to fix that, across
 and four interventions, and every route costs either contact placement or the calibrated
 uncertainty we are claiming.* That is a contribution, not a defect.
 
+### 5b. ⚑ AND WRITE THE TRADE THREE-BRANCHED, NOT HEDGED (§98)
+
+**Two things must be said in the same breath as the trade-off, or the limitation reads as a
+choice rather than as a research direction.**
+
+**First, name the currency.** ⚑ **The cost is NOT millimetres.** Across the α family the
+placement metrics barely move and approach RMSE **improves** (pure rate: 20.97 → **20.61 mm**,
+4× smoother) — the cost is **18.3 points of `on-face %`, i.e. 53 discrete contact misses out of
+290**. Write it that way. *Reading `pos@contact` alone would have adopted the worse system*, and
+that is §94.4's rule in its sharpest available form.
+
+**Second, name what would recover it.** The 18.3 points are measured with a **frozen partner**
+and a **fixed 50 × 86 mm face**; neither holds live. Three distinct routes, named and committed
+to none:
+
+| route | why it is live | what settles it |
+|---|---|---|
+| **the human's own loop** — they do ~71 % of the accommodating (§72) | ⚠ but `on-face %` is built **in-plane** (§87), so this is *placement*, not §79's "aligned but short" 49 % — **do not transfer that result** | live trial (`LIVE_TRIAL_PROTOCOL.md`, terminal-velocity fork) |
+| **tolerance wider than the face** | unmeasured; still the top blocker | `POSITIONAL_TOLERANCE_PROTOCOL.md`, ~1 day, no robot |
+| ⚑ **a taller contact face** — §81: **every miss is vertical**, face is ±43 mm lateral but only **±25 mm vertical** | if the α arms' *extra* misses are vertical too, much of the cost is a **fixture** property, not a model one | cheap offline check on cached margins — **parked for the next corpus, pre-register it** |
+
+**The sentence to write:** *the offline trade costs contact placement; three distinct routes
+could recover it — the human's own loop, task tolerance wider than our fixture, or a taller
+contact face — and we name what would decide each.* ⛔ **Do not write** *"we chose placement over
+velocity"* — it is weaker and less true. **And do not write that a faster meet reads better;
+nobody has measured it, which is exactly why §92 is a disclosure.**
+
 ---
 
 ## 6. WHAT THE CORPUS CANNOT SUPPORT — put these in scope conditions, in these words
