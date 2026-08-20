@@ -7419,3 +7419,137 @@ ungated position error is carried **solely** to reproduce the reference. *Twice 
 orders, the reference table stored a different configuration from the one under test. Check
 which configuration a table holds before gating against it — it is now the most common way a
 gate fails in this workspace for a reason that is not a real defect.*
+
+---
+
+## 96. W13 — CAN THE POSITION OUTPUT DELIVER TERMINAL VELOCITY? ⚑ Branch B, and the tension is STRUCTURAL
+
+**Why this exists (Eric, 2026-08-19).** §94 tested **one** of two branches and §95's failure was
+written as if it closed the question. It did not, and the push-back was right: terminal velocity
+is a key component of the interaction, so the branch that keeps everything §95 protects had to
+be tried before the question could be closed.
+
+| | artifact | cost | status |
+|---|---|---|---|
+| **96.1** | `experiments/d2_terminal_fix.py` → `notes/d2/terminal_fix.json` | 35 fits, 8 arms × 5 folds | **NEW** |
+| **96.2** | `experiments/d2_progress_covariance.py` → `notes/d2/progress_covariance.json` | 16 fits, 8 splits | **NEW** |
+
+**The mechanism, stated properly.** The KMP commands position, so the commanded velocity is
+never fitted — it is **v(t) = ∇p̂(s)·ṡ(t)**, the gradient of the learned position field along the
+query path. Two families of fix: **(A) stop commanding position** (§94/§95 — works, costs 18 pts
+of on-face, fails the covariance gate) and **(B) steepen the field**, which keeps the position
+output and everything §95 protects. **Branch B had never been tried.**
+
+⚑ **The number that makes it sharp:** `E[v|s]` = **+0.153 m/s** (§93.2) against
+`∇E[p|s]·ṡ` = **+0.009** (§92). **The derivative of the regression is not the regression of the
+derivative** — a ~17× gap on the same data. And it is **not KMP-specific**: `knn` stalls on
+44.8 % of takes, `dist` on 65.2 %. Every conditional-mean estimator in the comparison shows it.
+
+**Reproduction gate 4/4 PASS** — B0 reproduces the cached `kmp_gated` per take and §87's
+placement family exactly. **The output FORM is unchanged on every arm, so `on-face %`,
+`place_mm` and RMSE keep their meaning — §94.4's warning does not bite here**, which is the
+methodological advantage of this branch.
+
+### 96.1 The table
+
+| arm | `v*` m/s | Δ`v*` vs B0, paired [95 % CI] | final-80 ms | back-off | stalled % | appr RMSE | **on-face %** | McNemar lost/gained | jerk ×demo |
+|---|---|---|---|---|---|---|---|---|---|
+| **B0 shipped** | +0.009 | — | 0.93 | 2.79 | 50.3 | **20.97** | **91.0** | — | 4.38 |
+| B1 `kh`×2 | +0.004 | **−0.0072** [−0.0103, −0.0032] | 0.38 | 2.49 | 54.8 | 21.51 | 89.7 | 6/2 | 4.53 |
+| B1 `kh`×4 | +0.001 | **−0.0111** [−0.0150, −0.0055] | 0.32 | 2.33 | 53.4 | 22.07 | 88.6 | 10/3 | 4.80 |
+| B1 `kh`×8 | +0.003 | — | 0.26 | 2.46 | 52.4 | 22.19 | 85.5 | — | 5.38 |
+| B1 `kh`×16 | −0.001 | — | −0.38 | 3.21 | 53.4 | 22.70 | 83.4 | — | 6.43 |
+| **B2 local-linear** | **+0.038** | **+0.0155** [+0.0103, +0.0235] | 3.19 | **0.29** | **36.6** | 23.14 | ⛔ **74.8** | ⛔ **47/0** | 2.89 |
+| B3 joint [p;v] | +0.014 | +0.0042 [+0.0007, +0.0068] | 1.43 | 1.95 | 46.9 | **20.86** | 89.7 | 8/4 | 3.83 |
+| **B4 progress input** | **+0.027** | **+0.0133** [+0.0083, +0.0192] | 2.32 | 2.05 | 42.4 | 21.04 | **89.0** | 10/4 | 4.65 |
+| *demonstration* | *+0.160* | — | *12.51* | *0.00* | *13.4* | — | ***93.4*** | — | *1.00* |
+
+### 96.2 ⚑ P1 IS FALSIFIED, and it kills the most attractive hypothesis
+
+**Narrowing the kernel does not raise terminal velocity — it LOWERS it**, monotonically
+(+0.009 → +0.004 → +0.001 → −0.001), while costing 7.6 points of on-face %, 1.7 mm of RMSE and
+making the command **47 % rougher**. **Over-smoothing is not the cause**, and the reason is
+visible once stated: the reference points are themselves **GMR conditional means**, already
+flattened in the terminal region, so tracking them harder buys variance, not gradient. ⚑ *The
+bandwidth was the cheapest and most plausible explanation, and it is simply wrong.*
+
+**P3 confirmed as a null, exactly as pre-registered.** The joint [p;v] output moves `v*` by
++0.0042 — the Gaussian block kernel is block-diagonal, so the extra rows couple to the position
+rows only through the ridge term. **Stated in advance so that the null reads as confirmation of
+the mechanism rather than as a failed arm.**
+
+**P2 confirmed in direction and prohibitive in cost.** Local-linear is the textbook boundary-bias
+fix and it works on the physics — back-off collapses **2.79 → 0.29 mm**, stalled 50.3 → 36.6 %,
+jerk *improves* to 2.89× — but it loses **16.2 points of on-face %** on **47 takes lost against
+0 gained.** That is not a trade-off, it is a different, worse operating point.
+
+### 96.3 ⚑ P4's ANTECEDENT IS SATISFIED — and §93.2's conclusion was over-generalised
+
+The causal progress channel (`1 − min-separation-so-far / initial`; monotone, zero-enrollment)
+**raises `v*` by +0.0133 [CI excludes zero] AND reduces back-off (2.79 → 2.05 mm)** at a cost of
+**2.1 points** of on-face — 10 takes lost, 4 gained.
+
+**P4's frozen reading was: *if it raises `v*` AND reduces back-off, the fault was never the
+output at all and §93/§94's framing needs amending.* It does, so it does.** ⚑ **§93.2 concluded
+"the input is not the bottleneck" from the fact that `E[v|s]` already equals the demonstrated
+value. That is true of the terminal-velocity MAGNITUDE and false of the PHASE** — the arm peaking
+early is a trajectory-level property, and a progress variable is exactly what separates "early,
+slow, holding" from "late, slow, arriving". **I over-generalised a correct result about one
+quantity into a claim about the whole fault.**
+
+**Efficiency, Δ`v*` per point of on-face surrendered:** B4 **0.0063**, α = 0.10 (§94) 0.0044,
+B2 0.00096. **B4 is the most efficient lever found — and only 1.4× better than the α family it
+was meant to beat.**
+
+### 96.4 ⚑ B4 KEEPS THE COVARIANCE GATE — but the margin erodes
+
+| fold | AMP position | AMP progress |
+|---|---|---|
+| **D2_01** | 1.18 | **1.02** |
+| D2_02 | 1.29 | 1.15 |
+| D2_03 | 1.21 | 1.24 |
+| D2_04 | 3.06 | 2.39 |
+| D2_05 | 4.65 | 3.41 |
+| **minimum** | **1.18** | **1.02** |
+
+**It passes** — unlike the α family's 0.59 — but **1.02 is not a comfortable pass**, and it is on
+D2_01, the fold anomalous in every analysis since §92. There is no error bar on amplification at
+n = 5. **Reproduction gate 10/10.**
+
+⚑ **And there is a bill that is larger than the gate.** B4 changes the **input**, and
+distance-to-support is a **pure function of the input frame** (§90.3). So **§89's entire
+cross-user chain — support-distance quintiles, the identity-cliff test, the person curve, the
+bodies-vs-takes result — is computed on the frozen input and would have to be re-run before B4
+could be adopted.** That is the paper's spine. **A pass here is a licence to investigate, not to
+switch.**
+
+### 96.5 The verdict, read against the frozen stopping rule
+
+The rule was: *if no branch-B arm moves `v*` beyond the noise floor while holding on-face within
+~2 points of 91.0, the finding is structural.* **B4 moves `v*` beyond the noise floor (CI excludes
+zero) and lands at 89.0 — 2.1 points below, marginally outside the bar.** ⚑ **That is neither a
+clean pass nor a clean trigger, and it must not be rounded in either direction.** The honest
+statement is the one the magnitudes force:
+
+> **The best branch-B arm reaches 17 % of the demonstrated terminal velocity while holding
+> placement. The best arm at any cost (local-linear) reaches 24 % and destroys placement.**
+
+⚑ **THE STRUCTURAL FINDING, and it is the result of this work order.** Three mechanically
+unrelated interventions — changing the **output form** (§94), changing the **local estimator**
+(B2), and changing the **kernel bandwidth** (B1) — all move terminal velocity and contact
+placement in **opposite directions**, and the third does not even buy velocity. **The tension is
+not an artefact of one parameterisation.** It is a property of commanding the **conditional mean**
+of a set of demonstrations that arrive at slightly different moments: averaging over arrival
+jitter flattens the terminal gradient, and every estimator in this project's comparison set —
+KMP, k-NN, `dist` — inherits it.
+
+**What this licenses in the write-up.** Not "we fixed it", and not "it is a tuning failure". It
+is a **characterised limitation with a measured frontier and a named mechanism**:
+*a conditional-mean estimator commanded in position cannot deliver the demonstrated terminal
+velocity without surrendering contact placement, and we show this across three independent
+interventions.* That is a stronger and more general statement than any of the individual arms.
+
+**⛔ The stopping rule binds and there is no sixth arm.** The obvious next move — **combine B4's
+progress input with a small α** — is exactly the post-hoc arm-hunting the rule was frozen to
+prevent. If it is taken up it is **W14, pre-registered from scratch**, and it must carry §89's
+re-run in its cost estimate.
