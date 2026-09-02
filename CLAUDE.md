@@ -1,9 +1,11 @@
 # CLAUDE.md — KMP development workspace
 
 This file provides guidance to Claude Code (claude.ai/code) when working in the
-**KMP development / falsification** workspace. Companion to `kmp_development.md`
-(the workspace's **outbound** decision record) and the eBIP `KNOWLEDGE_TRANSFER.md`.
-Current as of **2026-08-19**.
+**KMP development / falsification** workspace. Companion to the **`kmp_development*.md`
+family** (the workspace's **outbound** decision record — since 2026-09-02 four files split
+by ROLE: spine / D2 / D3 / archive, sharing one §-INDEX; see DOCUMENT FLOW) and the eBIP
+`KNOWLEDGE_TRANSFER.md`.
+Current as of **2026-09-02** (DOCUMENT FLOW re-cut; direction below is unchanged from 2026-08-19).
 
 **Reading order:** **CURRENT FOCUS (2026-08-19)** immediately below → the **STATUS /
 RESULTS RECORD** block → **D2 CORPUS — AS RECORDED** (the loader is written against it).
@@ -17,7 +19,8 @@ Everything after that is historical, and every superseded section carries a bann
 > results record and the corpus contract — reference material, not a task list.
 
 **Context that sets the scope.** Submission deadlines are mid-September. **W8–W13c have all
-run and all are written up (`kmp_development.md` §90–§98). There is no open offline work
+run and all are written up (outbound family, §90–§98 — now in `kmp_development_D2.md`).
+There is no open offline work
 order.** What remains is capture-side, live, or writing. The corpus-fatigue budget is now
 spent several times over — **anything further is pre-registered before it is run or it does
 not get quoted**, and the terminal-velocity follow-ups are **parked for the next corpus**
@@ -670,25 +673,55 @@ alone are 7.8 M messages per session and the training segment is a few seconds o
 >   and copied in. It carries direction, scope decisions, invariants and gates.
 >   **Treat it as authoritative and do not edit it to record progress** — an edit
 >   here is overwritten on the next copy-in, and the project never sees it.
-> ⚑ **SPLIT 2026-08-20 — the outbound record is now TWO files, and §-numbering is global across
-> both.** `kmp_development.md` holds the **LIVE** sections (standing rules, current D2 results,
-> the deployment configuration, open capture-side items — 35 sections);
-> `kmp_development_archive.md` holds tracks A/B/C, D1, Tier 0/1, W1–W7 as-run and **every
-> superseded or withdrawn section, banners intact** (63 sections). **Both open with the same
-> §-INDEX**, so any `§NN` resolves from either. **The split is by STATUS, not chronology** —
-> the hazard was that the most-cited sections included superseded ones (§55 is cited 36 times and
-> is superseded by §72; §69 was withdrawn by §75). ⚑ **New work appends to the LIVE file from
-> §99. Never renumber, never restart numbering in the archive.**
+> ⚑ **RE-CUT 2026-09-02 — the outbound record is now FOUR files, split by ROLE. §-numbering is
+> global and permanent across all four.**
 >
-> - **`kmp_development.md` is OUTBOUND.** It is the **workspace's** development and
->   decision record, written *here*, and attached back to the claude.ai project. It
->   is how completed work, results and mechanism findings travel back. When a track
->   lands a result, **write it there** — that is the only channel the project reads.
+> | file | holds | ~tokens | upload |
+> |---|---|---|---|
+> | **`kmp_development.md`** (SPINE) | the shared §-INDEX + the **cross-corpus method only**: §32 (settled scope), §57 (the deployment gate), §76 (value ordering), §77 (the failure-mode catalogue), §78 (offline numbers are a proxy) | ~14k | **always** |
+> | **`kmp_development_D2.md`** | the **30 D2 sections still LIVE** (§45–§98) | ~57k | with D3 |
+> | **`kmp_development_D3.md`** | **§99 onward — the reportable corpus.** ⚑ **New work appends HERE, from §126** | ~73k | when D3 is the topic |
+> | **`kmp_development_archive.md`** | tracks A/B/C, D1, Tier 0/1, W1–W7 as-run, and **every superseded or withdrawn section, banners intact** | ~65k | rarely |
+>
+> **All four open with the same §-INDEX**, so any `§NN` resolves from any of them; the index's
+> **`file` column** is the only place that says which one holds it. Upload sets: D3 work =
+> spine + D2 + D3 ≈ **144k tokens**; D3 alone = spine + D3 ≈ **87k**.
+> ⚑ **Never renumber, and never restart numbering in any file.**
+>
+> ⚑ **WHY THE AXIS CHANGED, because the previous one was also right at the time.** The
+> **2026-08-20 split was by STATUS** (live / archive) — the hazard then was that the most-cited
+> sections included superseded ones (§55 cited 36 times and superseded by §72; §69 withdrawn by
+> §75). That split **stopped doing its job once D3 grew**: a citation count over the D3 body found
+> the **ten most-cited D2 sections all sitting in the ARCHIVE** — **§89 alone is cited 60 times
+> from D3**, then §70 (25), §97 (23), §92, §91, §98, §90, §96, §95, §81 — so reading D3 required
+> the archive open anyway and the split saved nothing at the moment it was needed. The live file
+> had also become **74 % D3 by bytes**. ⛔ **The status hazard has NOT gone away — it is now
+> carried by the per-section banners and the index's `status` column, not by a file boundary.**
+> `kmp_development_D2.md` deliberately holds §72's headline table *and* §91's withdrawal of §69
+> in one file. **Read the banner, not the filename.** If that proves too weak, the D2 file is the
+> one to split again — by status, within the role.
+>
+> **The re-cut moved nothing else:** all 125 sections were verified present exactly once and
+> **byte-identical**, and the index verified to resolve for all 125 rows.
+>
+> - **The `kmp_development*.md` FAMILY is OUTBOUND.** It is the **workspace's**
+>   development and decision record, written *here*, and attached back to the
+>   claude.ai project. It is how completed work, results and mechanism findings
+>   travel back. When a track lands a result, **write it into the file whose ROLE
+>   it matches** — D3 results to `kmp_development_D3.md`, from §126. That family is
+>   the only channel the project reads. ⛔ **A result recorded only in `notes/`
+>   never reaches the project.**
+>
+> ⚑ **CITATION NOTE.** Older parts of this file say *"`kmp_development.md` §NN"*
+> from when the record was one file. **Read those as "the outbound family, §NN"** —
+> after the 2026-09-02 re-cut a `§NN` is resolved through the **shared §-INDEX's
+> `file` column**, not from the filename in the citation. They were deliberately
+> **not** rewritten: the numbers are permanent and correct, only the housing moved.
 >
 > Practical consequence: if this file states an expectation and the workspace's own
-> work contradicts it, the resolution goes in `kmp_development.md`, not in a local
-> patch to this file. Where the two disagree about a **past result**,
-> `kmp_development.md` wins; about a **plan or an invariant**, this file wins.
+> work contradicts it, the resolution goes in the **outbound family**, not in a local
+> patch to this file. Where the two disagree about a **past result**, the outbound
+> record wins; about a **plan or an invariant**, this file wins.
 
 ## Workspace tracks (know which one you are in)
 
