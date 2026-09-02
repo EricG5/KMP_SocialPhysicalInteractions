@@ -1,5 +1,9 @@
 # KMP Development — ARCHIVE (closed, superseded and withdrawn sections)
 
+> **STATUS 2026-09-02 — ARCHIVE quarter of the outbound record. FOUR files share ONE §-INDEX, so any `§NN` resolves from any of them.** ⛔ **REFERENCE ONLY — nothing here should drive current work.** It holds tracks A/B/C, D1, Tier 0/1, W1–W7 as-run, and every superseded or withdrawn section with its banner intact. **Current results are in `kmp_development_D2.md` (D2, still live) and `kmp_development_D3.md` (D3, reportable); the method spine and the index are in `kmp_development.md`.**
+
+
+
 > ## ⚑ THIS FILE IS REFERENCE ONLY. Nothing here should drive current work.
 >
 > Split out of `kmp_development.md` on **2026-08-20**. **Nothing was deleted, edited or
@@ -19,13 +23,36 @@
 > **Track C and D1 are both CLOSED for new analysis** and their multiple-comparisons budgets are
 > spent. D1 stays loadable **only** so a D1↔D2 delta remains measurable (§64).
 
+> ⚑ **RE-SPLIT 2026-08-28 — the boundary moved from *status* to *corpus*.** The paper's corpus is
+> **D3** and **D2 is internal decision-support that cannot be reported** (§117 scope banner), so
+> **every D2 result section moved here** from the live file. The nine D2 sections that are
+> corpus-independent and still bind stayed live: **§32, §57, §76, §77, §78, §80, §82, §86, §87**.
+> **Nothing was deleted, edited or renumbered.**
+
 ---
 
-## §-INDEX — all 98 sections, their status, and which file holds them
 
-> **Read this before resolving any `§NN`.** Numbering is **global and permanent across both
-> files** — a section keeps its number wherever it lives, and new work **appends to the live
-> file from §99 onward**. Never renumber: `CLAUDE.md`, `notes/`, the commit history and the
+> ⚑ **RE-CUT 2026-09-02 — the outbound record is now FOUR files, split by ROLE, not by status.**
+> The 2026-08-20 status split (live / archive) stopped doing its job: a citation count over the
+> D3 body found the **ten most-cited D2 sections all sitting in the archive** — **§89 alone is
+> cited 60 times from D3**, then §70 (25), §97 (23), §92, §91, §98, §90, §96, §95, §81. Reading
+> D3 therefore required the archive open anyway. The axis is now **role**:
+>
+> | file | holds | ~tokens | upload |
+> |---|---|---|---|
+> | **`kmp_development.md`** (spine) | this index + the cross-corpus method: §32, §57, §76, §77, §78 | ~10k | **always** |
+> | **`kmp_development_D2.md`** | the 30 D2 sections still LIVE (§45–§98) | ~55k | with D3 |
+> | **`kmp_development_D3.md`** | §99 onward — the reportable corpus | ~66k | when D3 is the topic |
+> | **`kmp_development_archive.md`** | tracks A/B/C, D1, Tier 0/1, W1–W7, everything superseded or withdrawn | ~76k | rarely |
+>
+> **Nothing was deleted, edited or renumbered** — every section is byte-identical to the record it
+> came from, banners intact. Only the index's *file* column changed. ⛔ **Numbering stays global
+> and permanent**; the `file` column below is the only place that says where a `§NN` lives.
+
+## §-INDEX — all 132 sections, their status, and which of FOUR files holds them
+
+> **Read this before resolving any `§NN`.** Numbering is **global and permanent across all four
+> files** — a section keeps its number wherever it lives, and new work **appends to `kmp_development_D3.md`, from §126 onward**. Never renumber: `CLAUDE.md`, `notes/`, the commit history and the
 > figures all cite these numbers.
 >
 > **Status key** — `LIVE` still governs current work · `SUPERSEDED BY §NN` / `WITHDRAWN BY §NN`
@@ -64,7 +91,7 @@
 | **§29** | archive | HIST | the D1 recording structure (planned OA-led, recorded CA-led) |
 | **§30** | archive | HIST | D1 session results — the comparator corpus. **Numbers frozen; do not re-score** |
 | **§31** | archive | HIST | D1 model results. ⚠ corrected in place by §34–§40; the synchrony statistic is retired |
-| **§32** | **live** | **LIVE** | ⚑ **SETTLED SCOPE** — the KMP owns the post-commit dynamic segment. Still the deliverable's definition |
+| **§32** | **spine** | **LIVE** | ⚑ **SETTLED SCOPE** — the KMP owns the post-commit dynamic segment. Still the deliverable's definition |
 | **§33** | archive | HIST | the D2 block-design critique that produced the recorded design |
 | **§34** | archive | HIST | the 83 ms synchrony is not a stall-repair artefact |
 | **§35** | archive | HIST | the 3-way input-frame test on D1. **Replicated within D2 by §90** |
@@ -77,8 +104,8 @@
 | **§42** | archive | HIST | the D1 accommodation split is not a constant. **The D2 version is §52 / §72** |
 | **§43** | archive | HIST | what Tier 1 changed in the D2 design |
 | **§44** | archive | HIST | Tier-1 tooling registry |
-| **§45** | **live** | **LIVE** | ⚑ W1 — the D2 loader, and the registration trap every other check survives |
-| **§46** | **live** | **LIVE** | W2 — standoff substantially cancels under a derived commit (141.5 → 36.9 mm) |
+| **§45** | **D2** | **LIVE** | ⚑ W1 — the D2 loader, and the registration trap every other check survives |
+| **§46** | **D2** | **LIVE** | W2 — standoff substantially cancels under a derived commit (141.5 → 36.9 mm) |
 | **§47** | archive | HIST | W1/W2 tooling registry |
 | **§48** | archive | HIST | W3 — the D2 baseline table. Result folded into §72 |
 | **§49** | archive | HIST | W4 — `hold` never arrives, and RMSE cannot see it. Folded into §72 |
@@ -89,50 +116,78 @@
 | **§54** | archive | ⛔ SUPERSEDED BY §57, §91 | launch timing and hold creep. **Creep is now non-discriminating and RETIRED** |
 | **§55** | archive | ⛔ SUPERSEDED BY §72 | ⛔ **the old consolidated result. DO NOT QUOTE** — its arrival figure is within-subject under a cross-subject heading |
 | **§56** | archive | HIST | W3–W7 tooling registry |
-| **§57** | **live** | **LIVE** | ⚑ hold creep FIXED by an INPUT gate, not an output deadband — **the deployment configuration** |
+| **§57** | **spine** | **LIVE** | ⚑ hold creep FIXED by an INPUT gate, not an output deadband — **the deployment configuration** |
 | **§58** | archive | HIST | `n_ref` — no action; the §51 hypothesis does not replicate |
 | **§59** | archive | HIST | agenda close |
 | **§60** | archive | HIST | what was left on D2, priced |
 | **§61** | archive | HIST | the orientation channel — a NEGATIVE result; a stereotyped profile |
-| **§62** | **live** | **LIVE** | ⚑ the closing-speed arrival advantage COLLAPSES at 26 Hz — the honest bound on contribution 2 |
+| **§62** | **D2** | **LIVE** | ⚑ the closing-speed arrival advantage COLLAPSES at 26 Hz — the honest bound on contribution 2 |
 | **§63** | archive | HIST | the H-cell hold/go test FAILS its pre-registered bar |
 | **§64** | archive | HIST | the D1 ↔ D2 delta — the margin over `dist` is preserved |
-| **§65** | **live** | **LIVE** | the calibration re-export is BLOCKED AT THE EXPORT — **an open capture-side item for subjects 6–10** |
+| **§65** | **D2** | **LIVE** | the calibration re-export is BLOCKED AT THE EXPORT — **an open capture-side item for subjects 6–10** |
 | **§66** | archive | HIST | Phase 14 close |
-| **§67** | **live** | **LIVE** | SCOPE DECISION — deploy live on Vicon; tracker transfer is future work |
-| **§68** | **live** | **LIVE** | the `dist` audit — it is near-optimal for its class, which is what licenses the margin over it |
+| **§67** | **D2** | **LIVE** | SCOPE DECISION — deploy live on Vicon; tracker transfer is future work |
+| **§68** | **D2** | **LIVE** | the `dist` audit — it is near-optimal for its class, which is what licenses the margin over it |
 | **§69** | archive | ⛔ WITHDRAWN BY §75 | ⛔ 'the machinery does not earn its place' — it scored the UNGATED KMP. **Do not quote** |
-| **§70** | **live** | **LIVE** | ⚑ **the covariance gate — the ONE property that stays KMP-specific** |
-| **§71** | **live** | **LIVE** | deployment readiness — smoothness and the ×4.3 jerk that gates the hardware check |
-| **§72** | **live** | **LIVE** | ⚑ **CONSOLIDATED RESULT — the section to quote**, as amended by §74–§98 |
+| **§70** | **D2** | **LIVE** | ⚑ **the covariance gate — the ONE property that stays KMP-specific** |
+| **§71** | **D2** | **LIVE** | deployment readiness — smoothness and the ×4.3 jerk that gates the hardware check |
+| **§72** | **D2** | **LIVE** | ⚑ **CONSOLIDATED RESULT — the section to quote**, as amended by §74–§98 |
 | **§73** | archive | HIST | Phase 14–15 tooling registry |
-| **§74** | **live** | **LIVE** | profile shaping is reproduced by NOTHING — and for a fist bump that is largely correct |
-| **§75** | **live** | **LIVE** | the correction to §69: score the configuration you intend to deploy |
-| **§76** | **live** | **LIVE** | the value ordering that decides which results are load-bearing |
-| **§77** | **live** | **LIVE** | ⚑ **RECURRENT FAILURE MODES — the catalogue. Read before designing any comparison** |
-| **§78** | **live** | **LIVE** | ⚑ **STANDING RULE — offline numbers are a proxy; the real interaction is the object** |
-| **§79** | **live** | **LIVE** | `pos@contact` is CONFLATED — decomposed into alignment and shortfall |
-| **§80** | **live** | **LIVE** | ⚑ contact scored against the PROP FACE — the alignment bar is physical |
-| **§81** | **live** | **LIVE** | the `k`-press latches — the contact reference is an independent measurement |
-| **§82** | **live** | **LIVE** | ⚑ METRIC AUDIT — which metrics depend on the contact offset and which cannot |
+| **§74** | **D2** | **LIVE** | profile shaping is reproduced by NOTHING — and for a fist bump that is largely correct |
+| **§75** | **D2** | **LIVE** | the correction to §69: score the configuration you intend to deploy |
+| **§76** | **spine** | **LIVE** | the value ordering that decides which results are load-bearing |
+| **§77** | **spine** | **LIVE** | ⚑ **RECURRENT FAILURE MODES — the catalogue. Read before designing any comparison** |
+| **§78** | **spine** | **LIVE** | ⚑ **STANDING RULE — offline numbers are a proxy; the real interaction is the object** |
+| **§79** | **D2** | **LIVE** | `pos@contact` is CONFLATED — decomposed into alignment and shortfall |
+| **§80** | **D2** | **LIVE** | ⚑ contact scored against the PROP FACE — the alignment bar is physical |
+| **§81** | **D2** | **LIVE** | the `k`-press latches — the contact reference is an independent measurement |
+| **§82** | **D2** | **LIVE** | ⚑ METRIC AUDIT — which metrics depend on the contact offset and which cannot |
 | **§83** | archive | ⛔ SUPERSEDED BY §84 | D2_02 first pass — the hand-body attribution is WRONG |
-| **§84** | **live** | **LIVE** | ⚑ D2_02 resolved — the marker→contact vector is BEHAVIOURAL, corpus-wide |
-| **§85** | **live** | **LIVE** | `reg_dev_mm` is the wrong metric — read any value as ~2.5× the geometric effect |
-| **§86** | **live** | **LIVE** | ⚑ **the admission gate that never existed** — per-take QC, and why filtering the TEST set is not a result |
-| **§87** | **live** | **LIVE** | ⚑ M1/M2 — `pos@contact` decomposed into placement and lag. **Quote `place_mm`** |
-| **§88** | **live** | **LIVE** | the ball model TESTED and REJECTED — §84's recommendation withdrawn |
-| **§89** | **live** | **LIVE** | ⚑ **CROSS-USER** — unseen-body cost, the person curve, and which body measurement matters |
-| **§90** | **live** | **LIVE** | ⚑ W8 — the within-D2 frame ablation; the OUTPUT frame is worth 14× the input |
-| **§91** | **live** | **LIVE** | ⚑ W9 — the k-NN through the §57 gate; the behavioural case is WITHDRAWN |
-| **§92** | **live** | **LIVE** | ⚑ W10 — terminal closing velocity; the arm arrives ALREADY STOPPED (a PHASE fault) |
-| **§93** | **live** | **LIVE** | W11 scoping probe — the demonstration does NOT stop; the fault is the output parameterisation |
-| **§94** | **live** | **LIVE** | W11 — the output-parameterisation frontier; the trade-off is real and steep |
-| **§95** | **live** | **LIVE** | W12 — the rate output FAILS the §70 covariance gate; the α family is not adoptable |
-| **§96** | **live** | **LIVE** | W13 — branch B; the terminal-velocity/placement tension is STRUCTURAL |
-| **§97** | **live** | **LIVE** | W13c — arrival jitter IS the mechanism, dose–response confirmed, but it explains ≤ 54 % |
-| **§98** | **live** | **LIVE** | ⚑ the terminal-velocity trade is an OFFLINE trade — three recovery routes, PARKED for the next corpus |
+| **§84** | **D2** | **LIVE** | ⚑ D2_02 resolved — the marker→contact vector is BEHAVIOURAL, corpus-wide |
+| **§85** | **D2** | **LIVE** | `reg_dev_mm` is the wrong metric — read any value as ~2.5× the geometric effect |
+| **§86** | **D2** | **LIVE** | ⚑ **the admission gate that never existed** — per-take QC, and why filtering the TEST set is not a result |
+| **§87** | **D2** | **LIVE** | ⚑ M1/M2 — `pos@contact` decomposed into placement and lag. **Quote `place_mm`** |
+| **§88** | **D2** | **LIVE** | the ball model TESTED and REJECTED — §84's recommendation withdrawn |
+| **§89** | **D2** | **LIVE** | ⚑ **CROSS-USER** — unseen-body cost, the person curve, and which body measurement matters |
+| **§90** | **D2** | **LIVE** | ⚑ W8 — the within-D2 frame ablation; the OUTPUT frame is worth 14× the input |
+| **§91** | **D2** | **LIVE** | ⚑ W9 — the k-NN through the §57 gate; the behavioural case is WITHDRAWN |
+| **§92** | **D2** | **LIVE** | ⚑ W10 — terminal closing velocity; the arm arrives ALREADY STOPPED (a PHASE fault) |
+| **§93** | **D2** | **LIVE** | W11 scoping probe — the demonstration does NOT stop; the fault is the output parameterisation |
+| **§94** | **D2** | **LIVE** | W11 — the output-parameterisation frontier; the trade-off is real and steep |
+| **§95** | **D2** | **LIVE** | W12 — the rate output FAILS the §70 covariance gate; the α family is not adoptable |
+| **§96** | **D2** | **LIVE** | W13 — branch B; the terminal-velocity/placement tension is STRUCTURAL |
+| **§97** | **D2** | **LIVE** | W13c — arrival jitter IS the mechanism, dose–response confirmed, but it explains ≤ 54 % |
+| **§98** | **D2** | **LIVE** | ⚑ the terminal-velocity trade is an OFFLINE trade — three recovery routes, PARKED for the next corpus |
+| **§99** | **D3** | **LIVE** ⚑ *interim, n = 3* | **D3 arrives** — the P1–P3 midway check: corpus health, the reference question, every design axis re-tested, and **§89's recruitment ask WITHDRAWN** (§99.7) |
+| **§100** | **D3** | **LIVE** ⚑ *interim, n = 3* | ⚑ **the KMP on D3** — transfer intact, separation under corpus shift, and **the margin the seam fills has COLLAPSED** |
+| **§101** | **D3** | **LIVE** | ⚑ **DECISION** — D3 collection continues to ≥ 8; the commit-height/preferred-height covariate is **DEMOTED** and D2-9 #6 does not carry to D3 |
+| **§102** | **D3** | **LIVE** | ⚑ **D3 CELL A — the abort intake.** Taxonomy is realized, not labelled (13 trainable / 17 eval-only / 2 dropped); ⚑ **the demonstration does NOT return to commit**; ⚑ the operator's noted takes are a **VERIFICATION input, not an exclusion list**. §77 instances 19–20 |
+| **§103** | **D3** | **LIVE** | ⚑ **D3 PHASE 1** — admission (12.8 % vs D2's 11.4 %); ⚑ **the D2 coordination gate is blind to the OA-side fault by construction**; ⚑ **every subject lands LOW** — a corpus-level vertical offset, §98 route 3 priced offline; ⛔ **the resolution floor did NOT shrink at 3× the training data**, and the covariance channel swings 8× on one fold |
+| **§104** | **D3** | **LIVE** | ⚑ **THE ORDER FLOOR IS THE REFERENCE SELECTION** — an order-invariant pick gives spread **exactly 0.000** on both worst folds, proving nothing else in the fit is order-sensitive; ⛔ **my `n_ref` sweep was underpowered by design** (a range over 4 draws); the fix is a METHOD CHANGE and is NOT adopted — run Phase 2 under both |
+| **§105** | **D3** | **LIVE** | ⚑ **D3 PHASE 2 — LOSO on 8 bodies.** Degenerate cell PASSES exactly (first time); ⚑ **the model out-scores the DEMONSTRATION on `on-face %`** — a metric finding, not a capability one, so on-face is no longer a fidelity metric on D3; the seam's margin is **31.9 pts vs D2's 83.7**; §87 replicates |
+| **§106** | **D3** | **LIVE** | ⚑ **THE ACCEPTANCE BAND** — D3 measured a per-subject positional tolerance and **nothing was using it**; the band is much tighter than the plate and the demonstration's 90 % becomes **~57 %** (quality-limited, direction unanimous); ⛔ **the prop face IS square** — the apparent tilt is §84's behaviour, quantified at −26° to +49° per subject |
+| **§107** | **D3** | **LIVE** | ⚑ **THE LATCHES ARE PRESSED CONTACTS** — §106.3's "the face is square" is **WITHDRAWN**; the apparent tilt is a **~90 mm fist LEVER** (attitude moves 8–13° between axes). ⛔ **Face squareness is UNDETERMINED** — the correction's noise is the size of the effect. The acceptance band survives. Capture ask: **put a marker on the prop** |
+| **§108** | **D3** | **LIVE** | ⚑ **D3 PHASE 3.2 — D3 has NO D2_05** (worst model-minus-own-demo gap −5.0 pts vs D2_05's −20.7). The model's on-face is ~constant while demos vary 75–100 %, so **on-face measures the DEMONSTRATION's bias**. ⚑ **3.1 — the person curve to k = 7 confirms §89.5:** accuracy flat past k = 3, covariance −42 %. ⛔ §89's 19–31× bodies-vs-takes does **NOT** replicate, but **covariance IS bought by bodies (42.7×)** |
+| **§109** | **D3** | **LIVE** | ⚑ **D3 PHASE 4 — THE ABORT BATTERY.** The 13 hold-confirming aborts are **FREE in training**. ⚑ **The model ADVANCES at a withdrawing human** — +15 mm median, +58 mm worst, on 88 % of takes, where the demonstration never exceeds 3.5 mm; §92's phase fault from the other side, and **COMMANDED, not executed**. ⛔ **The covariance is NOT the abort detector** (1.34×) — the retreat region is **thinly supported, not unsupported** |
+| **§110** | **D3** | **LIVE** | ⚑ **§70'S AMPLIFICATION GATE DOES NOT REPLICATE ON D3** — median AMP **0.660**, below 1 on **5 of 8** folds. ⚑ **The chain breaks at the SECOND link:** eq26↔support ρ = +0.93 but support↔error ρ = +0.24 — **eq.26 is a faithful support meter; on D3 support no longer predicts error**. §70 was a property of a **CORPUS**, not of eq.26. ⛔ The median is not quotable — the reference builder flips it. ⛔ After §91 + §110 **the contribution is the FRAMING** |
+| **§111** | **D3** | **LIVE** | ⚑ **D3 PHASE 5.1–5.2.** Across a **24× hold-decimation range** placement moves 0.57 mm / 2.19 pts against 4.43 mm / 4.8 pt floors — **the hold policy is NOT load-bearing**, retiring D2-9 #2's caveat. ⚑ **A taller face buys the DEMONSTRATION +8.1 pts and the KMP +1.6** — the vertical deficit geometry fixes is the **HUMAN's**; ⛔ never quote it as a model improvement. ⛔ `never_arrives` has no measured floor and is not read |
+| **§112** | **D3** | **LIVE** | ⚑ **D3 PHASE 5.3–5.4.** §92 replicates on the MEDIAN but ⚑ **the ADVANCING FRACTION went 8 % → ~50 %, six-fold** — **never quote the median without the advancing fraction**. The demo−`hold` margin is **31.9 pts vs D2's 83.7 because `hold` ROSE 9.7 → 58.1 %**: the derived commit does the placement work and the KMP adds 39.1 on top. ⛔ `v_star` differs 2.4× between reference arms. **112.1:** a reproduction gate binds only on a quantity computed the SAME way (§77 #21) |
+| **§113** | **D3** | **LIVE** | ⚑ **D3 PHASE 6.1 + 6.3.** Transfer **survives both ways** at matched volume (D2→D3 90.7 vs demo 90.0). ⛔ **§100.3's "+17 over the k-NN" DOES NOT SURVIVE** — inside a 5–8 pt draw spread; robust instead: **+53 pts over `dist`** on every draw. ⚑ **6.3 DECIDED: `input_sorted_gmr_reference` primary for D3 forward**, on **reproducibility, not accuracy**. ⚠ **This is a D2↔D3 transfer study end to end — audit its reportability before the paper leans on it** (§117.7's exposure) |
+| **§114** | **D3** | **LIVE** | ⚑ **D3 PHASE 6.2 — §101.2's FOURTH LEG WITHDRAWN.** D2's *r* = −0.081 does **NOT** reproduce (D3 pass-2 gives **+0.798** over 378 mm) — ⛔ but the correlation is **not established either**: confounded with measurement method, clean-subset permutation *p* = 0.083, and **P7's re-don delta exceeds the whole between-subject range**. ⚑ **The demotion STANDS on legs 1–3.** Forward obligation: **any accommodation analysis on D3 must condition on stature** |
+| **§115** | **D3** | **LIVE** | ⚑ **PREFLIGHT PACK — the offline half of hardware checks 1 and 2, plus two scope corrections.** ⛔ The **×4.3 RMS jerk** the outbound docs carried is a **D2** number at 60 Hz; on the stream the node actually commands (causal, gated, 240 Hz) the D3 model is **×11.4 median / ×41.6 worst**, and ⚑ **the ratio is a THIRD derivative, NOT stable across rates** — the cross-corpus comparison is unresolvable. ⚑ **The frozen reading rule was amended by its own negative control:** ⛔ **sub-millimetre position error does not exonerate a controller — the RATIO is the finding** (§77 #21) |
+| **§116** | **D3** | **LIVE** | ⚑ **PHASE INPUT — the commit-anchored map has NO STATE; a closed-loop CA↔OA gap supplies it.** `gap = \|sep − corr\|` is a function of the OUTPUT, so it is a **feedback law scorable only in CLOSED LOOP**. At ×0.5 arrivals go **76.6 → 83.4 %** at no measured cost; ⛔ it buys **ARRIVAL and PHASE, not terminal velocity**; ⚑ **the WEIGHT matters more than the idea**. ⚑ **§116.6 inverts the framing — a plain `knn k=100` on the UNCHANGED input already beats the shipped KMP**, so the channel **removes a KMP-specific deficit**; ⛔ never write that it beats the k-NN. §116.7–.8: better self-knowledge, **worse body transfer**; the cost is **VARIANCE, not level**. ⚑ **AMENDED THROUGHOUT BY §117** |
+| **§117** | **D3** | **LIVE** | ⚑ **PHASE-INPUT CLOSEOUT — NOTHING ADOPTED; `P0 [sep, closing]` remains the shipped input**, and that is **over-determined on D3 alone**: the gain is **VOLUME-contingent** (+6.56 pts at ~250 training takes, **−2.42** at 30 from other bodies), a **matched k-NN is ahead on arrival** (88.1 vs 87.5 — §91 finally applied), and **the scale is NOT IDENTIFIED at n = 8** (per-fold selection is **4.7 pts WORSE** than fixing ×1). ⛔ The "transfer mechanism" reading is **WITHDRAWN**; ⛔ §117.6 — the selected arm fails the frozen `accept %` bar **by 0.16 of one take**, so decide on the reasons that do not hinge on one take. ⛔ **§117.7 (the D2 cross-corpus check) is INTERNAL ONLY, NOT REPORTABLE.** ⚑ **§117.1 — the conjunction floor is measured: per-fold max 19.05 / median 4.82, POOLED 3.59; a per-fold floor and a pooled floor are different quantities.** ⚑ §117.8 — **body count is NOT the mechanism** behind §70's non-replication |
+| **§118** | **D3** | **LIVE** | ⚑ **W-FINAL — the k frontier, the abort on the gap arms, the frozen-partner confound, the feedback path.** ⚑ **TWO NEW FLOORS: jerk 210.2 @60 Hz / 2269.5 @240 Hz, `v*` 0.0517** — neither existed, and the 60 Hz jerk floor is 64 % of `P0`'s own value. ⚑ **At matched accuracy there is NO measurable smoothness difference** (B1, both readings) — §117.3's 1.7× holds only against a k-NN **10.9 pts MORE accurate**. ⚑ **`v*` is ESTIMATOR-dependent**: monotone dose–response, `k=10` reaches **80 %** of the demonstrated value where the KMP reaches 14 % — ⛔ the input was never the bottleneck — **but it trades against smoothness**. ⛔ **ABORT: the prediction FAILED — the gap arms are worse on BOTH** advance (worst **234.9 mm** vs 45.8) and latency (+35.4 ms); a **safety bar** is now required, §116.5 amended; the **k-NN is safer than the KMP**. ⚑ **OVERSHOOT: the LEVEL is a proxy artifact (3.4–37.8 %), the GAP is NOT** (+16.6 at the matched horizon) — ⛔ §117.6 stands. ⚑ **HARDWARE REQUIREMENT: feedback lag < 50 ms** (a 10 mm static offset is harmless) |
+| **§119** | **D3** | **LIVE** | ⚑ **Two follow-ups to §118, both explanatory, nothing adopted.** ⚑ **§119.1 — the k-NN's abort safety is STRUCTURAL:** a k-NN mean is a convex combination and its envelope excursion is **exactly 0** everywhere (positive control); the KMP leaves the demonstrated envelope on **65.6 % of abort takes vs 3.1 % of approach takes** for a query only 1.6× further off-support. ⚠ Worst excursion is the SAME in both windows — it separates by **prevalence, not an absolute barrier**. ⛔ Bounded by demonstrations ≠ bounded by a safety envelope; §118.3's safety bar stands. ⚑ **§119.2 — cost does NOT discriminate:** every arm fits the 4.167 ms budget at p99 (KMP 19.3 %, `k=12800` 48.4 %); resident set **3.26 MB** — ⛔ two of this workspace's own claims WITHDRAWN. ⚑ **§119.3 — the frontier is THREE-way:** accuracy is **U-shaped** in `k` with three metrics peaking at three different `k` (50/400/800), so §118.1's "matched accuracy" is **metric-dependent**. §77 instance 26 |
+| **§120** | **D3** | **LIVE** | ⚑ **W-LOWDATA Arm A — at ONE training body the estimator choice is UNRESOLVABLE, not equal.** ⛔ §120.3: reading the `k = 1` cells as "parity" was the trap — the **paired** gap's within-fold spread is **20.6–29.1 pts** against a gap of 0.4–3.4, and the sign flips. ⚑ **The k-NN's arrival lead is bought by BODIES, not by takes.** ⚑ **The `k`/pool confound is MEASURED:** a fixed `k = 100` at 28 takes collapses `arr∧face` **82.5 → 32.5** while fraction-matched holds at 80.0 |
+| **§121** | **D3** | **LIVE** | ⚑ **W-LOWDATA Arms C1/C2 — genuinely low data, 3–21 takes.** ⚑ **SELECTION BEATS VOLUME at low volume:** `bounds` over `random` is **+3.71/+4.21 pts** pooled and **+8.8/+10.5 at five takes** — larger than any estimator gap in the same table. ⚑ **14 bounds-selected takes reach `arr∧face` 87.5** against 89.1 for all 253 — **98 % of performance from 5.5 % of the data**, and level with the human demonstration's 86.9. ⛔ C1 is an ESTIMATOR-EFFICIENCY measurement, **not** a deployment configuration (D2-9 #7); its LEVELS are not comparable to §120's |
+| **§122** | **D3** | **LIVE** | ⚑ **W-KNN-INPUT — the k-NN was NOT under-developed.** Nothing beats the shipped **raw** metric (88.8); standardising costs **−7.2**, inverse-distance **−6.2**, +`progress` **−7.2**, +`elapsed` **−14.7**. ⚑ **Standardising HURTS because it EQUALISES channels**, inflating the sparse lateral `sep_y` from 1.1 % to 25 % — **a small metric share is not a defect until it is tested.** ⚑ **Velocity IS load-bearing:** removing it costs **8.1 pts** and `v*` goes **NEGATIVE (−0.047 m/s — the arm retreats)**; weight above zero is inert. ⛔ `gap` deferred → §123 |
+| **§123** | **D3** | **LIVE** | ⚑ **W-KNN-GAP — the gap channel given to the k-NN with its OWN `k`. k-NN input parity is now COMPLETE and nothing beats `P0 [sep, closing]` raw.** Best gap **+0.30 pts** against a 3.59 floor, **positive on 2 of 8 folds** with a 10.0 pt pairing spread — noise with a sign. ⚑ **§117.3 was right for a partly wrong reason:** tuning `k` lifts the **CONTROL** 1.3 pts and halves the gain (+0.6 → +0.3) — **a handicapped control biases, it does not merely add noise.** ⚑ **N3 falsified: §122's "weight is nothing" is a property of the VELOCITY CHANNEL, not of the k-NN** — gap scale spans **19.7 pts**, so §116.2 extends intact. ⚑ **N2 falsified informatively: `k*` RISES with gap scale** (21 → 89) because `gap` is a function of the arm's own output, so `k` becomes a **loop-gain damper**. ⛔ §118.3's abort failure is NOT re-tested; nothing adopted. §77 instance 27 |
+| **§124** | **D3** | **LIVE** | **W-GATE-AUDIT — a reflexive coverage audit of every reproduction gate in §99–§123. VERIFICATION ONLY; nothing moves.** **36 gates across 23 artifacts, all opened; every one reconciles and no conclusion changes.** ⚑ §120.1's G1 reconciles **exactly** to its pre-registered 440 = 40 takes × 11 metrics, complete on both sides — the defect was an unstated denominator, not the gate. ⚑ **G1 was RE-POINTED**: the order's Arm-B G1 never ran (Arm B was superseded by Arm C). ⚑ **`segment_idx` alone appears in three joins and is safe in all three** — each is subject-scoped; the key was never the defect, **the key's scope not matching the join's** is. ⚠ One AT RISK (§121.1's G9, a control nothing depends on). ⚑ **Only 4 of 36 gates make coverage part of `passes`** — build that in from the start on the next corpus |
+| **§125** | **D3** | **LIVE** | ⚑ **W-PERSON-ARRIVAL — the person curve on the PRIMARY metric.** §108.2's *"flat past k = 3"* **SURVIVES for the KMP** (−1.33 natural / +2.97 VM, floor 3.59) and **FAILS for the k-NN** (+5.70 k3→7, +12.26 k1→7) — the saturation is **ESTIMATOR-specific, not metric-specific**, so a recruitment call from §108.2 **under-recruits for the arm that wins**. ⚑ **Bodies buy ALIGNMENT, not REACH:** `on-face` +7.3 while `arrives` **−1.5**; the reach/alignment divergence SHRINKS to **0.0**. `place`/`v*` inside their floors. ⛔ **No crossing** — the k-NN leads wherever anything is resolvable. ⛔ Worst fold **P5 = 37.5**; KMP **10.3 pts BELOW the human** on `arr∧face`. ⚑ **The k=1 degenerate gate was mis-SCOPED** (budget 29 ≠ median 36) — re-scoped it passes **0.000e+00 over 336** |
 
 ---
+
 
 ## THE ORIGINAL PHASE MAP (kept verbatim — it indexes the archived sections)
 
@@ -221,6 +276,8 @@ participant?**
 
 ---
 
+---
+
 ## 2. Why the pivot (design philosophy, not just "eBIP failed")
 
 - eBIP works **same-user** but does not generalize to unseen participants. Its BH2 failure is
@@ -240,6 +297,8 @@ participant?**
 
 ---
 
+---
+
 ## 3. Hard invariants (getting these wrong invalidates the experiment)
 
 1. **ORIENTATION is the verdict, not position.** Position already transfers across people. Always
@@ -256,6 +315,8 @@ participant?**
 5. **Output is full pose; orientation is the point** (but see §5 — score the axis, not roll).
 6. **Score through the same metric definitions as the eBIP LOO harness** so numbers are
    comparable (eBIP BH1 LOO ≈ 21.9 mm position).
+
+---
 
 ---
 
@@ -288,6 +349,8 @@ BH1/BH2.** (Also: BH2 has 58 *unscreened* demos vs BH1's 53 screened — screen 
 
 ---
 
+---
+
 ## 5. Cylindrical symmetry — roll is a free DoF
 
 The baton is a cylinder. **Body-z = long/symmetry axis** (body-x held vertical, body-y points
@@ -310,6 +373,8 @@ right when squared up; x and y are the *roll phase*).
 
 ---
 
+---
+
 ## 6. Frame architecture (settled)
 
 - **Input frame = `interaction_origin`** — receiver-head-anchored, yaw-only, frozen at onset, zero
@@ -326,6 +391,8 @@ right when squared up; x and y are the *roll phase*).
 
 ---
 
+---
+
 ## 7. Decision criteria (set from training data, BEFORE any variant output)
 
 Decision metric: geodesic **axis-direction** error (degrees) at the handover/grasp point on the
@@ -339,6 +406,8 @@ unseen user. **PASS requires BOTH:**
    `(errorA − errorB) ≥ 0.5 · errorA`.
 
 Plus a position sanity bound (must stay near eBIP-class ≈ 21.9 mm, not a regression).
+
+---
 
 ---
 
@@ -364,6 +433,8 @@ Plus a position sanity bound (must stay near eBIP-class ≈ 21.9 mm, not a regre
 
 The KMP port + eval (Stage 0–2) is **data-independent** and can be built now, in parallel with
 data collection, so the verdict is one run away when good data lands.
+
+---
 
 ---
 
@@ -394,6 +465,8 @@ the same anatomical thing for every user.
 
 ---
 
+---
+
 ## 10. What NOT to build (yet / here)
 
 - **No hierarchical KMP** (Qian) — reach is near person-invariant (y-extent ratio ≈ 1.07);
@@ -403,6 +476,8 @@ the same anatomical thing for every user.
 - **No scoring on position alone** (invariant #1). **No ROS2 / robot / live-mocap** here.
 - **KMP replaces the INTERACTIVE segment only** — keep the DMP approach/retreat, orchestration,
   IK, FRI.
+
+---
 
 ---
 
@@ -423,6 +498,8 @@ Baton + Receiver_Hand; heads feed `interaction_origin` only.
 
 ---
 
+---
+
 ## 12. Open items
 
 1. **Re-make hand marker** (back-of-hand, repeatable donning).
@@ -436,6 +513,8 @@ Baton + Receiver_Hand; heads feed `interaction_origin` only.
 ---
 
 # Phase 2 — Deployment (HR) dataset & interaction use-cases (added 2026-07-03)
+
+---
 
 ---
 
@@ -457,6 +536,8 @@ Two workstreams:
   "Reactive-KMP dataset (2026-07-02)".
 
 The interaction use-case discussion (§14–§16) came out of reviewing the HR recording methodology.
+
+---
 
 ---
 
@@ -485,6 +566,8 @@ Assessment:
 
 ---
 
+---
+
 ## 15. Use-case fit — which interactions suit the reactive KMP
 
 Direction lean (exploratory, not locked):
@@ -505,6 +588,8 @@ Direction lean (exploratory, not locked):
   speed-correlated 300–700 ms dropout eats the contact moment (the whole event) for fist bump /
   high five; handover tolerates it via the terminal settle, these do not. Validate **zero dropout
   in the contact window** as the first gate before any dynamic-interaction demo counts.
+
+---
 
 ---
 
@@ -548,6 +633,8 @@ produced a verdict.** Full data invariants live in CLAUDE.md "Fist-bump Vicon da
 
 ---
 
+---
+
 ## 17. Current state (2026-07-20) — one-paragraph version
 
 A **5-subject, 98-demo** human–human fist-bump corpus is captured, QC'd, and evaluated end-to-end.
@@ -568,6 +655,8 @@ established the deeper limit: the controlled side carries **no within-person rea
 the fists-touch tautology and per-person identity are stripped, the controlled contact pose does not
 track the observed approach — so the corpus can demonstrate cross-user *orientation* but not
 *reactivity*, motivating an **observed-agent-leading** recapture (controlled reacts from rest).
+
+---
 
 ---
 
@@ -595,6 +684,8 @@ track the observed approach — so the corpus can demonstrate cross-user *orient
 
 ---
 
+---
+
 ## 19. The 5-subject evaluation (2026-07-10) — results
 
 Thresholds re-frozen **before** any held-out scoring (2σ = 10.1–11.7° across folds). All five
@@ -619,6 +710,8 @@ gates were pre-registered.
   plateau, position alone cannot tell "arrived" from "passing through." `[pos,vel]` is now the
   default deployment candidate, pending a sensing-realistic re-run (Vicon-240 Hz derivatives flatter
   deployment sensing; price it).
+
+---
 
 ---
 
@@ -661,6 +754,8 @@ gates were pre-registered.
 
 ---
 
+---
+
 ## 21. Required next steps (prioritized — full list in `notes/FUTURE_WORK.md`)
 
 **Data before models — the campaign's clearest lesson.** §23 adds a structural constraint over all of
@@ -696,6 +791,8 @@ axes below all sit *inside* that inverted structure.
 **Explicitly NOT next:** more same-stature demonstrators; hierarchical / across-users KMP;
 arm-length runtime input; quaternion orientation-KMP. The one-level invariant and the framing bet
 both survived the campaign.
+
+---
 
 ---
 
@@ -756,6 +853,8 @@ clamped, controlled side standardized — this is a **mechanism-first diagnosis 
 dataset**, not a solved cross-user method, and must not be written up as one. The one-*level*
 hierarchy and the framing bet are untouched; only the input **representation** was questioned, and
 the answer is "reframing + one scalar are not enough here — the next capture must measure the body."
+
+---
 
 ---
 
@@ -834,6 +933,8 @@ instrumentation that has to land before any of that is recordable. Its first dat
 **calibration** bag: validate the new observed-agent marker set and the per-subject covariate-extraction
 procedure every future participant will run. It is **instrumentation validation, not interaction data,
 not a model result** — nothing in §17–§23 moves and **GO is untouched**.
+
+---
 
 ---
 
@@ -959,6 +1060,8 @@ repeatability number, since for a covariate-not-ground-truth use the reach may a
 ---
 
 # Phase 5 — Commit-relative re-analysis of the track-C corpus (added 2026-07-30)
+
+---
 
 ---
 
@@ -1165,6 +1268,8 @@ facing, which a real torso frame would keep). pos@contact / pos_rmse, mm:
 
 ---
 
+---
+
 ## 26. Track-D capture-design decisions settled from the §25 results (2026-07-30)
 
 Decisions taken with Eric after §25 landed. These are **plan-level**, not results; they change what
@@ -1301,6 +1406,8 @@ LfD evaluation practice generally — do not write it as the latter.)*
 
 ---
 
+---
+
 ## 27. D1 capture plan — SUPERSEDED BY §29 (2026-07-30)
 
 > This section was an interim pointer written before §29 existed. **§29 is now the authoritative
@@ -1313,6 +1420,8 @@ LfD evaluation practice generally — do not write it as the latter.)*
 >   takes each.
 >
 > Local companion file (not resolvable from the claude.ai project): `notes/D1_CAPTURE_PLAN.md`.
+
+---
 
 ---
 
@@ -1379,6 +1488,8 @@ contact agreement) require D1-only streams and are declared REQUIRES-D1 rather t
 activate once the record-time manifest and the robot streams exist.
 
 # Phase 6 — The D1 recording plan (added 2026-07-30)
+
+---
 
 ---
 
@@ -1588,6 +1699,8 @@ zero.
 ---
 
 # Phase 7 — The D1 session: as recorded and as scored (added 2026-07-31)
+
+---
 
 ---
 
@@ -1901,6 +2014,8 @@ actually lives in.
 
 ---
 
+---
+
 ## 31. D1 model results — the KMP beats DMP-alone; velocity buys the timing **at 240 Hz** (2026-07-31)
 
 > **NARROWED 2026-08-04 (Tier 1.1; see §40), on top of the Tier-0 corrections already applied below.**
@@ -2073,6 +2188,8 @@ conditional on high-rate sensing:** it inverts to −27 ms under a 26 Hz / 50 ms
 
 ---
 
+---
+
 ## 33. D2 recording structure — the block design predates the settled scope and must be inverted (2026-07-31)
 
 *The D1 block structure (§29, §30.1) was designed for an OA-led **present-then-adjust** protocol whose
@@ -2181,6 +2298,8 @@ within-subject generalization only**. Every number carries the 1.378 mm registra
 
 ---
 
+---
+
 ## 34. The 83 ms synchrony is not a repair artefact — and a shared scorer now exists (Tier 0.1/0.2)
 
 *`experiments/d1_stall_pricing.py` → `notes/d1/D1_1_stall_pricing.json`. Thresholds frozen into the
@@ -2281,6 +2400,8 @@ be read as a **direction with a known confound**, not a calibrated deployment es
 n = 1 subject, leave-one-take-out. The gate result says the repair is not propping up the number on
 *this* corpus; it says nothing about whether the synchrony margin transfers across bodies. The degraded
 condition is a bound computed by simulation on 240 Hz data, not a measurement of any tracker.
+
+---
 
 ---
 
@@ -2392,6 +2513,8 @@ with the person.
 
 ---
 
+---
+
 ## 36. The lag correction is not an improvement — the published gain was an edge artefact (Tier 0.1)
 
 *`experiments/d1_kmp.py`, rewritten to score through `eval/d1_metrics.py` → `notes/d1/D1_1_kmp.json`.
@@ -2458,6 +2581,8 @@ synchrony 175 ms vs 83 ms.** The degradation is substantially larger than the wh
 suggested, and **synchrony more than doubles** — the model does not synchronise on hesitation takes at
 all. This strengthens rather than softens the correction owed under Tier 0.5: block E is a **passed
 negative control**, not a capability, and the script now prints that reading next to the numbers.
+
+---
 
 ---
 
@@ -2535,6 +2660,8 @@ not corrected.
 
 ---
 
+---
+
 ## 38. Multi-subject readiness, built now rather than retrofitted
 
 *`eval/d1_folds.py`. No result of its own; recorded because it changes what the next corpus costs.*
@@ -2585,6 +2712,8 @@ the D2 design** and one that confirms it.*
 table scores the same baselines rather than a drifting copy. **`notes/d1/D1_1_kmp.json` regenerates
 bit-identical** (0 numeric diffs against the committed file, verified before and after the refactor) —
 that gate is what licenses the edit.*
+
+---
 
 ---
 
@@ -2662,6 +2791,8 @@ The lag is visible in the closing-distance share instead (§42.4).
 
 ---
 
+---
+
 ## 40. THE TIMING CLAIM IS CONDITIONAL ON VICON-RATE SENSING (Tier 1.1) ⚠ decision
 
 *`experiments/d1_degraded_comparators.py` → `notes/d1/D1_1_degraded_comparators.json`. Both sensing
@@ -2713,6 +2844,8 @@ and adding velocity to a degraded stream is a **net harm on every metric**, not 
 
 ---
 
+---
+
 ## 41. Block C is three start locations, not a bearing axis (Tier 1.3)
 
 *`experiments/d1_bearing.py` → `notes/d1/D1_1_bearing.json` + `.png`. **No fitting**: held-out errors are
@@ -2744,6 +2877,8 @@ called bearing**; a bearing-only grid would be designed against a variable that 
 carry the cost. Underpowered at n = 9 — this is a direction with an error bar, not a coefficient — but
 *"we checked and it is underpowered"* is a different statement from *"we assumed"*, and that distinction
 is the whole deliverable of this item.
+
+---
 
 ---
 
@@ -2792,6 +2927,8 @@ independent evidence for the split and must not be presented as such.
 
 ---
 
+---
+
 ## 43. What Tier 1 changes in the D2 design
 
 Three of the four items moved the design; one confirmed it.
@@ -2821,6 +2958,8 @@ Three of the four items moved the design; one confirmed it.
 **Still blocking on D2 recording, and none of it is Tier-1 work:** the frozen commit-pose definition with
 its anthropometric scaling and reachability cap; the positional task-tolerance study; the re-don repeat;
 and the F/T stream plus in-bag per-cell labels.
+
+---
 
 ---
 
@@ -2859,6 +2998,8 @@ the next copy-in. The reuse rows below belong in the project's copy of the reuse
 
 ---
 
+---
+
 ## 47. W1/W2 tooling registry (do not rebuild)
 
 | Need | Reuse | Output |
@@ -2874,6 +3015,8 @@ displacement.** The model frame's +X (robot→**fist**) sits **+9.2° to +10.1°
 frame's +X (robot→**torso**), per-subject sd 0.4–1.3°. `CLAUDE.md` D2-4 says "about 7°"; measured
 across all five subjects it is **~9.4°**. The two frames are not interchangeable, and the tightness
 of that spread confirms it is a structural lateral offset rather than a per-take accident.
+
+---
 
 ---
 
@@ -2958,6 +3101,8 @@ carrying the result — worth knowing before LOSO, where a subject that behaves 
 `dist` would be the one to watch.
 
 **Tooling:** `experiments/d2_baselines.py` → `notes/d2/baselines.json`.
+
+---
 
 ---
 
@@ -3063,6 +3208,8 @@ CA/OA onset split.
 
 ---
 
+---
+
 ## 50. W5 — the first D2 KMP fit clears its gate, and the closing-speed channel is what does it
 
 **Subject D2_03, declared before running** (best streams in corpus, 58/58 conditions with no repeats
@@ -3143,6 +3290,8 @@ across every comparator** — and once again the cost is visible only on arrival
 
 **Tooling:** `experiments/d2_kmp.py` → `notes/d2/kmp_w5.json` (per-take rows persisted, so every
 aggregate is auditable and the subset can be recut without a re-run).
+
+---
 
 ---
 
@@ -3256,6 +3405,8 @@ is ~50 000 inputs against D1's ~4 000.
 
 ---
 
+---
+
 ## 52. W7 — the accommodation split: the human does ~70 %, and the vertical axis is confounded
 
 **The question.** The commit pose is displaced by an experimenter-imposed δ (the X cell) and contact
@@ -3345,6 +3496,8 @@ as blocked rather than approximated.
 
 ---
 
+---
+
 ## 53. Phase 10 close — what W1–W7 established, and what it did not
 
 > **Amended after §54 was added.** §54 (launch timing and hold-phase creep) post-dates this close and
@@ -3415,6 +3568,8 @@ re-scored identically (§51 measured it at ~7 points of arrival).
 
 ---
 
+---
+
 ## 54. Launch timing and hold-phase creep — the deployment-relevant reading of W5/W6
 
 Added because W5/W6 scored *where* the arm goes but under-reported **when it starts**, which is the
@@ -3447,6 +3602,8 @@ Two consequences:
 **This also explains D2_01's suspiciously good never-arrives rate in §51 (24.5 %, the best fold): a
 model that starts early always arrives.** Early launch and never-arrives trade off directly, which is
 a further reason never-arrives cannot be read alone — it must be paired with launch timing.
+
+---
 
 ---
 
@@ -3538,6 +3695,8 @@ dependence 3.8× with lateral cancellation essentially perfect (§46).
 
 ---
 
+---
+
 ## 56. W3–W7 tooling registry (do not rebuild)
 
 Completes §47, which covered W1/W2 only.
@@ -3572,6 +3731,8 @@ until its null is drawn from the right place.**
 ---
 
 # Phase 11 — the three agenda items from §55 (added 2026-08-13)
+
+---
 
 ---
 
@@ -3616,6 +3777,8 @@ rationale recorded in the file).
 
 ---
 
+---
+
 ## 59. Agenda close — where the three items landed
 
 | item | outcome |
@@ -3646,6 +3809,8 @@ timing.** That is a real possible result and the study is powered for it rather 
 > exactly as written — not as a task list. Outcomes: §61 (orientation, negative), §63
 > (hold/go, fails its bar), §64 (D1↔D2 delta), §62 (rate ablation, collapses), §65 (calibration,
 > blocked). The follow-ups the queue generated are §68–§79.
+
+---
 
 ---
 
@@ -3690,6 +3855,8 @@ independent of each other and of everything else in the queue.
 ---
 
 # Phase 13 — the queue, item 1 (2026-08-13)
+
+---
 
 ---
 
@@ -3824,6 +3991,8 @@ orders, so each carries thresholds frozen into its output JSON before it was run
 
 ---
 
+---
+
 ## 63. Item 2 — the H-cell hold/go test FAILS its pre-registered bar, and the sub-threshold takes are the wrong ones
 
 `experiments/d2_hesitation.py` → `notes/d2/hesitation.json`. Threshold **≤ 0.5 was frozen
@@ -3876,6 +4045,8 @@ the one thing that would make this test answerable.
 
 ---
 
+---
+
 ## 64. Item 3 — the D1 ↔ D2 delta: the margin over `dist` is preserved and slightly larger
 
 `experiments/d1_d2_delta.py` → `notes/d2/d1_d2_delta.json`. **Assembled from frozen
@@ -3922,6 +4093,8 @@ the same scorer.*
 
 ---
 
+---
+
 ## 66. Phase 14 close — what changed, and what §55 should now say
 
 **Ran:** items 2, 3, 4. **Blocked:** item 5, at the export.
@@ -3946,6 +4119,8 @@ problems:**
 **Unchanged:** every §55 placement number, §51's no-identity-cliff, §46's standoff
 cancellation, §57's creep fix, §61's orientation negative. **Positional task tolerance
 remains the top blocker** and nothing offline substitutes for it.
+
+---
 
 ---
 
@@ -4059,6 +4234,8 @@ that is a real possibility and it has not been tested.**
 
 ---
 
+---
+
 ## 73. Phase 14–15 tooling registry (do not rebuild)
 
 Completes §47 (W1/W2) and §56 (W3–W7).
@@ -4089,6 +4266,8 @@ its answer*:**
 ---
 
 # Phase 16 — profile shaping, and a correction to §69 (2026-08-14)
+
+---
 
 ---
 
@@ -4176,3 +4355,6 @@ does and does not touch** — it is the right first question to ask of any new d
 by asking what mechanism would have to be true and testing it directly. **§77's catalogue gains a
 companion rule: a coincidence of magnitudes is a reason to look, never a reason to believe** —
 and the corpus carried its own control (`robot_top`) the whole time.
+
+---
+
