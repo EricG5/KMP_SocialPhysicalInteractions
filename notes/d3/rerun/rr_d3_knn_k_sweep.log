@@ -1,7 +1,8 @@
-[guard] slot 4 of 14
-[guard] mem ceiling 4G, swap off, BLAS=1 thread, nice 10
-[guard] free before: 8533 MB available
-[recut] gate redirected: notes/d3/take_qc.json -> notes/d3/take_qc_recut.json
+[guard] slot 3 of 3
+[guard] mem ceiling 6G, swap off, BLAS=1 thread, nice 10
+[guard] free before: 9027 MB available
+[recut] 31 shipped->recut read redirects armed (2 exempt: abort_screen.json, accept_band.json)
+[recut] read redirected: notes/d3/take_qc.json -> notes/d3/take_qc_recut.json
   P1: 258 takes, 47510 frames, 11 k values, 40 test takes
   P2: 253 takes, 45432 frames, 11 k values, 40 test takes
   P3: 256 takes, 47012 frames, 11 k values, 40 test takes
@@ -23,7 +24,7 @@
   draw 7: jerk60   113.7  jerk240   4619.9  v* -0.0272  arr^face  37.5  place 15.16
 
   ⚑ NEW FLOORS  jerk@60Hz 47.8   jerk@240Hz 1306.3   v* 0.0551
-[recut] gate redirected: notes/d3/phase_eval.json -> notes/d3/phase_eval_recut.json
+[recut] read redirected: notes/d3/phase_eval.json -> notes/d3/phase_eval_recut.json
 
 demonstration gate (unfitted, per take): worst |Δ| = 4.219e-15 over 1760 values  PASS
 reproduction gate (knn k=100 vs phase_eval, per take per metric): worst |Δ| = 0.000e+00 over 3200 values  PASS
@@ -45,19 +46,19 @@ knn k=12800                      0.276   27.5%   21.56   24.59   77.2%  0.662   
 knn k=N_train (global mean)          —    5.6%   35.06   35.34   68.4%  0.934      0.0       0.0  -0.0000  -58.65
 
 ⚑ NEW FLOORS (8 volume-matched draws, §97): jerk@60Hz 47.8   jerk@240Hz 1306.3   v* 0.0551
-   (accuracy floors, §105.2: arr^face 8.33 pts, place 3.599 mm)
+   (accuracy floors, §105.2: arr^face 17.5 pts, place 4.34 mm)
 
 --- matched set [two_sided] ---
-  matched k: ['knn k=25', 'knn k=50', 'knn k=100', 'knn k=200', 'knn k=400', 'knn k=800', 'knn k=3200', 'knn k=6400']
+  matched k: ['knn k=10', 'knn k=25', 'knn k=50', 'knn k=100', 'knn k=200', 'knn k=400', 'knn k=800', 'knn k=1600', 'knn k=3200', 'knn k=6400']
   beats P0 on jerk @60hz beyond the floor: ['knn k=3200', 'knn k=6400']
-  beats P0 on jerk @240hz beyond the floor: ['knn k=3200', 'knn k=6400']
+  beats P0 on jerk @240hz beyond the floor: ['knn k=1600', 'knn k=3200', 'knn k=6400']
   BRANCH B2 — ⛔ smoothness claim WITHDRAWN on D3 — a matched-accuracy k is smoother at BOTH rates. The estimator's case reduces to §110's narrow support self-report.
   smoothest matched: knn k=6400
 
 --- matched set [one_sided] ---
-  matched k: ['knn k=10', 'knn k=25', 'knn k=50', 'knn k=100', 'knn k=200', 'knn k=400', 'knn k=800', 'knn k=3200', 'knn k=6400']
+  matched k: ['knn k=10', 'knn k=25', 'knn k=50', 'knn k=100', 'knn k=200', 'knn k=400', 'knn k=800', 'knn k=1600', 'knn k=3200', 'knn k=6400']
   beats P0 on jerk @60hz beyond the floor: ['knn k=3200', 'knn k=6400']
-  beats P0 on jerk @240hz beyond the floor: ['knn k=3200', 'knn k=6400']
+  beats P0 on jerk @240hz beyond the floor: ['knn k=1600', 'knn k=3200', 'knn k=6400']
   BRANCH B2 — ⛔ smoothness claim WITHDRAWN on D3 — a matched-accuracy k is smoother at BOTH rates. The estimator's case reduces to §110's narrow support self-report.
   smoothest matched: knn k=6400
 
@@ -82,9 +83,10 @@ knn k=N_train (global mean)          —    5.6%   35.06   35.34   68.4%  0.934 
 
 wrote notes/d3/knn_k_sweep_recut.json
 ⛔ COMMANDED, not executed (§78, §115.2).
+[recut] reachability OK: 8 re-cut loader calls
 
 [recut] wrote notes/d3/knn_k_sweep_recut.json  (shipped comparator: notes/d3/knn_k_sweep.json)
-[guard] Elapsed (wall clock) time (h:mm:ss or m:ss): 22:51.23
-[guard] Maximum resident set size (kbytes): 575428
-[guard] free after: 7433 MB available
-[guard] exit 0 after 1372s
+[guard] Elapsed (wall clock) time (h:mm:ss or m:ss): 14:20.36
+[guard] Maximum resident set size (kbytes): 607968
+[guard] free after: 7960 MB available
+[guard] exit 0 after 861s

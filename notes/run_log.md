@@ -1058,3 +1058,24 @@ ratios are optimistic.
 
 §129.3's two flips robust BY DIRECTION: the correct floor (17.5) is larger than
 the imported one (8.33/16.67) and both verdicts were toward null.
+
+## 2026-09-05 (cont.) — the reading fix + D3_RESULTS_RECUT.md (§131)
+
+* Redirect table was hand-maintained (3 files); audit found 33 scripts reading a
+  shipped artifact with a _recut sibling. Now BUILT FROM DISK, 32 armed, 2 exempt
+  (abort_screen, accept_band) with reasons. Every redirect prints.
+* d3_floors gained control(metric, volume). Four order-invariant scripts switched
+  off the order floor. ⚑ My prediction that this moves verdicts toward null was
+  WRONG for half the metrics: rmse 8.29->3.39, jerk60 70.28->47.8,
+  v_star 0.0967->0.0551 all make effects MORE resolvable. All four re-run.
+* VERDICTS: nothing reversed. knn_k_sweep matched 8->10 arms, still WITHDRAWN.
+  gap_scale_nested still null. gap_feedback 23/24 -> 24/24 inside floor (the
+  hardware-requirement bounds fully dissolve). hold_sweep unmoved despite its
+  RMSE bar halving.
+* NEW: notes/d3/D3_RESULTS_RECUT.md (experiments/d3_results_recut.py), reads
+  *_recut.json only, raises on a missing sibling. D3_RESULTS_TABLE.md keeps its
+  stale banner and now points here.
+* ⛔ OPEN: harness should write temp-then-rename — a killed run left a partial
+  artifact with a fresh mtime and no verdict key that read as complete.
+* ⛔ OPEN (untouched tonight): d3_lowdata_recut.py harness; 240 Hz jerk grid for
+  LOTO; the 37 undeclared modules in the coverage gate.

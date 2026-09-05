@@ -12,7 +12,7 @@
   "candidate_set_note": "the PRE-DECLARED d3_gap_scale.py grid, not narrowed on knowledge of the sweep",
   "primary": "arrives_and_on_face_pct",
   "construction": "outer LOSO over 8 bodies; scale selected by inner LOSO over the 7 TRAINING bodies only \u2014 the held-out body never participates in the choice",
-  "measurement_floor_pts": 16.67,
+  "measurement_floor_pts": 17.5,
   "floor_note": "inner folds disagreeing by less than the floor are reading noise, which is ITSELF the not-identified verdict (d3-measurement-floors)",
   "builder": "input_sorted_gmr_reference (\u00a7104)",
   "x1_is_not_selected": "x1 was set from the channel definition before any sweep and is already honest; this run decides only whether x0.5 can join it"
@@ -2924,7 +2924,7 @@
   }
  ],
  "timing": {
-  "total_min": 57.1,
+  "total_min": 47.4,
   "outer_folds": 8
  },
  "verdict": {

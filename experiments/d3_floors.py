@@ -115,3 +115,88 @@ if __name__ == "__main__":
                   f"max {floor(m):>9.3f}   [{source(m)}]")
         except KeyError as e:
             print(f"  {m:<18} MISSING — {e}")
+
+# ---------------------------------------------------------------------------
+# ⛑ CONTROL FLOORS -- the RIGHT instrument for an ORDER-INVARIANT builder.
+# ---------------------------------------------------------------------------
+# ⛔ §130.4.  `d3_order_floor_v2` ASSERTS `correspondence_gmr_reference` (the
+# order-DEPENDENT default), but `d3_knn_k_sweep`, `d3_gap_scale_nested`,
+# `d3_gap_feedback_robustness` and `d3_hold_sweep` all run
+# `input_sorted_gmr_reference`, whose training-order floor is **0.0000 by
+# construction** (measured: `d3_loto_floor`, spread 0.0 on all 11 metrics).
+# ⛔ A training-order floor imported from a DIFFERENT estimator is not
+# conservative-but-safe; it is a number from another experiment.
+#
+# ⚑ What the nuisance actually is under that builder: **which takes the model was
+# trained on**.  That is a volume-matched CONTROL DRAW spread (§97 / §105.2), read
+# peak-to-peak over multiple draws -- never a single draw.
+#
+#   LOSO volume  -> `knn_k_sweep_recut.json`  controls/spread   (already existed)
+#   LOTO volume  -> `loto_control_recut.json` floor[*].spread   (§130.7)
+#
+# ⚠ SWITCHING FROM `floor()` TO `control()` MOVES THE BAR IN **BOTH**
+# DIRECTIONS -- do NOT assume it is conservative:
+#     arr^face  16.67 -> 17.50   bar UP    (harder)
+#     place      3.599 -> 4.34   bar UP
+#     on_face    5.00  -> 12.50  bar UP
+#     rmse       8.29  -> 3.39   bar DOWN  (things become MORE resolvable)
+#     jerk60    70.28  -> 47.80  bar DOWN
+#     v_star     0.0967-> 0.0551 bar DOWN
+# ⛔ So every verdict downstream of a switched floor must be RE-READ, not assumed
+# to survive.  §129.2 was re-tested explicitly and stands; §129.3's two flips are
+# on `arr^face`, whose bar goes UP and whose verdicts were already toward null.
+
+_CONTROL_SOURCES = (
+    ("notes/d3/knn_k_sweep_recut.json", ("controls", "spread"), "loso"),
+    ("notes/d3/loto_control_recut.json", ("floor",), "loto"),
+)
+
+_CONTROL_ALIAS = {
+    "arr_face_pts": "arrives_and_on_face_pct",
+    "jerk60": "jerk_rms_60hz",
+    "jerk240": "jerk_rms_240hz",
+    "v_star": "v_star_mps",
+    "rmse_approach_mm": "rmse_approach_mm",
+    "place_mm": "place_mm",
+    "on_face_pct": "on_face_pct",
+}
+
+
+def control(metric: str, volume: str = "loso") -> float:
+    """Volume-matched control-draw spread -- the floor for an order-invariant fit.
+
+    ``volume`` is ``"loso"`` (~250 training takes) or ``"loto"`` (~36).
+    ⛔ Raises rather than defaulting: a missing control must be measured, not
+    guessed (the §128.7 rule that produced `d3_floors` in the first place).
+    """
+    key = _CONTROL_ALIAS.get(metric, metric)
+    for path, where, vol in _CONTROL_SOURCES:
+        if vol != volume:
+            continue
+        p = Path(path)
+        if not p.exists():
+            continue
+        doc = json.loads(p.read_text())
+        for k in where:
+            doc = doc.get(k, {})
+        if key in doc:
+            v = doc[key]
+            return float(v["spread"] if isinstance(v, dict) else v)
+    raise KeyError(
+        f"no {volume}-volume control spread for {metric!r} (alias {key!r}). "
+        f"Measure it -- do not substitute an order floor from a different "
+        f"builder (§130.4).")
+
+
+def control_source(metric: str, volume: str = "loso") -> str:
+    key = _CONTROL_ALIAS.get(metric, metric)
+    for path, where, vol in _CONTROL_SOURCES:
+        if vol != volume or not Path(path).exists():
+            continue
+        doc = json.loads(Path(path).read_text())
+        for k in where:
+            doc = doc.get(k, {})
+        if key in doc:
+            return Path(path).name
+    raise KeyError(metric)
+

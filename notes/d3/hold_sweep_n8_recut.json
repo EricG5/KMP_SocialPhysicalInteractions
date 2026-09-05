@@ -72181,8 +72181,8 @@
  "span": {
   "on_face_pct": 2.81,
   "rmse_mm": 1.52,
-  "floor_on_face_pct": 5.0,
-  "floor_rmse_mm": 8.2875,
+  "floor_on_face_pct": 12.5,
+  "floor_rmse_mm": 3.39,
   "floor_source": {
    "on_face_pct": "order_floor_v2_recut.json",
    "rmse_approach_mm": "order_floor_v2_recut.json"

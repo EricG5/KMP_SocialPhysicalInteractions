@@ -63,6 +63,39 @@ REDIRECT = {"notes/d3/endpoint_decomp_n8.json":
             # redirect cannot make it read its own output.
             "notes/d3/phase_eval.json": "notes/d3/phase_eval_recut.json"}
 
+# ⛑ AUTOMATIC REDIRECT (2026-09-05, at Eric's instruction: "no future tests use
+# anything but the re-cut D3 data").
+# ⛔ THE TABLE ABOVE WAS HAND-MAINTAINED AND COVERED 3 FILES.  An audit found
+# **33 scripts** reading a shipped `notes/d3/X.json` for which an `X_recut.json`
+# sibling exists — so a re-cut run could silently mix cuts in 30 places.  That is
+# the same weakness as the driver's hand-maintained SCRIPTS list (§129.5): a
+# missing entry fails SILENTLY and looks exactly like a correct run.
+# ⚑ So the map is now BUILT FROM DISK: every `notes/d3/X.json` with an
+# `X_recut.json` sibling is redirected for the duration of a re-cut run, and each
+# redirect is PRINTED so the mixing cannot be invisible.
+# ⛔ EXEMPT_READS is the escape hatch, and every entry needs a reason.  Never add
+# one to silence a surprise — a surprise here means two cuts were about to be
+# compared.
+EXEMPT_READS: dict[str, str] = {
+    # cell-A aborts carry no F/T impulse (0/28), so `recut` returns them
+    # UNCHANGED and the shipped screen still applies.
+    "notes/d3/abort_screen.json": "aborts are cut-invariant (0/28 have F/T)",
+    # the acceptance bounds come from CALIBRATION presses, which the contact cut
+    # never touches (§128, stated at the read site in d3_contact_envelope).
+    "notes/d3/accept_band.json": "calibration presses, cut-independent",
+}
+
+
+def _auto_redirects() -> dict[str, str]:
+    out = dict(REDIRECT)
+    for q in sorted(Path("notes/d3").glob("*_recut.json")):
+        src = f"notes/d3/{q.name.replace('_recut.json', '.json')}"
+        if src in EXEMPT_READS or src in out:
+            continue
+        if Path(src).exists():
+            out[src] = f"notes/d3/{q.name}"
+    return out
+
 
 # ⛑ REACHABILITY COUNTER (added 2026-09-05).  See the REACHABILITY GATE below:
 # presence of a ``load_d3`` attribute does NOT mean the module reads it.
@@ -104,12 +137,19 @@ def main() -> int:
     mod.load_d3 = _patched_load
 
     real_open = builtins.open
+    redirects = _auto_redirects()
+    print(f"[recut] {len(redirects)} shipped->recut read redirects armed "
+          f"({len(EXEMPT_READS)} exempt: "
+          f"{', '.join(Path(k).name for k in EXEMPT_READS)})", flush=True)
+    _fired: set[str] = set()
 
     def shim(file, *a, **k):
         f = str(file)
-        for src, dst in REDIRECT.items():
+        for src, dst in redirects.items():
             if f.endswith(src) and Path(dst).exists():
-                print(f"[recut] gate redirected: {src} -> {dst}", flush=True)
+                if src not in _fired:
+                    _fired.add(src)
+                    print(f"[recut] read redirected: {src} -> {dst}", flush=True)
                 return real_open(dst, *a, **k)
         return real_open(file, *a, **k)
 

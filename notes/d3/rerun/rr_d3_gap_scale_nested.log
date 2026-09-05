@@ -1,7 +1,8 @@
-[guard] slot 3 of 14
-[guard] mem ceiling 4G, swap off, BLAS=1 thread, nice 10
-[guard] free before: 8536 MB available
-[recut] gate redirected: notes/d3/take_qc.json -> notes/d3/take_qc_recut.json
+[guard] slot 1 of 3
+[guard] mem ceiling 6G, swap off, BLAS=1 thread, nice 10
+[guard] free before: 9027 MB available
+[recut] 31 shipped->recut read redirects armed (2 exempt: abort_screen.json, accept_band.json)
+[recut] read redirected: notes/d3/take_qc.json -> notes/d3/take_qc_recut.json
   P1 inner P2: x0.25=65.0  x0.5=72.5  x1=70.0  x2=55.0  x4=40.0
   P1 inner P3: x0.25=80.0  x0.5=82.5  x1=85.0  x2=85.0  x4=82.5
   P1 inner P4: x0.25=25.0  x0.5=27.5  x1=35.0  x2=45.0  x4=52.5
@@ -9,7 +10,7 @@
   P1 inner P6: x0.25=52.5  x0.5=52.5  x1=60.0  x2=60.0  x4=67.5
   P1 inner P7: x0.25=27.5  x0.5=25.0  x1=30.0  x2=17.5  x4=20.0
   P1 inner P8: x0.25=42.5  x0.5=52.5  x1=60.0  x2=55.0  x4=35.0
-  P1: selected x1  (inner spread 6.1 pts)  nested arrives_and_on_face_pct=5.0  [13.0 min]
+  P1: selected x1  (inner spread 6.1 pts)  nested arrives_and_on_face_pct=5.0  [5.9 min]
   P2 inner P1: x0.25=12.5  x0.5=10.0  x1=5.0  x2=0.0  x4=0.0
   P2 inner P3: x0.25=90.0  x0.5=90.0  x1=92.5  x2=90.0  x4=85.0
   P2 inner P4: x0.25=42.5  x0.5=50.0  x1=52.5  x2=62.5  x4=65.0
@@ -17,7 +18,7 @@
   P2 inner P6: x0.25=50.0  x0.5=47.5  x1=55.0  x2=62.5  x4=67.5
   P2 inner P7: x0.25=40.0  x0.5=40.0  x1=40.0  x2=40.0  x4=32.5
   P2 inner P8: x0.25=17.5  x0.5=20.0  x1=47.5  x2=47.5  x4=52.5
-  P2: selected x4  (inner spread 6.8 pts)  nested arrives_and_on_face_pct=62.5  [8.5 min]
+  P2: selected x4  (inner spread 6.8 pts)  nested arrives_and_on_face_pct=62.5  [6.1 min]
   P3 inner P1: x0.25=10.0  x0.5=10.0  x1=5.0  x2=2.5  x4=2.5
   P3 inner P2: x0.25=82.5  x0.5=85.0  x1=85.0  x2=82.5  x4=75.0
   P3 inner P4: x0.25=45.0  x0.5=47.5  x1=60.0  x2=67.5  x4=70.0
@@ -25,7 +26,7 @@
   P3 inner P6: x0.25=57.5  x0.5=55.0  x1=65.0  x2=77.5  x4=72.5
   P3 inner P7: x0.25=35.0  x0.5=30.0  x1=37.5  x2=40.0  x4=32.5
   P3 inner P8: x0.25=35.0  x0.5=47.5  x1=60.0  x2=60.0  x4=47.5
-  P3: selected x2  (inner spread 10.4 pts)  nested arrives_and_on_face_pct=87.5  [6.1 min]
+  P3: selected x2  (inner spread 10.4 pts)  nested arrives_and_on_face_pct=87.5  [6.0 min]
   P4 inner P1: x0.25=2.5  x0.5=2.5  x1=2.5  x2=0.0  x4=0.0
   P4 inner P2: x0.25=72.5  x0.5=77.5  x1=85.0  x2=82.5  x4=70.0
   P4 inner P3: x0.25=80.0  x0.5=80.0  x1=87.5  x2=87.5  x4=85.0
@@ -49,7 +50,7 @@
   P6 inner P5: x0.25=7.5  x0.5=7.5  x1=7.5  x2=10.0  x4=10.0
   P6 inner P7: x0.25=37.5  x0.5=40.0  x1=27.5  x2=27.5  x4=22.5
   P6 inner P8: x0.25=25.0  x0.5=32.5  x1=60.0  x2=62.5  x4=62.5
-  P6: selected x2  (inner spread 8.9 pts)  nested arrives_and_on_face_pct=60.0  [6.0 min]
+  P6: selected x2  (inner spread 8.9 pts)  nested arrives_and_on_face_pct=60.0  [5.9 min]
   P7 inner P1: x0.25=10.0  x0.5=7.5  x1=2.5  x2=0.0  x4=0.0
   P7 inner P2: x0.25=65.0  x0.5=70.0  x1=75.0  x2=67.5  x4=57.5
   P7 inner P3: x0.25=80.0  x0.5=80.0  x1=87.5  x2=87.5  x4=77.5
@@ -57,7 +58,7 @@
   P7 inner P5: x0.25=2.5  x0.5=2.5  x1=7.5  x2=7.5  x4=5.0
   P7 inner P6: x0.25=42.5  x0.5=45.0  x1=55.0  x2=60.0  x4=62.5
   P7 inner P8: x0.25=7.5  x0.5=12.5  x1=7.5  x2=15.0  x4=25.0
-  P7: selected x4  (inner spread 6.4 pts)  nested arrives_and_on_face_pct=12.5  [5.9 min]
+  P7: selected x4  (inner spread 6.4 pts)  nested arrives_and_on_face_pct=12.5  [6.0 min]
   P8 inner P1: x0.25=5.0  x0.5=2.5  x1=2.5  x2=2.5  x4=0.0
   P8 inner P2: x0.25=67.5  x0.5=75.0  x1=82.5  x2=75.0  x4=62.5
   P8 inner P3: x0.25=82.5  x0.5=85.0  x1=87.5  x2=90.0  x4=85.0
@@ -65,20 +66,21 @@
   P8 inner P5: x0.25=10.0  x0.5=10.0  x1=5.0  x2=10.0  x4=10.0
   P8 inner P6: x0.25=45.0  x0.5=42.5  x1=52.5  x2=60.0  x4=70.0
   P8 inner P7: x0.25=25.0  x0.5=22.5  x1=20.0  x2=20.0  x4=22.5
-  P8: selected x2  (inner spread 5.0 pts)  nested arrives_and_on_face_pct=37.5  [5.8 min]
+  P8: selected x2  (inner spread 5.0 pts)  nested arrives_and_on_face_pct=37.5  [5.7 min]
 
 ================ VERDICT ================
 selected per fold : {'D3_P1_Session': 1.0, 'D3_P2_Session': 4.0, 'D3_P3_Session': 2.0, 'D3_P4_Session': 2.0, 'D3_P5_Session': 4.0, 'D3_P6_Session': 2.0, 'D3_P7_Session': 4.0, 'D3_P8_Session': 2.0}
 unanimous         : False
-all spreads < 16.67 pts floor : True
+all spreads < 17.5 pts floor : True
 mean arrives_and_on_face_pct: nested 40.62 | fixed x0.5 39.69 | fixed x1 42.81
 
 NOT IDENTIFIED at n=8 — ship the pre-declared x1; report the sweep as a frontier with x0.5 named as an observed but UNSELECTED optimum
 
 wrote notes/d3/gap_scale_nested_recut.json
+[recut] reachability OK: 8 re-cut loader calls
 
 [recut] wrote notes/d3/gap_scale_nested_recut.json  (shipped comparator: notes/d3/gap_scale_nested.json)
-[guard] Elapsed (wall clock) time (h:mm:ss or m:ss): 58:08.23
-[guard] Maximum resident set size (kbytes): 580852
-[guard] free after: 9040 MB available
-[guard] exit 0 after 3489s
+[guard] Elapsed (wall clock) time (h:mm:ss or m:ss): 47:46.14
+[guard] Maximum resident set size (kbytes): 605700
+[guard] free after: 9043 MB available
+[guard] exit 0 after 2867s

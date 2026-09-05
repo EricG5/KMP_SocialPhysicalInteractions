@@ -38,7 +38,10 @@ import json
 from pathlib import Path
 
 import numpy as np
-from experiments.d3_floors import floor as _floor, source as _fsrc  # noqa: E402
+from experiments.d3_floors import (floor as _floor,  # noqa: F401
+                                   source as _fsrc,
+                                   control as _control,
+                                   control_source as _csrc)  # noqa: E402
 
 import eval.d1_arrival as A
 from experiments.d2_kmp import demo16
@@ -187,8 +190,8 @@ def run() -> dict:
     out["span"] = dict(
         on_face_pct=round(max(of) - min(of), 2),
         rmse_mm=round(max(rm) - min(rm), 2),
-        floor_on_face_pct=_floor("on_face_pct"),
-        floor_rmse_mm=_floor("rmse_approach_mm"),
+        floor_on_face_pct=_control("on_face_pct"),      # §130.4
+        floor_rmse_mm=_control("rmse_approach_mm"),     # §130.4
         floor_source={k: _fsrc(k) for k in ("on_face_pct", "rmse_approach_mm")},
         resolved=bool((max(of) - min(of)) > 4.8 or (max(rm) - min(rm)) > 4.43),
         reading="if `resolved` is false the ladder is INSIDE the order floor and "

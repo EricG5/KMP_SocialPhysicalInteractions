@@ -39,7 +39,7 @@
   "design": "one-factor-at-a-time plus four corners for interaction \u2014 a full 5x4 cross would be 20 conditions for no extra reading",
   "invariance_control": "\u26d4 P0 runs through the SAME corrupted harness (the corrupted pose is computed and never used) and MUST be exactly unaffected. A control that cannot fail proves nothing; this one can.",
   "zero_condition": "tau=0, offset=0 must reproduce d3_phase_input.rollout exactly",
-  "read": "the tau and offset at which the channel's arr^face GAIN over P0 falls inside the 8.33 pt pooled floor (\u00a7105.2) \u2014 \u2691 a HARDWARE REQUIREMENT",
+  "read": "the tau and offset at which the channel's arr^face GAIN over P0 falls inside the 17.5 pt pooled floor (\u00a7105.2) \u2014 \u2691 a HARDWARE REQUIREMENT",
   "commanded_not_executed": "\u00a778, \u00a7115.2 \u2014 W-F narrows the hardware question, it does not answer it"
  },
  "conditions": {
@@ -539,7 +539,7 @@
    },
    "smallest_tau_ms_where_gain_lost": 0,
    "smallest_offset_mm_where_gain_lost": 0,
-   "requirement": "\u2691 a HARDWARE REQUIREMENT: the feedback pose must be delivered inside these bounds or the channel's gain falls inside the 8.33 pt pooled floor"
+   "requirement": "\u2691 a HARDWARE REQUIREMENT: the feedback pose must be delivered inside these bounds or the channel's gain falls inside the 17.5 pt pooled floor"
   },
   "gap x1": {
    "clean_gain_over_p0_pts": 3.4,
@@ -567,7 +567,7 @@
     "tau=100ms,offset=0mm": {
      "arr_face": 29.1,
      "gain_over_p0_pts": -10.3,
-     "inside_floor": false
+     "inside_floor": true
     },
     "tau=0ms,offset=2mm": {
      "arr_face": 42.8,
@@ -607,7 +607,7 @@
    },
    "smallest_tau_ms_where_gain_lost": 0,
    "smallest_offset_mm_where_gain_lost": 0,
-   "requirement": "\u2691 a HARDWARE REQUIREMENT: the feedback pose must be delivered inside these bounds or the channel's gain falls inside the 8.33 pt pooled floor"
+   "requirement": "\u2691 a HARDWARE REQUIREMENT: the feedback pose must be delivered inside these bounds or the channel's gain falls inside the 17.5 pt pooled floor"
   }
  },
  "consequence": "\u26d4 the 3-input arm carries a DEPLOYMENT RISK P0 does not have, and it must be named in any pre-registration",

@@ -91,7 +91,10 @@ from experiments.d3_ref_construction import (                        # noqa: E40
 from experiments.dataset_d3 import load_d3, subjects                 # noqa: E402
 from experiments.features_d2 import featurize_take, subsample_hold   # noqa: E402
 from kmp_core.reactive import fit_reactive_kmp                       # noqa: E402
-from experiments.d3_floors import floor as _floor, source as _fsrc  # noqa: E402
+from experiments.d3_floors import (floor as _floor,  # noqa: F401
+                                   source as _fsrc,
+                                   control as _control,
+                                   control_source as _csrc)  # noqa: E402
 
 OUT = Path("notes/d3/gap_scale_nested.json")
 # The candidate set is the PRE-DECLARED sweep grid from d3_gap_scale.py.
@@ -100,7 +103,7 @@ OUT = Path("notes/d3/gap_scale_nested.json")
 SCALES = (0.25, 0.5, 1.0, 2.0, 4.0)
 PRIMARY = "arrives_and_on_face_pct"
 # ⚑ READ LIVE (§128.6) — was 6.8, a training-order permutation on the retired cut.
-FLOOR_PTS = _floor("arr_face_pts")
+FLOOR_PTS = _control("arr_face_pts")   # §130.4: order-invariant builder
 
 
 def _in_gap(g):

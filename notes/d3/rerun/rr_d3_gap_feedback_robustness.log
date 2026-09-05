@@ -1,7 +1,8 @@
-[guard] slot 12 of 14
-[guard] mem ceiling 4G, swap off, BLAS=1 thread, nice 10
-[guard] free before: 8506 MB available
-[recut] gate redirected: notes/d3/take_qc.json -> notes/d3/take_qc_recut.json
+[guard] slot 2 of 3
+[guard] mem ceiling 6G, swap off, BLAS=1 thread, nice 10
+[guard] free before: 9027 MB available
+[recut] 31 shipped->recut read redirects armed (2 exempt: abort_screen.json, accept_band.json)
+[recut] read redirected: notes/d3/take_qc.json -> notes/d3/take_qc_recut.json
 fitting 8 folds x 3 arms ...
   P1: 258 train, 40 test
   P2: 253 train, 40 test
@@ -48,9 +49,10 @@ CONSEQUENCE: ⛔ the 3-input arm carries a DEPLOYMENT RISK P0 does not have, and
 
 wrote notes/d3/gap_feedback_recut.json
 ⛔ W-F narrows the hardware question; it does NOT answer it (§78, §115.2). Checks 1 and 2 still need the arm.
+[recut] reachability OK: 8 re-cut loader calls
 
 [recut] wrote notes/d3/gap_feedback_recut.json  (shipped comparator: notes/d3/gap_feedback.json)
-[guard] Elapsed (wall clock) time (h:mm:ss or m:ss): 49:21.76
-[guard] Maximum resident set size (kbytes): 581524
-[guard] free after: 8516 MB available
-[guard] exit 0 after 2962s
+[guard] Elapsed (wall clock) time (h:mm:ss or m:ss): 38:12.56
+[guard] Maximum resident set size (kbytes): 605612
+[guard] free after: 8525 MB available
+[guard] exit 0 after 2293s

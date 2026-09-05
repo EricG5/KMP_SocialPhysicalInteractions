@@ -22,8 +22,8 @@
   "jerk_rates": "240 Hz (the node's own) and 60 Hz, BOTH reported \u2014 \u00a7115.1, a derivative-order metric carries its sampling rate or it carries nothing",
   "accuracy_grid": "the shipped SUB=4 (60 Hz) windowed grid, unchanged, so the reproduction gate is exact",
   "floors": {
-   "arr_face_pts": 8.33,
-   "place_mm": 3.599,
+   "arr_face_pts": 17.5,
+   "place_mm": 4.34,
    "jerk": "MEASURED HERE \u2014 no control spread on jerk exists anywhere in the record",
    "v_star": "MEASURED HERE \u2014 likewise"
   },
@@ -144637,12 +144637,14 @@
  "matched_sets": {
   "two_sided": {
    "matched": [
+    "knn k=10",
     "knn k=25",
     "knn k=50",
     "knn k=100",
     "knn k=200",
     "knn k=400",
     "knn k=800",
+    "knn k=1600",
     "knn k=3200",
     "knn k=6400"
    ],
@@ -144652,6 +144654,7 @@
      "knn k=6400"
     ],
     "240hz": [
+     "knn k=1600",
      "knn k=3200",
      "knn k=6400"
     ]
@@ -144694,6 +144697,7 @@
     "knn k=200",
     "knn k=400",
     "knn k=800",
+    "knn k=1600",
     "knn k=3200",
     "knn k=6400"
    ],
@@ -144703,6 +144707,7 @@
      "knn k=6400"
     ],
     "240hz": [
+     "knn k=1600",
      "knn k=3200",
      "knn k=6400"
     ]

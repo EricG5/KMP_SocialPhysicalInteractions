@@ -80,7 +80,10 @@ from experiments.d3_ref_construction import (                        # noqa: E40
 from experiments.dataset_d3 import load_d3, subjects                 # noqa: E402
 from experiments.features_d2 import featurize_take, subsample_hold   # noqa: E402
 from kmp_core.reactive import fit_reactive_kmp                       # noqa: E402
-from experiments.d3_floors import floor as _floor, source as _fsrc  # noqa: E402
+from experiments.d3_floors import (floor as _floor,  # noqa: F401
+                                   source as _fsrc,
+                                   control as _control,
+                                   control_source as _csrc)  # noqa: E402
 
 OUT = Path("notes/d3/gap_feedback.json")
 
@@ -88,7 +91,7 @@ TAUS_MS = (0, 10, 20, 50, 100)
 OFFSETS_MM = (0, 2, 5, 10)
 CORNERS = ((50, 5), (50, 10), (100, 5), (100, 10))   # interaction check
 # ⚑ READ LIVE (§128.6) — was 3.59, measured on the retired cut.
-FLOOR_ARRFACE_PTS = _floor("arr_face_pts", "median_spread")
+FLOOR_ARRFACE_PTS = _control("arr_face_pts")   # §130.4: order-invariant builder
 GAP_SCALES = (0.5, 1.0)
 
 
