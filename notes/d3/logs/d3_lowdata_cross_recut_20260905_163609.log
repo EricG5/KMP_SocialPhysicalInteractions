@@ -14,3 +14,16 @@ m2_stratified        14 takes   2565 frames  spread 0.894 cells 2.0  | KMP−kNN
 m2_random            14 takes   2568 frames  spread 1.030 cells 6.1  | KMP−kNN  -14.2 (paired wf 24.38, KMP ahead 7/32) [942 s]
 m2_clustered         14 takes   2742 frames  spread 0.463 cells 2.4  | KMP−kNN  -10.2 (paired wf 27.19, KMP ahead 10/32) [922 s]
 m3_bounds            21 takes   3938 frames  spread 1.019 cells 6.0  | KMP−kNN  -17.8 (paired wf None, KMP ahead 0/8) [231 s]
+m3_stratified        21 takes   3818 frames  spread 0.949 cells 3.0  | KMP−kNN  -14.2 (paired wf 26.25, KMP ahead 4/32) [926 s]
+m3_random            21 takes   3831 frames  spread 0.966 cells 6.7  | KMP−kNN  -17.7 (paired wf 22.5, KMP ahead 2/32) [925 s]
+m3_clustered         21 takes   3991 frames  spread 0.552 cells 2.9  | KMP−kNN  -13.2 (paired wf 25.94, KMP ahead 4/32) [926 s]
+
+wrote notes/d3/lowdata_cross_recut.json.partial
+⛔ COMMANDED, not executed (§78, §115.2).
+[recut] reachability OK: 8 re-cut loader calls
+
+[recut] wrote notes/d3/lowdata_cross_recut.json  (shipped comparator: notes/d3/lowdata_cross.json)
+[guard] Elapsed (wall clock) time (h:mm:ss or m:ss): 2:35:43
+[guard] Maximum resident set size (kbytes): 601036
+[guard] free after: 11765 MB available
+[guard] exit 0 after 9343s

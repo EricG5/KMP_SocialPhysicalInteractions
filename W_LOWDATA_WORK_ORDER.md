@@ -32,8 +32,20 @@
 > KMP at m = 3/5/8 (`bounds − random` **+8.03 / +8.17 / +5.70** pts) but **not at m = 12**,
 > and for the k-NN it already fails at m = 8. The predicted
 > *bounds ≥ stratified > random > clustered at every m* is **not** clean.
-> ⛔ **Arm C2's CROSS-PERSON cell (`lowdata_cross`) was still running at hand-off** — its
-> `_recut` artifact does not exist yet. **Do not quote the cross arm from this file.**
+> ✅ **ARM C2's CROSS-PERSON CELL IS NOW RE-CUT AND READ** (`lowdata_cross_recut.json`,
+> 12/12 cells, `COMPLETE`). Extreme scarcity, **7 / 14 / 21 takes TOTAL across 7 bodies**,
+> scored LOSO. ⛔ **The KMP is behind the k-NN in ALL 12 cells** — `arr∧face` gap **−10.23 to
+> −17.81 pts**, `0 of 12` cells with the KMP ahead, and the deficit does **not** shrink as
+> takes fall (m=1/body **−12.8…−13.8**; m=3/body **−13.2…−17.8**).
+> ⚑ **BUT NOTHING HERE IS RESOLVABLE, AND THAT IS THE HONEST READING:** every gap with a
+> measurable null sits **INSIDE its own paired within-fold draw spread** (22.5–41.9 pts). So
+> C2 supports **"no resolvable separation in either direction"**, with a **uniform direction
+> against the KMP** — not "the k-NN wins".
+> ⚠ The `bounds` rule reports spread `None` by construction (a coordinated rule gives one draw
+> per fold), recorded as absent rather than fabricated — the same discipline as arm A at k=7.
+> ⛔ **Taken together, arms A, C1 and C2 all fail to find the scarcity regime in which the KMP
+> overtakes the k-NN on D3.** The work order's motivating hypothesis is not supported on the
+> re-cut, and no cell in any arm clears its own floor in the KMP's favour.
 > ⚠ §120/§121 were written on the retired cut; C1's re-read supersedes §121's within-person
 > comparison, and **§121.5's "curated 14 takes beat all 253 for the KMP" is NOT re-tested by
 > this run** (it is a full-volume contrast, not a thin cell).

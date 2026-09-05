@@ -1303,3 +1303,22 @@ trend runs against the hypothesis** — gaps widen as m rises (m=3 −0.91…−
 reads it** (line 31 is its only occurrence) — checked before running, because if it were wired
 up it would have mixed a re-cut thin arm with a shipped-cut cross arm. **Flagged in
 `CACHE_ONLY`'s reason so the next person does not have to re-derive it.**
+
+### ARM C2 (cross-person extreme scarcity) RE-READ — completes W-LOWDATA on the re-cut
+
+`d3_lowdata_cross` finished `rc=0` at **19:11:52** (12/12 cells, ~1 h 55 m), artifact promoted
+cleanly with no leftover `.partial`. Extreme scarcity: **7 / 14 / 21 takes TOTAL across 7
+bodies**, scored LOSO.
+
+⛔ **The KMP is behind the k-NN in ALL 12 cells** (`arr∧face` gap **−10.23 … −17.81 pts**,
+`0 of 12` ahead), and the deficit does **not** shrink as takes fall.
+⚑ **But every gap with a measurable null is INSIDE its own paired within-fold draw spread
+(22.5–41.9 pts)**, so the reading is **"no resolvable separation in either direction, with a
+uniform direction against the KMP"** — NOT "the k-NN wins". ⚠ `bounds` reports spread `None`
+by construction (a coordinated rule gives one draw per fold): recorded, not fabricated.
+
+⛔ **W-LOWDATA is now fully re-cut and read: arms A, C1 and C2 ALL fail to find the scarcity
+regime in which the KMP overtakes the k-NN.** Arm A is a null on its own floor, C1's
+pre-registered prediction does not fire and trends the wrong way, and C2 is uniformly negative
+but inside its floor. **No cell in any arm clears its own floor in the KMP's favour.** The
+work order's motivating hypothesis is not supported on the corrected cut.

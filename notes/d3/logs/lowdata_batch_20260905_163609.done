@@ -1,2 +1,4 @@
 EXIT d3_lowdata_curve rc=0 17:18:37
 EXIT d3_lowdata_thin rc=0 17:42:49
+EXIT d3_lowdata_cross rc=0 19:11:52
+ALL DONE 19:11:52
