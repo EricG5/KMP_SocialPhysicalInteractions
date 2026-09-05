@@ -1,0 +1,343 @@
+{
+ "test": "does the reference construction cause \u00a7103.5's order floor?",
+ "frozen": {
+  "mechanism": "correspondence_gmr_reference picks reference inputs by POSITION in the concatenated sample array (reactive.py line 134), so permuting demos picks different samples",
+  "test_A": "n_ref sweep; prediction: spread FALLS MONOTONICALLY with n_ref. A flat sweep FALSIFIES the mechanism.",
+  "test_B": "order-invariant builder at n_ref=120; prediction: spread EXACTLY 0. Levels reported too \u2014 a fix that moves the levels is not free.",
+  "folds": [
+   "D3_P6_Session",
+   "D3_P8_Session"
+  ],
+  "fold_choice": "the two WORST folds of \u00a7103.5 \u2014 a fold at ~0 spread cannot discriminate. These are an UPPER bound, not the typical case.",
+  "n_orderings": 4,
+  "adopted": "NOTHING \u2014 this is a measurement"
+ },
+ "test_A": {
+  "D3_P6_Session": {
+   "60": {
+    "rmse_approach_mm": {
+     "values": [
+      18.8539,
+      23.2142,
+      23.727,
+      23.3257
+     ],
+     "mean": 22.2802,
+     "spread": 4.873
+    },
+    "on_face_pct": {
+     "values": [
+      83.3,
+      90.5,
+      85.7,
+      85.7
+     ],
+     "mean": 86.3,
+     "spread": 7.2
+    },
+    "cov_median": {
+     "values": [
+      0.0696,
+      0.0661,
+      0.0458,
+      0.0454
+     ],
+     "mean": 0.0567,
+     "spread": 0.0242
+    }
+   },
+   "120": {
+    "rmse_approach_mm": {
+     "values": [
+      25.276,
+      25.5966,
+      24.6992,
+      26.8725
+     ],
+     "mean": 25.6111,
+     "spread": 2.1733
+    },
+    "on_face_pct": {
+     "values": [
+      85.7,
+      85.7,
+      85.7,
+      88.1
+     ],
+     "mean": 86.3,
+     "spread": 2.4
+    },
+    "cov_median": {
+     "values": [
+      0.0396,
+      0.0297,
+      0.0368,
+      0.0408
+     ],
+     "mean": 0.0367,
+     "spread": 0.0111
+    }
+   },
+   "240": {
+    "rmse_approach_mm": {
+     "values": [
+      21.006,
+      22.7702,
+      22.6348,
+      26.3069
+     ],
+     "mean": 23.1795,
+     "spread": 5.3009
+    },
+    "on_face_pct": {
+     "values": [
+      85.7,
+      81.0,
+      88.1,
+      85.7
+     ],
+     "mean": 85.125,
+     "spread": 7.1
+    },
+    "cov_median": {
+     "values": [
+      0.0262,
+      0.0245,
+      0.036,
+      0.0349
+     ],
+     "mean": 0.0304,
+     "spread": 0.0115
+    }
+   },
+   "480": {
+    "rmse_approach_mm": {
+     "values": [
+      22.1505,
+      22.669,
+      23.3088,
+      22.1408
+     ],
+     "mean": 22.5673,
+     "spread": 1.168
+    },
+    "on_face_pct": {
+     "values": [
+      83.3,
+      83.3,
+      85.7,
+      85.7
+     ],
+     "mean": 84.5,
+     "spread": 2.4
+    },
+    "cov_median": {
+     "values": [
+      0.0295,
+      0.0305,
+      0.0328,
+      0.0301
+     ],
+     "mean": 0.0307,
+     "spread": 0.0032
+    }
+   }
+  },
+  "D3_P8_Session": {
+   "60": {
+    "rmse_approach_mm": {
+     "values": [
+      27.633,
+      26.3758,
+      27.2445,
+      23.3411
+     ],
+     "mean": 26.1486,
+     "spread": 4.292
+    },
+    "on_face_pct": {
+     "values": [
+      100.0,
+      97.6,
+      97.6,
+      100.0
+     ],
+     "mean": 98.8,
+     "spread": 2.4
+    },
+    "cov_median": {
+     "values": [
+      0.9914,
+      3.3776,
+      2.057,
+      1.1377
+     ],
+     "mean": 1.8909,
+     "spread": 2.3862
+    }
+   },
+   "120": {
+    "rmse_approach_mm": {
+     "values": [
+      25.0842,
+      24.6536,
+      24.228,
+      24.2752
+     ],
+     "mean": 24.5603,
+     "spread": 0.8562
+    },
+    "on_face_pct": {
+     "values": [
+      97.6,
+      97.6,
+      97.6,
+      95.1
+     ],
+     "mean": 96.975,
+     "spread": 2.5
+    },
+    "cov_median": {
+     "values": [
+      0.9749,
+      2.6539,
+      1.4366,
+      0.3247
+     ],
+     "mean": 1.3475,
+     "spread": 2.3292
+    }
+   },
+   "240": {
+    "rmse_approach_mm": {
+     "values": [
+      25.714,
+      25.8092,
+      25.207,
+      25.2234
+     ],
+     "mean": 25.4884,
+     "spread": 0.6021
+    },
+    "on_face_pct": {
+     "values": [
+      100.0,
+      100.0,
+      100.0,
+      97.6
+     ],
+     "mean": 99.4,
+     "spread": 2.4
+    },
+    "cov_median": {
+     "values": [
+      1.2681,
+      1.1345,
+      0.8009,
+      1.0054
+     ],
+     "mean": 1.0522,
+     "spread": 0.4671
+    }
+   },
+   "480": {
+    "rmse_approach_mm": {
+     "values": [
+      26.0512,
+      24.4146,
+      24.7301,
+      24.5575
+     ],
+     "mean": 24.9384,
+     "spread": 1.6367
+    },
+    "on_face_pct": {
+     "values": [
+      97.6,
+      97.6,
+      97.6,
+      100.0
+     ],
+     "mean": 98.2,
+     "spread": 2.4
+    },
+    "cov_median": {
+     "values": [
+      0.7226,
+      0.9045,
+      1.5186,
+      0.8906
+     ],
+     "mean": 1.0091,
+     "spread": 0.7961
+    }
+   }
+  }
+ },
+ "test_B": {
+  "D3_P6_Session": {
+   "rmse_approach_mm": {
+    "values": [
+     24.0742,
+     24.0742,
+     24.0742,
+     24.0742
+    ],
+    "mean": 24.0742,
+    "spread": 0.0
+   },
+   "on_face_pct": {
+    "values": [
+     88.1,
+     88.1,
+     88.1,
+     88.1
+    ],
+    "mean": 88.1,
+    "spread": 0.0
+   },
+   "cov_median": {
+    "values": [
+     0.0348,
+     0.0348,
+     0.0348,
+     0.0348
+    ],
+    "mean": 0.0348,
+    "spread": 0.0
+   }
+  },
+  "D3_P8_Session": {
+   "rmse_approach_mm": {
+    "values": [
+     24.7375,
+     24.7375,
+     24.7375,
+     24.7375
+    ],
+    "mean": 24.7375,
+    "spread": 0.0
+   },
+   "on_face_pct": {
+    "values": [
+     100.0,
+     100.0,
+     100.0,
+     100.0
+    ],
+    "mean": 100.0,
+    "spread": 0.0
+   },
+   "cov_median": {
+    "values": [
+     0.7667,
+     0.7667,
+     0.7667,
+     0.7667
+    ],
+    "mean": 0.7667,
+    "spread": 0.0
+   }
+  }
+ }
+}

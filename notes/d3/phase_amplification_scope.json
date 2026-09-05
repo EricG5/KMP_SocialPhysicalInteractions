@@ -1,0 +1,85 @@
+{
+ "test": "D3 W-P4 \u2014 is the \u00a770 amplification gate discriminating on D3?",
+ "status": "READ-ONLY. No fits. Assembled from frozen artifacts.",
+ "question": "P0 fails the gate on 5/8 folds and gap x0.5 fails on the same 5/8. \u00a791: a metric that returns the same verdict for every arm prices the CORPUS, not the estimator. Establish which before it is quoted or used to rank arms.",
+ "d2_reference": {
+  "source": "notes/d2/knn_covariance.json",
+  "corpus": "5 bodies, 232 train takes per fold (290 total)",
+  "kmp_eq26": {
+   "min": 1.184,
+   "median": 1.287,
+   "folds_below_1": 0,
+   "n": 5
+  },
+  "knn_distk": {
+   "min": 0.82,
+   "median": 1.065,
+   "folds_below_1": 2,
+   "n": 5
+  },
+  "knn_var": {
+   "min": 0.693,
+   "median": 1.068,
+   "folds_below_1": 2,
+   "n": 5
+  },
+  "reading": "This is what \u00a770 rested on: the KMP's eq.26 NEVER drops below amplification 1 while BOTH k-NN proxies do. The gate discriminated on D2."
+ },
+ "d3_result": {
+  "source": "notes/d3/phase_covariance_2arm.json",
+  "corpus": "8 bodies, 254-260 train takes per fold (289 total)",
+  "P0": {
+   "kmp_eq26": {
+    "min": 0.457,
+    "median": 0.66,
+    "folds_below_1": [
+     "P3",
+     "P4",
+     "P5",
+     "P6",
+     "P7"
+    ]
+   },
+   "knn_distk": {
+    "min": 0.812,
+    "median": 1.044,
+    "folds_below_1": [
+     "P4",
+     "P5",
+     "P6",
+     "P7"
+    ]
+   },
+   "knn_var": {
+    "min": 0.063,
+    "median": 0.721,
+    "folds_below_1": [
+     "P1",
+     "P4",
+     "P5",
+     "P7",
+     "P8"
+    ]
+   }
+  },
+  "gap_x05": {
+   "kmp_eq26": {
+    "min": 0.644,
+    "median": 0.843,
+    "folds_below_1": 5
+   }
+  }
+ },
+ "verdict": {
+  "text": "THE GATE DOES NOT DISCRIMINATE ON D3, and it is not the gap arm's fault. All THREE uncertainty channels \u2014 the KMP's eq.26 and BOTH k-NN proxies \u2014 fail on an OVERLAPPING set of bodies: knn_distk's four failures (P4/P5/P6/P7) are a strict SUBSET of the KMP's five (P3/P4/P5/P6/P7). The same code passes cleanly on D2. Per \u00a791 the gate therefore prices the CORPUS, not the estimator, and MUST NOT be used to rank P0 against the gap arms.",
+  "subset_relation": {
+   "knn_distk_failures_inside_kmp_failures": true,
+   "p_by_chance_at_n8": 0.0714,
+   "caveat": "n=8 with 5 and 4 failures \u2014 suggestive, NOT significant. Quoted as a direction."
+  },
+  "what_is_NOT_established": "WHY D3 differs. Total training volume is essentially identical (289 vs 290) spread over 8 bodies rather than 5 (~36 vs 58 takes/body), but the failures are NOT ordered by per-body take count \u2014 P7 (42, the largest) fails while P2 (35) passes at 9.06 and P8 (37) at 8.75. A simple thinness explanation does NOT fit. The distribution is BIMODAL: three bodies at 1.54/8.75/9.06 and five at 0.46-0.73. Mechanism is an OPEN QUESTION, not a finding.",
+  "consequence_for_the_decision": "The gap arm IMPROVES amplification (median 0.660 -> 0.843, min 0.457 -> 0.644) and that is a real direction. But it is reported ALONGSIDE the decision, never absorbed into it (per notes/d3/phase_decision_rule.json amplification_rule), because a non-discriminating gate cannot rank arms.",
+  "standing_rule_instance": "\u00a791's rule fires for the third time in this project: apply a criterion to EVERY arm before reading any column, and if it moves them all the same way it is measuring the setup."
+ },
+ "forbidden": "cov_median and support_dist are functions of the input space (\u00a790.3) and may NEVER be ranked across arms of different dimensionality. Amplification is the only cross-arm-comparable uncertainty quantity \u2014 the ratio of ratios cancels the input space."
+}

@@ -1,0 +1,1001 @@
+{
+ "test": "D3 Phase-1 loader gate \u2014 a mismatch means the loader is wrong, not the corpus",
+ "corpus": "data/D3_corpus_20260825",
+ "subjects": [
+  "D3_P1_Session",
+  "D3_P2_Session",
+  "D3_P3_Session",
+  "D3_P4_Session",
+  "D3_P5_Session",
+  "D3_P6_Session",
+  "D3_P7_Session",
+  "D3_P8_Session"
+ ],
+ "n_segments": 352,
+ "expected": {
+  "D3_P1_Session": {
+   "dz_mm": -46.5,
+   "fist_mm": 585,
+   "ee_mm": 105,
+   "head_height": 1.675
+  },
+  "D3_P2_Session": {
+   "dz_mm": -52.3,
+   "fist_mm": 650,
+   "ee_mm": 94,
+   "head_height": 1.522
+  },
+  "D3_P3_Session": {
+   "dz_mm": -48.5,
+   "fist_mm": 623,
+   "ee_mm": 71,
+   "head_height": 1.514
+  },
+  "D3_P4_Session": {
+   "dz_mm": -44.5,
+   "fist_mm": 591,
+   "ee_mm": 100,
+   "head_height": 1.595
+  },
+  "D3_P5_Session": {
+   "dz_mm": -34.8,
+   "fist_mm": 580,
+   "ee_mm": 110,
+   "head_height": 1.777
+  },
+  "D3_P6_Session": {
+   "dz_mm": -32.7,
+   "fist_mm": 604,
+   "ee_mm": 54,
+   "head_height": 1.698
+  },
+  "D3_P7_Session": {
+   "dz_mm": -57.8,
+   "fist_mm": 644,
+   "ee_mm": 121,
+   "head_height": 1.656
+  },
+  "D3_P8_Session": {
+   "dz_mm": -49.4,
+   "fist_mm": 587,
+   "ee_mm": 104,
+   "head_height": 1.891
+  }
+ },
+ "tolerances": {
+  "dz_mm": 1.0,
+  "travel_mm": 25.0,
+  "head_height_m": 0.01
+ },
+ "all_pass": true,
+ "gates": {
+  "D3_P1_Session": {
+   "takes_json_sha256": [
+    "37c266e3831634d5",
+    "37c266e3831634d5",
+    true
+   ],
+   "n_segments": [
+    44,
+    44,
+    true
+   ],
+   "n_conditions": [
+    44,
+    44,
+    true
+   ],
+   "n_takes_vs_index": [
+    44,
+    44,
+    true
+   ],
+   "n_refusals": [
+    0,
+    0,
+    true
+   ],
+   "repeated_take_idx": [
+    [],
+    [],
+    true
+   ],
+   "missing_take_idx": [
+    [],
+    [],
+    true
+   ],
+   "segment_idx_unique": [
+    44,
+    44,
+    true
+   ],
+   "contact_dz_mm": [
+    -46.5,
+    -46.5,
+    true
+   ],
+   "fist_travel_mm": [
+    585,
+    585,
+    true
+   ],
+   "ee_travel_mm": [
+    105,
+    105,
+    true
+   ],
+   "head_height_m": [
+    1.675,
+    1.675,
+    true
+   ],
+   "ee_much_less_than_fist": [
+    0.179,
+    "< 0.3",
+    true
+   ],
+   "delta_x_zero": [
+    0.0,
+    0.0,
+    "True"
+   ],
+   "delta_units_mm": [
+    0.001,
+    "|\u2016vec\u2016 \u2212 mag| < 0.5 mm",
+    "True"
+   ],
+   "h_commit_constant": [
+    [
+     1.1277
+    ],
+    [
+     1.1277
+    ],
+    true
+   ],
+   "l6_contact_ref_reyawed": [
+    [
+     "contact_ref_reyawed"
+    ],
+    [
+     "contact_ref_reyawed"
+    ],
+    true
+   ],
+   "cap_takes": [
+    0,
+    0,
+    true
+   ],
+   "registration_forward_um": [
+    4.3,
+    "< 10 um",
+    "True"
+   ],
+   "contact_sep_reproduced_mm": [
+    2.12,
+    "< 5 mm",
+    true
+   ],
+   "contact_sep_worst_take": [
+    "seg 17 @ 9.60 mm",
+    "reported",
+    true
+   ],
+   "all_pass": true
+  },
+  "D3_P2_Session": {
+   "takes_json_sha256": [
+    "db95c81c7dde3d0b",
+    "db95c81c7dde3d0b",
+    true
+   ],
+   "n_segments": [
+    44,
+    44,
+    true
+   ],
+   "n_conditions": [
+    44,
+    44,
+    true
+   ],
+   "n_takes_vs_index": [
+    44,
+    44,
+    true
+   ],
+   "n_refusals": [
+    0,
+    0,
+    true
+   ],
+   "repeated_take_idx": [
+    [],
+    [],
+    true
+   ],
+   "missing_take_idx": [
+    [],
+    [],
+    true
+   ],
+   "segment_idx_unique": [
+    44,
+    44,
+    true
+   ],
+   "contact_dz_mm": [
+    -52.3,
+    -52.3,
+    true
+   ],
+   "fist_travel_mm": [
+    650,
+    650,
+    true
+   ],
+   "ee_travel_mm": [
+    94,
+    94,
+    true
+   ],
+   "head_height_m": [
+    1.522,
+    1.522,
+    true
+   ],
+   "ee_much_less_than_fist": [
+    0.145,
+    "< 0.3",
+    true
+   ],
+   "delta_x_zero": [
+    0.0,
+    0.0,
+    "True"
+   ],
+   "delta_units_mm": [
+    0.001,
+    "|\u2016vec\u2016 \u2212 mag| < 0.5 mm",
+    "True"
+   ],
+   "h_commit_constant": [
+    [
+     1.1277
+    ],
+    [
+     1.1277
+    ],
+    true
+   ],
+   "l6_contact_ref_reyawed": [
+    [
+     "contact_ref_reyawed"
+    ],
+    [
+     "contact_ref_reyawed"
+    ],
+    true
+   ],
+   "cap_takes": [
+    0,
+    0,
+    true
+   ],
+   "registration_forward_um": [
+    4.0,
+    "< 10 um",
+    "True"
+   ],
+   "contact_sep_reproduced_mm": [
+    0.89,
+    "< 5 mm",
+    true
+   ],
+   "contact_sep_worst_take": [
+    "seg 30 @ 3.35 mm",
+    "reported",
+    true
+   ],
+   "all_pass": true
+  },
+  "D3_P3_Session": {
+   "takes_json_sha256": [
+    "bd55a327ceb51baa",
+    "bd55a327ceb51baa",
+    true
+   ],
+   "n_segments": [
+    44,
+    44,
+    true
+   ],
+   "n_conditions": [
+    44,
+    44,
+    true
+   ],
+   "n_takes_vs_index": [
+    44,
+    44,
+    true
+   ],
+   "n_refusals": [
+    0,
+    0,
+    true
+   ],
+   "repeated_take_idx": [
+    [],
+    [],
+    true
+   ],
+   "missing_take_idx": [
+    [],
+    [],
+    true
+   ],
+   "segment_idx_unique": [
+    44,
+    44,
+    true
+   ],
+   "contact_dz_mm": [
+    -48.5,
+    -48.5,
+    true
+   ],
+   "fist_travel_mm": [
+    623,
+    623,
+    true
+   ],
+   "ee_travel_mm": [
+    71,
+    71,
+    true
+   ],
+   "head_height_m": [
+    1.514,
+    1.514,
+    true
+   ],
+   "ee_much_less_than_fist": [
+    0.115,
+    "< 0.3",
+    true
+   ],
+   "delta_x_zero": [
+    0.0,
+    0.0,
+    "True"
+   ],
+   "delta_units_mm": [
+    0.001,
+    "|\u2016vec\u2016 \u2212 mag| < 0.5 mm",
+    "True"
+   ],
+   "h_commit_constant": [
+    [
+     1.1277
+    ],
+    [
+     1.1277
+    ],
+    true
+   ],
+   "l6_contact_ref_reyawed": [
+    [
+     "contact_ref_reyawed"
+    ],
+    [
+     "contact_ref_reyawed"
+    ],
+    true
+   ],
+   "cap_takes": [
+    3,
+    3,
+    true
+   ],
+   "registration_forward_um": [
+    4.6,
+    "< 10 um",
+    "True"
+   ],
+   "contact_sep_reproduced_mm": [
+    0.5,
+    "< 5 mm",
+    true
+   ],
+   "contact_sep_worst_take": [
+    "seg 9 @ 1.62 mm",
+    "reported",
+    true
+   ],
+   "all_pass": true
+  },
+  "D3_P4_Session": {
+   "takes_json_sha256": [
+    "9a94d7d13cc37607",
+    "9a94d7d13cc37607",
+    true
+   ],
+   "n_segments": [
+    44,
+    44,
+    true
+   ],
+   "n_conditions": [
+    44,
+    44,
+    true
+   ],
+   "n_takes_vs_index": [
+    44,
+    44,
+    true
+   ],
+   "n_refusals": [
+    0,
+    0,
+    true
+   ],
+   "repeated_take_idx": [
+    [],
+    [],
+    true
+   ],
+   "missing_take_idx": [
+    [],
+    [],
+    true
+   ],
+   "segment_idx_unique": [
+    44,
+    44,
+    true
+   ],
+   "contact_dz_mm": [
+    -44.5,
+    -44.5,
+    true
+   ],
+   "fist_travel_mm": [
+    591,
+    591,
+    true
+   ],
+   "ee_travel_mm": [
+    100,
+    100,
+    true
+   ],
+   "head_height_m": [
+    1.595,
+    1.595,
+    true
+   ],
+   "ee_much_less_than_fist": [
+    0.17,
+    "< 0.3",
+    true
+   ],
+   "delta_x_zero": [
+    0.0,
+    0.0,
+    "True"
+   ],
+   "delta_units_mm": [
+    0.001,
+    "|\u2016vec\u2016 \u2212 mag| < 0.5 mm",
+    "True"
+   ],
+   "h_commit_constant": [
+    [
+     1.1277
+    ],
+    [
+     1.1277
+    ],
+    true
+   ],
+   "l6_contact_ref_reyawed": [
+    [
+     "contact_ref_reyawed"
+    ],
+    [
+     "contact_ref_reyawed"
+    ],
+    true
+   ],
+   "cap_takes": [
+    0,
+    0,
+    true
+   ],
+   "registration_forward_um": [
+    3.7,
+    "< 10 um",
+    "True"
+   ],
+   "contact_sep_reproduced_mm": [
+    1.11,
+    "< 5 mm",
+    true
+   ],
+   "contact_sep_worst_take": [
+    "seg 12 @ 2.13 mm",
+    "reported",
+    true
+   ],
+   "all_pass": true
+  },
+  "D3_P5_Session": {
+   "takes_json_sha256": [
+    "b6adab73ec975f09",
+    "b6adab73ec975f09",
+    true
+   ],
+   "n_segments": [
+    44,
+    44,
+    true
+   ],
+   "n_conditions": [
+    44,
+    44,
+    true
+   ],
+   "n_takes_vs_index": [
+    44,
+    44,
+    true
+   ],
+   "n_refusals": [
+    0,
+    0,
+    true
+   ],
+   "repeated_take_idx": [
+    [],
+    [],
+    true
+   ],
+   "missing_take_idx": [
+    [],
+    [],
+    true
+   ],
+   "segment_idx_unique": [
+    44,
+    44,
+    true
+   ],
+   "contact_dz_mm": [
+    -34.8,
+    -34.8,
+    true
+   ],
+   "fist_travel_mm": [
+    580,
+    580,
+    true
+   ],
+   "ee_travel_mm": [
+    110,
+    110,
+    true
+   ],
+   "head_height_m": [
+    1.777,
+    1.777,
+    true
+   ],
+   "ee_much_less_than_fist": [
+    0.189,
+    "< 0.3",
+    true
+   ],
+   "delta_x_zero": [
+    0.0,
+    0.0,
+    "True"
+   ],
+   "delta_units_mm": [
+    0.001,
+    "|\u2016vec\u2016 \u2212 mag| < 0.5 mm",
+    "True"
+   ],
+   "h_commit_constant": [
+    [
+     1.1277
+    ],
+    [
+     1.1277
+    ],
+    true
+   ],
+   "l6_contact_ref_reyawed": [
+    [
+     "contact_ref_reyawed"
+    ],
+    [
+     "contact_ref_reyawed"
+    ],
+    true
+   ],
+   "cap_takes": [
+    0,
+    0,
+    true
+   ],
+   "registration_forward_um": [
+    3.9,
+    "< 10 um",
+    "True"
+   ],
+   "contact_sep_reproduced_mm": [
+    0.37,
+    "< 5 mm",
+    true
+   ],
+   "contact_sep_worst_take": [
+    "seg 19 @ 1.57 mm",
+    "reported",
+    true
+   ],
+   "all_pass": true
+  },
+  "D3_P6_Session": {
+   "takes_json_sha256": [
+    "57feab1620c66f51",
+    "57feab1620c66f51",
+    true
+   ],
+   "n_segments": [
+    44,
+    44,
+    true
+   ],
+   "n_conditions": [
+    44,
+    44,
+    true
+   ],
+   "n_takes_vs_index": [
+    44,
+    44,
+    true
+   ],
+   "n_refusals": [
+    0,
+    0,
+    true
+   ],
+   "repeated_take_idx": [
+    [],
+    [],
+    true
+   ],
+   "missing_take_idx": [
+    [],
+    [],
+    true
+   ],
+   "segment_idx_unique": [
+    44,
+    44,
+    true
+   ],
+   "contact_dz_mm": [
+    -32.7,
+    -32.7,
+    true
+   ],
+   "fist_travel_mm": [
+    604,
+    604,
+    true
+   ],
+   "ee_travel_mm": [
+    54,
+    54,
+    true
+   ],
+   "head_height_m": [
+    1.698,
+    1.698,
+    true
+   ],
+   "ee_much_less_than_fist": [
+    0.09,
+    "< 0.3",
+    true
+   ],
+   "delta_x_zero": [
+    0.0,
+    0.0,
+    "True"
+   ],
+   "delta_units_mm": [
+    0.001,
+    "|\u2016vec\u2016 \u2212 mag| < 0.5 mm",
+    "True"
+   ],
+   "h_commit_constant": [
+    [
+     1.1277
+    ],
+    [
+     1.1277
+    ],
+    true
+   ],
+   "l6_contact_ref_reyawed": [
+    [
+     "contact_ref_reyawed"
+    ],
+    [
+     "contact_ref_reyawed"
+    ],
+    true
+   ],
+   "cap_takes": [
+    2,
+    2,
+    true
+   ],
+   "registration_forward_um": [
+    4.1,
+    "< 10 um",
+    "True"
+   ],
+   "contact_sep_reproduced_mm": [
+    0.96,
+    "< 5 mm",
+    true
+   ],
+   "contact_sep_worst_take": [
+    "seg 30 @ 3.10 mm",
+    "reported",
+    true
+   ],
+   "all_pass": true
+  },
+  "D3_P7_Session": {
+   "takes_json_sha256": [
+    "b77b6893f3f47e89",
+    "b77b6893f3f47e89",
+    true
+   ],
+   "n_segments": [
+    44,
+    44,
+    true
+   ],
+   "n_conditions": [
+    44,
+    44,
+    true
+   ],
+   "n_takes_vs_index": [
+    44,
+    44,
+    true
+   ],
+   "n_refusals": [
+    0,
+    0,
+    true
+   ],
+   "repeated_take_idx": [
+    [],
+    [],
+    true
+   ],
+   "missing_take_idx": [
+    [],
+    [],
+    true
+   ],
+   "segment_idx_unique": [
+    44,
+    44,
+    true
+   ],
+   "contact_dz_mm": [
+    -57.8,
+    -57.8,
+    true
+   ],
+   "fist_travel_mm": [
+    644,
+    644,
+    true
+   ],
+   "ee_travel_mm": [
+    121,
+    121,
+    true
+   ],
+   "head_height_m": [
+    1.656,
+    1.656,
+    true
+   ],
+   "ee_much_less_than_fist": [
+    0.188,
+    "< 0.3",
+    true
+   ],
+   "delta_x_zero": [
+    0.0,
+    0.0,
+    "True"
+   ],
+   "delta_units_mm": [
+    0.001,
+    "|\u2016vec\u2016 \u2212 mag| < 0.5 mm",
+    "True"
+   ],
+   "h_commit_constant": [
+    [
+     1.1277
+    ],
+    [
+     1.1277
+    ],
+    true
+   ],
+   "l6_contact_ref_reyawed": [
+    [
+     "contact_ref_reyawed"
+    ],
+    [
+     "contact_ref_reyawed"
+    ],
+    true
+   ],
+   "cap_takes": [
+    0,
+    0,
+    true
+   ],
+   "registration_forward_um": [
+    4.1,
+    "< 10 um",
+    "True"
+   ],
+   "contact_sep_reproduced_mm": [
+    0.46,
+    "< 5 mm",
+    true
+   ],
+   "contact_sep_worst_take": [
+    "seg 36 @ 1.70 mm",
+    "reported",
+    true
+   ],
+   "all_pass": true
+  },
+  "D3_P8_Session": {
+   "takes_json_sha256": [
+    "b47222a9970832e1",
+    "b47222a9970832e1",
+    true
+   ],
+   "n_segments": [
+    44,
+    44,
+    true
+   ],
+   "n_conditions": [
+    44,
+    44,
+    true
+   ],
+   "n_takes_vs_index": [
+    44,
+    44,
+    true
+   ],
+   "n_refusals": [
+    0,
+    0,
+    true
+   ],
+   "repeated_take_idx": [
+    [],
+    [],
+    true
+   ],
+   "missing_take_idx": [
+    [],
+    [],
+    true
+   ],
+   "segment_idx_unique": [
+    44,
+    44,
+    true
+   ],
+   "contact_dz_mm": [
+    -49.4,
+    -49.4,
+    true
+   ],
+   "fist_travel_mm": [
+    587,
+    587,
+    true
+   ],
+   "ee_travel_mm": [
+    104,
+    104,
+    true
+   ],
+   "head_height_m": [
+    1.891,
+    1.891,
+    true
+   ],
+   "ee_much_less_than_fist": [
+    0.178,
+    "< 0.3",
+    true
+   ],
+   "delta_x_zero": [
+    0.0,
+    0.0,
+    "True"
+   ],
+   "delta_units_mm": [
+    0.001,
+    "|\u2016vec\u2016 \u2212 mag| < 0.5 mm",
+    "True"
+   ],
+   "h_commit_constant": [
+    [
+     1.1277
+    ],
+    [
+     1.1277
+    ],
+    true
+   ],
+   "l6_contact_ref_reyawed": [
+    [
+     "contact_ref_reyawed"
+    ],
+    [
+     "contact_ref_reyawed"
+    ],
+    true
+   ],
+   "cap_takes": [
+    0,
+    0,
+    true
+   ],
+   "registration_forward_um": [
+    4.4,
+    "< 10 um",
+    "True"
+   ],
+   "contact_sep_reproduced_mm": [
+    0.78,
+    "< 5 mm",
+    true
+   ],
+   "contact_sep_worst_take": [
+    "seg 28 @ 1.75 mm",
+    "reported",
+    true
+   ],
+   "all_pass": true
+  }
+ }
+}

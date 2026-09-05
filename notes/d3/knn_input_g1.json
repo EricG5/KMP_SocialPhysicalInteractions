@@ -1,0 +1,9 @@
+{
+ "what": "G1 repair: S0 raw k=100 vs shipped knn k=100, per take per metric",
+ "n_takes": 320,
+ "n_values": 3520,
+ "worst_abs_delta": 0.0,
+ "worst_at": null,
+ "passes": true,
+ "note": "the work order's k-grid shares NO value with the shipped sweep's grid, so G1 as written was VOID; repaired by rebuilding S0 at k=100 through the same code path"
+}

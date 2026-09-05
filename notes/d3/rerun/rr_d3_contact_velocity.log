@@ -1,0 +1,52 @@
+[guard] slot 14 of 14
+[guard] mem ceiling 4G, swap off, BLAS=1 thread, nice 10
+[guard] free before: 4858 MB available
+[recut] gate redirected: notes/d3/take_qc.json -> notes/d3/take_qc_recut.json
+[recut] gate redirected: notes/d3/endpoint_decomp_n8.json -> notes/d3/endpoint_decomp_n8_recut.json
+
+=== arm: shipped (correspondence_gmr_reference) ===
+  P1 done (40 takes)
+  P2 done (40 takes)
+  P3 done (40 takes)
+  P4 done (40 takes)
+  P5 done (40 takes)
+  P6 done (40 takes)
+  P7 done (40 takes)
+  P8 done (40 takes)
+  reproduction gate (FIT-INDEPENDENT) vs endpoint_decomp_n8.v_close_demo_mps: worst |d| = 0.000e+00 m/s (PASS)
+
+=== arm: invariant (input_sorted_gmr_reference) ===
+  P1 done (40 takes)
+  P2 done (40 takes)
+  P3 done (40 takes)
+  P4 done (40 takes)
+  P5 done (40 takes)
+  P6 done (40 takes)
+  P7 done (40 takes)
+  P8 done (40 takes)
+  reproduction gate (FIT-INDEPENDENT) vs endpoint_decomp_n8.v_close_demo_mps: worst |d| = 0.000e+00 m/s (PASS)
+
+--- shipped ---
+arm            v_star   v_peak  peak/demo  stalled  retreat  backoff
+  demo           0.2340   0.2418       1.00     1.2%     0.3%    0.00
+  kmp gated     -0.0394   0.3111       1.29     7.5%    62.2%    5.91
+  knn k=100     -0.0450   0.3903       1.61     2.5%    57.5%   10.58
+  dist          -0.0418   0.3034       1.25     5.0%    80.3%    7.88
+  hold          -0.0000   0.0000       0.00   100.0%     0.0%    0.00
+
+--- invariant ---
+arm            v_star   v_peak  peak/demo  stalled  retreat  backoff
+  demo           0.2340   0.2418       1.00     1.2%     0.3%    0.00
+  kmp gated     -0.0171   0.3182       1.32     7.8%    54.4%    5.49
+  knn k=100     -0.0450   0.3903       1.61     2.5%    57.5%   10.58
+  dist          -0.0418   0.3034       1.25     5.0%    80.3%    7.88
+  hold          -0.0000   0.0000       0.00   100.0%     0.0%    0.00
+
+D2 (§92): demo v_star 0.16, kmp 0.009, stalled 50.0 %, retreating 42.0 %
+wrote notes/d3/contact_velocity_d3_recut.json
+
+[recut] wrote notes/d3/contact_velocity_d3_recut.json  (shipped comparator: notes/d3/contact_velocity_d3.json)
+[guard] Elapsed (wall clock) time (h:mm:ss or m:ss): 5:09.59
+[guard] Maximum resident set size (kbytes): 588360
+[guard] free after: 4731 MB available
+[guard] exit 0 after 309s

@@ -1,0 +1,105 @@
+{
+  "test": "D3 W-P0 - the frozen decision rule for choosing among P0 / gap x0.5 / gap x1",
+  "written": "2026-08-28",
+  "status": "PRE-REGISTRATION. Written before W-P1 (within-subject), W-P2 (matched comparators) and W-P3 (nested scale selection) are run.",
+
+  "blindness_declaration": {
+    "note": "This rule is NOT written blind, and pretending otherwise would be the exact failure mode this project keeps catching. State precisely what was already visible.",
+    "already_visible": [
+      "The full LOSO table for P0 / gap x0.5 / gap x1 under both reference builders (notes/d3/phase_eval.json).",
+      "The five-point gap-scale sweep (notes/d3/gap_scale.json).",
+      "Per-fold amplification for P0 and gap x0.5 (notes/d3/phase_covariance_2arm.json).",
+      "That knn k=100 on the BASELINE input reaches 87.5 pct arr-and-face, above all three KMP arms."
+    ],
+    "still_blind_to": [
+      "Every within-subject number (W-P1). No 8-subject within-subject artifact exists for any arm.",
+      "Any comparator scored at the gap input (W-P2). The shipped knn reads in_p0 only.",
+      "The nested scale selection (W-P3)."
+    ],
+    "consequence": "The rule below may not be used to re-rank the LOSO table, which is already read and recorded in kmp_development.md 116. It governs the THREE OUTSTANDING reads and the final ship decision that follows from them."
+  },
+
+  "primary_metric": {
+    "name": "arrives_and_on_face_pct",
+    "why": "It is the only metric that is not blind in one of the two directions this corpus keeps failing in. on-face pct is blind to an arm that never reaches the plane (90.6, 77 instance 15); never_arrives is a threshold on a specific plane and swung 49 points on D2 under a reference change (84). Their conjunction requires the arm to BOTH reach the prop AND land on it, and is the metric the interaction itself cares about.",
+    "read_with": "never_arrives_rate and on_face_pct must both be printed beside it, always. A conjunction that moves must be attributable to one of its two terms."
+  },
+
+  "companion_bars": {
+    "accept_pct": {
+      "rule": "May not regress by more than 3.0 percentage points against P0.",
+      "why": "accept pct is the MEASURED positional-tolerance band (d3-acceptance-band) - the only metric in this project grounded in what a person will absorb rather than in fidelity to a demonstration. A gain in arrival bought by pushing takes outside the band is not a gain.",
+      "bar_basis": "3.0 pts is one step of the n_accept_scored=160 resolution (0.625 pts) times ~5, and is BELOW the P0-to-gap-x1 movement already observed (3.1 pts) so it is a live bar, not a formality.",
+      "trap": "accept pct rewards central tendency (d3-metric-reading-traps). It may never be read as a primary."
+    },
+    "overshoot_over_10mm_pct": {
+      "rule": "May not exceed 30.0 pct.",
+      "why": "Commanding past the demonstrated contact point is the gap arms' one real behavioural cost, and on a compliant arm meeting a person it is the term that matters most.",
+      "bar_basis": "Set ABOVE gap x1's observed 27.8 pct deliberately - the bar exists to catch a WORSE arm (a nested selection landing near x2/x4), not to adjudicate between arms already priced. Rejecting gap x1 on a bar drawn just under its known value would be retro-fitting.",
+      "scope": "COMMANDED, not executed (78, 98.2, hardware check 2). Offline work cannot say what a compliant arm does with a command through the contact point. This bar is a proxy and is stated as one."
+    },
+    "jerk_rms": {
+      "rule": "Reported, not gated. No arm may be selected ON smoothness.",
+      "why": "All three arms sit within 315-330 (a 5 pct spread) against the demonstration's 34.8. The channel does not move smoothness; ranking on it would be deciding on decimal places (78)."
+    }
+  },
+
+  "within_vs_loso_reading": {
+    "note": "Pre-registered BEFORE W-P1 is run. LOSO performance is the contribution of this work; within-subject is the control that says what kind of mechanism the channel is.",
+    "gap_wins_both": "The channel makes a better MAP. Report it as a model improvement. Weakest of the three readings for this project, because it says nothing specific about transfer.",
+    "gap_wins_loso_only": "The channel is a TRANSFER mechanism - it does not help a model that already knows the body, it helps a model meeting an unfamiliar one. This is the strongest and most specific claim available and is the one to write. Mechanism to state: the commit-relative output frame leaves the model no signal about how close it actually is to THIS person, and that omission costs most exactly when the person is unlike the training set.",
+    "gap_wins_within_only": "The channel is fitting the training bodies. DO NOT ADOPT.",
+    "gap_wins_neither": "The LOSO gain in phase_eval.json is not robust. Withdraw 116's frontier and say so."
+  },
+
+  "comparator_rule": {
+    "statement": "91 binds: a change applied to one arm is applied to EVERY arm before any column is read. The gap channel must be given to knn k=100 before the KMP's gap arms are ranked against it.",
+    "pre_registered_outcomes": {
+      "knn_with_gap_also_gains": "The finding is about the INPUT REPRESENTATION, not the KMP. On-message (bet on the framing, not the kernel) but a DIFFERENT sentence from the one 116 currently carries, and 89.5's two mis-citations apply verbatim. Write it as a representation result and keep the knn column in the table.",
+      "knn_with_gap_does_not_gain": "The channel is exploitable by a global map and not by a local averager - the mirror of 86, where the KMP's global structure was the liability cleaning fixed. This would be the first KMP-SPECIFIC benefit of the channel and must be stated narrowly.",
+      "knn_with_gap_gets_worse": "Record it. A local averager degraded by a channel a global map exploits is a real asymmetry and is more interesting than either arm's headline."
+    },
+    "standing_caveat": "McNemar has not separated the KMP from a k-NN on any corpus in this project (p = 0.122 on D2, 78 binds). Do not read a 1-3 point ordering swap as separation on ~320 takes."
+  },
+
+  "scale_selection_rule": {
+    "statement": "gap x0.5 was chosen ON RESULTS from a five-point sweep on these same eight folds (116.5). It may not be shipped as a selected operating point without W-P3.",
+    "outcomes": {
+      "inner_folds_agree_and_outer_matches": "The selection is real. Ship the selected scale and report the nested score, never the in-sample sweep row.",
+      "inner_folds_disagree": "The scale is NOT IDENTIFIED at n=8. Ship the PRE-DECLARED x1 (set from the channel definition, not tuned) and report the sweep as a measured frontier with x0.5 named as an observed but unselected optimum.",
+      "nested_below_fixed_x1": "Selection costs more than it buys. Ship x1."
+    },
+    "note": "All three outcomes are publishable. Only silently quoting the x0.5 sweep row as if it were selected is not."
+  },
+
+  "amplification_rule": {
+    "statement": "The 70 gate is currently NON-DISCRIMINATING on D3 - P0 is below 1 on 5/8 folds and gap x0.5 on the same 5/8. 91's rule says a metric that returns the same verdict for every arm prices the CORPUS, not the estimator.",
+    "outcomes": {
+      "d2_passes_with_same_code": "The gate is measuring a real property of D3 (thinner per-body support, different commit rule). Report as a CORPUS finding; it does not rank the arms.",
+      "d2_also_fails": "The gate has drifted or the controls are wrong. Investigate before quoting either corpus."
+    },
+    "forbidden": "cov_median and support_dist are functions of the input space (90.3) and may NEVER be ranked across arms of different dimensionality. Amplification is the only cross-arm-comparable uncertainty quantity because the ratio of ratios cancels the input space."
+  },
+
+  "ship_decision_procedure": {
+    "order": [
+      "1. W-P1 within-subject + W-P2 matched comparators land.",
+      "2. Read within_vs_loso_reading. If 'gap_wins_within_only' or 'gap_wins_neither', STOP - do not adopt, amend 116.",
+      "3. W-P3 nested selection lands. Apply scale_selection_rule to pick WHICH gap scale is on the table.",
+      "4. The selected gap arm ships only if it beats P0 on arrives_and_on_face_pct in LOSO AND clears both companion bars.",
+      "5. W-P4 amplification is reported alongside, never absorbed into, the decision.",
+      "6. Whatever ships is PRE-REGISTERED against the next corpus before it is run (98's rule, W-P6)."
+    ],
+    "tie_rule": "If the selected gap arm and P0 are within 2.0 pts on the primary metric, ship P0. It is the shipped input, it carries the reproduction gate, and 78 forbids deciding on decimal places. The burden is on the new channel."
+  },
+
+  "score_population_and_invariants": {
+    "folds": "LOSO over 8 D3 bodies for the LOSO reads; K=5 stratified-by-cell within each subject for W-P1.",
+    "pools": "d3_admission.sets, unchanged.",
+    "population": "BUMP takes only (cell A never reaches the prop).",
+    "gate": "57 closing-speed gate at GATE_C = 0.10, applied INSIDE the rollout loop.",
+    "reference_builder": "input_sorted_gmr_reference (order floor 0.000, 104) for D3-internal reads; correspondence_gmr_reference for anything quoted against D2.",
+    "hyperparameters": "frozen, unchanged from the D1/D2 fit. NOT tuned.",
+    "measurement_floor": "Permuting the training order alone moves results 4.67 mm / 6.8 pts on a corpus this size (d3-measurement-floors). Any fold-level difference below that floor is not readable."
+  }
+}

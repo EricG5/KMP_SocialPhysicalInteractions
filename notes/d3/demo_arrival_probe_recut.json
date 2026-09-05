@@ -1,0 +1,107 @@
+{
+ "test": "Can the arrival predicate pass the GROUND TRUTH? (Eric, 2026-09-05)",
+ "n_takes": 320,
+ "demo_arrives_pct": {
+  "corpus_mean_demo": 79.06,
+  "per_subject_demo": 87.5,
+  "per_subject_latch": 50.62,
+  "per_subject_latch_qc": 52.19,
+  "per_take_oracle": 100.0
+ },
+ "min_gap_mm_median": {
+  "corpus_mean_demo": -12.073,
+  "per_subject_demo": -13.814,
+  "per_subject_latch": -0.222,
+  "per_subject_latch_qc": -0.581,
+  "per_take_oracle": 0.0
+ },
+ "min_gap_mm_p90": {
+  "corpus_mean_demo": 6.859,
+  "per_subject_demo": 2.874,
+  "per_subject_latch": 19.843,
+  "per_subject_latch_qc": 18.337,
+  "per_take_oracle": 0.0
+ },
+ "per_subject": {
+  "D3_P1_Session": {
+   "corpus_mean_demo": 62.5,
+   "per_subject_demo": 100.0,
+   "per_subject_latch": 40.0,
+   "per_subject_latch_qc": 45.0,
+   "per_take_oracle": 100.0
+  },
+  "D3_P2_Session": {
+   "corpus_mean_demo": 95.0,
+   "per_subject_demo": 87.5,
+   "per_subject_latch": 55.0,
+   "per_subject_latch_qc": 55.0,
+   "per_take_oracle": 100.0
+  },
+  "D3_P3_Session": {
+   "corpus_mean_demo": 87.5,
+   "per_subject_demo": 87.5,
+   "per_subject_latch": 22.5,
+   "per_subject_latch_qc": 27.5,
+   "per_take_oracle": 100.0
+  },
+  "D3_P4_Session": {
+   "corpus_mean_demo": 95.0,
+   "per_subject_demo": 95.0,
+   "per_subject_latch": 12.5,
+   "per_subject_latch_qc": 15.0,
+   "per_take_oracle": 100.0
+  },
+  "D3_P5_Session": {
+   "corpus_mean_demo": 90.0,
+   "per_subject_demo": 85.0,
+   "per_subject_latch": 75.0,
+   "per_subject_latch_qc": 75.0,
+   "per_take_oracle": 100.0
+  },
+  "D3_P6_Session": {
+   "corpus_mean_demo": 67.5,
+   "per_subject_demo": 62.5,
+   "per_subject_latch": 57.5,
+   "per_subject_latch_qc": 57.5,
+   "per_take_oracle": 100.0
+  },
+  "D3_P7_Session": {
+   "corpus_mean_demo": 75.0,
+   "per_subject_demo": 82.5,
+   "per_subject_latch": 52.5,
+   "per_subject_latch_qc": 60.0,
+   "per_take_oracle": 100.0
+  },
+  "D3_P8_Session": {
+   "corpus_mean_demo": 60.0,
+   "per_subject_demo": 100.0,
+   "per_subject_latch": 90.0,
+   "per_subject_latch_qc": 82.5,
+   "per_take_oracle": 100.0
+  }
+ },
+ "reference_inconsistency": "on-face uses the per-subject LATCH reference; arrival uses a corpus-mean DEMO-DERIVED reference. D2 \u00a782 forbids swapping them; arr^face uses BOTH AT ONCE.",
+ "refusal": "per_take_oracle passes 100% BY CONSTRUCTION and is therefore NOT a control -- it is reported to bound what any constant can buy and is refused as a metric.",
+ "status": "DIAGNOSTIC -- nothing adopted, no threshold proposed  |  RE-CUT at the frozen combined force+spatial contact instant",
+ "cut": {
+  "instrument": "experiments/d3_contact_cut.py",
+  "frozen": {
+   "rule": "t_contact = min(t_FT_rate_onset, t_fist_deepest), gated on an F/T impulse > 8 N",
+   "ft_threshold_n": 8.0,
+   "ft_source": "export README \u00a70 (280/280 non-A, 0/28 aborts)",
+   "axis": "demonstrated prop +z at the SHIPPED t*; the fist closes along -n",
+   "min_frames": 3,
+   "frozen_on": "2026-09-04",
+   "gates": {
+    "G2_fist_closing_pct": 100.0,
+    "G3_ee_backoff_pct": 0.0,
+    "G4_truncation_p90_mm": 5.0,
+    "G5_sep_band_mm": [
+     50.0,
+     90.0
+    ]
+   }
+  },
+  "shipped_comparator": "notes/d3/demo_arrival_probe.json"
+ }
+}

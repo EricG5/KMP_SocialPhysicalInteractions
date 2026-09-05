@@ -12,3 +12,10 @@ robInfLib-matlab/
 notes/**/*.npz
 notes/**/*.gif
 notes/**/*.html
+
+# Guarded-run logs (experiments/run_guarded.sh) — machine-local, regenerable
+notes/d3/_runs/
+
+# Model bundles exported TO the ROS2 workspace (d3_export_model.py / d3_export_knn.py)
+# — 62 MB of regenerable artifacts; the scripts that build them ARE tracked.
+exports/

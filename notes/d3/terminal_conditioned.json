@@ -1,0 +1,182 @@
+{
+ "test": "A \u2014 v_star conditioned on ARRIVAL (\u00a7127.18)",
+ "status": "cached re-read; no model fitted",
+ "frozen_before_running": {
+  "question": "does the negative terminal velocity survive conditioning on ARRIVAL, or is it an artifact of scoring un-arrived takes?",
+  "rule": "arrived := not never_arrives, per take, per arm",
+  "pre_registered": "If v_star on the ARRIVED subset is still <= 0, the retreat is REAL and the conflation caveat is bounded.  If it goes clearly positive, then 'the models arrive retreating' is substantially a LAG statement and \u00a7127.15 must be amended.",
+  "reading": "\u2691 the two subsets answer DIFFERENT questions and must never be differenced (\u00a782): 'arrived' is conditional on success, so it is a BIASED-favourable subset \u2014 it is the arm's best case, not its average.  Report the arrived FRACTION beside every conditioned number or the number is unreadable.",
+  "demonstration_is_the_control": "the demo is unfitted; its two subsets should differ far less than any model's"
+ },
+ "source": "notes/d3/phase_input_recut.json",
+ "arms": {
+  "P0 [sep,closing]": {
+   "all_takes": {
+    "n": 320,
+    "v_star": -0.0171,
+    "v_peak": 0.3182,
+    "backoff_mm": 5.49,
+    "retreating_pct": 57.2
+   },
+   "arrived": {
+    "n": 128,
+    "v_star": -0.0325,
+    "v_peak": 0.3785,
+    "backoff_mm": 7.67,
+    "retreating_pct": 60.2
+   },
+   "never_arrived": {
+    "n": 192,
+    "v_star": -0.0132,
+    "v_peak": 0.2787,
+    "backoff_mm": 3.36,
+    "retreating_pct": 55.2
+   },
+   "arrived_frac": 0.4,
+   "v_star_shift_from_conditioning": -0.0154
+  },
+  "P1 progress": {
+   "all_takes": {
+    "n": 320,
+    "v_star": -0.0301,
+    "v_peak": 0.3176,
+    "backoff_mm": 5.55,
+    "retreating_pct": 58.8
+   },
+   "arrived": {
+    "n": 122,
+    "v_star": -0.0338,
+    "v_peak": 0.379,
+    "backoff_mm": 6.98,
+    "retreating_pct": 59.0
+   },
+   "never_arrived": {
+    "n": 198,
+    "v_star": -0.0193,
+    "v_peak": 0.2781,
+    "backoff_mm": 4.36,
+    "retreating_pct": 58.6
+   },
+   "arrived_frac": 0.381,
+   "v_star_shift_from_conditioning": -0.0037
+  },
+  "P2 gap (closed loop)": {
+   "all_takes": {
+    "n": 320,
+    "v_star": -0.0353,
+    "v_peak": 0.3933,
+    "backoff_mm": 6.48,
+    "retreating_pct": 58.1
+   },
+   "arrived": {
+    "n": 142,
+    "v_star": -0.0851,
+    "v_peak": 0.4805,
+    "backoff_mm": 10.99,
+    "retreating_pct": 73.2
+   },
+   "never_arrived": {
+    "n": 178,
+    "v_star": 0.0068,
+    "v_peak": 0.3228,
+    "backoff_mm": 3.28,
+    "retreating_pct": 46.1
+   },
+   "arrived_frac": 0.444,
+   "v_star_shift_from_conditioning": -0.0498
+  },
+  "P3 gap (teacher-forced)": {
+   "all_takes": {
+    "n": 320,
+    "v_star": 0.0022,
+    "v_peak": 0.3206,
+    "backoff_mm": 3.65,
+    "retreating_pct": 48.8
+   },
+   "arrived": {
+    "n": 140,
+    "v_star": 0.0188,
+    "v_peak": 0.3773,
+    "backoff_mm": 3.22,
+    "retreating_pct": 41.4
+   },
+   "never_arrived": {
+    "n": 180,
+    "v_star": -0.0098,
+    "v_peak": 0.2901,
+    "backoff_mm": 3.92,
+    "retreating_pct": 54.4
+   },
+   "arrived_frac": 0.438,
+   "v_star_shift_from_conditioning": 0.0166
+  },
+  "P4 elapsed": {
+   "all_takes": {
+    "n": 320,
+    "v_star": 0.0297,
+    "v_peak": 0.271,
+    "backoff_mm": 1.36,
+    "retreating_pct": 36.6
+   },
+   "arrived": {
+    "n": 127,
+    "v_star": 0.0143,
+    "v_peak": 0.3204,
+    "backoff_mm": 2.28,
+    "retreating_pct": 41.7
+   },
+   "never_arrived": {
+    "n": 193,
+    "v_star": 0.0377,
+    "v_peak": 0.2405,
+    "backoff_mm": 0.77,
+    "retreating_pct": 33.2
+   },
+   "arrived_frac": 0.397,
+   "v_star_shift_from_conditioning": -0.0154
+  }
+ },
+ "demonstration_reference": {
+  "v_star_mps": 0.234,
+  "retreating_pct": 0.3,
+  "note": "unfitted control"
+ },
+ "reproduction_gate": {
+  "what": "unconditioned pooled v_star vs the shipped summary, per arm",
+  "n_arms": 5,
+  "worst_abs_delta": 0.0,
+  "passes": true,
+  "detail": [
+   {
+    "arm": "P0 [sep,closing]",
+    "shipped": -0.0171,
+    "here": -0.0171,
+    "delta": 0.0
+   },
+   {
+    "arm": "P1 progress",
+    "shipped": -0.0301,
+    "here": -0.0301,
+    "delta": 0.0
+   },
+   {
+    "arm": "P2 gap (closed loop)",
+    "shipped": -0.0353,
+    "here": -0.0353,
+    "delta": 0.0
+   },
+   {
+    "arm": "P3 gap (teacher-forced)",
+    "shipped": 0.0022,
+    "here": 0.0022,
+    "delta": 0.0
+   },
+   {
+    "arm": "P4 elapsed",
+    "shipped": 0.0297,
+    "here": 0.0297,
+    "delta": 0.0
+   }
+  ]
+ }
+}

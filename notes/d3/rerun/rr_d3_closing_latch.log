@@ -1,0 +1,24 @@
+[guard] slot 2 of 14
+[guard] mem ceiling 4G, swap off, BLAS=1 thread, nice 10
+[guard] free before: 4851 MB available
+subj  n_op n_cl  opening v  closing v   drift  demo-open drift/off
+P1       3    0       69.5        nan    +nan      -17.4       nan
+P2       3    0       69.5        nan    +nan       -9.7       nan
+P3       3    0       66.3        nan    +nan      -14.8       nan
+P4       2    1       67.8       63.2    -4.6       -8.0      0.57
+P5       1    1       68.3       66.0    -2.3       -9.3      0.25
+P6       2    1       59.2       62.0    +2.8       -8.2     -0.34
+P7       2    1       70.7       63.3    -7.4      -11.7      0.64
+P8       2    1       62.4       59.8    -2.6      -10.3      0.26
+
+drift  (closing - opening): median -2.6 mm, range -7.4 .. +2.8
+offset (demo - opening)   : median -10.0 mm, range -17.4 .. -8.0
+
+VERDICT: the reference drifts by a median -2.6 mm across the session — same direction as the offset on 4 of 5 subjects but REVERSED on one — and accounts for a median 26 % of it (range -34-64 %). So a MINORITY of the offset is reference drift and the majority is BEHAVIOURAL — where on the fist contact lands in a bump differs from a deliberate square press (§84). Response: face geometry or commit placement (§98 route 3), not a better reference.
+wrote notes/d3/closing_latch_recut.json
+
+[recut] wrote notes/d3/closing_latch_recut.json  (shipped comparator: notes/d3/closing_latch.json)
+[guard] Elapsed (wall clock) time (h:mm:ss or m:ss): 0:27.12
+[guard] Maximum resident set size (kbytes): 454624
+[guard] free after: 4854 MB available
+[guard] exit 0 after 27s

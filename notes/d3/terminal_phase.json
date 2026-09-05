@@ -1,0 +1,320 @@
+{
+ "test": "B \u2014 phase vs magnitude in the terminal velocity (\u00a7127.19)",
+ "status": "cached re-read; no model fitted",
+ "frozen_before_running": {
+  "primary": "survival = v_star / v_peak, per take, median over takes",
+  "secondary": "local slope = v_shift(t*-25ms) - v_star",
+  "prediction": "PHASE fault  => survival << demo's while v_peak >= demo's.  MAGNITUDE fault => v_peak < demo's with survival comparable.  The two are distinguishable and the corpus can tell them apart.",
+  "control": "the demonstration is unfitted; its survival is the bar",
+  "caveat": "survival is signed and blows up as v_peak -> 0; n_unreadable (|v_peak| < 0.02 m/s) is reported per arm and those takes are EXCLUDED from the median rather than clipped",
+  "arrival_join": "arrival flag comes from phase_input_recut.json's 'P0 [sep,closing]' rows \u2014 \u2691 it is the SHIPPED arm's arrival, used as one consistent partition across arms so the subsets are comparable; it is NOT each arm's own arrival"
+ },
+ "sources": [
+  "notes/d3/contact_velocity_d3_recut.json",
+  "notes/d3/phase_input_recut.json"
+ ],
+ "quoted_window": "w100",
+ "shift_s": 0.025,
+ "vpeak_min_mps": 0.02,
+ "arms": {
+  "demo": {
+   "w50": {
+    "all": {
+     "n": 320,
+     "survival": 0.942,
+     "v_star": 0.2282,
+     "v_peak": 0.2447,
+     "local_slope": 0.0098,
+     "decelerating_pct": 81.6
+    },
+    "arrived": {
+     "n": 128,
+     "survival": 0.957,
+     "v_star": 0.2155,
+     "v_peak": 0.2302,
+     "local_slope": 0.0073,
+     "decelerating_pct": 77.3
+    },
+    "n_unreadable": 0
+   },
+   "w100": {
+    "all": {
+     "n": 320,
+     "survival": 0.979,
+     "v_star": 0.234,
+     "v_peak": 0.2418,
+     "local_slope": 0.0039,
+     "decelerating_pct": 69.4
+    },
+    "arrived": {
+     "n": 128,
+     "survival": 0.989,
+     "v_star": 0.2187,
+     "v_peak": 0.2241,
+     "local_slope": 0.0017,
+     "decelerating_pct": 60.2
+    },
+    "n_unreadable": 0
+   },
+   "w150": {
+    "all": {
+     "n": 320,
+     "survival": 0.998,
+     "v_star": 0.2341,
+     "v_peak": 0.2368,
+     "local_slope": 0.0001,
+     "decelerating_pct": 50.3
+    },
+    "arrived": {
+     "n": 128,
+     "survival": 1.01,
+     "v_star": 0.2185,
+     "v_peak": 0.2167,
+     "local_slope": -0.0025,
+     "decelerating_pct": 38.3
+    },
+    "n_unreadable": 0
+   }
+  },
+  "kmp gated": {
+   "w50": {
+    "all": {
+     "n": 320,
+     "survival": -0.227,
+     "v_star": -0.0819,
+     "v_peak": 0.3557,
+     "local_slope": 0.0586,
+     "decelerating_pct": 73.8
+    },
+    "arrived": {
+     "n": 128,
+     "survival": -0.237,
+     "v_star": -0.1089,
+     "v_peak": 0.4143,
+     "local_slope": 0.0651,
+     "decelerating_pct": 67.2
+    },
+    "n_unreadable": 0
+   },
+   "w100": {
+    "all": {
+     "n": 320,
+     "survival": -0.115,
+     "v_star": -0.0394,
+     "v_peak": 0.3111,
+     "local_slope": 0.0681,
+     "decelerating_pct": 89.4
+    },
+    "arrived": {
+     "n": 128,
+     "survival": -0.126,
+     "v_star": -0.0506,
+     "v_peak": 0.3617,
+     "local_slope": 0.0821,
+     "decelerating_pct": 90.6
+    },
+    "n_unreadable": 0
+   },
+   "w150": {
+    "all": {
+     "n": 320,
+     "survival": 0.062,
+     "v_star": 0.0161,
+     "v_peak": 0.2827,
+     "local_slope": 0.0802,
+     "decelerating_pct": 92.2
+    },
+    "arrived": {
+     "n": 128,
+     "survival": 0.041,
+     "v_star": 0.0131,
+     "v_peak": 0.3172,
+     "local_slope": 0.0892,
+     "decelerating_pct": 91.4
+    },
+    "n_unreadable": 0
+   }
+  },
+  "knn k=100": {
+   "w50": {
+    "all": {
+     "n": 320,
+     "survival": -0.15,
+     "v_star": -0.0776,
+     "v_peak": 0.5135,
+     "local_slope": 0.0605,
+     "decelerating_pct": 62.2
+    },
+    "arrived": {
+     "n": 128,
+     "survival": -0.215,
+     "v_star": -0.133,
+     "v_peak": 0.5823,
+     "local_slope": 0.0914,
+     "decelerating_pct": 65.6
+    },
+    "n_unreadable": 0
+   },
+   "w100": {
+    "all": {
+     "n": 320,
+     "survival": -0.11,
+     "v_star": -0.045,
+     "v_peak": 0.3903,
+     "local_slope": 0.0811,
+     "decelerating_pct": 70.9
+    },
+    "arrived": {
+     "n": 128,
+     "survival": -0.138,
+     "v_star": -0.0668,
+     "v_peak": 0.4267,
+     "local_slope": 0.0942,
+     "decelerating_pct": 74.2
+    },
+    "n_unreadable": 0
+   },
+   "w150": {
+    "all": {
+     "n": 320,
+     "survival": 0.145,
+     "v_star": 0.0417,
+     "v_peak": 0.3103,
+     "local_slope": 0.0812,
+     "decelerating_pct": 78.8
+    },
+    "arrived": {
+     "n": 128,
+     "survival": -0.002,
+     "v_star": -0.0005,
+     "v_peak": 0.3348,
+     "local_slope": 0.1048,
+     "decelerating_pct": 86.7
+    },
+    "n_unreadable": 0
+   }
+  },
+  "dist": {
+   "w50": {
+    "all": {
+     "n": 320,
+     "survival": -0.13,
+     "v_star": -0.0427,
+     "v_peak": 0.3319,
+     "local_slope": 0.0017,
+     "decelerating_pct": 55.0
+    },
+    "arrived": {
+     "n": 128,
+     "survival": -0.12,
+     "v_star": -0.0439,
+     "v_peak": 0.3869,
+     "local_slope": 0.0014,
+     "decelerating_pct": 55.5
+    },
+    "n_unreadable": 0
+   },
+   "w100": {
+    "all": {
+     "n": 320,
+     "survival": -0.132,
+     "v_star": -0.0418,
+     "v_peak": 0.3034,
+     "local_slope": 0.0056,
+     "decelerating_pct": 59.4
+    },
+    "arrived": {
+     "n": 128,
+     "survival": -0.129,
+     "v_star": -0.0436,
+     "v_peak": 0.3661,
+     "local_slope": 0.0014,
+     "decelerating_pct": 55.5
+    },
+    "n_unreadable": 0
+   },
+   "w150": {
+    "all": {
+     "n": 320,
+     "survival": -0.102,
+     "v_star": -0.0323,
+     "v_peak": 0.2863,
+     "local_slope": 0.0298,
+     "decelerating_pct": 70.6
+    },
+    "arrived": {
+     "n": 128,
+     "survival": -0.116,
+     "v_star": -0.0393,
+     "v_peak": 0.332,
+     "local_slope": 0.0188,
+     "decelerating_pct": 60.2
+    },
+    "n_unreadable": 0
+   }
+  },
+  "hold": {
+   "w50": {
+    "all": {
+     "n": 0,
+     "survival": null,
+     "v_star": null,
+     "v_peak": null,
+     "local_slope": null,
+     "decelerating_pct": null
+    },
+    "arrived": {
+     "n": 0,
+     "survival": null,
+     "v_star": null,
+     "v_peak": null,
+     "local_slope": null,
+     "decelerating_pct": null
+    },
+    "n_unreadable": 320
+   },
+   "w100": {
+    "all": {
+     "n": 0,
+     "survival": null,
+     "v_star": null,
+     "v_peak": null,
+     "local_slope": null,
+     "decelerating_pct": null
+    },
+    "arrived": {
+     "n": 0,
+     "survival": null,
+     "v_star": null,
+     "v_peak": null,
+     "local_slope": null,
+     "decelerating_pct": null
+    },
+    "n_unreadable": 320
+   },
+   "w150": {
+    "all": {
+     "n": 0,
+     "survival": null,
+     "v_star": null,
+     "v_peak": null,
+     "local_slope": null,
+     "decelerating_pct": null
+    },
+    "arrived": {
+     "n": 0,
+     "survival": null,
+     "v_star": null,
+     "v_peak": null,
+     "local_slope": null,
+     "decelerating_pct": null
+    },
+    "n_unreadable": 320
+   }
+  }
+ },
+ "verdict": {
+  "demonstration_survival": 0.979,
+  "note": "survival ~1 means the demonstration contacts AT its own peak"
+ }
+}

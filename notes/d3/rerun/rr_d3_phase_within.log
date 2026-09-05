@@ -1,0 +1,85 @@
+[guard] slot 8 of 14
+[guard] mem ceiling 4G, swap off, BLAS=1 thread, nice 10
+[guard] free before: 11742 MB available
+[recut] gate redirected: notes/d3/take_qc.json -> notes/d3/take_qc_recut.json
+
+=== mode: within ===
+  D3_P1_Session/f0: 23 train -> 8 score
+  D3_P1_Session/f1: 24 train -> 8 score
+  D3_P1_Session/f2: 24 train -> 8 score
+  D3_P1_Session/f3: 24 train -> 8 score
+  D3_P1_Session/f4: 25 train -> 8 score
+  D3_P2_Session/f0: 28 train -> 8 score
+  D3_P2_Session/f1: 28 train -> 8 score
+  D3_P2_Session/f2: 27 train -> 8 score
+  D3_P2_Session/f3: 29 train -> 8 score
+  D3_P2_Session/f4: 28 train -> 8 score
+  D3_P3_Session/f0: 25 train -> 8 score
+  D3_P3_Session/f1: 26 train -> 8 score
+  D3_P3_Session/f2: 27 train -> 8 score
+  D3_P3_Session/f3: 25 train -> 8 score
+  D3_P3_Session/f4: 25 train -> 8 score
+  D3_P4_Session/f0: 30 train -> 8 score
+  D3_P4_Session/f1: 30 train -> 8 score
+  D3_P4_Session/f2: 31 train -> 8 score
+  D3_P4_Session/f3: 34 train -> 8 score
+  D3_P4_Session/f4: 31 train -> 8 score
+  D3_P5_Session/f0: 30 train -> 8 score
+  D3_P5_Session/f1: 29 train -> 8 score
+  D3_P5_Session/f2: 30 train -> 8 score
+  D3_P5_Session/f3: 31 train -> 8 score
+  D3_P5_Session/f4: 32 train -> 8 score
+  D3_P6_Session/f0: 28 train -> 8 score
+  D3_P6_Session/f1: 29 train -> 8 score
+  D3_P6_Session/f2: 26 train -> 8 score
+  D3_P6_Session/f3: 26 train -> 8 score
+  D3_P6_Session/f4: 27 train -> 8 score
+  D3_P7_Session/f0: 33 train -> 8 score
+  D3_P7_Session/f1: 34 train -> 8 score
+  D3_P7_Session/f2: 34 train -> 8 score
+  D3_P7_Session/f3: 33 train -> 8 score
+  D3_P7_Session/f4: 34 train -> 8 score
+  D3_P8_Session/f0: 31 train -> 8 score
+  D3_P8_Session/f1: 30 train -> 8 score
+  D3_P8_Session/f2: 30 train -> 8 score
+  D3_P8_Session/f3: 30 train -> 8 score
+  D3_P8_Session/f4: 31 train -> 8 score
+
+=== mode: loso ===
+  D3_P1_Session: 258 train -> 40 score
+  D3_P2_Session: 253 train -> 40 score
+  D3_P3_Session: 256 train -> 40 score
+  D3_P4_Session: 249 train -> 40 score
+  D3_P5_Session: 250 train -> 40 score
+  D3_P6_Session: 254 train -> 40 score
+  D3_P7_Session: 246 train -> 40 score
+  D3_P8_Session: 250 train -> 40 score
+
+================ GATES ================
+G1_loso_reproduction       worst |Δ| = 8.099e+00  FAIL
+G2_rollout_equivalence     worst |Δ| = 0.000e+00  PASS
+G3_degenerate_comparator   worst |Δ| = 0.000e+00  PASS
+
+--- WITHIN ---
+arm                            n    RMSE  onface  accept   arr+f  never  place   along  over10       v*    jerk
+P0 [sep,closing]             320   16.37   95.9%   73.8%   42.8%  0.562  13.79  -15.82    9.7%   0.0466   128.3
+gap x0.5                     320   16.50   95.6%   73.1%   41.9%  0.569  13.87  -15.76    7.2%   0.0421   105.8
+gap x1                       320   16.90   94.1%   70.6%   42.2%  0.559  13.83  -14.91    5.9%   0.0555    88.9
+hold                         320   51.69   58.4%   30.0%    2.2%  0.978  43.85  -78.74    0.6%  -0.0000     0.0
+dist                         320   23.18   84.4%   59.4%   25.3%  0.706  22.65  -22.64    4.7%  -0.0000   119.7
+knn k=100                    320   17.08   92.2%   63.7%   39.7%  0.575  13.71  -15.49    8.8%   0.0517   204.0
+knn k=100 [p0,gated]         320   17.08   92.2%   63.7%   39.7%  0.575  13.71  -15.49    8.8%   0.0517   204.0
+knn k=100 [gap x0.5]         320   17.09   92.2%   61.9%   41.6%  0.556  13.73  -15.05    8.4%   0.0600   193.8
+knn k=100 [gap x1]           320   17.28   90.6%   59.4%   42.8%  0.541  14.42  -13.80    9.1%   0.0825   176.4
+
+--- LOSO ---
+arm                            n    RMSE  onface  accept   arr+f  never  place   along  over10       v*    jerk
+P0 [sep,closing]             320   20.67   95.3%   73.1%   39.4%  0.600  16.18  -17.97    5.6%  -0.0171   139.8
+
+wrote notes/d3/phase_within_recut.json
+
+[recut] wrote notes/d3/phase_within_recut.json  (shipped comparator: notes/d3/phase_within.json)
+[guard] Elapsed (wall clock) time (h:mm:ss or m:ss): 14:45.56
+[guard] Maximum resident set size (kbytes): 606760
+[guard] free after: 5266 MB available
+[guard] exit 0 after 885s

@@ -1,0 +1,1542 @@
+{
+ "test": "D3 \u2014 person curve on the phase-input FRONTIER (P0 / gap x0.5 / gap x1)",
+ "motivation": "\u00a7116.7 measured identity cost rising 0.25 -> 0.94 -> 1.34 control sd across the frontier; recruitment is scored on exactly that quantity",
+ "preregistered": {
+  "shape": "curve SHAPE unchanged by the input \u2014 accuracy flat past k=2 on all three arms",
+  "level": "gap arms BELOW P0 at small k, converging by k=7 \u2014 the \u00a7116.7 identity cost showing up as a steeper curve",
+  "falsifier": "if the gap arms are flat and P0 is not, the identity cost is not a coverage effect and \u00a7116.7 needs another explanation. Both outcomes are results.",
+  "null": "within fold (\u00a789.2)",
+  "n_draws": 4,
+  "ks": [
+   1,
+   2,
+   3,
+   4,
+   7
+  ],
+  "reference_arm": "invariant (order floor 0.000, \u00a7104)",
+  "volume_matched_budget_takes": 30,
+  "gate": "the P0 arm runs through d3_loso._fold UNMODIFIED with an identically seeded RNG and loop order, so it must reproduce ntrain_curve_n8.json",
+  "not_comparable": "cov and dsup are functions of the input space (\u00a790.3) \u2014 compare along k WITHIN an arm, never across arms; use amplification (\u00a7116.7) for that"
+ },
+ "cells": {
+  "P0": {
+   "volume_matched": {
+    "1": {
+     "n_fits": 32,
+     "n_train_median": 31,
+     "rmse": 26.553,
+     "frac": 0.5263,
+     "on_face": 91.56,
+     "cov": 2.69983,
+     "dsup": 0.043545,
+     "within_fold_spread_rmse": 15.299,
+     "within_fold_spread_on_face": 15.312,
+     "pooled_spread_on_face": 45.0,
+     "per_fold": {
+      "D3_P1_Session": {
+       "rmse": 24.93,
+       "on_face": 92.5
+      },
+      "D3_P2_Session": {
+       "rmse": 26.9,
+       "on_face": 97.5
+      },
+      "D3_P3_Session": {
+       "rmse": 21.92,
+       "on_face": 96.9
+      },
+      "D3_P4_Session": {
+       "rmse": 28.06,
+       "on_face": 98.1
+      },
+      "D3_P5_Session": {
+       "rmse": 30.02,
+       "on_face": 93.1
+      },
+      "D3_P6_Session": {
+       "rmse": 21.64,
+       "on_face": 78.1
+      },
+      "D3_P7_Session": {
+       "rmse": 24.21,
+       "on_face": 80.0
+      },
+      "D3_P8_Session": {
+       "rmse": 34.74,
+       "on_face": 96.2
+      }
+     }
+    },
+    "2": {
+     "n_fits": 32,
+     "n_train_median": 31,
+     "rmse": 24.988,
+     "frac": 0.499,
+     "on_face": 94.61,
+     "cov": 1.06311,
+     "dsup": 0.035899,
+     "within_fold_spread_rmse": 7.435,
+     "within_fold_spread_on_face": 6.562,
+     "pooled_spread_on_face": 17.5,
+     "per_fold": {
+      "D3_P1_Session": {
+       "rmse": 24.17,
+       "on_face": 93.8
+      },
+      "D3_P2_Session": {
+       "rmse": 23.08,
+       "on_face": 98.8
+      },
+      "D3_P3_Session": {
+       "rmse": 27.84,
+       "on_face": 100.0
+      },
+      "D3_P4_Session": {
+       "rmse": 23.1,
+       "on_face": 98.1
+      },
+      "D3_P5_Session": {
+       "rmse": 30.05,
+       "on_face": 90.6
+      },
+      "D3_P6_Session": {
+       "rmse": 20.22,
+       "on_face": 90.6
+      },
+      "D3_P7_Session": {
+       "rmse": 26.06,
+       "on_face": 87.5
+      },
+      "D3_P8_Session": {
+       "rmse": 25.39,
+       "on_face": 97.5
+      }
+     }
+    },
+    "3": {
+     "n_fits": 32,
+     "n_train_median": 31,
+     "rmse": 23.806,
+     "frac": 0.4567,
+     "on_face": 93.75,
+     "cov": 0.65468,
+     "dsup": 0.035583,
+     "within_fold_spread_rmse": 8.072,
+     "within_fold_spread_on_face": 7.5,
+     "pooled_spread_on_face": 22.5,
+     "per_fold": {
+      "D3_P1_Session": {
+       "rmse": 21.82,
+       "on_face": 90.0
+      },
+      "D3_P2_Session": {
+       "rmse": 22.99,
+       "on_face": 98.1
+      },
+      "D3_P3_Session": {
+       "rmse": 19.42,
+       "on_face": 96.2
+      },
+      "D3_P4_Session": {
+       "rmse": 23.31,
+       "on_face": 97.5
+      },
+      "D3_P5_Session": {
+       "rmse": 30.39,
+       "on_face": 91.2
+      },
+      "D3_P6_Session": {
+       "rmse": 20.2,
+       "on_face": 88.8
+      },
+      "D3_P7_Session": {
+       "rmse": 21.8,
+       "on_face": 93.1
+      },
+      "D3_P8_Session": {
+       "rmse": 30.52,
+       "on_face": 95.0
+      }
+     }
+    },
+    "4": {
+     "n_fits": 32,
+     "n_train_median": 31,
+     "rmse": 23.598,
+     "frac": 0.4571,
+     "on_face": 92.34,
+     "cov": 0.73693,
+     "dsup": 0.032182,
+     "within_fold_spread_rmse": 6.498,
+     "within_fold_spread_on_face": 8.75,
+     "pooled_spread_on_face": 20.0,
+     "per_fold": {
+      "D3_P1_Session": {
+       "rmse": 20.72,
+       "on_face": 88.8
+      },
+      "D3_P2_Session": {
+       "rmse": 21.08,
+       "on_face": 96.2
+      },
+      "D3_P3_Session": {
+       "rmse": 18.72,
+       "on_face": 98.1
+      },
+      "D3_P4_Session": {
+       "rmse": 24.55,
+       "on_face": 98.1
+      },
+      "D3_P5_Session": {
+       "rmse": 34.15,
+       "on_face": 88.1
+      },
+      "D3_P6_Session": {
+       "rmse": 16.16,
+       "on_face": 87.5
+      },
+      "D3_P7_Session": {
+       "rmse": 25.01,
+       "on_face": 93.1
+      },
+      "D3_P8_Session": {
+       "rmse": 28.39,
+       "on_face": 88.8
+      }
+     }
+    },
+    "7": {
+     "n_fits": 8,
+     "n_train_median": 31,
+     "rmse": 23.742,
+     "frac": 0.4494,
+     "on_face": 93.12,
+     "cov": 0.34805,
+     "dsup": 0.030479,
+     "within_fold_spread_rmse": null,
+     "within_fold_spread_on_face": null,
+     "pooled_spread_on_face": 10.0,
+     "per_fold": {
+      "D3_P1_Session": {
+       "rmse": 21.81,
+       "on_face": 95.0
+      },
+      "D3_P2_Session": {
+       "rmse": 24.7,
+       "on_face": 97.5
+      },
+      "D3_P3_Session": {
+       "rmse": 20.17,
+       "on_face": 95.0
+      },
+      "D3_P4_Session": {
+       "rmse": 22.07,
+       "on_face": 95.0
+      },
+      "D3_P5_Session": {
+       "rmse": 36.84,
+       "on_face": 90.0
+      },
+      "D3_P6_Session": {
+       "rmse": 20.78,
+       "on_face": 87.5
+      },
+      "D3_P7_Session": {
+       "rmse": 20.47,
+       "on_face": 90.0
+      },
+      "D3_P8_Session": {
+       "rmse": 23.1,
+       "on_face": 95.0
+      }
+     }
+    }
+   },
+   "natural": {
+    "1": {
+     "n_fits": 32,
+     "n_train_median": 36,
+     "rmse": 26.876,
+     "frac": 0.5287,
+     "on_face": 91.56,
+     "cov": 3.21283,
+     "dsup": 0.045645,
+     "within_fold_spread_rmse": 13.547,
+     "within_fold_spread_on_face": 15.0,
+     "pooled_spread_on_face": 30.0,
+     "per_fold": {
+      "D3_P1_Session": {
+       "rmse": 30.83,
+       "on_face": 88.1
+      },
+      "D3_P2_Session": {
+       "rmse": 19.5,
+       "on_face": 93.1
+      },
+      "D3_P3_Session": {
+       "rmse": 26.6,
+       "on_face": 97.5
+      },
+      "D3_P4_Session": {
+       "rmse": 30.19,
+       "on_face": 96.9
+      },
+      "D3_P5_Session": {
+       "rmse": 32.47,
+       "on_face": 91.2
+      },
+      "D3_P6_Session": {
+       "rmse": 27.29,
+       "on_face": 80.6
+      },
+      "D3_P7_Session": {
+       "rmse": 26.26,
+       "on_face": 88.8
+      },
+      "D3_P8_Session": {
+       "rmse": 21.86,
+       "on_face": 96.2
+      }
+     }
+    },
+    "2": {
+     "n_fits": 32,
+     "n_train_median": 73,
+     "rmse": 22.909,
+     "frac": 0.4445,
+     "on_face": 94.53,
+     "cov": 0.94863,
+     "dsup": 0.025382,
+     "within_fold_spread_rmse": 9.005,
+     "within_fold_spread_on_face": 6.25,
+     "pooled_spread_on_face": 20.0,
+     "per_fold": {
+      "D3_P1_Session": {
+       "rmse": 21.61,
+       "on_face": 91.9
+      },
+      "D3_P2_Session": {
+       "rmse": 24.3,
+       "on_face": 98.8
+      },
+      "D3_P3_Session": {
+       "rmse": 17.93,
+       "on_face": 97.5
+      },
+      "D3_P4_Session": {
+       "rmse": 25.89,
+       "on_face": 97.5
+      },
+      "D3_P5_Session": {
+       "rmse": 29.66,
+       "on_face": 93.8
+      },
+      "D3_P6_Session": {
+       "rmse": 17.84,
+       "on_face": 87.5
+      },
+      "D3_P7_Session": {
+       "rmse": 20.05,
+       "on_face": 92.5
+      },
+      "D3_P8_Session": {
+       "rmse": 25.98,
+       "on_face": 96.9
+      }
+     }
+    },
+    "3": {
+     "n_fits": 32,
+     "n_train_median": 111,
+     "rmse": 22.785,
+     "frac": 0.439,
+     "on_face": 94.45,
+     "cov": 0.47051,
+     "dsup": 0.020909,
+     "within_fold_spread_rmse": 5.707,
+     "within_fold_spread_on_face": 4.688,
+     "pooled_spread_on_face": 17.5,
+     "per_fold": {
+      "D3_P1_Session": {
+       "rmse": 22.44,
+       "on_face": 94.4
+      },
+      "D3_P2_Session": {
+       "rmse": 19.16,
+       "on_face": 95.0
+      },
+      "D3_P3_Session": {
+       "rmse": 22.84,
+       "on_face": 100.0
+      },
+      "D3_P4_Session": {
+       "rmse": 26.23,
+       "on_face": 98.1
+      },
+      "D3_P5_Session": {
+       "rmse": 30.16,
+       "on_face": 90.6
+      },
+      "D3_P6_Session": {
+       "rmse": 16.73,
+       "on_face": 90.0
+      },
+      "D3_P7_Session": {
+       "rmse": 19.88,
+       "on_face": 88.8
+      },
+      "D3_P8_Session": {
+       "rmse": 24.83,
+       "on_face": 98.8
+      }
+     }
+    },
+    "4": {
+     "n_fits": 32,
+     "n_train_median": 148,
+     "rmse": 21.866,
+     "frac": 0.4271,
+     "on_face": 95.31,
+     "cov": 0.40431,
+     "dsup": 0.019009,
+     "within_fold_spread_rmse": 4.562,
+     "within_fold_spread_on_face": 4.375,
+     "pooled_spread_on_face": 12.5,
+     "per_fold": {
+      "D3_P1_Session": {
+       "rmse": 21.13,
+       "on_face": 93.8
+      },
+      "D3_P2_Session": {
+       "rmse": 19.16,
+       "on_face": 97.5
+      },
+      "D3_P3_Session": {
+       "rmse": 19.13,
+       "on_face": 100.0
+      },
+      "D3_P4_Session": {
+       "rmse": 24.41,
+       "on_face": 98.1
+      },
+      "D3_P5_Session": {
+       "rmse": 28.13,
+       "on_face": 91.2
+      },
+      "D3_P6_Session": {
+       "rmse": 19.85,
+       "on_face": 91.2
+      },
+      "D3_P7_Session": {
+       "rmse": 20.53,
+       "on_face": 92.5
+      },
+      "D3_P8_Session": {
+       "rmse": 22.6,
+       "on_face": 98.1
+      }
+     }
+    },
+    "7": {
+     "n_fits": 8,
+     "n_train_median": 256,
+     "rmse": 20.931,
+     "frac": 0.4137,
+     "on_face": 95.0,
+     "cov": 0.19839,
+     "dsup": 0.0117,
+     "within_fold_spread_rmse": null,
+     "within_fold_spread_on_face": null,
+     "pooled_spread_on_face": 12.5,
+     "per_fold": {
+      "D3_P1_Session": {
+       "rmse": 19.33,
+       "on_face": 95.0
+      },
+      "D3_P2_Session": {
+       "rmse": 18.96,
+       "on_face": 100.0
+      },
+      "D3_P3_Session": {
+       "rmse": 19.05,
+       "on_face": 100.0
+      },
+      "D3_P4_Session": {
+       "rmse": 23.14,
+       "on_face": 97.5
+      },
+      "D3_P5_Session": {
+       "rmse": 29.16,
+       "on_face": 90.0
+      },
+      "D3_P6_Session": {
+       "rmse": 14.19,
+       "on_face": 87.5
+      },
+      "D3_P7_Session": {
+       "rmse": 19.71,
+       "on_face": 90.0
+      },
+      "D3_P8_Session": {
+       "rmse": 23.91,
+       "on_face": 100.0
+      }
+     }
+    }
+   }
+  },
+  "gap x0.5": {
+   "volume_matched": {
+    "1": {
+     "n_fits": 32,
+     "n_train_median": 31,
+     "rmse": 26.968,
+     "frac": 0.5241,
+     "on_face": 91.09,
+     "cov": 2.18414,
+     "dsup": 0.045164,
+     "within_fold_spread_rmse": 18.16,
+     "within_fold_spread_on_face": 14.688,
+     "pooled_spread_on_face": 37.5,
+     "per_fold": {
+      "D3_P1_Session": {
+       "rmse": 27.79,
+       "on_face": 88.1
+      },
+      "D3_P2_Session": {
+       "rmse": 25.65,
+       "on_face": 94.4
+      },
+      "D3_P3_Session": {
+       "rmse": 22.54,
+       "on_face": 96.9
+      },
+      "D3_P4_Session": {
+       "rmse": 25.74,
+       "on_face": 98.1
+      },
+      "D3_P5_Session": {
+       "rmse": 33.62,
+       "on_face": 93.1
+      },
+      "D3_P6_Session": {
+       "rmse": 22.53,
+       "on_face": 78.8
+      },
+      "D3_P7_Session": {
+       "rmse": 25.7,
+       "on_face": 82.5
+      },
+      "D3_P8_Session": {
+       "rmse": 32.17,
+       "on_face": 96.9
+      }
+     }
+    },
+    "2": {
+     "n_fits": 32,
+     "n_train_median": 31,
+     "rmse": 25.653,
+     "frac": 0.5066,
+     "on_face": 94.53,
+     "cov": 0.89484,
+     "dsup": 0.037177,
+     "within_fold_spread_rmse": 9.954,
+     "within_fold_spread_on_face": 7.5,
+     "pooled_spread_on_face": 17.5,
+     "per_fold": {
+      "D3_P1_Session": {
+       "rmse": 25.55,
+       "on_face": 93.8
+      },
+      "D3_P2_Session": {
+       "rmse": 23.85,
+       "on_face": 98.1
+      },
+      "D3_P3_Session": {
+       "rmse": 28.03,
+       "on_face": 100.0
+      },
+      "D3_P4_Session": {
+       "rmse": 24.24,
+       "on_face": 96.9
+      },
+      "D3_P5_Session": {
+       "rmse": 31.11,
+       "on_face": 92.5
+      },
+      "D3_P6_Session": {
+       "rmse": 22.48,
+       "on_face": 92.5
+      },
+      "D3_P7_Session": {
+       "rmse": 26.21,
+       "on_face": 86.2
+      },
+      "D3_P8_Session": {
+       "rmse": 23.76,
+       "on_face": 96.2
+      }
+     }
+    },
+    "3": {
+     "n_fits": 32,
+     "n_train_median": 31,
+     "rmse": 23.905,
+     "frac": 0.4656,
+     "on_face": 92.81,
+     "cov": 0.55543,
+     "dsup": 0.037233,
+     "within_fold_spread_rmse": 8.657,
+     "within_fold_spread_on_face": 10.625,
+     "pooled_spread_on_face": 22.5,
+     "per_fold": {
+      "D3_P1_Session": {
+       "rmse": 22.59,
+       "on_face": 89.4
+      },
+      "D3_P2_Session": {
+       "rmse": 22.45,
+       "on_face": 98.1
+      },
+      "D3_P3_Session": {
+       "rmse": 20.71,
+       "on_face": 97.5
+      },
+      "D3_P4_Session": {
+       "rmse": 22.53,
+       "on_face": 96.2
+      },
+      "D3_P5_Session": {
+       "rmse": 31.38,
+       "on_face": 89.4
+      },
+      "D3_P6_Session": {
+       "rmse": 19.81,
+       "on_face": 88.8
+      },
+      "D3_P7_Session": {
+       "rmse": 22.67,
+       "on_face": 89.4
+      },
+      "D3_P8_Session": {
+       "rmse": 29.1,
+       "on_face": 93.8
+      }
+     }
+    },
+    "4": {
+     "n_fits": 32,
+     "n_train_median": 31,
+     "rmse": 23.698,
+     "frac": 0.4596,
+     "on_face": 92.5,
+     "cov": 0.61772,
+     "dsup": 0.033465,
+     "within_fold_spread_rmse": 6.559,
+     "within_fold_spread_on_face": 8.125,
+     "pooled_spread_on_face": 20.0,
+     "per_fold": {
+      "D3_P1_Session": {
+       "rmse": 22.66,
+       "on_face": 89.4
+      },
+      "D3_P2_Session": {
+       "rmse": 21.31,
+       "on_face": 96.9
+      },
+      "D3_P3_Session": {
+       "rmse": 19.73,
+       "on_face": 98.1
+      },
+      "D3_P4_Session": {
+       "rmse": 24.05,
+       "on_face": 98.8
+      },
+      "D3_P5_Session": {
+       "rmse": 35.63,
+       "on_face": 88.1
+      },
+      "D3_P6_Session": {
+       "rmse": 16.4,
+       "on_face": 87.5
+      },
+      "D3_P7_Session": {
+       "rmse": 21.56,
+       "on_face": 91.9
+      },
+      "D3_P8_Session": {
+       "rmse": 28.25,
+       "on_face": 89.4
+      }
+     }
+    },
+    "7": {
+     "n_fits": 8,
+     "n_train_median": 31,
+     "rmse": 23.258,
+     "frac": 0.4536,
+     "on_face": 93.44,
+     "cov": 0.31664,
+     "dsup": 0.031756,
+     "within_fold_spread_rmse": null,
+     "within_fold_spread_on_face": null,
+     "pooled_spread_on_face": 12.5,
+     "per_fold": {
+      "D3_P1_Session": {
+       "rmse": 23.19,
+       "on_face": 92.5
+      },
+      "D3_P2_Session": {
+       "rmse": 24.68,
+       "on_face": 97.5
+      },
+      "D3_P3_Session": {
+       "rmse": 19.7,
+       "on_face": 100.0
+      },
+      "D3_P4_Session": {
+       "rmse": 21.88,
+       "on_face": 97.5
+      },
+      "D3_P5_Session": {
+       "rmse": 35.95,
+       "on_face": 87.5
+      },
+      "D3_P6_Session": {
+       "rmse": 17.76,
+       "on_face": 87.5
+      },
+      "D3_P7_Session": {
+       "rmse": 19.55,
+       "on_face": 92.5
+      },
+      "D3_P8_Session": {
+       "rmse": 23.35,
+       "on_face": 92.5
+      }
+     }
+    }
+   },
+   "natural": {
+    "1": {
+     "n_fits": 32,
+     "n_train_median": 36,
+     "rmse": 24.909,
+     "frac": 0.4876,
+     "on_face": 90.08,
+     "cov": 2.53828,
+     "dsup": 0.047343,
+     "within_fold_spread_rmse": 9.747,
+     "within_fold_spread_on_face": 18.438,
+     "pooled_spread_on_face": 37.5,
+     "per_fold": {
+      "D3_P1_Session": {
+       "rmse": 26.53,
+       "on_face": 86.2
+      },
+      "D3_P2_Session": {
+       "rmse": 20.03,
+       "on_face": 91.9
+      },
+      "D3_P3_Session": {
+       "rmse": 25.02,
+       "on_face": 94.4
+      },
+      "D3_P4_Session": {
+       "rmse": 27.1,
+       "on_face": 96.2
+      },
+      "D3_P5_Session": {
+       "rmse": 33.29,
+       "on_face": 90.6
+      },
+      "D3_P6_Session": {
+       "rmse": 21.02,
+       "on_face": 79.4
+      },
+      "D3_P7_Session": {
+       "rmse": 24.73,
+       "on_face": 86.2
+      },
+      "D3_P8_Session": {
+       "rmse": 21.55,
+       "on_face": 95.6
+      }
+     }
+    },
+    "2": {
+     "n_fits": 32,
+     "n_train_median": 73,
+     "rmse": 23.344,
+     "frac": 0.4555,
+     "on_face": 94.06,
+     "cov": 0.81169,
+     "dsup": 0.026563,
+     "within_fold_spread_rmse": 10.786,
+     "within_fold_spread_on_face": 8.438,
+     "pooled_spread_on_face": 20.0,
+     "per_fold": {
+      "D3_P1_Session": {
+       "rmse": 21.55,
+       "on_face": 90.6
+      },
+      "D3_P2_Session": {
+       "rmse": 24.95,
+       "on_face": 98.8
+      },
+      "D3_P3_Session": {
+       "rmse": 19.95,
+       "on_face": 97.5
+      },
+      "D3_P4_Session": {
+       "rmse": 24.73,
+       "on_face": 97.5
+      },
+      "D3_P5_Session": {
+       "rmse": 31.1,
+       "on_face": 94.4
+      },
+      "D3_P6_Session": {
+       "rmse": 18.94,
+       "on_face": 87.5
+      },
+      "D3_P7_Session": {
+       "rmse": 20.45,
+       "on_face": 91.9
+      },
+      "D3_P8_Session": {
+       "rmse": 25.08,
+       "on_face": 94.4
+      }
+     }
+    },
+    "3": {
+     "n_fits": 32,
+     "n_train_median": 111,
+     "rmse": 23.446,
+     "frac": 0.4555,
+     "on_face": 94.14,
+     "cov": 0.41449,
+     "dsup": 0.02203,
+     "within_fold_spread_rmse": 7.472,
+     "within_fold_spread_on_face": 5.312,
+     "pooled_spread_on_face": 17.5,
+     "per_fold": {
+      "D3_P1_Session": {
+       "rmse": 23.69,
+       "on_face": 94.4
+      },
+      "D3_P2_Session": {
+       "rmse": 20.3,
+       "on_face": 95.0
+      },
+      "D3_P3_Session": {
+       "rmse": 24.69,
+       "on_face": 100.0
+      },
+      "D3_P4_Session": {
+       "rmse": 25.54,
+       "on_face": 99.4
+      },
+      "D3_P5_Session": {
+       "rmse": 30.78,
+       "on_face": 91.2
+      },
+      "D3_P6_Session": {
+       "rmse": 18.3,
+       "on_face": 90.0
+      },
+      "D3_P7_Session": {
+       "rmse": 20.74,
+       "on_face": 86.9
+      },
+      "D3_P8_Session": {
+       "rmse": 23.52,
+       "on_face": 96.2
+      }
+     }
+    },
+    "4": {
+     "n_fits": 32,
+     "n_train_median": 148,
+     "rmse": 21.768,
+     "frac": 0.4274,
+     "on_face": 94.3,
+     "cov": 0.35303,
+     "dsup": 0.020221,
+     "within_fold_spread_rmse": 5.042,
+     "within_fold_spread_on_face": 4.062,
+     "pooled_spread_on_face": 12.5,
+     "per_fold": {
+      "D3_P1_Session": {
+       "rmse": 21.49,
+       "on_face": 91.2
+      },
+      "D3_P2_Session": {
+       "rmse": 19.86,
+       "on_face": 95.6
+      },
+      "D3_P3_Session": {
+       "rmse": 21.71,
+       "on_face": 99.4
+      },
+      "D3_P4_Session": {
+       "rmse": 23.96,
+       "on_face": 98.1
+      },
+      "D3_P5_Session": {
+       "rmse": 28.2,
+       "on_face": 90.6
+      },
+      "D3_P6_Session": {
+       "rmse": 17.94,
+       "on_face": 90.0
+      },
+      "D3_P7_Session": {
+       "rmse": 19.49,
+       "on_face": 91.9
+      },
+      "D3_P8_Session": {
+       "rmse": 21.5,
+       "on_face": 97.5
+      }
+     }
+    },
+    "7": {
+     "n_fits": 8,
+     "n_train_median": 256,
+     "rmse": 20.736,
+     "frac": 0.4139,
+     "on_face": 95.62,
+     "cov": 0.17406,
+     "dsup": 0.012643,
+     "within_fold_spread_rmse": null,
+     "within_fold_spread_on_face": null,
+     "pooled_spread_on_face": 12.5,
+     "per_fold": {
+      "D3_P1_Session": {
+       "rmse": 20.0,
+       "on_face": 95.0
+      },
+      "D3_P2_Session": {
+       "rmse": 18.73,
+       "on_face": 100.0
+      },
+      "D3_P3_Session": {
+       "rmse": 21.61,
+       "on_face": 100.0
+      },
+      "D3_P4_Session": {
+       "rmse": 20.94,
+       "on_face": 100.0
+      },
+      "D3_P5_Session": {
+       "rmse": 30.39,
+       "on_face": 92.5
+      },
+      "D3_P6_Session": {
+       "rmse": 14.15,
+       "on_face": 87.5
+      },
+      "D3_P7_Session": {
+       "rmse": 18.53,
+       "on_face": 92.5
+      },
+      "D3_P8_Session": {
+       "rmse": 21.54,
+       "on_face": 97.5
+      }
+     }
+    }
+   }
+  },
+  "gap x1": {
+   "volume_matched": {
+    "1": {
+     "n_fits": 32,
+     "n_train_median": 31,
+     "rmse": 27.762,
+     "frac": 0.5342,
+     "on_face": 89.14,
+     "cov": 1.37986,
+     "dsup": 0.048893,
+     "within_fold_spread_rmse": 18.757,
+     "within_fold_spread_on_face": 19.688,
+     "pooled_spread_on_face": 40.0,
+     "per_fold": {
+      "D3_P1_Session": {
+       "rmse": 27.62,
+       "on_face": 89.4
+      },
+      "D3_P2_Session": {
+       "rmse": 27.87,
+       "on_face": 90.0
+      },
+      "D3_P3_Session": {
+       "rmse": 22.13,
+       "on_face": 93.1
+      },
+      "D3_P4_Session": {
+       "rmse": 24.62,
+       "on_face": 98.1
+      },
+      "D3_P5_Session": {
+       "rmse": 36.68,
+       "on_face": 88.8
+      },
+      "D3_P6_Session": {
+       "rmse": 20.7,
+       "on_face": 78.8
+      },
+      "D3_P7_Session": {
+       "rmse": 32.36,
+       "on_face": 80.6
+      },
+      "D3_P8_Session": {
+       "rmse": 30.12,
+       "on_face": 94.4
+      }
+     }
+    },
+    "2": {
+     "n_fits": 32,
+     "n_train_median": 31,
+     "rmse": 27.015,
+     "frac": 0.5356,
+     "on_face": 92.66,
+     "cov": 0.57909,
+     "dsup": 0.039862,
+     "within_fold_spread_rmse": 11.745,
+     "within_fold_spread_on_face": 8.75,
+     "pooled_spread_on_face": 22.5,
+     "per_fold": {
+      "D3_P1_Session": {
+       "rmse": 26.43,
+       "on_face": 93.1
+      },
+      "D3_P2_Session": {
+       "rmse": 23.11,
+       "on_face": 96.2
+      },
+      "D3_P3_Session": {
+       "rmse": 28.09,
+       "on_face": 99.4
+      },
+      "D3_P4_Session": {
+       "rmse": 24.52,
+       "on_face": 96.9
+      },
+      "D3_P5_Session": {
+       "rmse": 33.31,
+       "on_face": 90.6
+      },
+      "D3_P6_Session": {
+       "rmse": 22.85,
+       "on_face": 93.1
+      },
+      "D3_P7_Session": {
+       "rmse": 28.26,
+       "on_face": 80.6
+      },
+      "D3_P8_Session": {
+       "rmse": 29.56,
+       "on_face": 91.2
+      }
+     }
+    },
+    "3": {
+     "n_fits": 32,
+     "n_train_median": 31,
+     "rmse": 24.891,
+     "frac": 0.4869,
+     "on_face": 90.08,
+     "cov": 0.35906,
+     "dsup": 0.039706,
+     "within_fold_spread_rmse": 8.485,
+     "within_fold_spread_on_face": 13.438,
+     "pooled_spread_on_face": 30.0,
+     "per_fold": {
+      "D3_P1_Session": {
+       "rmse": 23.72,
+       "on_face": 89.4
+      },
+      "D3_P2_Session": {
+       "rmse": 23.63,
+       "on_face": 93.8
+      },
+      "D3_P3_Session": {
+       "rmse": 22.19,
+       "on_face": 95.6
+      },
+      "D3_P4_Session": {
+       "rmse": 22.04,
+       "on_face": 96.2
+      },
+      "D3_P5_Session": {
+       "rmse": 33.06,
+       "on_face": 88.8
+      },
+      "D3_P6_Session": {
+       "rmse": 19.72,
+       "on_face": 85.6
+      },
+      "D3_P7_Session": {
+       "rmse": 23.62,
+       "on_face": 81.2
+      },
+      "D3_P8_Session": {
+       "rmse": 31.14,
+       "on_face": 90.0
+      }
+     }
+    },
+    "4": {
+     "n_fits": 32,
+     "n_train_median": 31,
+     "rmse": 24.756,
+     "frac": 0.4785,
+     "on_face": 91.25,
+     "cov": 0.40252,
+     "dsup": 0.035718,
+     "within_fold_spread_rmse": 7.751,
+     "within_fold_spread_on_face": 8.75,
+     "pooled_spread_on_face": 20.0,
+     "per_fold": {
+      "D3_P1_Session": {
+       "rmse": 25.62,
+       "on_face": 89.4
+      },
+      "D3_P2_Session": {
+       "rmse": 21.75,
+       "on_face": 93.8
+      },
+      "D3_P3_Session": {
+       "rmse": 21.18,
+       "on_face": 97.5
+      },
+      "D3_P4_Session": {
+       "rmse": 24.42,
+       "on_face": 98.8
+      },
+      "D3_P5_Session": {
+       "rmse": 36.97,
+       "on_face": 86.9
+      },
+      "D3_P6_Session": {
+       "rmse": 18.11,
+       "on_face": 87.5
+      },
+      "D3_P7_Session": {
+       "rmse": 21.25,
+       "on_face": 88.8
+      },
+      "D3_P8_Session": {
+       "rmse": 28.75,
+       "on_face": 87.5
+      }
+     }
+    },
+    "7": {
+     "n_fits": 8,
+     "n_train_median": 31,
+     "rmse": 24.054,
+     "frac": 0.4599,
+     "on_face": 92.81,
+     "cov": 0.23484,
+     "dsup": 0.034198,
+     "within_fold_spread_rmse": null,
+     "within_fold_spread_on_face": null,
+     "pooled_spread_on_face": 17.5,
+     "per_fold": {
+      "D3_P1_Session": {
+       "rmse": 22.56,
+       "on_face": 97.5
+      },
+      "D3_P2_Session": {
+       "rmse": 25.55,
+       "on_face": 97.5
+      },
+      "D3_P3_Session": {
+       "rmse": 21.26,
+       "on_face": 97.5
+      },
+      "D3_P4_Session": {
+       "rmse": 21.43,
+       "on_face": 100.0
+      },
+      "D3_P5_Session": {
+       "rmse": 40.25,
+       "on_face": 82.5
+      },
+      "D3_P6_Session": {
+       "rmse": 16.33,
+       "on_face": 85.0
+      },
+      "D3_P7_Session": {
+       "rmse": 21.06,
+       "on_face": 90.0
+      },
+      "D3_P8_Session": {
+       "rmse": 23.98,
+       "on_face": 92.5
+      }
+     }
+    }
+   },
+   "natural": {
+    "1": {
+     "n_fits": 32,
+     "n_train_median": 36,
+     "rmse": 26.071,
+     "frac": 0.5094,
+     "on_face": 90.47,
+     "cov": 1.51477,
+     "dsup": 0.050352,
+     "within_fold_spread_rmse": 11.671,
+     "within_fold_spread_on_face": 14.688,
+     "pooled_spread_on_face": 30.0,
+     "per_fold": {
+      "D3_P1_Session": {
+       "rmse": 26.96,
+       "on_face": 88.1
+      },
+      "D3_P2_Session": {
+       "rmse": 20.59,
+       "on_face": 91.9
+      },
+      "D3_P3_Session": {
+       "rmse": 26.21,
+       "on_face": 95.0
+      },
+      "D3_P4_Session": {
+       "rmse": 25.89,
+       "on_face": 95.6
+      },
+      "D3_P5_Session": {
+       "rmse": 35.91,
+       "on_face": 90.6
+      },
+      "D3_P6_Session": {
+       "rmse": 22.29,
+       "on_face": 83.1
+      },
+      "D3_P7_Session": {
+       "rmse": 27.22,
+       "on_face": 83.8
+      },
+      "D3_P8_Session": {
+       "rmse": 23.49,
+       "on_face": 95.6
+      }
+     }
+    },
+    "2": {
+     "n_fits": 32,
+     "n_train_median": 73,
+     "rmse": 24.611,
+     "frac": 0.4837,
+     "on_face": 92.58,
+     "cov": 0.53624,
+     "dsup": 0.028395,
+     "within_fold_spread_rmse": 12.224,
+     "within_fold_spread_on_face": 10.938,
+     "pooled_spread_on_face": 22.5,
+     "per_fold": {
+      "D3_P1_Session": {
+       "rmse": 23.36,
+       "on_face": 89.4
+      },
+      "D3_P2_Session": {
+       "rmse": 26.05,
+       "on_face": 97.5
+      },
+      "D3_P3_Session": {
+       "rmse": 22.56,
+       "on_face": 96.9
+      },
+      "D3_P4_Session": {
+       "rmse": 24.83,
+       "on_face": 98.1
+      },
+      "D3_P5_Session": {
+       "rmse": 34.34,
+       "on_face": 92.5
+      },
+      "D3_P6_Session": {
+       "rmse": 19.78,
+       "on_face": 85.0
+      },
+      "D3_P7_Session": {
+       "rmse": 21.0,
+       "on_face": 88.8
+      },
+      "D3_P8_Session": {
+       "rmse": 24.96,
+       "on_face": 92.5
+      }
+     }
+    },
+    "3": {
+     "n_fits": 32,
+     "n_train_median": 111,
+     "rmse": 24.383,
+     "frac": 0.4683,
+     "on_face": 92.42,
+     "cov": 0.28424,
+     "dsup": 0.023797,
+     "within_fold_spread_rmse": 8.786,
+     "within_fold_spread_on_face": 6.25,
+     "pooled_spread_on_face": 17.5,
+     "per_fold": {
+      "D3_P1_Session": {
+       "rmse": 26.34,
+       "on_face": 93.1
+      },
+      "D3_P2_Session": {
+       "rmse": 20.87,
+       "on_face": 91.2
+      },
+      "D3_P3_Session": {
+       "rmse": 25.35,
+       "on_face": 100.0
+      },
+      "D3_P4_Session": {
+       "rmse": 24.93,
+       "on_face": 99.4
+      },
+      "D3_P5_Session": {
+       "rmse": 35.06,
+       "on_face": 87.5
+      },
+      "D3_P6_Session": {
+       "rmse": 18.59,
+       "on_face": 89.4
+      },
+      "D3_P7_Session": {
+       "rmse": 21.59,
+       "on_face": 83.8
+      },
+      "D3_P8_Session": {
+       "rmse": 22.33,
+       "on_face": 95.0
+      }
+     }
+    },
+    "4": {
+     "n_fits": 32,
+     "n_train_median": 148,
+     "rmse": 22.946,
+     "frac": 0.4433,
+     "on_face": 92.81,
+     "cov": 0.24618,
+     "dsup": 0.021697,
+     "within_fold_spread_rmse": 6.089,
+     "within_fold_spread_on_face": 4.688,
+     "pooled_spread_on_face": 17.5,
+     "per_fold": {
+      "D3_P1_Session": {
+       "rmse": 22.21,
+       "on_face": 91.9
+      },
+      "D3_P2_Session": {
+       "rmse": 20.77,
+       "on_face": 95.6
+      },
+      "D3_P3_Session": {
+       "rmse": 24.07,
+       "on_face": 100.0
+      },
+      "D3_P4_Session": {
+       "rmse": 22.35,
+       "on_face": 98.1
+      },
+      "D3_P5_Session": {
+       "rmse": 34.21,
+       "on_face": 88.1
+      },
+      "D3_P6_Session": {
+       "rmse": 17.05,
+       "on_face": 87.5
+      },
+      "D3_P7_Session": {
+       "rmse": 21.03,
+       "on_face": 86.9
+      },
+      "D3_P8_Session": {
+       "rmse": 21.87,
+       "on_face": 94.4
+      }
+     }
+    },
+    "7": {
+     "n_fits": 8,
+     "n_train_median": 256,
+     "rmse": 21.92,
+     "frac": 0.4258,
+     "on_face": 94.38,
+     "cov": 0.12711,
+     "dsup": 0.013821,
+     "within_fold_spread_rmse": null,
+     "within_fold_spread_on_face": null,
+     "pooled_spread_on_face": 15.0,
+     "per_fold": {
+      "D3_P1_Session": {
+       "rmse": 21.64,
+       "on_face": 95.0
+      },
+      "D3_P2_Session": {
+       "rmse": 21.15,
+       "on_face": 97.5
+      },
+      "D3_P3_Session": {
+       "rmse": 23.64,
+       "on_face": 100.0
+      },
+      "D3_P4_Session": {
+       "rmse": 19.95,
+       "on_face": 100.0
+      },
+      "D3_P5_Session": {
+       "rmse": 33.05,
+       "on_face": 90.0
+      },
+      "D3_P6_Session": {
+       "rmse": 15.86,
+       "on_face": 85.0
+      },
+      "D3_P7_Session": {
+       "rmse": 18.3,
+       "on_face": 90.0
+      },
+      "D3_P8_Session": {
+       "rmse": 21.76,
+       "on_face": 97.5
+      }
+     }
+    }
+   }
+  }
+ },
+ "reproduction_gate": {
+  "what": "P0 cells vs ntrain_curve_n8.json (same seed, same draw order) \u2014 compared on `cov`, which both artifacts carry at full precision",
+  "worst_abs_delta_cov": 0.9455499999999999,
+  "passes": false,
+  "cells": [
+   {
+    "arm": "volume_matched",
+    "k": 1,
+    "got": 2.69983,
+    "want": 3.64538,
+    "d": 0.9455499999999999,
+    "rmse_got": 26.553,
+    "rmse_want": 30.641
+   },
+   {
+    "arm": "volume_matched",
+    "k": 2,
+    "got": 1.06311,
+    "want": 1.10326,
+    "d": 0.04014999999999991,
+    "rmse_got": 24.988,
+    "rmse_want": 29.191
+   },
+   {
+    "arm": "volume_matched",
+    "k": 3,
+    "got": 0.65468,
+    "want": 0.69107,
+    "d": 0.03638999999999992,
+    "rmse_got": 23.806,
+    "rmse_want": 27.932
+   },
+   {
+    "arm": "volume_matched",
+    "k": 4,
+    "got": 0.73693,
+    "want": 0.89042,
+    "d": 0.15349000000000002,
+    "rmse_got": 23.598,
+    "rmse_want": 27.083
+   },
+   {
+    "arm": "volume_matched",
+    "k": 7,
+    "got": 0.34805,
+    "want": 0.30473,
+    "d": 0.043320000000000025,
+    "rmse_got": 23.742,
+    "rmse_want": 25.912
+   },
+   {
+    "arm": "natural",
+    "k": 1,
+    "got": 3.21283,
+    "want": 2.90862,
+    "d": 0.30420999999999987,
+    "rmse_got": 26.876,
+    "rmse_want": 29.96
+   },
+   {
+    "arm": "natural",
+    "k": 2,
+    "got": 0.94863,
+    "want": 0.95337,
+    "d": 0.0047400000000000775,
+    "rmse_got": 22.909,
+    "rmse_want": 26.6
+   },
+   {
+    "arm": "natural",
+    "k": 3,
+    "got": 0.47051,
+    "want": 0.43354,
+    "d": 0.03697,
+    "rmse_got": 22.785,
+    "rmse_want": 25.62
+   },
+   {
+    "arm": "natural",
+    "k": 4,
+    "got": 0.40431,
+    "want": 0.39025,
+    "d": 0.014060000000000017,
+    "rmse_got": 21.866,
+    "rmse_want": 25.07
+   },
+   {
+    "arm": "natural",
+    "k": 7,
+    "got": 0.19839,
+    "want": 0.22656,
+    "d": 0.02817,
+    "rmse_got": 20.931,
+    "rmse_want": 25.06
+   }
+  ],
+  "note": "gated on cov: some shipped rmse cells are stored at 2 dp"
+ },
+ "status": "COMPLETE  |  RE-CUT at the frozen combined force+spatial contact instant",
+ "cut": {
+  "instrument": "experiments/d3_contact_cut.py",
+  "frozen": {
+   "rule": "t_contact = min(t_FT_rate_onset, t_fist_deepest), gated on an F/T impulse > 8 N",
+   "ft_threshold_n": 8.0,
+   "ft_source": "export README \u00a70 (280/280 non-A, 0/28 aborts)",
+   "axis": "demonstrated prop +z at the SHIPPED t*; the fist closes along -n",
+   "min_frames": 3,
+   "frozen_on": "2026-09-04",
+   "gates": {
+    "G2_fist_closing_pct": 100.0,
+    "G3_ee_backoff_pct": 0.0,
+    "G4_truncation_p90_mm": 5.0,
+    "G5_sep_band_mm": [
+     50.0,
+     90.0
+    ]
+   }
+  },
+  "shipped_comparator": "notes/d3/phase_curve.json"
+ }
+}

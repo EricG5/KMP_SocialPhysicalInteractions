@@ -1,0 +1,53 @@
+=== stage 0: take QC (defines the admission pool) ===
+STAGE0 d3_take_qc rc=0
+  pool: admitted 309/352  rejected 12.2 %
+=== stage 1: 29 artifacts, 14 slots ===
+RERUN d3_abort_battery rc=0 60s
+RERUN d3_ntrain_curve_n8 rc=0 61s
+RERUN d3_phase_curve rc=0 61s
+RERUN d3_person_arrival rc=0 37s
+RERUN d3_hold_sweep rc=0 36s
+RERUN d3_cross_corpus rc=1 1s
+RERUN d3_gap_input rc=0 145s
+RERUN d3_kmp rc=0 117s
+RERUN d3_miss_direction rc=0 228s
+RERUN d3_overshoot_closing rc=0 337s
+RERUN d3_endpoint_decomp rc=0 140s
+RERUN d3_prop_face rc=0 27s
+RERUN d3_closing_latch rc=0 27s
+RERUN d3_face_squareness rc=0 29s
+RERUN d3_instrument_check rc=0 31s
+RERUN d3_contact_annotation rc=0 27s
+RERUN d3_contact_velocity rc=0 309s
+RERUN d3_phase_within rc=0 885s
+RERUN d3_gap_scale rc=0 921s
+RERUN d3_phase_input rc=0 923s
+RERUN d3_knn_gap rc=0 931s
+RERUN d3_phase_eval rc=0 1100s
+RERUN d3_phase_volume rc=0 1140s
+RERUN d3_conj_floor rc=0 1097s
+RERUN d3_order_dependence rc=0 1060s
+RERUN d3_knn_k_sweep rc=0 1348s
+RERUN d3_ref_construction rc=0 1259s
+RERUN d3_gap_feedback_robustness rc=0 2815s
+RERUN d3_gap_scale_nested rc=0 3442s
+=== stage 2: LOSO re-fit ===
+RERUN d3_loso_n8_REFIT rc=0 692s
+=== stage 3: figures ===
+wrote notes/d3/D3_commit_frame.html  (288 takes, 1.38 MB)
+wrote notes/d3/D3_trajectories.png  (289 takes)
+wrote notes/d3/D3_trajectories.pdf
+=== stage 4: GATES ===
+D3 re-run gates
+
+  [PASS] G1 pool: admitted 309/352, rejected 12.2 %
+  [PASS] G1b retreat gate fires: 5 takes caught (expect the 5 cell-Z take_idx 44); P1/44, P3/44, P4/44, P5/44, P6/44
+  [PASS] G2 fold sizes match the LIVE pool: train pool 288; fold n_train 246..258
+  [PASS] G2b LOSO is on the CURRENT pool: largest fold 258 vs pool 288 — a gap of a whole extra subject means the re-fit used a STALE pool
+  [PASS] G3a invariant cell is zero: rmse 0.0 on-face 0.0
+  [PASS] G3b shipped cell RETAINS its floor: on-face 2.5 (both arms zero => promotion leaked into _fold)
+  [PASS] G4 phase_volume reference is live: 3.4 pts from notes/d3/phase_input_recut.json
+  [PASS] G5 no admitted take retreats: clean
+
+ALL GATES PASS
+DONE 2026-09-04T20:37:48-04:00

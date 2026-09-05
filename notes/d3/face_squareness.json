@@ -1,0 +1,183 @@
+{
+ "question": "is the physical contact face the z=0 plane of the EE frame?",
+ "method": "regress the along-normal gap on the in-plane coordinates; the slopes ARE the tilt. A square face gives slope 0.",
+ "caveat": "\u00a784 \u2014 the marker\u2192contact-point vector is BEHAVIOURAL, so a slope may be a presentation effect. A FIXTURE tilt must be the SAME on every subject; a behavioural one will not be.",
+ "contacts": {
+  "pooled": {
+   "intercept_mm": 2.76,
+   "slope_vs_vert": -0.2068,
+   "slope_vs_lat": 0.3545,
+   "tilt_about_lat_deg": -11.68,
+   "tilt_about_vert_deg": 19.52,
+   "r2": 0.165,
+   "n": 320,
+   "resid_sd_mm": 9.64
+  },
+  "per_subject": {
+   "D3_P1_Session": {
+    "intercept_mm": -1.6,
+    "slope_vs_vert": -0.1022,
+    "slope_vs_lat": -0.0191,
+    "tilt_about_lat_deg": -5.83,
+    "tilt_about_vert_deg": -1.1,
+    "r2": 0.225,
+    "n": 40,
+    "resid_sd_mm": 2.07
+   },
+   "D3_P2_Session": {
+    "intercept_mm": -0.27,
+    "slope_vs_vert": -0.2105,
+    "slope_vs_lat": -0.128,
+    "tilt_about_lat_deg": -11.89,
+    "tilt_about_vert_deg": -7.29,
+    "r2": 0.353,
+    "n": 40,
+    "resid_sd_mm": 3.43
+   },
+   "D3_P3_Session": {
+    "intercept_mm": 0.17,
+    "slope_vs_vert": -0.0399,
+    "slope_vs_lat": -0.0115,
+    "tilt_about_lat_deg": -2.29,
+    "tilt_about_vert_deg": -0.66,
+    "r2": 0.016,
+    "n": 40,
+    "resid_sd_mm": 3.01
+   },
+   "D3_P4_Session": {
+    "intercept_mm": 5.76,
+    "slope_vs_vert": 0.0449,
+    "slope_vs_lat": 0.4369,
+    "tilt_about_lat_deg": 2.57,
+    "tilt_about_vert_deg": 23.6,
+    "r2": 0.124,
+    "n": 40,
+    "resid_sd_mm": 7.67
+   },
+   "D3_P5_Session": {
+    "intercept_mm": -3.12,
+    "slope_vs_vert": -0.0615,
+    "slope_vs_lat": -0.2059,
+    "tilt_about_lat_deg": -3.52,
+    "tilt_about_vert_deg": -11.63,
+    "r2": 0.59,
+    "n": 40,
+    "resid_sd_mm": 2.22
+   },
+   "D3_P6_Session": {
+    "intercept_mm": 7.34,
+    "slope_vs_vert": -0.4807,
+    "slope_vs_lat": 0.6535,
+    "tilt_about_lat_deg": -25.67,
+    "tilt_about_vert_deg": 33.17,
+    "r2": 0.338,
+    "n": 40,
+    "resid_sd_mm": 16.47
+   },
+   "D3_P7_Session": {
+    "intercept_mm": 6.2,
+    "slope_vs_vert": 0.4501,
+    "slope_vs_lat": 1.1483,
+    "tilt_about_lat_deg": 24.23,
+    "tilt_about_vert_deg": 48.95,
+    "r2": 0.447,
+    "n": 40,
+    "resid_sd_mm": 11.1
+   },
+   "D3_P8_Session": {
+    "intercept_mm": -1.51,
+    "slope_vs_vert": -0.0546,
+    "slope_vs_lat": 0.0203,
+    "tilt_about_lat_deg": -3.13,
+    "tilt_about_vert_deg": 1.16,
+    "r2": 0.228,
+    "n": 40,
+    "resid_sd_mm": 1.09
+   }
+  }
+ },
+ "bound_latches": {
+  "pooled": {
+   "intercept_mm": 0.86,
+   "slope_vs_vert": -0.365,
+   "slope_vs_lat": -0.2447,
+   "tilt_about_lat_deg": -20.05,
+   "tilt_about_vert_deg": -13.75,
+   "r2": 0.602,
+   "n": 38,
+   "resid_sd_mm": 5.66
+  },
+  "per_subject": {
+   "D3_P1_Session": {
+    "intercept_mm": -0.1,
+    "slope_vs_vert": -0.2773,
+    "slope_vs_lat": -0.1291,
+    "tilt_about_lat_deg": -15.5,
+    "tilt_about_vert_deg": -7.36,
+    "r2": 0.392,
+    "n": 6,
+    "resid_sd_mm": 5.04
+   },
+   "D3_P2_Session": {
+    "intercept_mm": -3.88,
+    "slope_vs_vert": -0.4432,
+    "slope_vs_lat": -0.0903,
+    "tilt_about_lat_deg": -23.9,
+    "tilt_about_vert_deg": -5.16,
+    "r2": 0.697,
+    "n": 6,
+    "resid_sd_mm": 4.2
+   },
+   "D3_P3_Session": {
+    "intercept_mm": 1.5,
+    "slope_vs_vert": -0.2602,
+    "slope_vs_lat": -0.2267,
+    "tilt_about_lat_deg": -14.59,
+    "tilt_about_vert_deg": -12.77,
+    "r2": 0.776,
+    "n": 6,
+    "resid_sd_mm": 3.1
+   },
+   "D3_P4_Session": {
+    "intercept_mm": 4.78,
+    "slope_vs_vert": -0.6607,
+    "slope_vs_lat": -0.302,
+    "tilt_about_lat_deg": -33.45,
+    "tilt_about_vert_deg": -16.81,
+    "r2": 0.98,
+    "n": 4,
+    "resid_sd_mm": 1.59
+   },
+   "D3_P6_Session": {
+    "intercept_mm": 8.37,
+    "slope_vs_vert": -0.4634,
+    "slope_vs_lat": -0.4357,
+    "tilt_about_lat_deg": -24.86,
+    "tilt_about_vert_deg": -23.54,
+    "r2": 0.723,
+    "n": 4,
+    "resid_sd_mm": 6.89
+   },
+   "D3_P7_Session": {
+    "intercept_mm": -0.15,
+    "slope_vs_vert": -0.4049,
+    "slope_vs_lat": -0.3038,
+    "tilt_about_lat_deg": -22.04,
+    "tilt_about_vert_deg": -16.9,
+    "r2": 0.968,
+    "n": 6,
+    "resid_sd_mm": 1.14
+   },
+   "D3_P8_Session": {
+    "intercept_mm": 4.34,
+    "slope_vs_vert": -0.5428,
+    "slope_vs_lat": -0.3654,
+    "tilt_about_lat_deg": -28.49,
+    "tilt_about_vert_deg": -20.07,
+    "r2": 0.996,
+    "n": 5,
+    "resid_sd_mm": 0.49
+   }
+  }
+ }
+}

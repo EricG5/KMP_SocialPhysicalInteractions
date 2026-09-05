@@ -1,0 +1,508 @@
+{
+ "test": "W-LOWDATA stage 0 \u2014 gates on a single fold",
+ "status": "GATES ONLY. Adopts nothing, reads no result cell.",
+ "frozen": {
+  "fold": "D3_P1_Session",
+  "fracs": [
+   0.0002,
+   0.0009,
+   0.0017,
+   0.0069,
+   0.0553
+  ],
+  "abs_ks": [
+   100
+  ],
+  "lowvol_takes_per_body": 4,
+  "seed": 20260825,
+  "builder": "input_sorted_gmr_reference (\u00a7104)",
+  "a1_note": "TR is A-ELIGIBLE as shipped: hold-confirming aborts stay in training (work order A1)"
+ },
+ "gates": {
+  "G4_full": {
+   "what": "realized k reproduces frac*pool to <= 1 frame (full volume)",
+   "pool": 58695,
+   "detail": {
+    "knn k/pool=0.0002": {
+     "requested": 11.74,
+     "realized": 12
+    },
+    "knn k/pool=0.0009": {
+     "requested": 52.83,
+     "realized": 53
+    },
+    "knn k/pool=0.0017": {
+     "requested": 99.78,
+     "realized": 100
+    },
+    "knn k/pool=0.0069": {
+     "requested": 405.0,
+     "realized": 405
+    },
+    "knn k/pool=0.0553": {
+     "requested": 3245.83,
+     "realized": 3246
+    }
+   },
+   "violations": [],
+   "passes": true
+  },
+  "G6": {
+   "what": "k/pool=0.0017 vs k=100 absolute, per take per metric",
+   "n_takes": 40,
+   "n_values": 440,
+   "worst_abs_delta": 0.0,
+   "worst_at": null,
+   "tolerance": 0.0,
+   "passes": true,
+   "identity_held": true
+  },
+  "G1": {
+   "what": "full-volume rows reproduce knn_k_sweep.json per take per metric to 0.000e+00 (this module is a verbatim fork)",
+   "arms": {
+    "P0 [sep,closing]": {
+     "what": "P0 [sep,closing] vs knn_k_sweep 'P0 [sep,closing]', fold D3_P1_Session",
+     "n_takes": 40,
+     "n_values": 440,
+     "worst_abs_delta": 0.0,
+     "worst_at": null,
+     "tolerance": 0.0,
+     "passes": true
+    },
+    "knn k=100 [absolute]": {
+     "what": "knn k=100 [absolute] vs knn_k_sweep 'knn k=100', fold D3_P1_Session",
+     "n_takes": 40,
+     "n_values": 440,
+     "worst_abs_delta": 0.0,
+     "worst_at": null,
+     "tolerance": 0.0,
+     "passes": true
+    },
+    "demonstration": {
+     "what": "demonstration vs knn_k_sweep 'demonstration', fold D3_P1_Session",
+     "n_takes": 40,
+     "n_values": 440,
+     "worst_abs_delta": 0.0,
+     "worst_at": null,
+     "tolerance": 0.0,
+     "passes": true
+    },
+    "knn k=N_train (global mean)": {
+     "what": "knn k=N_train (global mean) vs knn_k_sweep 'knn k=N_train (global mean)', fold D3_P1_Session",
+     "n_takes": 40,
+     "n_values": 440,
+     "worst_abs_delta": 0.0,
+     "worst_at": null,
+     "tolerance": 0.0,
+     "passes": true
+    }
+   },
+   "passes": true
+  },
+  "G4_low": {
+   "what": "realized k arithmetic at m=4/body",
+   "pool": 5172,
+   "detail": {
+    "knn k/pool=0.0002": {
+     "requested": 1.03,
+     "realized": 1
+    },
+    "knn k/pool=0.0009": {
+     "requested": 4.65,
+     "realized": 5
+    },
+    "knn k/pool=0.0017": {
+     "requested": 8.79,
+     "realized": 9
+    },
+    "knn k/pool=0.0069": {
+     "requested": 35.69,
+     "realized": 36
+    },
+    "knn k/pool=0.0553": {
+     "requested": 286.01,
+     "realized": 286
+    }
+   },
+   "collisions": [],
+   "violations": [],
+   "passes": true
+  },
+  "G3": {
+   "what": "demonstration rows, low volume vs full volume",
+   "n_takes": 40,
+   "n_values": 440,
+   "worst_abs_delta": 0.0,
+   "worst_at": null,
+   "tolerance": 0.0,
+   "passes": true,
+   "why": "the demonstration is not fitted; it cannot depend on training volume"
+  },
+  "G7": {
+   "what": "reference builder pinned + realized training order recorded",
+   "builder": "input_sorted_gmr_reference (\u00a7104, G7)",
+   "full_volume_order_n": 260,
+   "low_volume_order": [
+    "D3_P2_Session:12",
+    "D3_P2_Session:21",
+    "D3_P2_Session:30",
+    "D3_P2_Session:39",
+    "D3_P3_Session:4",
+    "D3_P3_Session:17",
+    "D3_P3_Session:22",
+    "D3_P3_Session:23",
+    "D3_P4_Session:30",
+    "D3_P4_Session:37",
+    "D3_P4_Session:38",
+    "D3_P4_Session:42",
+    "D3_P5_Session:5",
+    "D3_P5_Session:23",
+    "D3_P5_Session:39",
+    "D3_P5_Session:42",
+    "D3_P6_Session:12",
+    "D3_P6_Session:25",
+    "D3_P6_Session:34",
+    "D3_P6_Session:37",
+    "D3_P7_Session:17",
+    "D3_P7_Session:23",
+    "D3_P7_Session:31",
+    "D3_P7_Session:33",
+    "D3_P8_Session:8",
+    "D3_P8_Session:13",
+    "D3_P8_Session:14",
+    "D3_P8_Session:40"
+   ],
+   "passes": true
+  }
+ },
+ "timing": {
+  "full_volume_fold_s": 53.2,
+  "low_volume_fold_s": 38.1,
+  "stage3_projection_h": 6.1,
+  "note": "measured: full-volume fold 53.2 s, m=4 fold 38.1 s. Stage-3 projection is the LOW-volume rate x (6 m x 3 rules x 4 draws x 8 folds) and is therefore a LOWER bound \u2014 larger m costs more per fold."
+ },
+ "full_volume_info": {
+  "fold": "D3_P1_Session",
+  "n_train_takes": 260,
+  "n_train_frames": 58695,
+  "n_test": 40,
+  "k_realized": {
+   "knn k/pool=0.0002": 12,
+   "knn k/pool=0.0009": 53,
+   "knn k/pool=0.0017": 100,
+   "knn k/pool=0.0069": 405,
+   "knn k/pool=0.0553": 3246,
+   "knn k=100 [absolute]": 100
+  },
+  "k_requested": {
+   "knn k/pool=0.0002": 0.0002,
+   "knn k/pool=0.0009": 0.0009,
+   "knn k/pool=0.0017": 0.0017,
+   "knn k/pool=0.0069": 0.0069,
+   "knn k/pool=0.0553": 0.0553
+  },
+  "k_collisions": [],
+  "cov_median": 0.13333006229025113,
+  "support_dist_median": 0.013231546011326124,
+  "reference_builder": "input_sorted_gmr_reference (\u00a7104, G7)"
+ },
+ "low_volume_info": {
+  "fold": "D3_P1_Session",
+  "n_train_takes": 28,
+  "n_train_frames": 5172,
+  "n_test": 40,
+  "k_realized": {
+   "knn k/pool=0.0002": 1,
+   "knn k/pool=0.0009": 5,
+   "knn k/pool=0.0017": 9,
+   "knn k/pool=0.0069": 36,
+   "knn k/pool=0.0553": 286,
+   "knn k=100 [absolute]": 100
+  },
+  "k_requested": {
+   "knn k/pool=0.0002": 0.0002,
+   "knn k/pool=0.0009": 0.0009,
+   "knn k/pool=0.0017": 0.0017,
+   "knn k/pool=0.0069": 0.0069,
+   "knn k/pool=0.0553": 0.0553
+  },
+  "k_collisions": [],
+  "cov_median": 0.08431019886307345,
+  "support_dist_median": 0.028845684892890338,
+  "reference_builder": "input_sorted_gmr_reference (\u00a7104, G7)"
+ },
+ "summary_full": {
+  "P0 [sep,closing]": {
+   "n": 40,
+   "rmse_approach_mm": 25.41,
+   "frac_err": 0.398,
+   "on_face_pct": 92.5,
+   "accept_pct": 70.0,
+   "never_arrives_rate": 0.425,
+   "arrives_and_on_face_pct": 57.5,
+   "place_mm": 28.27,
+   "along_mm": -22.31,
+   "v_star_mps": -0.0197,
+   "stalled_pct": 0.0,
+   "jerk_rms_60hz": 290.4,
+   "jerk_rms_240hz": 5529.6
+  },
+  "knn k/pool=0.0002": {
+   "n": 40,
+   "rmse_approach_mm": 29.53,
+   "frac_err": 0.45,
+   "on_face_pct": 100.0,
+   "accept_pct": 80.0,
+   "never_arrives_rate": 0.075,
+   "arrives_and_on_face_pct": 92.5,
+   "place_mm": 26.69,
+   "along_mm": -8.39,
+   "v_star_mps": 0.0212,
+   "stalled_pct": 2.5,
+   "jerk_rms_60hz": 1295.9,
+   "jerk_rms_240hz": 42422.9
+  },
+  "knn k/pool=0.0009": {
+   "n": 40,
+   "rmse_approach_mm": 27.2,
+   "frac_err": 0.421,
+   "on_face_pct": 100.0,
+   "accept_pct": 82.5,
+   "never_arrives_rate": 0.15,
+   "arrives_and_on_face_pct": 85.0,
+   "place_mm": 28.74,
+   "along_mm": -14.2,
+   "v_star_mps": 0.043,
+   "stalled_pct": 10.0,
+   "jerk_rms_60hz": 773.6,
+   "jerk_rms_240hz": 18509.6
+  },
+  "knn k/pool=0.0017": {
+   "n": 40,
+   "rmse_approach_mm": 26.63,
+   "frac_err": 0.402,
+   "on_face_pct": 97.5,
+   "accept_pct": 82.5,
+   "never_arrives_rate": 0.175,
+   "arrives_and_on_face_pct": 82.5,
+   "place_mm": 29.56,
+   "along_mm": -14.89,
+   "v_star_mps": 0.0493,
+   "stalled_pct": 5.0,
+   "jerk_rms_60hz": 617.6,
+   "jerk_rms_240hz": 14583.9
+  },
+  "knn k/pool=0.0069": {
+   "n": 40,
+   "rmse_approach_mm": 26.42,
+   "frac_err": 0.384,
+   "on_face_pct": 95.0,
+   "accept_pct": 72.5,
+   "never_arrives_rate": 0.225,
+   "arrives_and_on_face_pct": 77.5,
+   "place_mm": 28.37,
+   "along_mm": -15.68,
+   "v_star_mps": 0.0306,
+   "stalled_pct": 5.0,
+   "jerk_rms_60hz": 398.6,
+   "jerk_rms_240hz": 8283.4
+  },
+  "knn k/pool=0.0553": {
+   "n": 40,
+   "rmse_approach_mm": 23.7,
+   "frac_err": 0.365,
+   "on_face_pct": 92.5,
+   "accept_pct": 60.0,
+   "never_arrives_rate": 0.575,
+   "arrives_and_on_face_pct": 42.5,
+   "place_mm": 25.36,
+   "along_mm": -24.98,
+   "v_star_mps": 0.0074,
+   "stalled_pct": 10.0,
+   "jerk_rms_60hz": 138.1,
+   "jerk_rms_240hz": 3427.7
+  },
+  "knn k=100 [absolute]": {
+   "n": 40,
+   "rmse_approach_mm": 26.63,
+   "frac_err": 0.402,
+   "on_face_pct": 97.5,
+   "accept_pct": 82.5,
+   "never_arrives_rate": 0.175,
+   "arrives_and_on_face_pct": 82.5,
+   "place_mm": 29.56,
+   "along_mm": -14.89,
+   "v_star_mps": 0.0493,
+   "stalled_pct": 5.0,
+   "jerk_rms_60hz": 617.6,
+   "jerk_rms_240hz": 14583.9
+  },
+  "knn k=N_train (global mean)": {
+   "n": 40,
+   "rmse_approach_mm": 46.45,
+   "frac_err": 0.743,
+   "on_face_pct": 70.0,
+   "accept_pct": 40.0,
+   "never_arrives_rate": 0.975,
+   "arrives_and_on_face_pct": 0.0,
+   "place_mm": 37.56,
+   "along_mm": -73.52,
+   "v_star_mps": -0.0,
+   "stalled_pct": 100.0,
+   "jerk_rms_60hz": 0.0,
+   "jerk_rms_240hz": 0.0
+  },
+  "demonstration": {
+   "n": 40,
+   "rmse_approach_mm": 0.0,
+   "frac_err": 0.0,
+   "on_face_pct": 75.0,
+   "accept_pct": 37.5,
+   "never_arrives_rate": 0.025,
+   "arrives_and_on_face_pct": 75.0,
+   "place_mm": 0.0,
+   "along_mm": 0.0,
+   "v_star_mps": 0.1195,
+   "stalled_pct": 7.5,
+   "jerk_rms_60hz": 38.9,
+   "jerk_rms_240hz": 806.1
+  }
+ },
+ "summary_low": {
+  "P0 [sep,closing]": {
+   "n": 40,
+   "rmse_approach_mm": 23.79,
+   "frac_err": 0.391,
+   "on_face_pct": 85.0,
+   "accept_pct": 67.5,
+   "never_arrives_rate": 0.45,
+   "arrives_and_on_face_pct": 52.5,
+   "place_mm": 26.54,
+   "along_mm": -29.01,
+   "v_star_mps": -0.0186,
+   "stalled_pct": 12.5,
+   "jerk_rms_60hz": 259.3,
+   "jerk_rms_240hz": 5011.5
+  },
+  "knn k/pool=0.0002": {
+   "n": 40,
+   "rmse_approach_mm": 30.43,
+   "frac_err": 0.486,
+   "on_face_pct": 77.5,
+   "accept_pct": 47.5,
+   "never_arrives_rate": 0.05,
+   "arrives_and_on_face_pct": 77.5,
+   "place_mm": 24.2,
+   "along_mm": -1.72,
+   "v_star_mps": 0.0826,
+   "stalled_pct": 5.0,
+   "jerk_rms_60hz": 1517.4,
+   "jerk_rms_240hz": 66881.4
+  },
+  "knn k/pool=0.0009": {
+   "n": 40,
+   "rmse_approach_mm": 27.61,
+   "frac_err": 0.468,
+   "on_face_pct": 87.5,
+   "accept_pct": 50.0,
+   "never_arrives_rate": 0.125,
+   "arrives_and_on_face_pct": 82.5,
+   "place_mm": 23.39,
+   "along_mm": -12.25,
+   "v_star_mps": 0.0183,
+   "stalled_pct": 2.5,
+   "jerk_rms_60hz": 1293.6,
+   "jerk_rms_240hz": 40575.8
+  },
+  "knn k/pool=0.0017": {
+   "n": 40,
+   "rmse_approach_mm": 26.23,
+   "frac_err": 0.452,
+   "on_face_pct": 87.5,
+   "accept_pct": 52.5,
+   "never_arrives_rate": 0.15,
+   "arrives_and_on_face_pct": 80.0,
+   "place_mm": 22.76,
+   "along_mm": -23.18,
+   "v_star_mps": -0.0103,
+   "stalled_pct": 10.0,
+   "jerk_rms_60hz": 1156.8,
+   "jerk_rms_240hz": 34616.2
+  },
+  "knn k/pool=0.0069": {
+   "n": 40,
+   "rmse_approach_mm": 24.33,
+   "frac_err": 0.437,
+   "on_face_pct": 92.5,
+   "accept_pct": 65.0,
+   "never_arrives_rate": 0.4,
+   "arrives_and_on_face_pct": 60.0,
+   "place_mm": 27.96,
+   "along_mm": -35.29,
+   "v_star_mps": -0.0145,
+   "stalled_pct": 10.0,
+   "jerk_rms_60hz": 510.1,
+   "jerk_rms_240hz": 13225.6
+  },
+  "knn k/pool=0.0553": {
+   "n": 40,
+   "rmse_approach_mm": 25.52,
+   "frac_err": 0.42,
+   "on_face_pct": 90.0,
+   "accept_pct": 65.0,
+   "never_arrives_rate": 0.675,
+   "arrives_and_on_face_pct": 30.0,
+   "place_mm": 27.81,
+   "along_mm": -33.38,
+   "v_star_mps": 0.0021,
+   "stalled_pct": 25.0,
+   "jerk_rms_60hz": 142.0,
+   "jerk_rms_240hz": 3826.6
+  },
+  "knn k=100 [absolute]": {
+   "n": 40,
+   "rmse_approach_mm": 25.25,
+   "frac_err": 0.415,
+   "on_face_pct": 92.5,
+   "accept_pct": 67.5,
+   "never_arrives_rate": 0.675,
+   "arrives_and_on_face_pct": 32.5,
+   "place_mm": 26.81,
+   "along_mm": -31.4,
+   "v_star_mps": 0.0063,
+   "stalled_pct": 10.0,
+   "jerk_rms_60hz": 270.3,
+   "jerk_rms_240hz": 6936.6
+  },
+  "knn k=N_train (global mean)": {
+   "n": 40,
+   "rmse_approach_mm": 44.72,
+   "frac_err": 0.718,
+   "on_face_pct": 70.0,
+   "accept_pct": 40.0,
+   "never_arrives_rate": 0.975,
+   "arrives_and_on_face_pct": 0.0,
+   "place_mm": 37.76,
+   "along_mm": -70.67,
+   "v_star_mps": -0.0,
+   "stalled_pct": 100.0,
+   "jerk_rms_60hz": 0.0,
+   "jerk_rms_240hz": 0.0
+  },
+  "demonstration": {
+   "n": 40,
+   "rmse_approach_mm": 0.0,
+   "frac_err": 0.0,
+   "on_face_pct": 75.0,
+   "accept_pct": 37.5,
+   "never_arrives_rate": 0.025,
+   "arrives_and_on_face_pct": 75.0,
+   "place_mm": 0.0,
+   "along_mm": 0.0,
+   "v_star_mps": 0.1195,
+   "stalled_pct": 7.5,
+   "jerk_rms_60hz": 38.9,
+   "jerk_rms_240hz": 806.1
+  }
+ }
+}

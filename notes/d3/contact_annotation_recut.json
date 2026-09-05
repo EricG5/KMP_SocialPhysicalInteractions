@@ -1,0 +1,390 @@
+{
+ "test": "D3 contact-annotation reproduction + the documented D3_P1 drift",
+ "status": "INTERIM \u2014 3 of 8 subjects; magnitudes, not pass/fail  |  RE-CUT at the frozen combined force+spatial contact instant",
+ "frozen_before_running": {
+  "reproduction_statistic": "export contact.sep_mm minus the loaded \u2016p_obs \u2212 p_ctrl\u2016 at the LAST PRE-CONTACT frame, signed, per take",
+  "one_frame_null": "the terminal closing rate (~0.2 mm/frame) predicts ~0.2 mm; anything above ~1 mm is not the frame offset",
+  "big_disagreement_mm": 3.0,
+  "d2_reference_median_mm": {
+   "D2_01": 0.41,
+   "D2_02": 0.4,
+   "D2_03": 0.34,
+   "D2_04": 0.46,
+   "D2_05": 0.25
+  },
+  "drift_statistic": "linregress(realized_order_idx, y) with quartile medians alongside; P2/P3 are the controls",
+  "export_claim": "DEFECTS.md \u00a74: +12.4\u00b0 relative orientation and +14 mm contact_dz_mm on P1 over 44 takes, P2/P3 flat (|t|<0.7)",
+  "no_pass_fail": "positional task tolerance is unmeasured, so no absolute millimetre bar can be pre-registered honestly"
+ },
+ "sessions": {
+  "D3_P1_Session": {
+   "n_takes": 44,
+   "reproduction": {
+    "median_signed_mm": -0.41,
+    "median_abs_mm": 0.42,
+    "p90_abs_mm": 1.24,
+    "max_abs_mm": 2.8,
+    "n_above_3mm": 0,
+    "takes_above_3mm": [],
+    "terminal_closing_mm_per_frame": 0.354,
+    "one_frame_prediction_mm": 0.354
+   },
+   "drift": {
+    "rel_orient_deg": {
+     "slope_per_take": 0.2847,
+     "over_session": 12.24,
+     "t": 4.85,
+     "p": 0.0,
+     "quartile_medians": [
+      155.7,
+      161.2,
+      161.3,
+      164.4
+     ],
+     "monotone_quartiles": true
+    },
+    "contact_dz_mm": {
+     "slope_per_take": -0.0583,
+     "over_session": -2.51,
+     "t": -0.14,
+     "p": 0.8882,
+     "quartile_medians": [
+      -52.0,
+      -44.9,
+      -39.7,
+      -46.4
+     ],
+     "monotone_quartiles": false
+    }
+   }
+  },
+  "D3_P2_Session": {
+   "n_takes": 44,
+   "reproduction": {
+    "median_signed_mm": -0.37,
+    "median_abs_mm": 0.53,
+    "p90_abs_mm": 2.43,
+    "max_abs_mm": 3.35,
+    "n_above_3mm": 1,
+    "takes_above_3mm": [
+     {
+      "segment_idx": 30,
+      "cell": "X-lat",
+      "realized_order_idx": 30,
+      "diff_mm": -3.35
+     }
+    ],
+    "terminal_closing_mm_per_frame": 0.236,
+    "one_frame_prediction_mm": 0.236
+   },
+   "drift": {
+    "rel_orient_deg": {
+     "slope_per_take": -0.0647,
+     "over_session": -2.78,
+     "t": -1.51,
+     "p": 0.1391,
+     "quartile_medians": [
+      144.9,
+      141.3,
+      145.4,
+      144.9
+     ],
+     "monotone_quartiles": false
+    },
+    "contact_dz_mm": {
+     "slope_per_take": -0.0822,
+     "over_session": -3.53,
+     "t": -0.54,
+     "p": 0.5931,
+     "quartile_medians": [
+      -51.1,
+      -53.3,
+      -55.6,
+      -46.3
+     ],
+     "monotone_quartiles": false
+    }
+   }
+  },
+  "D3_P3_Session": {
+   "n_takes": 44,
+   "reproduction": {
+    "median_signed_mm": -0.23,
+    "median_abs_mm": 0.38,
+    "p90_abs_mm": 0.89,
+    "max_abs_mm": 1.54,
+    "n_above_3mm": 0,
+    "takes_above_3mm": [],
+    "terminal_closing_mm_per_frame": 0.259,
+    "one_frame_prediction_mm": 0.259
+   },
+   "drift": {
+    "rel_orient_deg": {
+     "slope_per_take": 0.0091,
+     "over_session": 0.39,
+     "t": 0.24,
+     "p": 0.8111,
+     "quartile_medians": [
+      146.6,
+      145.5,
+      146.4,
+      145.1
+     ],
+     "monotone_quartiles": false
+    },
+    "contact_dz_mm": {
+     "slope_per_take": 0.3012,
+     "over_session": 12.95,
+     "t": 1.69,
+     "p": 0.0987,
+     "quartile_medians": [
+      -48.6,
+      -48.8,
+      -49.0,
+      -44.3
+     ],
+     "monotone_quartiles": false
+    }
+   }
+  },
+  "D3_P4_Session": {
+   "n_takes": 44,
+   "reproduction": {
+    "median_signed_mm": -0.22,
+    "median_abs_mm": 0.24,
+    "p90_abs_mm": 0.55,
+    "max_abs_mm": 1.27,
+    "n_above_3mm": 0,
+    "takes_above_3mm": [],
+    "terminal_closing_mm_per_frame": 0.222,
+    "one_frame_prediction_mm": 0.222
+   },
+   "drift": {
+    "rel_orient_deg": {
+     "slope_per_take": -0.0593,
+     "over_session": -2.55,
+     "t": -1.36,
+     "p": 0.1819,
+     "quartile_medians": [
+      146.9,
+      147.2,
+      147.3,
+      144.2
+     ],
+     "monotone_quartiles": false
+    },
+    "contact_dz_mm": {
+     "slope_per_take": 0.1389,
+     "over_session": 5.97,
+     "t": 1.09,
+     "p": 0.2835,
+     "quartile_medians": [
+      -45.9,
+      -46.3,
+      -44.3,
+      -43.5
+     ],
+     "monotone_quartiles": false
+    }
+   }
+  },
+  "D3_P5_Session": {
+   "n_takes": 44,
+   "reproduction": {
+    "median_signed_mm": -0.3,
+    "median_abs_mm": 0.31,
+    "p90_abs_mm": 0.92,
+    "max_abs_mm": 1.69,
+    "n_above_3mm": 0,
+    "takes_above_3mm": [],
+    "terminal_closing_mm_per_frame": 0.336,
+    "one_frame_prediction_mm": 0.336
+   },
+   "drift": {
+    "rel_orient_deg": {
+     "slope_per_take": 0.0968,
+     "over_session": 4.16,
+     "t": 0.88,
+     "p": 0.3833,
+     "quartile_medians": [
+      145.0,
+      139.4,
+      141.7,
+      146.9
+     ],
+     "monotone_quartiles": false
+    },
+    "contact_dz_mm": {
+     "slope_per_take": -0.036,
+     "over_session": -1.55,
+     "t": -0.08,
+     "p": 0.9375,
+     "quartile_medians": [
+      -36.8,
+      -34.1,
+      -40.8,
+      -34.6
+     ],
+     "monotone_quartiles": false
+    }
+   }
+  },
+  "D3_P6_Session": {
+   "n_takes": 44,
+   "reproduction": {
+    "median_signed_mm": 0.96,
+    "median_abs_mm": 1.18,
+    "p90_abs_mm": 2.46,
+    "max_abs_mm": 5.06,
+    "n_above_3mm": 2,
+    "takes_above_3mm": [
+     {
+      "segment_idx": 3,
+      "cell": "S",
+      "realized_order_idx": 3,
+      "diff_mm": 3.8
+     },
+     {
+      "segment_idx": 20,
+      "cell": "S",
+      "realized_order_idx": 20,
+      "diff_mm": 5.06
+     }
+    ],
+    "terminal_closing_mm_per_frame": -0.797,
+    "one_frame_prediction_mm": -0.797
+   },
+   "drift": {
+    "rel_orient_deg": {
+     "slope_per_take": 0.0675,
+     "over_session": 2.9,
+     "t": 1.24,
+     "p": 0.2214,
+     "quartile_medians": [
+      136.6,
+      137.9,
+      137.5,
+      140.2
+     ],
+     "monotone_quartiles": false
+    },
+    "contact_dz_mm": {
+     "slope_per_take": 0.2136,
+     "over_session": 9.18,
+     "t": 1.31,
+     "p": 0.1965,
+     "quartile_medians": [
+      -38.2,
+      -26.2,
+      -34.9,
+      -29.0
+     ],
+     "monotone_quartiles": false
+    }
+   }
+  },
+  "D3_P7_Session": {
+   "n_takes": 44,
+   "reproduction": {
+    "median_signed_mm": 0.0,
+    "median_abs_mm": 0.3,
+    "p90_abs_mm": 0.85,
+    "max_abs_mm": 1.72,
+    "n_above_3mm": 0,
+    "takes_above_3mm": [],
+    "terminal_closing_mm_per_frame": 0.123,
+    "one_frame_prediction_mm": 0.123
+   },
+   "drift": {
+    "rel_orient_deg": {
+     "slope_per_take": 0.0833,
+     "over_session": 3.58,
+     "t": 0.91,
+     "p": 0.3685,
+     "quartile_medians": [
+      136.6,
+      136.3,
+      139.1,
+      137.6
+     ],
+     "monotone_quartiles": false
+    },
+    "contact_dz_mm": {
+     "slope_per_take": 0.1361,
+     "over_session": 5.85,
+     "t": 0.36,
+     "p": 0.7233,
+     "quartile_medians": [
+      -57.8,
+      -55.2,
+      -58.8,
+      -57.2
+     ],
+     "monotone_quartiles": false
+    }
+   }
+  },
+  "D3_P8_Session": {
+   "n_takes": 44,
+   "reproduction": {
+    "median_signed_mm": -0.99,
+    "median_abs_mm": 0.99,
+    "p90_abs_mm": 1.58,
+    "max_abs_mm": 2.36,
+    "n_above_3mm": 0,
+    "takes_above_3mm": [],
+    "terminal_closing_mm_per_frame": 1.178,
+    "one_frame_prediction_mm": 1.178
+   },
+   "drift": {
+    "rel_orient_deg": {
+     "slope_per_take": 0.0436,
+     "over_session": 1.87,
+     "t": 1.05,
+     "p": 0.2986,
+     "quartile_medians": [
+      151.3,
+      149.8,
+      150.0,
+      151.0
+     ],
+     "monotone_quartiles": false
+    },
+    "contact_dz_mm": {
+     "slope_per_take": 0.0069,
+     "over_session": 0.3,
+     "t": 0.05,
+     "p": 0.9568,
+     "quartile_medians": [
+      -52.5,
+      -47.7,
+      -47.8,
+      -51.9
+     ],
+     "monotone_quartiles": false
+    }
+   }
+  }
+ },
+ "cut": {
+  "instrument": "experiments/d3_contact_cut.py",
+  "frozen": {
+   "rule": "t_contact = min(t_FT_rate_onset, t_fist_deepest), gated on an F/T impulse > 8 N",
+   "ft_threshold_n": 8.0,
+   "ft_source": "export README \u00a70 (280/280 non-A, 0/28 aborts)",
+   "axis": "demonstrated prop +z at the SHIPPED t*; the fist closes along -n",
+   "min_frames": 3,
+   "frozen_on": "2026-09-04",
+   "gates": {
+    "G2_fist_closing_pct": 100.0,
+    "G3_ee_backoff_pct": 0.0,
+    "G4_truncation_p90_mm": 5.0,
+    "G5_sep_band_mm": [
+     50.0,
+     90.0
+    ]
+   }
+  },
+  "shipped_comparator": "notes/d3/contact_annotation.json"
+ }
+}

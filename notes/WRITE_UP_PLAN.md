@@ -3,7 +3,156 @@
 **Written 2026-08-19, after W12 (`kmp_development.md` §95). All offline work is closed.**
 This is the plan of record for the mid-September submission. It is organised **by claim**
 rather than by section, because this project's recurring failure mode is not a wrong number —
-it is a **correct number quoted without the scope that makes it true** (§77, fifteen instances).
+it is a **correct number quoted without the scope that makes it true** (§77, now twenty-one
+instances).
+
+> # ⛔ RE-CUT AMENDMENT BANNER (2026-09-04/05) — READ THIS ONE FIRST
+>
+> **A data-definition change has landed since every banner below, and it moves numbers rather
+> than wording (§127).** The shipped contact cut was landing **after** the bump (34 % of admitted
+> bumps carried > 200 ms of post-contact frames, violating D2-9 #11); it is replaced by the frozen
+> `t = min(t_FT_onset, t_fist_deepest)`, and a **fourth admission gate** removed five training
+> takes that arrive then withdraw 29–77 mm. Pool **309/352 admitted, train 288**; everything
+> re-fitted as `notes/d3/*_recut.json`, all 8 gates pass.
+>
+> **Three consequences for this plan, in order of how much they change what may be written.**
+>
+> 1. ⛔ **DO NOT WRITE AN RMSE IMPROVEMENT.** Approach RMSE falls 25.09 → 21.20 mm, but the
+>    **null** `hold` gained **13.3 mm** against the KMP's 3.9 — the margin over doing nothing
+>    **shrank 9.4 mm** — and `frac_err`, which is immune to hold dilution, moved the **wrong way**
+>    (0.402 → 0.420). The fall is the **scoring window shortening**, not the model improving.
+> 2. ⚑ **THE TERMINAL-VELOCITY CLAIM IS RE-WORDED, NOT WITHDRAWN.** The demonstration is
+>    **exonerated** (it contacts at **97.9 %** of its own peak speed and retreats on **0.3 %** of
+>    takes, against 27.8 % under the retired cut) and the models are indicted harder — but
+>    *"arrives retreating"* was **overstated**. The honest physical description is **"peaks ~58 ms
+>    early, eases back ~6 mm"** (§127.20); only ~2 % of takes finish > 250 ms early, the same rate
+>    as the human. ⚑ **METRIC CHANGE: `apex_lead_ms` + `backoff_mm` are PRIMARY and are quoted
+>    ONLY as a pair; `survival` is the mechanism statistic; `v_star` is DEMOTED to continuity with
+>    §92.** ⚠ Neither new metric has a measured **order floor** yet — mandatory before either is
+>    quoted (`W_TERMINAL_PHASE_WORK_ORDER.md` §1b).
+> 3. ⛔ **THE ARRIVAL FAMILY IS UNDER AUDIT AND MUST NOT BE WRITTEN UP (2026-09-05).** Scored on
+>    the re-cut, the **demonstration itself** fails arrival on **21 %** of takes while
+>    `d3_contact_cut` gate G1 proves a real F/T impulse on **280/280** non-abort takes — the two
+>    statements are incompatible. `notes/d3/demo_arrival_audit_recut.json` localises the defect:
+>    the gap is a **1-D projection** onto the closing axis while the fixture offset is **57–58 mm
+>    perpendicular** to it against 2–13 mm along, so the bar rides on the orientation of a ~66 mm
+>    lever that D2 §84 established is **behavioural**. Failures are a threshold (median 6.5 mm
+>    short, no bimodality), not a miss. **This suspends `arr∧face` — currently the PRIMARY metric
+>    (§125) — and with it §121.4's "selection beats volume" figures and §125's person curve.**
+> ⚑ **REFINED TWICE, same session — and the second refinement OVERTURNS the first.**
+> `demo_arrival_probe_recut.json`, same gap function, only `s₀`'s reference changing:
+> corpus-mean demo-derived (**ships**) **79.06 %**, `min_gap` median **−12.07 mm**; per-subject
+> demo-derived **87.50 %**, **−13.81 mm**; **per-subject LATCH 50.62 %, `min_gap` median
+> −0.22 mm, p90 +19.84**; per-take oracle (**circular**) 100 %.
+> ⚑ **The LATCH reference is the ACCURATE one, and that is exactly why it scores 50 %.** Measured
+> independently from calibration presses, it predicts bump contact geometry to **−0.22 mm** in the
+> median — a **validation of the latch instrument**. Being unbiased, a zero-crossing test on it is
+> a **coin flip**: the per-take spread is **±20 mm** (D2 §84's behavioural marker→contact vector),
+> so the bar sits at the centre of a distribution 100× its own precision. ⛔ **The demo-derived
+> reference only "works" because it is ~13 mm BIASED GENEROUS.**
+> ⛔ **So the arrival family's defect is NOT a bad constant a better constant fixes — a RATE is the
+> wrong functional form for a quantity measured to ±20 mm.** ⛔ *"Make the demonstration read
+> 100 %"* is reachable only by biasing the bar or by the circular oracle, and **a positive control
+> true by construction is not a control** (§23's tautology, D1 block E).
+> ⚑ **What the measurement supports: report the RESIDUAL GAP against the latch reference**, floored
+> by the demonstration's own spread — no threshold to misplace, and it is the residual the human's
+> own loop must close (§78).
+> ⚠ **A reference INCONSISTENCY sits inside `arr∧face` today:** `on-face` uses the per-subject
+> LATCH reference while `arrival` uses a corpus-mean DEMO-DERIVED one. D2 §82 forbids swapping
+> them; the conjunction uses **both at once**.
+> ⚠ Also found: `crossing_time` tests `g <= 0.0` exactly and **44/320** takes sit at `g[-1] == 0`
+> — **a boundary-exact float comparison is a silent censor**.
+>
+> ✅ **RESOLVED IN PRINCIPLE, same session — `notes/d3/contact_envelope_recut.json`.** The fix is
+> to calibrate the acceptance region on the **ground truth's own contact distribution** (per
+> person, from the force-verified contacts) and cross-validate it **on the ground truth**, before
+> any model is scored. ⚑ **The static press does not predict the dynamic bump:** the demonstration
+> centroid sits **(−11.1, −6.2) mm** from the latch reference, **negative vertically on all 8
+> subjects** (between-subject sd 3.1 mm) — an ~11 mm systematic offset on a **±25 mm** axis.
+> ⚑ **The stated bounds are CONSERVATIVE on 3 of the 4 scorable subjects** (narrower than those
+> people's own realized bumps), so `accept %` 56.9 is largely the band's fault, not the
+> interaction's. ⚑ **Scatter is within-person, not between-person** (within sd 9.8/8.5 vs
+> between-centroid 3.1/7.1). ⚑ **Leave-one-take-out coverage** of `centroid ± k·sd`: 75.9 / 88.1 /
+> 95.9 / 97.5 % at k = 1.5 / 2.0 / 2.5 / 3.0. ⚑ **AND THE ORDERING IS RESTORED AT EVERY k** —
+> at k = 2.5: **demo 95.6**, kmp 78.4, knn 74.7, `dist` 53.4, `hold` 23.8, against `on-face`'s
+> inverted demo 91.2 / **kmp 95.0**. The KMP is **17.2 pts BELOW the human**, which the old metric
+> was hiding. ⛔ Declarations that must travel with it: the envelope is a **scoring covariate**
+> from the test subject, never a model input or training signal; the demonstration is scored
+> **leave-one-take-out** while models get the full envelope, so a demonstration lead is a **LOWER
+> BOUND**; **report the curve over k** — no k chosen from a coverage target. ⛔ It shows a
+> divergence **occurred**, not that it was **acceptable** — that stays the live trial's question.
+>
+> ✅ **PRECONDITIONS CLEARED 2026-09-05 — the re-evaluation is unblocked (§128.9).**
+> **(a) Order floors MEASURED** for the whole reported set (`order_floor_v2_recut.json`, 8 folds ×
+> 6 fits). ⛔ *"Models beat the human on on-face"* is **3.75 pts against a 5.00 max floor — never
+> resolvable in either direction**, retiring it independently of the central-tendency mechanism.
+> ⛔ **`jerk240` is unusable** (floor **1971/3077**). ⚠ **`apex_lead_ms`'s max floor 58.3 ms EQUALS
+> §127.20's effect** — pooled only, never per fold. ✅ Robust: `survival`, `v_star`, `backoff_mm`,
+> `along_mm`-vs-zero, and the **envelope gap 18.13 pts at the frozen k = 2**.
+> ⚑ **`place_mm` / `along_mm` ARE usable against ground truth** (KMP 15.74 mm = 4.4× its floor;
+> `dist` − KMP = +8.67 mm = 2.4×) — **only the KMP-vs-k-NN contrast fails**.
+> **(b) The 10 stale constants are FIXED** — `experiments/d3_floors.py` is the single live source,
+> resolving with provenance and **raising** on a missing floor rather than defaulting. ⚑ Values
+> moved **both ways**: conjunction **3.59 → 8.33 (2.3× larger)**, `v_star` **0.0517 → 0.0967**,
+> but **jerk 210.2 → 70.28 (3× SMALLER)** — the old jerk floor was suppressing real differences.
+> ⛔ **Every affected verdict must be re-read; none may be assumed to stand.** ⚑ Count corrected
+> 11 → 10: `DEMO_CEILING_MM` is measured on **aborts**, which `recut` returns unchanged.
+>    ⚑ `on-face %` is **unaffected** (90.0 → 91.25 across the cut) and remains quotable, but ⛔ it
+>    is **blind to arrival** (§90.6), which is why the models appear to beat the human on it.
+>
+> ⚑ **`never_arrives` 0.550 is a NEW REFERENCE — quote it, never difference it (§82).**
+> ⚑ For the **six** sub-8-subject comparators a shipped→re-cut delta **confounds the cut with
+> corpus growth** (the middle leg was declined, §127.14): **no sentence may say "the cut caused X"**
+> about `kmp_w5`, `ref_construction`, `contact_annotation`, `cross_corpus`, `instrument_check` or
+> `overshoot_closing`.
+> ⛔ **"All offline work is closed" (first line of this plan) is NO LONGER TRUE** — two
+> pre-registered arms are queued and unstarted, and **both are outranked by the hardware check**:
+> every number here is **COMMANDED, not executed**.
+
+> # ⚑ D3 AMENDMENT BANNER (2026-08-26) — READ BEFORE USING ANY ROW BELOW
+>
+> **This plan was written on D2 and has not been rewritten for D3.** An **8-subject D3 corpus**
+> has since been captured and fully evaluated (**§99–§114**), and a gated deployment package
+> shipped (**§115**). Most rows below survive; **three do not**, and one of them is section 3's
+> central claim. ⛔ **A full re-plan against D3 is outstanding work and this banner is not a
+> substitute for it.**
+>
+> ⚑ **W-LOWDATA AMENDMENT (2026-09-01) — the estimator claim is now BOUNDED, and this helps the
+> plan rather than hurting it.** §120–§121 ran the KMP-vs-k-NN comparison from **253 demonstrations
+> down to 3**, within-person and cross-person, with an **oracle `k`** for the baseline: **36 cells,
+> the KMP never ahead beyond a floor.** ⛔ **So no row below may claim, or imply, that the
+> estimator earns its place at low data** — the standing objection *"but it would win with less
+> data"* is now measured and answered, in the negative. ✅ **What the plan GAINS is a scope
+> statement that closes the range:** the contribution is the **framing** — commit-relative output,
+> derived commit, zero enrollment — **at every training volume this corpus can reach**, which is
+> stronger than the same claim made only at full volume. ⚑ **And a new, directly reportable
+> capture-design result for the paper: 14 takes chosen at the design bounds (5.5 % of the corpus)
+> reach `arr∧face` 87.5 against 89.1 for all 253, matching the human demonstration's own 86.9 —
+> selection beats volume, and beats estimator choice ~2× at 3–5 takes.**
+> **Standalone read: `notes/d3/D3_LOWDATA_REPORT.md`.**
+>
+> ⛔ **REPORTING SCOPE (2026-08-28) — ETHICS APPROVAL COVERS D3; D2 IS NOT REPORTABLE.**
+> D2 may inform decisions inside the workspace and **must not appear in the paper** — not as a
+> robustness column, a footnote, or a "we also checked". A **consent constraint**, not a
+> strength-of-evidence judgement. ⚑ **This plan was written ON D2**, so every row below needs an
+> audit for claims whose truth depends on a D2 number: rewrite D3-only, or drop. Two known
+> exposures: **§113** (a D2↔D3 transfer study end to end) and **§117.7** (already marked NOT
+> REPORTABLE). ⚑ Where a D3 result is *contrasted* with D2 — e.g. the §70 amplification gate —
+> **the D3-internal diagnosis (§110) is the argument**, and "but it worked on D2" comes out.
+>
+> | | |
+> |---|---|
+> | ⛔ **§3 — "calibrated uncertainty, and ONLY that"** | **§70's amplification gate does NOT replicate on D3.** See the amendment inside §3 |
+> | ⛔ **`never_arrives`** | **RETIRED on D3** (§111.1). Remove it wherever it appears |
+> | ⚠ **§92 terminal velocity** | replicates on the median, but ⚑ **the advancing fraction went 8 % → ~50 %** (§112). ⚑ **Never quote the median without the advancing fraction** |
+> | ⚑ **new: condition on stature** | §101.2's fourth leg is withdrawn (§114); **any accommodation analysis on D3 must condition on stature** |
+> | ⚑ **new: the phase/gap input is CLOSED, nothing adopted** | §116–§117. `P0 [sep, closing]` remains the input. ⛔ **Do not write that a proximity input was adopted or that ×0.5 is an operating point** — the scale is **not identified at n = 8** (§117.5) |
+> | ⛔ **`never_arrives` — apply §111.1's PER-FOLD order floor** | it is not simply "retired": its floor is **heterogeneous** (20.51 pts on P4, 0.00 on three folds). Quote only folds that clear their own floor, with the floor attached |
+> | ⛔ **`arr ∧ face` has NO measured order floor** | it is a conjunction containing `never_arrives`. Either measure it or do not read per-fold deltas from it (§117.1) |
+> | ⚑ **§70 amplification: say WHY it fails on D3** | §117.4 — **all three** uncertainty channels fail on overlapping bodies, while the same code passes **0/5 below 1 on D2**. It prices the **corpus**, not the estimator. The §3 amendment above should cite this rather than reading as an unexplained non-replication |
+> | ⚑ **new: the order floor** | permuting the **training order alone** moves results **4.67 mm / 6.8 pts** (§100.2). **Measure it before reading any fold-level difference** |
+> | ✅ **§98.3's taller-face route** | **run and answered** (§111.2): a taller face buys the **demonstration** +8.1 pts and the **model** +1.6 — ⚑ it helps the **human**, not the model |
+> | ✅ **transfer** | **survives both ways** at matched volume (§113). ⛔ But §100.3's "+17 over the k-NN" **does not survive**; **+53 pts over `dist`** does, on every draw |
 
 **How to use it.** For every claim: the sentence to write, the artifact it comes from, and the
 **sentence that must not be written**. If a paragraph in the draft has no row here, it is
@@ -69,17 +218,48 @@ with a low preferred bump height is worth more than three more average bodies.
 
 ---
 
-## 3. THE KMP-SPECIFIC CLAIM — it is calibrated uncertainty, and ONLY that
+## 3. THE KMP-SPECIFIC CLAIM — ⛔ AMENDED 2026-08-26, and the D2 form must not be written
 
-⚑ **This section changed twice in three days and the final form is the narrow one.** §75
-restored the KMP's behavioural wins by scoring the **gated** KMP against an **ungated** k-NN;
-§91 applied the gate to every arm and **withdrew them**.
+⚑ **This section changed twice in three days, then a third time on D3, and the D3 change is the
+one that matters.** §75 restored the KMP's behavioural wins by scoring the **gated** KMP against
+an **ungated** k-NN; §91 applied the gate to every arm and **withdrew them**, leaving calibrated
+uncertainty as the only KMP-specific claim. **§110 then tested that claim on eight bodies and it
+did not replicate.**
+
+### ⛔ What §110 found, and it is a contribution-level change
+
+| | |
+|---|---|
+| median amplification (uncertainty rise ÷ error rise) | **0.660**, below 1 on **5 of 8** folds |
+| the failing fold | **P5 — the only genuinely hard body**, and ⚑ **its covariance went DOWN** (AMP 0.53, in **both** reference arms) |
+| where the chain breaks | the **second** link: eq26 ↔ support **ρ = +0.93**; support ↔ error **ρ = +0.24** |
+
+⚑ **eq.26 is a faithful DISTANCE-TO-SUPPORT METER. On D3, support no longer predicts error.**
+⛔ **§70 was a property of a CORPUS, not of eq.26.**
+
+### What may still be written, narrowly
 
 | write | from |
 |---|---|
-| eq.26 covariance rises **2.63× / 5.31×** on the two stature extremes and **never drops below amplification 1** on any fold, while **both** k-NN proxies do | §70, §89.1 |
-| Usable operating point: **79.7 % detection at 10 % false alarms** | §71 |
-| *On an unfamiliar body the accuracy is matched by a simpler estimator; the self-knowledge is not* | §89.5 — **this is the sentence** |
+| The predictive covariance **tracks distance to support faithfully across eight unseen bodies** (ρ = +0.93) — the model knows when a query is unlike anything it was trained on | §110 |
+| Usable operating point on D2: **79.7 % detection at 10 % false alarms** — ⚑ **state the corpus** | §71 |
+| *On an unfamiliar body the accuracy is matched by a simpler estimator; the self-knowledge is not* | §89.5 — ⚑ **D2 only**, and it must now travel with §110 |
+
+### ⛔ What must NOT be written
+
+* ⛔ **"the covariance rises where the error rises"** / any amplification-gate framing. **It does
+  not, on D3, on 5 of 8 folds** — including the one body where it would have mattered.
+* ⛔ **"calibrated competence awareness"** as an unqualified transferable property. The honest
+  form is **competence awareness about SUPPORT, not about ERROR** — which is a real and useful
+  property, and a **narrower** one than the D2 draft claims.
+* ⛔ **The covariance as an abort detector.** 1.34×, above 1 on 59 % of takes (§109) — the retreat
+  region is **thinly supported, not unsupported**.
+
+⚑ **This is §77's shape at the level of a contribution, not a metric:** the number was right, the
+**scope** was one corpus. It is also the strongest argument in the paper for why the D3 capture
+was worth doing — *a claim that survives a second corpus is a different object from one that has
+only ever been measured on the corpus that generated it.* **Write it that way rather than burying
+it.**
 
 **What must be withdrawn from any earlier draft:**
 
@@ -225,6 +405,34 @@ output JSON before the run**, and the pre-registration demonstrably did work —
 W11 predictions were falsified**, as was §90's prediction 2, §91's comfortable outcome, and
 §93's boundary-bias hypothesis. A reader can check every frozen block in `notes/d2/*.json`.
 
+### ⚑ 7b. THE BASELINE-PARITY PARAGRAPH — a reviewer WILL ask "did you tune your baseline?"
+
+**The k-NN is the paper's strongest comparator and, on several metrics, ahead of the KMP. So the
+first thing a sceptical reader checks is whether it was given the same development effort.** Write
+the answer explicitly rather than leaving it to be asked (§122, §123):
+
+> The k-NN comparator received every input-side option the KMP received. We swept its neighbourhood
+> size `k` over a 14-point grid and report the **best-of-grid** result **per fold** — an oracle in
+> the *baseline's* favour. We tested its distance metric (raw versus standardised), its weighting
+> (uniform versus inverse-distance), and every input channel developed for the KMP: the progress
+> and elapsed-time channels, the closing-velocity weight across four settings, and the closed-loop
+> proximity channel across five scales. **None improved on the shipped configuration**, which is
+> the same input the KMP uses.
+
+**Sentence to write:** *"the comparison is not an artifact of development effort."*
+⛔ **Sentence NOT to write:** *"the k-NN cannot be improved."* Five channels and four metrics were
+tested on one corpus; that is evidence of parity, not a proof of optimality.
+
+**Two results from that work are worth a line each in the discussion**, because both are about how
+to read an ablation rather than about this system:
+
+* ⚑ **A handicapped control biases in the direction of the effect being tested** (§123.2). Scoring
+  the comparator at a `k` that was not its optimum did not merely add noise — correcting it lifted
+  the *control* by 1.3 pts and halved the apparent effect.
+* ⚑ **Channel-weight sensitivity does not generalise across channels** (§123.3). The velocity
+  channel's weight is inert above zero; the proximity channel's spans 19.7 points on the same
+  estimator. **Measuring one channel's weight tells you nothing about the next one's.**
+
 **Also state the method rules earned**, because they are a genuine contribution of the process:
 
 1. A suppression rule applied to one arm must be applied to **every** arm before any column is
@@ -242,6 +450,9 @@ W11 predictions were falsified**, as was §90's prediction 2, §91's comfortable
    run returned the opposite verdict on a single draw per cell.
 8. **Put a degenerate cell in every comparison**, where the arms must agree exactly. It is the
    only thing that catches a nuisance variable nobody thought to control (§97).
+9. ⚑ **A reproduction gate must assert its own COVERAGE.** A worst-|Δ| of zero over an unstated
+   denominator is not a pass — one such gate here agreed perfectly on 14 % of the corpus because
+   its join key was unique within a subject but not across them (§123.7).
 
 ---
 

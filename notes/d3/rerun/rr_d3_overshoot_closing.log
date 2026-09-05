@@ -1,0 +1,41 @@
+[guard] slot 14 of 14
+[guard] mem ceiling 4G, swap off, BLAS=1 thread, nice 10
+[guard] free before: 11725 MB available
+[recut] gate redirected: notes/d3/take_qc.json -> notes/d3/take_qc_recut.json
+  P1: 258 train, 40 test
+  P2: 253 train, 40 test
+  P3: 256 train, 40 test
+  P4: 249 train, 40 test
+  P5: 250 train, 40 test
+  P6: 254 train, 40 test
+  P7: 246 train, 40 test
+  P8: 250 train, 40 test
+
+degenerate cell (dt=0 -> all levels identical): 1280 takes, worst |Δ| = 0.000e+00 mm  PASS
+
+overshoot >10 mm, %  —  reference point moved along the partner's own motion
+arm                     L0 frozen  L1 velocity  L2 measured      L1 h0ms      L2 h0ms     L1 h50ms     L2 h50ms    L1 h100ms    L2 h100ms    L1 h200ms    L2 h200ms
+P0 [sep,closing]             5.6%        36.9%         6.6%         5.6%         5.6%        35.3%        10.6%        63.1%         8.1%        87.2%         4.1%
+gap x0.5                     4.7%        41.9%         6.9%         4.7%         4.7%        38.1%        12.8%        63.7%         8.1%        87.8%         4.1%
+gap x1                       6.6%        43.4%         8.4%         6.6%         6.6%        36.6%        13.1%        63.1%         9.7%        88.1%         5.9%
+knn [p0] k=100               6.6%        44.1%         7.2%         6.6%         6.6%        37.5%        13.1%        58.8%         9.1%        82.5%         4.7%
+
+arm                   dt_res (s)   frozen            range    span
+P0 [sep,closing]          0.0479     5.6%      [4.1, 87.2]   83.1
+gap x0.5                  0.0542     4.7%      [4.1, 87.8]   83.7
+gap x1                    0.0542     6.6%      [5.9, 88.1]   82.2
+knn [p0] k=100            0.0667     6.6%      [4.7, 82.5]   77.8
+
+  gap x1 − P0 on overshoot: frozen +1.0 pts | matched horizon +1.8 | h100ms +1.6 | h200ms +1.8
+  ⚑ L1 IS REPORTED BUT NOT BELIEVED. A constant-velocity extrapolation is taken from the final pre-contact window, where the fist marker is decelerating through hand compliance: pooled, that velocity is barely sign-stable (positive on 56 % of takes) against the measured motion's 90 %, and the two models agree in sign on only 63 % of takes (r = 0.68). L1 therefore mostly injects impact-window velocity noise, and it moves overshoot in the OPPOSITE direction to the measured partner. §77 again — the formula is fine, the estimator was drawn from the wrong window.
+  ⚑ THE LEVEL IS A PROXY ARTIFACT; THE GAP IS NOT. Overshoot's absolute level is almost entirely set by the partner model — P0 spans [4.1, 87.2] % across the sweep — so ⛔ no absolute overshoot rate should be quoted without its partner model. But at the horizon that MATCHES each arm's own residual approach time the gap is +1.8 pts against the frozen +1.0, i.e. NOT removed. It collapses only at fixed horizons of 100-200 ms, which are 2-10x longer than the arms' own residual approach times (12-48 ms). ⛔ `gap x1`'s overshoot cost is therefore NOT substantially a frozen-partner artifact.
+  ⛔ §117.6 stands. This is a stated bound on a known confound, nothing more.
+
+wrote notes/d3/overshoot_closing_recut.json
+⛔ COMMANDED, not executed (§78, §115.2).
+
+[recut] wrote notes/d3/overshoot_closing_recut.json  (shipped comparator: notes/d3/overshoot_closing.json)
+[guard] Elapsed (wall clock) time (h:mm:ss or m:ss): 5:37.65
+[guard] Maximum resident set size (kbytes): 703880
+[guard] free after: 4859 MB available
+[guard] exit 0 after 337s

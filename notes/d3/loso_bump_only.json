@@ -1,0 +1,46 @@
+{
+ "note": "D3 own LOSO, aborts excluded \u2014 matched to the cross-corpus arms",
+ "per_fold": {
+  "D3_P1_Session": {
+   "on_face": {
+    "demo": 75.0,
+    "kmp_gated": 90.0,
+    "knn_k100": 90.0,
+    "dist": 87.5,
+    "hold": 60.0
+   },
+   "rmse": 32.36,
+   "n_test": 40
+  },
+  "D3_P2_Session": {
+   "on_face": {
+    "demo": 95.0,
+    "kmp_gated": 97.5,
+    "knn_k100": 95.0,
+    "dist": 77.5,
+    "hold": 37.5
+   },
+   "rmse": 21.18,
+   "n_test": 40
+  },
+  "D3_P3_Session": {
+   "on_face": {
+    "demo": 85.0,
+    "kmp_gated": 95.0,
+    "knn_k100": 90.0,
+    "dist": 97.5,
+    "hold": 87.5
+   },
+   "rmse": 16.91,
+   "n_test": 40
+  }
+ },
+ "pooled": {
+  "demo": 85.0,
+  "kmp_gated": 94.2,
+  "knn": 91.7,
+  "dist": 87.5,
+  "hold": 61.7,
+  "rmse": 23.48
+ }
+}

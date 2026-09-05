@@ -1,0 +1,80 @@
+[guard] slot 2 of 14
+[guard] mem ceiling 4G, swap off, BLAS=1 thread, nice 10
+[guard] free before: 4857 MB available
+3.1  d:  dX/dd = +0.949 (R² 0.565) pooled, cue controlled  |  export 0.95, D2 1.0  |  cell-N-only +0.940
+3.2  δ:  commanded ladder (design constant) vs REALIZED query separation
+       D3_P1_Session    ladder   280 mm -> realized  212.0 mm (deriv frame; export 230)   model frame  72.7 mm
+       D3_P2_Session    ladder   280 mm -> realized  203.3 mm (deriv frame; export 221)   model frame  62.8 mm
+       D3_P3_Session    ladder   280 mm -> realized  233.9 mm (deriv frame; export 256)   model frame  67.3 mm
+       D3_P4_Session    ladder   280 mm -> realized  261.2 mm (deriv frame; export None)   model frame  65.8 mm
+       D3_P5_Session    ladder   280 mm -> realized  242.2 mm (deriv frame; export None)   model frame  68.9 mm
+       D3_P6_Session    ladder   280 mm -> realized  227.3 mm (deriv frame; export None)   model frame  65.7 mm
+       D3_P7_Session    ladder   280 mm -> realized  241.2 mm (deriv frame; export None)   model frame  85.6 mm
+       D3_P8_Session    ladder   280 mm -> realized  192.9 mm (deriv frame; export None)   model frame  69.3 mm
+3.3  hand_start_cue:  d′ per level pair (bar 1.0)
+       D3_P1_Session    2/3 separated   at_side|forty_five 103mm d′2.54  at_side|hip_front 131mm d′3.3  forty_five|hip_front 29mm d′0.78
+       D3_P2_Session    3/3 separated   at_side|forty_five 104mm d′2.83  at_side|hip_front 166mm d′4.2  forty_five|hip_front 62mm d′1.86
+       D3_P3_Session    3/3 separated   at_side|forty_five 86mm d′2.32  at_side|hip_front 158mm d′2.87  forty_five|hip_front 72mm d′1.33
+       D3_P4_Session    2/3 separated   at_side|forty_five 68mm d′1.94  at_side|hip_front 76mm d′1.86  forty_five|hip_front 8mm d′0.28
+       D3_P5_Session    2/3 separated   at_side|forty_five 118mm d′2.91  at_side|hip_front 132mm d′3.41  forty_five|hip_front 14mm d′0.38
+       D3_P6_Session    0/3 separated   at_side|forty_five 26mm d′0.7  at_side|hip_front 15mm d′0.35  forty_five|hip_front 11mm d′0.33
+       D3_P7_Session    2/3 separated   at_side|forty_five 104mm d′2.71  at_side|hip_front 134mm d′3.69  forty_five|hip_front 30mm d′0.86
+       D3_P8_Session    2/3 separated   at_side|forty_five 83mm d′3.25  at_side|hip_front 99mm d′3.09  forty_five|hip_front 16mm d′0.48
+       pooled           2/3 separated   at_side|forty_five 86mm d′1.71  at_side|hip_front 114mm d′1.9  forty_five|hip_front 28mm d′0.51
+3.4  standoff (prediction: 0.0 mm; cue and d residualised out):
+       D3_P1_Session    stance moved [-113.3, -99.6, 136.6, 111.8] mm  ->  residual query shift [41.0, 8.9, 40.7, 7.7] mm  (Z residual scatter 20.6 mm)  cancels=True
+                          P-cell cues ['forty_five', 'at_side', 'hip_front', 'forty_five']
+       D3_P2_Session    stance moved [77.7, -138.5, 83.4] mm  ->  residual query shift [31.6, 44.5, 38.9] mm  (Z residual scatter 45.9 mm)  cancels=True
+                          P-cell cues ['at_side', 'at_side', 'at_side']
+       D3_P3_Session    stance moved [-102.9, 113.3, 102.6, -115.8] mm  ->  residual query shift [33.4, 56.7, 14.7, 23.5] mm  (Z residual scatter 18.1 mm)  cancels=True
+                          P-cell cues ['at_side', 'forty_five', 'forty_five', 'at_side']
+       D3_P4_Session    stance moved [120.8, -83.3, 146.7, -60.0] mm  ->  residual query shift [5.9, 7.7, 51.9, 40.1] mm  (Z residual scatter 16.3 mm)  cancels=True
+                          P-cell cues ['at_side', 'hip_front', 'at_side', 'hip_front']
+       D3_P5_Session    stance moved [-99.1, -110.8, 129.2, 116.9] mm  ->  residual query shift [5.5, 8.3, 32.0, 28.9] mm  (Z residual scatter 12.0 mm)  cancels=True
+                          P-cell cues ['hip_front', 'forty_five', 'at_side', 'at_side']
+       D3_P6_Session    stance moved [93.9, -115.6, -126.3, 118.4] mm  ->  residual query shift [9.6, 29.7, 17.4, 18.2] mm  (Z residual scatter 17.1 mm)  cancels=True
+                          P-cell cues ['forty_five', 'forty_five', 'hip_front', 'at_side']
+       D3_P7_Session    stance moved [90.8, 99.7, -114.1, -81.1] mm  ->  residual query shift [14.7, 3.4, 6.4, 30.9] mm  (Z residual scatter 17.2 mm)  cancels=True
+                          P-cell cues ['at_side', 'hip_front', 'hip_front', 'at_side']
+       D3_P8_Session    stance moved [-128.3, -112.9, 72.8, 75.6] mm  ->  residual query shift [47.5, 9.0, 3.9, 1.7] mm  (Z residual scatter 24.4 mm)  cancels=True
+                          P-cell cues ['at_side', 'hip_front', 'hip_front', 'at_side']
+3.5  commit height: [1.1277] m constant; head heights span 377.6 mm
+3.6  fixture offset -> contact sep: slope +1.00 (R² 0.661, n=3; export 0.75) — NOT IDENTIFIED
+       P1-P2  Δfixture   +6.8 mm  ->  Δcontact sep  +10.4 mm
+       P1-P3  Δfixture  +13.9 mm  ->  Δcontact sep  +14.7 mm
+       P1-P4  Δfixture   +9.0 mm  ->  Δcontact sep   +6.5 mm
+       P1-P5  Δfixture  +11.1 mm  ->  Δcontact sep   +5.3 mm
+       P1-P6  Δfixture  +12.4 mm  ->  Δcontact sep   +9.2 mm
+       P1-P7  Δfixture   +5.9 mm  ->  Δcontact sep   +8.4 mm
+       P1-P8  Δfixture  +16.0 mm  ->  Δcontact sep  +21.0 mm
+       P2-P3  Δfixture   +7.1 mm  ->  Δcontact sep   +4.3 mm
+       P2-P4  Δfixture   +2.2 mm  ->  Δcontact sep   -3.8 mm
+       P2-P5  Δfixture   +4.4 mm  ->  Δcontact sep   -5.0 mm
+       P2-P6  Δfixture   +5.6 mm  ->  Δcontact sep   -1.2 mm
+       P2-P7  Δfixture   -0.9 mm  ->  Δcontact sep   -2.0 mm
+       P2-P8  Δfixture   +9.3 mm  ->  Δcontact sep  +10.7 mm
+       P3-P4  Δfixture   -4.9 mm  ->  Δcontact sep   -8.1 mm
+       P3-P5  Δfixture   -2.8 mm  ->  Δcontact sep   -9.3 mm
+       P3-P6  Δfixture   -1.5 mm  ->  Δcontact sep   -5.5 mm
+       P3-P7  Δfixture   -8.0 mm  ->  Δcontact sep   -6.3 mm
+       P3-P8  Δfixture   +2.1 mm  ->  Δcontact sep   +6.4 mm
+       P4-P5  Δfixture   +2.1 mm  ->  Δcontact sep   -1.2 mm
+       P4-P6  Δfixture   +3.4 mm  ->  Δcontact sep   +2.7 mm
+       P4-P7  Δfixture   -3.1 mm  ->  Δcontact sep   +1.8 mm
+       P4-P8  Δfixture   +7.0 mm  ->  Δcontact sep  +14.5 mm
+       P5-P6  Δfixture   +1.2 mm  ->  Δcontact sep   +3.8 mm
+       P5-P7  Δfixture   -5.2 mm  ->  Δcontact sep   +3.0 mm
+       P5-P8  Δfixture   +4.9 mm  ->  Δcontact sep  +15.7 mm
+       P6-P7  Δfixture   -6.5 mm  ->  Δcontact sep   -0.8 mm
+       P6-P8  Δfixture   +3.7 mm  ->  Δcontact sep  +11.8 mm
+       P7-P8  Δfixture  +10.1 mm  ->  Δcontact sep  +12.7 mm
+3.7  abort early: EE travel [2.6, 1.0, 3.8, 3.2, 1.7, 2.0, 7.3, 0.1, 81.5, 4.4, 0.3, 2.3, 0.7, 2.8, 20.1] % of normal, fist reaches [318.8, 272.9, 205.7, 184.9, 203.6, 114.4, 260.2, 300.3, 358.8, 265.7, 184.8, 351.2, 423.2, 376.3, 299.8] mm  [1 flagged]
+3.7  abort late : EE travel [61.5, 23.7, 31.4, 19.6, 40.6, 15.0, 31.6, 44.6, 64.8, 39.4, 16.7, 17.6, 30.8, 37.6, 43.6, 19.7] % of normal, fist reaches [136.5, 128.5, 120.9, 113.7, 133.2, 89.4, 130.6, 130.3, 139.4, 148.7, 95.6, 74.8, 165.3, 197.5, 133.3, 128.5] mm
+
+wrote notes/d3/instrument_check_recut.json
+
+[recut] wrote notes/d3/instrument_check_recut.json  (shipped comparator: notes/d3/instrument_check.json)
+[guard] Elapsed (wall clock) time (h:mm:ss or m:ss): 0:30.68
+[guard] Maximum resident set size (kbytes): 492984
+[guard] free after: 4855 MB available
+[guard] exit 0 after 31s

@@ -1,0 +1,298 @@
+{
+ "test": "D3 \u2014 phase-input arms scored against the MEASURED acceptance band",
+ "status": "EXPLORATORY; band is a SCORING COVARIATE beside on-face %, never in place of it (CALIBRATION.md \u00a76)",
+ "frozen": {
+  "admission_bar_mm": 25.0,
+  "population": "the 4 subjects with a complete four-axis band; on-face is RECOMPUTED on the same four folds so the two columns share a denominator",
+  "not_comparable": "these numbers are NOT comparable to the 8-fold phase_input / gap_scale headlines \u2014 different folds",
+  "band_is_not_a_model_input": true,
+  "demo_reference": {
+   "n_subjects_scorable": 4,
+   "on_face_pct": 88.8,
+   "accept_pct": 56.9
+  }
+ },
+ "arms": {
+  "P0 [sep,closing]": {
+   "n": 160,
+   "on_face_pct": 97.5,
+   "accept_pct": 75.0,
+   "arrives_and_accept_pct": 68.8,
+   "arrives_and_on_face_pct": 81.9,
+   "per_subject": {
+    "D3_P1_Session": {
+     "on_face_pct": 92.5,
+     "accept_pct": 70.0
+    },
+    "D3_P2_Session": {
+     "on_face_pct": 100.0,
+     "accept_pct": 92.5
+    },
+    "D3_P3_Session": {
+     "on_face_pct": 100.0,
+     "accept_pct": 90.0
+    },
+    "D3_P7_Session": {
+     "on_face_pct": 97.5,
+     "accept_pct": 47.5
+    }
+   }
+  },
+  "P1 progress": {
+   "n": 160,
+   "on_face_pct": 98.1,
+   "accept_pct": 75.0,
+   "arrives_and_accept_pct": 68.1,
+   "arrives_and_on_face_pct": 83.8,
+   "per_subject": {
+    "D3_P1_Session": {
+     "on_face_pct": 95.0,
+     "accept_pct": 75.0
+    },
+    "D3_P2_Session": {
+     "on_face_pct": 100.0,
+     "accept_pct": 92.5
+    },
+    "D3_P3_Session": {
+     "on_face_pct": 100.0,
+     "accept_pct": 92.5
+    },
+    "D3_P7_Session": {
+     "on_face_pct": 97.5,
+     "accept_pct": 40.0
+    }
+   }
+  },
+  "P2 gap (closed loop)": {
+   "n": 160,
+   "on_face_pct": 94.4,
+   "accept_pct": 71.9,
+   "arrives_and_accept_pct": 66.2,
+   "arrives_and_on_face_pct": 83.8,
+   "per_subject": {
+    "D3_P1_Session": {
+     "on_face_pct": 90.0,
+     "accept_pct": 62.5
+    },
+    "D3_P2_Session": {
+     "on_face_pct": 97.5,
+     "accept_pct": 92.5
+    },
+    "D3_P3_Session": {
+     "on_face_pct": 100.0,
+     "accept_pct": 90.0
+    },
+    "D3_P7_Session": {
+     "on_face_pct": 90.0,
+     "accept_pct": 42.5
+    }
+   }
+  },
+  "P3 gap (teacher-forced)": {
+   "n": 160,
+   "on_face_pct": 96.9,
+   "accept_pct": 73.1,
+   "arrives_and_accept_pct": 71.2,
+   "arrives_and_on_face_pct": 91.9,
+   "per_subject": {
+    "D3_P1_Session": {
+     "on_face_pct": 90.0,
+     "accept_pct": 67.5
+    },
+    "D3_P2_Session": {
+     "on_face_pct": 100.0,
+     "accept_pct": 92.5
+    },
+    "D3_P3_Session": {
+     "on_face_pct": 100.0,
+     "accept_pct": 92.5
+    },
+    "D3_P7_Session": {
+     "on_face_pct": 97.5,
+     "accept_pct": 40.0
+    }
+   }
+  },
+  "P4 elapsed": {
+   "n": 160,
+   "on_face_pct": 91.2,
+   "accept_pct": 64.4,
+   "arrives_and_accept_pct": 58.1,
+   "arrives_and_on_face_pct": 78.1,
+   "per_subject": {
+    "D3_P1_Session": {
+     "on_face_pct": 90.0,
+     "accept_pct": 60.0
+    },
+    "D3_P2_Session": {
+     "on_face_pct": 90.0,
+     "accept_pct": 82.5
+    },
+    "D3_P3_Session": {
+     "on_face_pct": 97.5,
+     "accept_pct": 80.0
+    },
+    "D3_P7_Session": {
+     "on_face_pct": 87.5,
+     "accept_pct": 35.0
+    }
+   }
+  }
+ },
+ "sweep": {
+  "gap x0.25": {
+   "n": 160,
+   "on_face_pct": 97.5,
+   "accept_pct": 75.0,
+   "arrives_and_accept_pct": 69.4,
+   "arrives_and_on_face_pct": 84.4,
+   "per_subject": {
+    "D3_P1_Session": {
+     "on_face_pct": 92.5,
+     "accept_pct": 70.0
+    },
+    "D3_P2_Session": {
+     "on_face_pct": 100.0,
+     "accept_pct": 92.5
+    },
+    "D3_P3_Session": {
+     "on_face_pct": 100.0,
+     "accept_pct": 92.5
+    },
+    "D3_P7_Session": {
+     "on_face_pct": 97.5,
+     "accept_pct": 45.0
+    }
+   }
+  },
+  "gap x0.5": {
+   "n": 160,
+   "on_face_pct": 96.9,
+   "accept_pct": 75.0,
+   "arrives_and_accept_pct": 69.4,
+   "arrives_and_on_face_pct": 85.6,
+   "per_subject": {
+    "D3_P1_Session": {
+     "on_face_pct": 92.5,
+     "accept_pct": 70.0
+    },
+    "D3_P2_Session": {
+     "on_face_pct": 100.0,
+     "accept_pct": 92.5
+    },
+    "D3_P3_Session": {
+     "on_face_pct": 100.0,
+     "accept_pct": 92.5
+    },
+    "D3_P7_Session": {
+     "on_face_pct": 95.0,
+     "accept_pct": 45.0
+    }
+   }
+  },
+  "gap x1": {
+   "n": 160,
+   "on_face_pct": 94.4,
+   "accept_pct": 71.9,
+   "arrives_and_accept_pct": 66.2,
+   "arrives_and_on_face_pct": 83.8,
+   "per_subject": {
+    "D3_P1_Session": {
+     "on_face_pct": 90.0,
+     "accept_pct": 62.5
+    },
+    "D3_P2_Session": {
+     "on_face_pct": 97.5,
+     "accept_pct": 92.5
+    },
+    "D3_P3_Session": {
+     "on_face_pct": 100.0,
+     "accept_pct": 90.0
+    },
+    "D3_P7_Session": {
+     "on_face_pct": 90.0,
+     "accept_pct": 42.5
+    }
+   }
+  },
+  "gap x2": {
+   "n": 160,
+   "on_face_pct": 92.5,
+   "accept_pct": 62.5,
+   "arrives_and_accept_pct": 56.9,
+   "arrives_and_on_face_pct": 82.5,
+   "per_subject": {
+    "D3_P1_Session": {
+     "on_face_pct": 87.5,
+     "accept_pct": 55.0
+    },
+    "D3_P2_Session": {
+     "on_face_pct": 95.0,
+     "accept_pct": 82.5
+    },
+    "D3_P3_Session": {
+     "on_face_pct": 100.0,
+     "accept_pct": 80.0
+    },
+    "D3_P7_Session": {
+     "on_face_pct": 87.5,
+     "accept_pct": 32.5
+    }
+   }
+  },
+  "gap x4": {
+   "n": 160,
+   "on_face_pct": 86.9,
+   "accept_pct": 55.0,
+   "arrives_and_accept_pct": 48.1,
+   "arrives_and_on_face_pct": 73.1,
+   "per_subject": {
+    "D3_P1_Session": {
+     "on_face_pct": 82.5,
+     "accept_pct": 55.0
+    },
+    "D3_P2_Session": {
+     "on_face_pct": 90.0,
+     "accept_pct": 75.0
+    },
+    "D3_P3_Session": {
+     "on_face_pct": 95.0,
+     "accept_pct": 67.5
+    },
+    "D3_P7_Session": {
+     "on_face_pct": 80.0,
+     "accept_pct": 22.5
+    }
+   }
+  }
+ },
+ "subjects_scored": [
+  "D3_P1_Session",
+  "D3_P2_Session",
+  "D3_P3_Session",
+  "D3_P7_Session"
+ ],
+ "demonstration": {
+  "n": 160,
+  "on_face_pct": 88.8,
+  "accept_pct": 56.2
+ },
+ "reproduction_gate": {
+  "what": "demonstration accept % per subject vs accept_band.json",
+  "got": {
+   "D3_P1_Session": 37.5,
+   "D3_P2_Session": 92.5,
+   "D3_P3_Session": 50.0,
+   "D3_P7_Session": 45.0
+  },
+  "want": {
+   "D3_P1_Session": 37.5,
+   "D3_P2_Session": 92.5,
+   "D3_P3_Session": 52.5,
+   "D3_P7_Session": 45.0
+  },
+  "worst_abs_delta_pts": 2.5,
+  "passes": true,
+  "tolerance_note": "not exact: accept_band scores the take_qc population, this scores the phase_input BUMP population"
+ }
+}

@@ -1,0 +1,7087 @@
+{
+ "subject": "D3_P5_Session",
+ "corpus": "D3 (interim \u2014 3 of 8 planned subjects)",
+ "source_export": "data/D3_corpus_20260825",
+ "source_bag": "/home/mithril/Devel/lbr-stack/src/learning_from_demo/data/D3_P5_Session",
+ "source_schema_vintage": "post_shrink",
+ "clock_alignment": "fitted_affine_unverified",
+ "registration_source": "in_bag_L2",
+ "n_refusals": 0,
+ "scope": {
+  "status": "INTERIM \u2014 3 of 8 subjects; nothing scored here is a result",
+  "commit_rule": "D3/constant-2026-08-20: corpus constant 1.1277 m, identical for every subject",
+  "commit_height_is_corpus_constant": true,
+  "own_alpha_is_counterfactual": true,
+  "covariate_pass": 2,
+  "donning_note": "`donning_id` is the SESSION counter; all takes ran under calibration pass 2",
+  "fixture_offset_mm_donning2": 73.36898017962038,
+  "fixture_offset_note": "`Observed_Hand` reports the FIXTURE, which sits 65\u201386 mm from the contact face depending on the subject.  That 21 mm between-subject spread is a per-subject constant IN THE MODEL'S INPUT CHANNEL with no deployment counterpart.",
+  "cross_stream_timing_ceiling_ms": 25.0,
+  "clock_drift_ms_per_hour": -40.0,
+  "hold_included": "training segment is commit\u2192contact and INCLUDES the hold; subsampling is a fit-time decision and must be declared with every number it touches",
+  "confounds": [
+   "azimuth is confounded with delta (the cued grid was measured not to work)",
+   "cell N holds speed at natural deliberately",
+   "hand_start_cue realizes as ~2 separated levels, not 3 \u2014 `forty_five` collapses onto a neighbour and which one varies by subject",
+   "standoff cancels EXACTLY in the commit frame by construction; cell P is a derivation check, not a factor",
+   "at n=3 the body covariates are rank-collinear and nothing is attributable"
+  ],
+  "elbow_step_dead": "`Observed_LA` was retired and not mounted; the elbow step ran and yields nothing"
+ },
+ "provenance": {
+  "in_bag": [
+   "segment_idx",
+   "take_idx",
+   "realized_order_idx",
+   "cell",
+   "d_realized_mm",
+   "d_commanded_mm",
+   "delta_vec_mm",
+   "delta_mag_mm",
+   "speed_cue",
+   "hand_start_cue",
+   "abort_flag",
+   "abort_cue_point",
+   "start_location_id",
+   "floor_mark",
+   "start_elevation",
+   "start_radius",
+   "standoff_level",
+   "cap_engaged",
+   "cap_residual_mm",
+   "commanded_commit_xyz",
+   "commanded_commit_quat",
+   "u_horiz_mocap",
+   "head_height",
+   "h_commit",
+   "own_alpha",
+   "reach_offset_mm",
+   "lateral_offset_mm",
+   "l6_source",
+   "seed",
+   "donning_id",
+   "droppable_rank"
+  ],
+  "derived_here": [
+   "achieved_commit",
+   "commit_pos",
+   "up_base",
+   "u_horiz_base",
+   "p_fist_at_commit",
+   "standoff_m",
+   "fist_travel_mm",
+   "ee_travel_mm",
+   "hold_frac",
+   "hold_phase_frac",
+   "peak_fist_mps",
+   "dt_med_ms",
+   "dt_max_ms",
+   "n_stall",
+   "labelled_frac",
+   "min_labelled_frac",
+   "reg_dev_mm",
+   "n_frames",
+   "duration_s",
+   "contact_state"
+  ],
+  "inherited_from_export": [
+   "contact.t",
+   "contact.sep_mm",
+   "contact.dz_mm",
+   "contact.method",
+   "defect"
+  ],
+  "operator_reported": [
+   "subject",
+   "donning_id",
+   "speed_cue",
+   "hand_start_cue",
+   "standoff_level",
+   "abort_cue_point",
+   "start_elevation",
+   "start_radius"
+  ]
+ },
+ "verification": {
+  "takes_json_sha256": [
+   "b6adab73ec975f09",
+   "b6adab73ec975f09",
+   true
+  ],
+  "n_segments": [
+   44,
+   44,
+   true
+  ],
+  "n_conditions": [
+   44,
+   44,
+   true
+  ],
+  "n_takes_vs_index": [
+   44,
+   44,
+   true
+  ],
+  "n_refusals": [
+   0,
+   0,
+   true
+  ],
+  "repeated_take_idx": [
+   [],
+   [],
+   true
+  ],
+  "missing_take_idx": [
+   [],
+   [],
+   true
+  ],
+  "segment_idx_unique": [
+   44,
+   44,
+   true
+  ],
+  "contact_dz_mm": [
+   -34.8,
+   -34.8,
+   true
+  ],
+  "fist_travel_mm": [
+   580,
+   580,
+   true
+  ],
+  "ee_travel_mm": [
+   110,
+   110,
+   true
+  ],
+  "head_height_m": [
+   1.777,
+   1.777,
+   true
+  ],
+  "ee_much_less_than_fist": [
+   0.189,
+   "< 0.3",
+   true
+  ],
+  "delta_x_zero": [
+   0.0,
+   0.0,
+   true
+  ],
+  "delta_units_mm": [
+   0.001,
+   "|\u2016vec\u2016 \u2212 mag| < 0.5 mm",
+   true
+  ],
+  "h_commit_constant": [
+   [
+    1.1277
+   ],
+   [
+    1.1277
+   ],
+   true
+  ],
+  "l6_contact_ref_reyawed": [
+   [
+    "contact_ref_reyawed"
+   ],
+   [
+    "contact_ref_reyawed"
+   ],
+   true
+  ],
+  "cap_takes": [
+   0,
+   0,
+   true
+  ],
+  "registration_forward_um": [
+   3.9,
+   "< 10 um",
+   true
+  ],
+  "contact_sep_reproduced_mm": [
+   0.37,
+   "< 5 mm",
+   true
+  ],
+  "contact_sep_worst_take": [
+   "seg 19 @ 1.57 mm",
+   "reported",
+   true
+  ],
+  "all_pass": true
+ },
+ "takes": [
+  {
+   "subject": "D3_P5_Session",
+   "segment_idx": 0,
+   "take_idx": 39,
+   "realized_order_idx": 0,
+   "donning_id": "1",
+   "seed": 20260825,
+   "droppable_rank": 0,
+   "cell": "Z",
+   "d_realized_mm": 160.0,
+   "d_commanded_mm": 160.0,
+   "delta_vec_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "delta_source": "in_bag",
+   "delta_dir": "none",
+   "delta_mag_mm": 0.0,
+   "speed_cue": "natural",
+   "hand_start_cue": "at_side",
+   "abort_flag": false,
+   "abort_cue_point": "none",
+   "start_location_id": "nominal",
+   "floor_mark": "none",
+   "start_elevation": "low",
+   "start_radius": "far",
+   "standoff_level": "nominal",
+   "cap_engaged": false,
+   "cap_residual_mm": 0.0,
+   "defect": null,
+   "final_z_long_hold": false,
+   "commanded_commit_xyz": [
+    -0.26979632142361365,
+    0.8022908487626773,
+    0.49427845004674054
+   ],
+   "commanded_commit_quat": [
+    -0.7116803452886338,
+    0.031083771506674265,
+    0.021177982929197633,
+    0.7014958148968692
+   ],
+   "achieved_commit": {
+    "at_switch": {
+     "xyz_base": [
+      -0.2690182052335802,
+      0.8021565069995846,
+      0.4936587815704742
+     ],
+     "quat_base": [
+      0.7118066766881372,
+      -0.030702026969315344,
+      -0.019912605366454977,
+      -0.7014215057365183
+     ],
+     "n_samples": 40,
+     "export_agree_mm": 0.03015326411801194
+    },
+    "w0_500ms": {
+     "xyz_base": [
+      -0.2711690722498201,
+      0.8016243393154491,
+      0.49444038364797865
+     ],
+     "quat_base": [
+      0.7109521963127827,
+      -0.028883641705171548,
+      -0.02044961699566384,
+      -0.7023492884346139
+     ],
+     "n_samples": 500,
+     "export_agree_mm": 0.6159637105989441
+    }
+   },
+   "commit_pos": [
+    -0.2690182052335802,
+    0.8021565069995846,
+    0.4936587815704742
+   ],
+   "u_horiz_mocap": [
+    -0.994103,
+    -0.108437,
+    0.0
+   ],
+   "up_base": [
+    0.9989774228973821,
+    0.006600184719966373,
+    -0.044727464750054846
+   ],
+   "u_horiz_base": [
+    0.0006989663505085619,
+    0.9869138885548853,
+    0.16124467619588678
+   ],
+   "p_fist_at_commit": [
+    -0.5782990398216074,
+    1.4301307859270211,
+    0.5297643342979159
+   ],
+   "standoff_m": 1.357847839516097,
+   "head_height": 1.755609,
+   "h_commit": 1.1277,
+   "own_alpha": 0.642341,
+   "reach_offset_mm": 326.543277,
+   "lateral_offset_mm": 345.854976,
+   "l6_source": "contact_ref_reyawed",
+   "reg_dev_mm": 2.2732162237675086,
+   "contact": {
+    "t": 1787584842.2933395,
+    "sep_mm": 53.87751150817893,
+    "dz_mm": -44.79864723538274,
+    "method": "mocap_closest_approach_positive_floor"
+   },
+   "n_frames": 940,
+   "duration_s": 3.9125006198883057,
+   "fist_travel_mm": 615.3700069507006,
+   "ee_travel_mm": 171.5433562125484,
+   "hold_frac": 0.6485623003194888,
+   "hold_phase_frac": 0.7231096911608094,
+   "peak_fist_mps": 0.9030201317926432,
+   "dt_med_ms": 4.166603088378906,
+   "dt_max_ms": 4.166841506958008,
+   "n_stall": 0,
+   "labelled_frac": {
+    "Observed_Hand": 1.0,
+    "Hat_Observed": 1.0,
+    "Observed_Torso": 1.0
+   },
+   "min_labelled_frac": 1.0,
+   "contact_state": {
+    "t": 1787584842.289173,
+    "p_obs": [
+     -0.19444565201132402,
+     0.9559249486029333,
+     0.4542903705017616
+    ],
+    "q_obs": [
+     -0.6776496816300605,
+     0.016971514134862253,
+     -0.7275277392380437,
+     -0.10585964922400304
+    ],
+    "p_ctrl": [
+     -0.24040885797967512,
+     0.9570930449762531,
+     0.4257857172291161
+    ],
+    "q_ctrl": [
+     -0.7401478096525872,
+     0.007873746233535992,
+     0.013833637985006586,
+     0.6722557953984682
+    ]
+   }
+  },
+  {
+   "subject": "D3_P5_Session",
+   "segment_idx": 1,
+   "take_idx": 5,
+   "realized_order_idx": 1,
+   "donning_id": "1",
+   "seed": 20260825,
+   "droppable_rank": 0,
+   "cell": "S",
+   "d_realized_mm": 130.0,
+   "d_commanded_mm": 130.0,
+   "delta_vec_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "delta_source": "in_bag",
+   "delta_dir": "none",
+   "delta_mag_mm": 0.0,
+   "speed_cue": "slow",
+   "hand_start_cue": "at_side",
+   "abort_flag": false,
+   "abort_cue_point": "none",
+   "start_location_id": "nominal",
+   "floor_mark": "none",
+   "start_elevation": "low",
+   "start_radius": "far",
+   "standoff_level": "nominal",
+   "cap_engaged": false,
+   "cap_residual_mm": 0.0,
+   "defect": null,
+   "final_z_long_hold": false,
+   "commanded_commit_xyz": [
+    -0.26974433867870173,
+    0.847149459873574,
+    0.4896862163617426
+   ],
+   "commanded_commit_quat": [
+    -0.717735285002531,
+    0.030941330500256107,
+    0.021148152397996688,
+    0.6953067311477438
+   ],
+   "achieved_commit": {
+    "at_switch": {
+     "xyz_base": [
+      -0.2705269865249622,
+      0.8470004799721116,
+      0.4898792564647937
+     ],
+     "quat_base": [
+      0.717635812816736,
+      -0.03031548696669517,
+      -0.021294753295684827,
+      -0.695432487661391
+     ],
+     "n_samples": 40,
+     "export_agree_mm": 0.07130716993041261
+    },
+    "w0_500ms": {
+     "xyz_base": [
+      -0.2745363262481505,
+      0.8453778605601334,
+      0.4907507954841413
+     ],
+     "quat_base": [
+      0.7173696457085275,
+      -0.028710608485644995,
+      -0.023068797615275798,
+      -0.6957185659108079
+     ],
+     "n_samples": 500,
+     "export_agree_mm": 0.3096748808341689
+    }
+   },
+   "commit_pos": [
+    -0.2705269865249622,
+    0.8470004799721116,
+    0.4898792564647937
+   ],
+   "u_horiz_mocap": [
+    -0.995832,
+    -0.091205,
+    0.0
+   ],
+   "up_base": [
+    0.9989315549772874,
+    0.006592128115158746,
+    -0.04574158193123479
+   ],
+   "u_horiz_base": [
+    8.214148359989622e-05,
+    0.9895192338931307,
+    0.1444001497829154
+   ],
+   "p_fist_at_commit": [
+    -0.579025511993318,
+    1.4185982664090386,
+    0.5333683673742158
+   ],
+   "standoff_m": 1.368822259283046,
+   "head_height": 1.77345,
+   "h_commit": 1.1277,
+   "own_alpha": 0.635879,
+   "reach_offset_mm": 329.861747,
+   "lateral_offset_mm": 349.369699,
+   "l6_source": "contact_ref_reyawed",
+   "reg_dev_mm": 0.6345778124074974,
+   "contact": {
+    "t": 1787584854.8808897,
+    "sep_mm": 64.38495210559985,
+    "dz_mm": -36.71195094336688,
+    "method": "mocap_closest_approach_positive_floor"
+   },
+   "n_frames": 691,
+   "duration_s": 2.875049591064453,
+   "fist_travel_mm": 563.7959695787289,
+   "ee_travel_mm": 128.47418558000595,
+   "hold_frac": 0.40144927536231884,
+   "hold_phase_frac": 0.3826086956521739,
+   "peak_fist_mps": 0.9370329463364765,
+   "dt_med_ms": 4.166603088378906,
+   "dt_max_ms": 4.215717315673828,
+   "n_stall": 0,
+   "labelled_frac": {
+    "Observed_Hand": 1.0,
+    "Hat_Observed": 1.0,
+    "Observed_Torso": 1.0
+   },
+   "min_labelled_frac": 1.0,
+   "contact_state": {
+    "t": 1787584854.876723,
+    "p_obs": [
+     -0.20223189490164484,
+     1.0052462018653578,
+     0.4603782669091625
+    ],
+    "q_obs": [
+     -0.6082420991256146,
+     -0.02566218149372934,
+     -0.7890161102538733,
+     -0.0826836081221462
+    ],
+    "p_ctrl": [
+     -0.24218027577357676,
+     0.960009901532229,
+     0.43563351761804725
+    ],
+    "q_ctrl": [
+     -0.7361683211720238,
+     0.023068657688985472,
+     0.026748204629363323,
+     0.6758761524749178
+    ]
+   }
+  },
+  {
+   "subject": "D3_P5_Session",
+   "segment_idx": 2,
+   "take_idx": 3,
+   "realized_order_idx": 2,
+   "donning_id": "1",
+   "seed": 20260825,
+   "droppable_rank": 0,
+   "cell": "S",
+   "d_realized_mm": 160.0,
+   "d_commanded_mm": 160.0,
+   "delta_vec_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "delta_source": "in_bag",
+   "delta_dir": "none",
+   "delta_mag_mm": 0.0,
+   "speed_cue": "fast",
+   "hand_start_cue": "forty_five",
+   "abort_flag": false,
+   "abort_cue_point": "none",
+   "start_location_id": "nominal",
+   "floor_mark": "none",
+   "start_elevation": "mid",
+   "start_radius": "far",
+   "standoff_level": "nominal",
+   "cap_engaged": false,
+   "cap_residual_mm": 0.0,
+   "defect": null,
+   "final_z_long_hold": false,
+   "commanded_commit_xyz": [
+    -0.2697013899534413,
+    0.8096545900915199,
+    0.4865400858831683
+   ],
+   "commanded_commit_quat": [
+    -0.7168025457523907,
+    0.030966576016508228,
+    0.021152052589860266,
+    0.6962670265379093
+   ],
+   "achieved_commit": {
+    "at_switch": {
+     "xyz_base": [
+      -0.26968030840051305,
+      0.8097011808056553,
+      0.4862007486380677
+     ],
+     "quat_base": [
+      0.7169068330298851,
+      -0.03022679840572373,
+      -0.02031599732765589,
+      -0.6962170593039092
+     ],
+     "n_samples": 40,
+     "export_agree_mm": 0.012887060646485156
+    },
+    "w0_500ms": {
+     "xyz_base": [
+      -0.2679924267820949,
+      0.8098002548345156,
+      0.4854771542586987
+     ],
+     "quat_base": [
+      0.7173756227561359,
+      -0.02642161263427567,
+      -0.015122700026988425,
+      -0.69602113344707
+     ],
+     "n_samples": 500,
+     "export_agree_mm": 0.1275952251773685
+    }
+   },
+   "commit_pos": [
+    -0.26968030840051305,
+    0.8097011808056553,
+    0.4862007486380677
+   ],
+   "u_horiz_mocap": [
+    -0.995584,
+    -0.093871,
+    0.0
+   ],
+   "up_base": [
+    0.998946421478097,
+    0.006446477663046513,
+    -0.04543665856820894
+   ],
+   "u_horiz_base": [
+    0.0003041328047515444,
+    0.9891326554445533,
+    0.14702300205560934
+   ],
+   "p_fist_at_commit": [
+    -0.592577333041447,
+    1.3052685113205644,
+    0.43444275062013027
+   ],
+   "standoff_m": 1.3622383727768184,
+   "head_height": 1.773827,
+   "h_commit": 1.1277,
+   "own_alpha": 0.635744,
+   "reach_offset_mm": 329.931756,
+   "lateral_offset_mm": 349.443849,
+   "l6_source": "contact_ref_reyawed",
+   "reg_dev_mm": 0.3398617365928821,
+   "contact": {
+    "t": 1787584878.464225,
+    "sep_mm": 51.60456054774058,
+    "dz_mm": -25.03169516364423,
+    "method": "mocap_closest_approach_positive_floor"
+   },
+   "n_frames": 629,
+   "duration_s": 2.6166670322418213,
+   "fist_travel_mm": 507.2512052732253,
+   "ee_travel_mm": 87.7535055726853,
+   "hold_frac": 0.4601910828025478,
+   "hold_phase_frac": 0.5445859872611465,
+   "peak_fist_mps": 1.172658025546561,
+   "dt_med_ms": 4.166603088378906,
+   "dt_max_ms": 4.166841506958008,
+   "n_stall": 0,
+   "labelled_frac": {
+    "Observed_Hand": 1.0,
+    "Hat_Observed": 1.0,
+    "Observed_Torso": 1.0
+   },
+   "min_labelled_frac": 1.0,
+   "contact_state": {
+    "t": 1787584878.4600585,
+    "p_obs": [
+     -0.25996493636280205,
+     0.926615081345295,
+     0.4898253077279444
+    ],
+    "q_obs": [
+     -0.6175633967025973,
+     -0.002815944928897418,
+     -0.7648373775882545,
+     -0.18338840571647302
+    ],
+    "p_ctrl": [
+     -0.2894891158857166,
+     0.8921545949033788,
+     0.46363576801102774
+    ],
+    "q_ctrl": [
+     -0.7356848449680556,
+     0.002584838761102603,
+     0.05836765538820889,
+     0.6747994845117995
+    ]
+   }
+  },
+  {
+   "subject": "D3_P5_Session",
+   "segment_idx": 3,
+   "take_idx": 2,
+   "realized_order_idx": 3,
+   "donning_id": "1",
+   "seed": 20260825,
+   "droppable_rank": 0,
+   "cell": "S",
+   "d_realized_mm": 200.0,
+   "d_commanded_mm": 200.0,
+   "delta_vec_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "delta_source": "in_bag",
+   "delta_dir": "none",
+   "delta_mag_mm": 0.0,
+   "speed_cue": "fast",
+   "hand_start_cue": "hip_front",
+   "abort_flag": false,
+   "abort_cue_point": "none",
+   "start_location_id": "nominal",
+   "floor_mark": "none",
+   "start_elevation": "mid",
+   "start_radius": "far",
+   "standoff_level": "nominal",
+   "cap_engaged": false,
+   "cap_residual_mm": 0.0,
+   "defect": null,
+   "final_z_long_hold": false,
+   "commanded_commit_xyz": [
+    -0.2712207696129736,
+    0.8008358231972236,
+    0.4581659340855795
+   ],
+   "commanded_commit_quat": [
+    -0.7282358341745343,
+    0.030697060715734192,
+    0.021075988626929106,
+    0.6843143013198922
+   ],
+   "achieved_commit": {
+    "at_switch": {
+     "xyz_base": [
+      -0.2705539960504467,
+      0.8008388887682326,
+      0.4576055665781641
+     ],
+     "quat_base": [
+      0.7284223079500436,
+      -0.03028238390042093,
+      -0.020011100445264322,
+      -0.684166262223598
+     ],
+     "n_samples": 40,
+     "export_agree_mm": 0.07538815418778042
+    },
+    "w0_500ms": {
+     "xyz_base": [
+      -0.26817911811388906,
+      0.8004959765043171,
+      0.4561613418775716
+     ],
+     "quat_base": [
+      0.7289342023966701,
+      -0.03158303990985989,
+      -0.01904074987915504,
+      -0.6835897088242494
+     ],
+     "n_samples": 500,
+     "export_agree_mm": 0.6511529226147447
+    }
+   },
+   "commit_pos": [
+    -0.2705539960504467,
+    0.8008388887682326,
+    0.4576055665781641
+   ],
+   "u_horiz_mocap": [
+    -0.998145,
+    -0.060886,
+    0.0
+   ],
+   "up_base": [
+    0.9989522387737902,
+    0.006708312196711419,
+    -0.04527055551131842
+   ],
+   "u_horiz_base": [
+    -0.001490666173621336,
+    0.9934434032518286,
+    0.11431766473639708
+   ],
+   "p_fist_at_commit": [
+    -0.5818255824589366,
+    1.3024875535293468,
+    0.3747077778006956
+   ],
+   "standoff_m": 1.3796573780505057,
+   "head_height": 1.78114,
+   "h_commit": 1.1277,
+   "own_alpha": 0.633134,
+   "reach_offset_mm": 331.291974,
+   "lateral_offset_mm": 350.88451,
+   "l6_source": "contact_ref_reyawed",
+   "reg_dev_mm": 0.7375127117549983,
+   "contact": {
+    "t": 1787584890.5892935,
+    "sep_mm": 42.40452383661608,
+    "dz_mm": -19.165842615605612,
+    "method": "mocap_closest_approach_positive_floor"
+   },
+   "n_frames": 598,
+   "duration_s": 2.4875001907348633,
+   "fist_travel_mm": 502.9804396180092,
+   "ee_travel_mm": 99.67870850168552,
+   "hold_frac": 0.48408710217755446,
+   "hold_phase_frac": 0.5360134003350083,
+   "peak_fist_mps": 1.2426514266026747,
+   "dt_med_ms": 4.166603088378906,
+   "dt_max_ms": 4.166841506958008,
+   "n_stall": 0,
+   "labelled_frac": {
+    "Observed_Hand": 1.0,
+    "Hat_Observed": 1.0,
+    "Observed_Torso": 1.0
+   },
+   "min_labelled_frac": 1.0,
+   "contact_state": {
+    "t": 1787584890.5851269,
+    "p_obs": [
+     -0.24664593509880084,
+     0.9358332344990667,
+     0.44765400895075635
+    ],
+    "q_obs": [
+     -0.6450782575925539,
+     0.03114018682831421,
+     -0.7487905906645804,
+     -0.14905362014336043
+    ],
+    "p_ctrl": [
+     -0.26924642737569876,
+     0.8997009758743881,
+     0.44495329898771563
+    ],
+    "q_ctrl": [
+     -0.7392534169015752,
+     0.012647377457265558,
+     0.04161353494353718,
+     0.6720213859337382
+    ]
+   }
+  },
+  {
+   "subject": "D3_P5_Session",
+   "segment_idx": 4,
+   "take_idx": 22,
+   "realized_order_idx": 4,
+   "donning_id": "1",
+   "seed": 20260825,
+   "droppable_rank": 3,
+   "cell": "X-obl",
+   "d_realized_mm": 160.0,
+   "d_commanded_mm": 160.0,
+   "delta_vec_mm": [
+    0.0,
+    98.995,
+    -98.995
+   ],
+   "delta_source": "in_bag",
+   "delta_dir": "right_down",
+   "delta_mag_mm": 140.0,
+   "speed_cue": "natural",
+   "hand_start_cue": "hip_front",
+   "abort_flag": false,
+   "abort_cue_point": "none",
+   "start_location_id": "nominal",
+   "floor_mark": "none",
+   "start_elevation": "mid",
+   "start_radius": "far",
+   "standoff_level": "nominal",
+   "cap_engaged": false,
+   "cap_residual_mm": 0.0,
+   "defect": null,
+   "final_z_long_hold": false,
+   "commanded_commit_xyz": [
+    -0.3649393944782843,
+    0.8201014031786148,
+    0.5775047226868109
+   ],
+   "commanded_commit_quat": [
+    -0.7235609743646637,
+    0.030806357503127296,
+    0.02110814942577802,
+    0.6892495417058085
+   ],
+   "achieved_commit": {
+    "at_switch": {
+     "xyz_base": [
+      -0.3642782777005814,
+      0.8202891511868866,
+      0.576870674383643
+     ],
+     "quat_base": [
+      0.723762669958248,
+      -0.030929892980774865,
+      -0.020538652386569274,
+      -0.6890494198918171
+     ],
+     "n_samples": 40,
+     "export_agree_mm": 0.01639945298565143
+    },
+    "w0_500ms": {
+     "xyz_base": [
+      -0.36221004703736603,
+      0.8203646660007311,
+      0.5761849952801895
+     ],
+     "quat_base": [
+      0.7241430169631208,
+      -0.029403934905415707,
+      -0.0174164980547029,
+      -0.6888025589319035
+     ],
+     "n_samples": 500,
+     "export_agree_mm": 0.20568665445672604
+    }
+   },
+   "commit_pos": [
+    -0.3642782777005814,
+    0.8202891511868866,
+    0.576870674383643
+   ],
+   "u_horiz_mocap": [
+    -0.997225,
+    -0.074452,
+    0.0
+   ],
+   "up_base": [
+    0.9989462736394081,
+    0.006729865718117567,
+    -0.04539880273043334
+   ],
+   "u_horiz_base": [
+    -0.0008713355260883847,
+    0.9917935839036368,
+    0.12784963289341333
+   ],
+   "p_fist_at_commit": [
+    -0.5763035408009658,
+    1.299466604757956,
+    0.37767936243622874
+   ],
+   "standoff_m": 1.3796000426445243,
+   "head_height": 1.785366,
+   "h_commit": 1.1277,
+   "own_alpha": 0.631635,
+   "reach_offset_mm": 332.078003,
+   "lateral_offset_mm": 351.717024,
+   "l6_source": "contact_ref_reyawed",
+   "reg_dev_mm": 0.5220766227289894,
+   "contact": {
+    "t": 1787584901.968461,
+    "sep_mm": 69.39081103590223,
+    "dz_mm": -41.23432196208721,
+    "method": "mocap_closest_approach_positive_floor"
+   },
+   "n_frames": 639,
+   "duration_s": 2.6583335399627686,
+   "fist_travel_mm": 444.0178254030961,
+   "ee_travel_mm": 133.54850179186928,
+   "hold_frac": 0.3714733542319749,
+   "hold_phase_frac": 0.5047021943573667,
+   "peak_fist_mps": 1.1004019805570002,
+   "dt_med_ms": 4.166603088378906,
+   "dt_max_ms": 4.166841506958008,
+   "n_stall": 0,
+   "labelled_frac": {
+    "Observed_Hand": 1.0,
+    "Hat_Observed": 1.0,
+    "Observed_Torso": 1.0
+   },
+   "min_labelled_frac": 1.0,
+   "contact_state": {
+    "t": 1787584901.9642944,
+    "p_obs": [
+     -0.300866944000554,
+     0.982777737664469,
+     0.5202971793436075
+    ],
+    "q_obs": [
+     -0.6573612142801204,
+     0.010175870044854651,
+     -0.7037185356210718,
+     -0.26935647059673606
+    ],
+    "p_ctrl": [
+     -0.3450447645852348,
+     0.9312291236286967,
+     0.5050723574825533
+    ],
+    "q_ctrl": [
+     -0.74598991592073,
+     0.03495349482598708,
+     0.043464662797875066,
+     0.6636174512713623
+    ]
+   }
+  },
+  {
+   "subject": "D3_P5_Session",
+   "segment_idx": 5,
+   "take_idx": 17,
+   "realized_order_idx": 5,
+   "donning_id": "1",
+   "seed": 20260825,
+   "droppable_rank": 0,
+   "cell": "X-vert",
+   "d_realized_mm": 160.0,
+   "d_commanded_mm": 160.0,
+   "delta_vec_mm": [
+    0.0,
+    0.0,
+    -60.0
+   ],
+   "delta_source": "in_bag",
+   "delta_dir": "down",
+   "delta_mag_mm": 60.0,
+   "speed_cue": "natural",
+   "hand_start_cue": "hip_front",
+   "abort_flag": false,
+   "abort_cue_point": "none",
+   "start_location_id": "nominal",
+   "floor_mark": "none",
+   "start_elevation": "mid",
+   "start_radius": "far",
+   "standoff_level": "nominal",
+   "cap_engaged": false,
+   "cap_residual_mm": 0.0,
+   "defect": null,
+   "final_z_long_hold": false,
+   "commanded_commit_xyz": [
+    -0.3303814569331269,
+    0.8253493285331479,
+    0.47749805897207565
+   ],
+   "commanded_commit_quat": [
+    -0.7227538127550911,
+    0.030819092826902594,
+    0.02111826176034912,
+    0.6900950142447974
+   ],
+   "achieved_commit": {
+    "at_switch": {
+     "xyz_base": [
+      -0.33001945501741486,
+      0.8254055000663637,
+      0.47688768719627134
+     ],
+     "quat_base": [
+      0.7232739351295822,
+      -0.03048955262101105,
+      -0.02071369503392525,
+      -0.689576786718623
+     ],
+     "n_samples": 40,
+     "export_agree_mm": 0.03239341340590646
+    },
+    "w0_500ms": {
+     "xyz_base": [
+      -0.3302143345101008,
+      0.8254662135646703,
+      0.47603333002060305
+     ],
+     "quat_base": [
+      0.7236643352616264,
+      -0.03046533989766287,
+      -0.02085765674898247,
+      -0.6891638057023959
+     ],
+     "n_samples": 500,
+     "export_agree_mm": 0.14519478255305168
+    }
+   },
+   "commit_pos": [
+    -0.33001945501741486,
+    0.8254055000663637,
+    0.47688768719627134
+   ],
+   "u_horiz_mocap": [
+    -0.997048,
+    -0.076783,
+    0.0
+   ],
+   "up_base": [
+    0.9989270181914439,
+    0.006777916260744421,
+    -0.045813449753460356
+   ],
+   "u_horiz_base": [
+    -0.0007598596883653386,
+    0.9914981324849083,
+    0.13012001877187504
+   ],
+   "p_fist_at_commit": [
+    -0.5736158306441637,
+    1.2874291209503792,
+    0.3841553414658797
+   ],
+   "standoff_m": 1.371535840119986,
+   "head_height": 1.7786,
+   "h_commit": 1.1277,
+   "own_alpha": 0.634038,
+   "reach_offset_mm": 330.819634,
+   "lateral_offset_mm": 350.384236,
+   "l6_source": "contact_ref_reyawed",
+   "reg_dev_mm": 0.7882601093549616,
+   "contact": {
+    "t": 1787584913.5059996,
+    "sep_mm": 60.13873517998097,
+    "dz_mm": -36.750322133056734,
+    "method": "mocap_closest_approach_positive_floor"
+   },
+   "n_frames": 578,
+   "duration_s": 2.4042041301727295,
+   "fist_travel_mm": 449.82807033652824,
+   "ee_travel_mm": 122.67862899304109,
+   "hold_frac": 0.3344887348353553,
+   "hold_phase_frac": 0.37261698440207974,
+   "peak_fist_mps": 0.8611739908825722,
+   "dt_med_ms": 4.166603088378906,
+   "dt_max_ms": 4.204273223876953,
+   "n_stall": 0,
+   "labelled_frac": {
+    "Observed_Hand": 1.0,
+    "Hat_Observed": 1.0,
+    "Observed_Torso": 1.0
+   },
+   "min_labelled_frac": 1.0,
+   "contact_state": {
+    "t": 1787584913.501833,
+    "p_obs": [
+     -0.250704480666299,
+     0.9783498064620045,
+     0.43473771923473725
+    ],
+    "q_obs": [
+     -0.6504613953851575,
+     -0.027322626895035285,
+     -0.7467226578217041,
+     -0.1362303911351602
+    ],
+    "p_ctrl": [
+     -0.2894999224312292,
+     0.9323046084617712,
+     0.43240208690771276
+    ],
+    "q_ctrl": [
+     -0.7469113135408049,
+     0.04079894459299936,
+     0.03024794608711224,
+     0.662981144213286
+    ]
+   }
+  },
+  {
+   "subject": "D3_P5_Session",
+   "segment_idx": 6,
+   "take_idx": 12,
+   "realized_order_idx": 6,
+   "donning_id": "1",
+   "seed": 20260825,
+   "droppable_rank": 0,
+   "cell": "X-lat",
+   "d_realized_mm": 160.0,
+   "d_commanded_mm": 160.0,
+   "delta_vec_mm": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "delta_source": "in_bag",
+   "delta_dir": "right",
+   "delta_mag_mm": 90.0,
+   "speed_cue": "natural",
+   "hand_start_cue": "hip_front",
+   "abort_flag": false,
+   "abort_cue_point": "none",
+   "start_location_id": "nominal",
+   "floor_mark": "none",
+   "start_elevation": "mid",
+   "start_radius": "far",
+   "standoff_level": "nominal",
+   "cap_engaged": false,
+   "cap_residual_mm": 0.0,
+   "defect": null,
+   "final_z_long_hold": false,
+   "commanded_commit_xyz": [
+    -0.26682818327402114,
+    0.83708931969852,
+    0.5565858901165253
+   ],
+   "commanded_commit_quat": [
+    -0.7242393479103324,
+    0.03078900276116124,
+    0.021106344719260886,
+    0.6885375272706503
+   ],
+   "achieved_commit": {
+    "at_switch": {
+     "xyz_base": [
+      -0.2664231691007466,
+      0.8372284196596482,
+      0.5560818052357765
+     ],
+     "quat_base": [
+      0.7241803329436357,
+      -0.030393708812556652,
+      -0.020012213958757498,
+      -0.6886498233026214
+     ],
+     "n_samples": 40,
+     "export_agree_mm": 0.02178258669453135
+    },
+    "w0_500ms": {
+     "xyz_base": [
+      -0.26509161755777666,
+      0.8371924865005365,
+      0.5553169459926968
+     ],
+     "quat_base": [
+      0.7247651396315259,
+      -0.023197137774137233,
+      -0.012027850105792643,
+      -0.688500338413726
+     ],
+     "n_samples": 500,
+     "export_agree_mm": 0.5131353366934732
+    }
+   },
+   "commit_pos": [
+    -0.2664231691007466,
+    0.8372284196596482,
+    0.5560818052357765
+   ],
+   "u_horiz_mocap": [
+    -0.997369,
+    -0.07249,
+    0.0
+   ],
+   "up_base": [
+    0.9989411201097629,
+    0.006687722015589481,
+    -0.045518270266939
+   ],
+   "u_horiz_base": [
+    -0.0009114757109715088,
+    0.9920608629706384,
+    0.12575426686589875
+   ],
+   "p_fist_at_commit": [
+    -0.5737064987006345,
+    1.2965346485517604,
+    0.4351792081840107
+   ],
+   "standoff_m": 1.3856497354047947,
+   "head_height": 1.747156,
+   "h_commit": 1.1277,
+   "own_alpha": 0.645449,
+   "reach_offset_mm": 324.97095,
+   "lateral_offset_mm": 344.189662,
+   "l6_source": "contact_ref_reyawed",
+   "reg_dev_mm": 0.15546703830709033,
+   "contact": {
+    "t": 1787584925.5101676,
+    "sep_mm": 48.38777051680363,
+    "dz_mm": -27.446556183983173,
+    "method": "mocap_closest_approach_positive_floor"
+   },
+   "n_frames": 533,
+   "duration_s": 2.2166669368743896,
+   "fist_travel_mm": 493.74185282087996,
+   "ee_travel_mm": 104.6857769587681,
+   "hold_frac": 0.35714285714285715,
+   "hold_phase_frac": 0.45112781954887216,
+   "peak_fist_mps": 0.9994833489727925,
+   "dt_med_ms": 4.166603088378906,
+   "dt_max_ms": 4.166841506958008,
+   "n_stall": 0,
+   "labelled_frac": {
+    "Observed_Hand": 1.0,
+    "Hat_Observed": 1.0,
+    "Observed_Torso": 1.0
+   },
+   "min_labelled_frac": 1.0,
+   "contact_state": {
+    "t": 1787584925.5060008,
+    "p_obs": [
+     -0.21718927370260843,
+     0.9630140769246781,
+     0.5011954523296505
+    ],
+    "q_obs": [
+     -0.6332417199007905,
+     -0.05728000880262679,
+     -0.751508332183883,
+     -0.17595212822486211
+    ],
+    "p_ctrl": [
+     -0.2471031484628102,
+     0.9249167085839616,
+     0.502284766882347
+    ],
+    "q_ctrl": [
+     -0.7417800468479362,
+     0.01040998886004073,
+     0.005181772504449212,
+     0.6705424248054105
+    ]
+   }
+  },
+  {
+   "subject": "D3_P5_Session",
+   "segment_idx": 7,
+   "take_idx": 37,
+   "realized_order_idx": 7,
+   "donning_id": "1",
+   "seed": 20260825,
+   "droppable_rank": 0,
+   "cell": "A",
+   "d_realized_mm": 160.0,
+   "d_commanded_mm": 160.0,
+   "delta_vec_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "delta_source": "in_bag",
+   "delta_dir": "none",
+   "delta_mag_mm": 0.0,
+   "speed_cue": "natural",
+   "hand_start_cue": "forty_five",
+   "abort_flag": true,
+   "abort_cue_point": "late",
+   "start_location_id": "nominal",
+   "floor_mark": "none",
+   "start_elevation": "mid",
+   "start_radius": "far",
+   "standoff_level": "nominal",
+   "cap_engaged": false,
+   "cap_residual_mm": 0.0,
+   "defect": null,
+   "final_z_long_hold": false,
+   "commanded_commit_xyz": [
+    -0.2694369764160818,
+    0.844792235392184,
+    0.4977062799830678
+   ],
+   "commanded_commit_quat": [
+    -0.7155790701618124,
+    0.030990774506089155,
+    0.02115946188115375,
+    0.6975230773349143
+   ],
+   "achieved_commit": {
+    "at_switch": {
+     "xyz_base": [
+      -0.2692745011681347,
+      0.8447874423483415,
+      0.4970189321169213
+     ],
+     "quat_base": [
+      0.7159169353991174,
+      -0.030673693332662122,
+      -0.020900671530308893,
+      -0.6971981268446237
+     ],
+     "n_samples": 40,
+     "export_agree_mm": 0.046484928920968185
+    },
+    "w0_500ms": {
+     "xyz_base": [
+      -0.26832721303574625,
+      0.8445388724576531,
+      0.4956913761107016
+     ],
+     "quat_base": [
+      0.7164031436751104,
+      -0.03171124074329901,
+      -0.021075195299263497,
+      -0.6966468036860846
+     ],
+     "n_samples": 500,
+     "export_agree_mm": 0.22434275255854166
+    }
+   },
+   "commit_pos": [
+    -0.2692745011681347,
+    0.8447874423483415,
+    0.4970189321169213
+   ],
+   "u_horiz_mocap": [
+    -0.995249,
+    -0.097362,
+    0.0
+   ],
+   "up_base": [
+    0.9989297609591976,
+    0.006686676333471253,
+    -0.04576702994090798
+   ],
+   "u_horiz_base": [
+    0.0002780333252608612,
+    0.9886089184963485,
+    0.15050667763242312
+   ],
+   "p_fist_at_commit": [
+    -0.5796586999704252,
+    1.3703777792919711,
+    0.5040691392737914
+   ],
+   "standoff_m": 1.4023721495765034,
+   "head_height": 1.786932,
+   "h_commit": 1.1277,
+   "own_alpha": 0.631082,
+   "reach_offset_mm": 332.369413,
+   "lateral_offset_mm": 352.025669,
+   "l6_source": "contact_ref_reyawed",
+   "reg_dev_mm": 0.5444217115436234,
+   "contact": {
+    "t": 1787584952.643558,
+    "sep_mm": 89.18860882995756,
+    "dz_mm": -38.89818006896317,
+    "method": "mocap_closest_approach_positive_floor"
+   },
+   "n_frames": 519,
+   "duration_s": 2.1583335399627686,
+   "fist_travel_mm": 557.5163946837718,
+   "ee_travel_mm": 62.03809072283853,
+   "hold_frac": 0.42277992277992277,
+   "hold_phase_frac": 0.4826254826254826,
+   "peak_fist_mps": 0.8940066831528809,
+   "dt_med_ms": 4.166603088378906,
+   "dt_max_ms": 4.166841506958008,
+   "n_stall": 0,
+   "labelled_frac": {
+    "Observed_Hand": 1.0,
+    "Hat_Observed": 1.0,
+    "Observed_Torso": 1.0
+   },
+   "min_labelled_frac": 1.0,
+   "contact_state": {
+    "t": 1787584952.6393912,
+    "p_obs": [
+     -0.1984739417307959,
+     0.964310076049554,
+     0.5081763888072917
+    ],
+    "q_obs": [
+     -0.372932131056886,
+     -0.053303387424193924,
+     -0.9231353295740118,
+     -0.07682146709583464
+    ],
+    "p_ctrl": [
+     -0.23959830287597872,
+     0.8933128136746189,
+     0.4723182438861241
+    ],
+    "q_ctrl": [
+     -0.7269535928911802,
+     0.03701941591040654,
+     0.012329303441015215,
+     0.685577147303581
+    ]
+   }
+  },
+  {
+   "subject": "D3_P5_Session",
+   "segment_idx": 8,
+   "take_idx": 23,
+   "realized_order_idx": 8,
+   "donning_id": "1",
+   "seed": 20260825,
+   "droppable_rank": 0,
+   "cell": "N",
+   "d_realized_mm": 100.0,
+   "d_commanded_mm": 100.0,
+   "delta_vec_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "delta_source": "in_bag",
+   "delta_dir": "none",
+   "delta_mag_mm": 0.0,
+   "speed_cue": "natural",
+   "hand_start_cue": "forty_five",
+   "abort_flag": false,
+   "abort_cue_point": "none",
+   "start_location_id": "nominal",
+   "floor_mark": "none",
+   "start_elevation": "mid",
+   "start_radius": "far",
+   "standoff_level": "nominal",
+   "cap_engaged": false,
+   "cap_residual_mm": 0.0,
+   "defect": null,
+   "final_z_long_hold": false,
+   "commanded_commit_xyz": [
+    -0.26994827186955517,
+    0.8969723346373463,
+    0.4957150868412885
+   ],
+   "commanded_commit_quat": [
+    -0.7182026628484424,
+    0.03093114870151687,
+    0.021143274476915278,
+    0.6948245541586777
+   ],
+   "achieved_commit": {
+    "at_switch": {
+     "xyz_base": [
+      -0.2706889286949691,
+      0.8971051378366323,
+      0.49426521678682456
+     ],
+     "quat_base": [
+      0.7187059810028648,
+      -0.02958625248383273,
+      -0.020348051481176358,
+      -0.6943862925890693
+     ],
+     "n_samples": 40,
+     "export_agree_mm": 0.19343595981121237
+    },
+    "w0_500ms": {
+     "xyz_base": [
+      -0.27342265602966365,
+      0.8970799581560455,
+      0.49338609540198236
+     ],
+     "quat_base": [
+      0.7186419312506102,
+      -0.026956417795231058,
+      -0.021020348595127223,
+      -0.694539610917176
+     ],
+     "n_samples": 500,
+     "export_agree_mm": 0.34083205336456274
+    }
+   },
+   "commit_pos": [
+    -0.2706889286949691,
+    0.8971051378366323,
+    0.49426521678682456
+   ],
+   "u_horiz_mocap": [
+    -0.995954,
+    -0.089867,
+    0.0
+   ],
+   "up_base": [
+    0.9989386367622504,
+    0.006676317535424137,
+    -0.0455744091321299
+   ],
+   "u_horiz_base": [
+    -8.78876755335805e-05,
+    0.9897143107194462,
+    0.14305950942837753
+   ],
+   "p_fist_at_commit": [
+    -0.5822875320922056,
+    1.3357795233977847,
+    0.46813860285827413
+   ],
+   "standoff_m": 1.3886546910765014,
+   "head_height": 1.774017,
+   "h_commit": 1.1277,
+   "own_alpha": 0.635676,
+   "reach_offset_mm": 329.967167,
+   "lateral_offset_mm": 349.481354,
+   "l6_source": "contact_ref_reyawed",
+   "reg_dev_mm": 0.1170341830407572,
+   "contact": {
+    "t": 1787584964.7560592,
+    "sep_mm": 61.52017367712715,
+    "dz_mm": -45.23925172415155,
+    "method": "mocap_closest_approach_positive_floor"
+   },
+   "n_frames": 493,
+   "duration_s": 2.0500004291534424,
+   "fist_travel_mm": 522.350647678866,
+   "ee_travel_mm": 125.61538334785615,
+   "hold_frac": 0.33739837398373984,
+   "hold_phase_frac": 0.42276422764227645,
+   "peak_fist_mps": 0.8860884901864804,
+   "dt_med_ms": 4.166603088378906,
+   "dt_max_ms": 4.166841506958008,
+   "n_stall": 0,
+   "labelled_frac": {
+    "Observed_Hand": 1.0,
+    "Hat_Observed": 1.0,
+    "Observed_Torso": 1.0
+   },
+   "min_labelled_frac": 1.0,
+   "contact_state": {
+    "t": 1787584964.7518926,
+    "p_obs": [
+     -0.17777135682246037,
+     1.0047955043897043,
+     0.4662943045530217
+    ],
+    "q_obs": [
+     -0.5858506043605946,
+     -0.0750994981695098,
+     -0.8037619003928763,
+     -0.07145587604841248
+    ],
+    "p_ctrl": [
+     -0.22519755504390526,
+     0.9933997024676544,
+     0.42765463395112796
+    ],
+    "q_ctrl": [
+     -0.7395114903752736,
+     0.007985847093847802,
+     -0.0019299328196634871,
+     0.6730937952532671
+    ]
+   }
+  },
+  {
+   "subject": "D3_P5_Session",
+   "segment_idx": 9,
+   "take_idx": 40,
+   "realized_order_idx": 9,
+   "donning_id": "1",
+   "seed": 20260825,
+   "droppable_rank": 0,
+   "cell": "Z",
+   "d_realized_mm": 160.0,
+   "d_commanded_mm": 160.0,
+   "delta_vec_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "delta_source": "in_bag",
+   "delta_dir": "none",
+   "delta_mag_mm": 0.0,
+   "speed_cue": "natural",
+   "hand_start_cue": "at_side",
+   "abort_flag": false,
+   "abort_cue_point": "none",
+   "start_location_id": "nominal",
+   "floor_mark": "none",
+   "start_elevation": "low",
+   "start_radius": "far",
+   "standoff_level": "nominal",
+   "cap_engaged": false,
+   "cap_residual_mm": 0.0,
+   "defect": null,
+   "final_z_long_hold": false,
+   "commanded_commit_xyz": [
+    -0.27090405635723847,
+    0.8387873615427729,
+    0.4799847433159947
+   ],
+   "commanded_commit_quat": [
+    -0.7210995407185845,
+    0.030887464823542495,
+    0.021109276774182804,
+    0.6918206525728268
+   ],
+   "achieved_commit": {
+    "at_switch": {
+     "xyz_base": [
+      -0.271305778599708,
+      0.8389325374205038,
+      0.47880694643026633
+     ],
+     "quat_base": [
+      0.7215794732175187,
+      -0.03038036467115579,
+      -0.020905619540445324,
+      -0.69134871978272
+     ],
+     "n_samples": 40,
+     "export_agree_mm": 0.046297039233451284
+    },
+    "w0_500ms": {
+     "xyz_base": [
+      -0.2719269325900435,
+      0.8387623585766596,
+      0.4786817392470695
+     ],
+     "quat_base": [
+      0.7216452782520851,
+      -0.03011896696546945,
+      -0.02116856477616816,
+      -0.6912834672337542
+     ],
+     "n_samples": 500,
+     "export_agree_mm": 0.37443935622842456
+    }
+   },
+   "commit_pos": [
+    -0.271305778599708,
+    0.8389325374205038,
+    0.47880694643026633
+   ],
+   "u_horiz_mocap": [
+    -0.996669,
+    -0.081551,
+    0.0
+   ],
+   "up_base": [
+    0.9990172731603353,
+    0.0063755776284533106,
+    -0.04386159980200616
+   ],
+   "u_horiz_base": [
+    -0.00042925034312078347,
+    0.9909453748325654,
+    0.13426369950246894
+   ],
+   "p_fist_at_commit": [
+    -0.5992879966035142,
+    1.4653455128923256,
+    0.5394231869437764
+   ],
+   "standoff_m": 1.3868439964842338,
+   "head_height": 1.780066,
+   "h_commit": 1.1277,
+   "own_alpha": 0.633516,
+   "reach_offset_mm": 331.092316,
+   "lateral_offset_mm": 350.673044,
+   "l6_source": "contact_ref_reyawed",
+   "reg_dev_mm": 4.728037753656232,
+   "contact": {
+    "t": 1787584975.710304,
+    "sep_mm": 73.08558255731208,
+    "dz_mm": -44.74849828279681,
+    "method": "mocap_closest_approach_positive_floor"
+   },
+   "n_frames": 450,
+   "duration_s": 1.8708336353302002,
+   "fist_travel_mm": 658.0895287302427,
+   "ee_travel_mm": 152.2258744713316,
+   "hold_frac": 0.33184855233853006,
+   "hold_phase_frac": 0.40757238307349664,
+   "peak_fist_mps": 1.1009030616394995,
+   "dt_med_ms": 4.166603088378906,
+   "dt_max_ms": 4.166841506958008,
+   "n_stall": 0,
+   "labelled_frac": {
+    "Observed_Hand": 1.0,
+    "Hat_Observed": 1.0,
+    "Observed_Torso": 1.0
+   },
+   "min_labelled_frac": 1.0,
+   "contact_state": {
+    "t": 1787584975.7061374,
+    "p_obs": [
+     -0.1583910717369621,
+     0.9805549813269795,
+     0.47629380806471366
+    ],
+    "q_obs": [
+     -0.4684506561052414,
+     -0.050588828572425144,
+     -0.8805157725549245,
+     -0.05183365219857828
+    ],
+    "p_ctrl": [
+     -0.205475936384851,
+     0.9645615527828466,
+     0.42356372862313707
+    ],
+    "q_ctrl": [
+     -0.7436956368035352,
+     0.027019329927575893,
+     0.0002766490137813112,
+     0.6679720645917554
+    ]
+   }
+  },
+  {
+   "subject": "D3_P5_Session",
+   "segment_idx": 10,
+   "take_idx": 36,
+   "realized_order_idx": 10,
+   "donning_id": "1",
+   "seed": 20260825,
+   "droppable_rank": 1,
+   "cell": "A",
+   "d_realized_mm": 160.0,
+   "d_commanded_mm": 160.0,
+   "delta_vec_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "delta_source": "in_bag",
+   "delta_dir": "none",
+   "delta_mag_mm": 0.0,
+   "speed_cue": "natural",
+   "hand_start_cue": "at_side",
+   "abort_flag": true,
+   "abort_cue_point": "early",
+   "start_location_id": "nominal",
+   "floor_mark": "none",
+   "start_elevation": "low",
+   "start_radius": "far",
+   "standoff_level": "nominal",
+   "cap_engaged": false,
+   "cap_residual_mm": 0.0,
+   "defect": null,
+   "final_z_long_hold": false,
+   "commanded_commit_xyz": [
+    -0.27018188150485956,
+    0.8597743885137525,
+    0.49697441853519453
+   ],
+   "commanded_commit_quat": [
+    -0.7160436541757582,
+    0.030986349044788707,
+    0.021149695082854043,
+    0.6970466425465403
+   ],
+   "achieved_commit": {
+    "at_switch": {
+     "xyz_base": [
+      -0.26940298276433833,
+      0.8598224391872201,
+      0.496443416466896
+     ],
+     "quat_base": [
+      0.7162355981737548,
+      -0.030810118019151345,
+      -0.020266122475820107,
+      -0.6968834829554543
+     ],
+     "n_samples": 39,
+     "export_agree_mm": 0.015653329875751566
+    },
+    "w0_500ms": {
+     "xyz_base": [
+      -0.269406244818571,
+      0.8598253268027098,
+      0.4963972605222733
+     ],
+     "quat_base": [
+      0.7162468114639172,
+      -0.030787823572546502,
+      -0.02023470376944443,
+      -0.6968738564121921
+     ],
+     "n_samples": 500,
+     "export_agree_mm": 0.009829527198646857
+    }
+   },
+   "commit_pos": [
+    -0.26940298276433833,
+    0.8598224391872201,
+    0.496443416466896
+   ],
+   "u_horiz_mocap": [
+    -0.995378,
+    -0.096038,
+    0.0
+   ],
+   "up_base": [
+    0.998973823879092,
+    0.006748136593846099,
+    -0.04478573273817954
+   ],
+   "u_horiz_base": [
+    -5.4277249494734045e-06,
+    0.9888562266083659,
+    0.14887586572847872
+   ],
+   "p_fist_at_commit": [
+    -0.57673026065877,
+    1.4363905205689897,
+    0.5288353126923602
+   ],
+   "standoff_m": 1.4154217252816592,
+   "head_height": 1.78085,
+   "h_commit": 1.1277,
+   "own_alpha": 0.633237,
+   "reach_offset_mm": 331.238184,
+   "lateral_offset_mm": 350.827539,
+   "l6_source": "contact_ref_reyawed",
+   "reg_dev_mm": 2.2665403151057952,
+   "contact": {
+    "t": 1787584993.0061388,
+    "sep_mm": 299.9557070731372,
+    "dz_mm": 145.31435237432532,
+    "method": "mocap_closest_approach_positive_floor"
+   },
+   "n_frames": 558,
+   "duration_s": 2.320833444595337,
+   "fist_travel_mm": 355.22461023030195,
+   "ee_travel_mm": 0.09154007945947572,
+   "hold_frac": 0.42908438061041293,
+   "hold_phase_frac": 0.5116696588868941,
+   "peak_fist_mps": 0.5367145652397749,
+   "dt_med_ms": 4.166603088378906,
+   "dt_max_ms": 4.166841506958008,
+   "n_stall": 0,
+   "labelled_frac": {
+    "Observed_Hand": 1.0,
+    "Hat_Observed": 1.0,
+    "Observed_Torso": 1.0
+   },
+   "min_labelled_frac": 1.0,
+   "contact_state": {
+    "t": 1787584993.0019722,
+    "p_obs": [
+     -0.4180012758377789,
+     1.1206064562121743,
+     0.48850111632494353
+    ],
+    "q_obs": [
+     -0.28451970347337374,
+     0.12307733783840563,
+     -0.8877526677143375,
+     -0.3402876844849245
+    ],
+    "p_ctrl": [
+     -0.2693865417834311,
+     0.8598256345182739,
+     0.4963684560003691
+    ],
+    "q_ctrl": [
+     -0.716255503190894,
+     0.03079753414529685,
+     0.020223110826728948,
+     0.6968648303852178
+    ]
+   }
+  },
+  {
+   "subject": "D3_P5_Session",
+   "segment_idx": 11,
+   "take_idx": 6,
+   "realized_order_idx": 11,
+   "donning_id": "1",
+   "seed": 20260825,
+   "droppable_rank": 0,
+   "cell": "S",
+   "d_realized_mm": 160.0,
+   "d_commanded_mm": 160.0,
+   "delta_vec_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "delta_source": "in_bag",
+   "delta_dir": "none",
+   "delta_mag_mm": 0.0,
+   "speed_cue": "slow",
+   "hand_start_cue": "forty_five",
+   "abort_flag": false,
+   "abort_cue_point": "none",
+   "start_location_id": "nominal",
+   "floor_mark": "none",
+   "start_elevation": "mid",
+   "start_radius": "far",
+   "standoff_level": "nominal",
+   "cap_engaged": false,
+   "cap_residual_mm": 0.0,
+   "defect": null,
+   "final_z_long_hold": false,
+   "commanded_commit_xyz": [
+    -0.26980888156336236,
+    0.8344611714961905,
+    0.4846944934465103
+   ],
+   "commanded_commit_quat": [
+    -0.718040359899159,
+    0.030937916056071473,
+    0.021146338542139473,
+    0.6949918843211444
+   ],
+   "achieved_commit": {
+    "at_switch": {
+     "xyz_base": [
+      -0.27005701935270937,
+      0.8346617465303158,
+      0.48419098982246733
+     ],
+     "quat_base": [
+      0.7182366692127163,
+      -0.0301845532978553,
+      -0.020570192226123572,
+      -0.6948394396781263
+     ],
+     "n_samples": 40,
+     "export_agree_mm": 0.009644913557157925
+    },
+    "w0_500ms": {
+     "xyz_base": [
+      -0.2700595026056559,
+      0.834664438322261,
+      0.48418904828747394
+     ],
+     "quat_base": [
+      0.7182388907666936,
+      -0.03017346260320264,
+      -0.020560285809737143,
+      -0.694837918217036
+     ],
+     "n_samples": 500,
+     "export_agree_mm": 0.00019256507207691506
+    }
+   },
+   "commit_pos": [
+    -0.27005701935270937,
+    0.8346617465303158,
+    0.48419098982246733
+   ],
+   "u_horiz_mocap": [
+    -0.995912,
+    -0.090331,
+    0.0
+   ],
+   "up_base": [
+    0.9989427455938267,
+    0.006390405429118062,
+    -0.04552530882837491
+   ],
+   "u_horiz_base": [
+    0.00020630197876701523,
+    0.9896583943377427,
+    0.14344553412823477
+   ],
+   "p_fist_at_commit": [
+    -0.5814789111456728,
+    1.3036623890050079,
+    0.42649010562026907
+   ],
+   "standoff_m": 1.3831034844890342,
+   "head_height": 1.762379,
+   "h_commit": 1.1277,
+   "own_alpha": 0.639874,
+   "reach_offset_mm": 327.80252,
+   "lateral_offset_mm": 347.18869,
+   "l6_source": "contact_ref_reyawed",
+   "reg_dev_mm": 0.6382021623277253,
+   "contact": {
+    "t": 1787585007.818847,
+    "sep_mm": 57.92366985006609,
+    "dz_mm": -12.492611041357904,
+    "method": "mocap_closest_approach_positive_floor"
+   },
+   "n_frames": 705,
+   "duration_s": 2.9333336353302,
+   "fist_travel_mm": 495.53035258188515,
+   "ee_travel_mm": 120.38450537984706,
+   "hold_frac": 0.3991477272727273,
+   "hold_phase_frac": 0.4403409090909091,
+   "peak_fist_mps": 0.8254670874532661,
+   "dt_med_ms": 4.166603088378906,
+   "dt_max_ms": 4.166841506958008,
+   "n_stall": 0,
+   "labelled_frac": {
+    "Observed_Hand": 1.0,
+    "Hat_Observed": 1.0,
+    "Observed_Torso": 1.0
+   },
+   "min_labelled_frac": 1.0,
+   "contact_state": {
+    "t": 1787585007.8146803,
+    "p_obs": [
+     -0.21418979620617828,
+     0.9732547801702525,
+     0.47224282299015985
+    ],
+    "q_obs": [
+     -0.3869235383208861,
+     -0.08578708352103337,
+     -0.9057331088298373,
+     -0.15026073127613696
+    ],
+    "p_ctrl": [
+     -0.23068521880677578,
+     0.9351874409388629,
+     0.43093657327615975
+    ],
+    "q_ctrl": [
+     -0.7386892728376193,
+     0.0265973175089385,
+     0.004741475036943756,
+     0.673504461240185
+    ]
+   }
+  },
+  {
+   "subject": "D3_P5_Session",
+   "segment_idx": 12,
+   "take_idx": 31,
+   "realized_order_idx": 12,
+   "donning_id": "1",
+   "seed": 20260825,
+   "droppable_rank": 0,
+   "cell": "P",
+   "d_realized_mm": 160.0,
+   "d_commanded_mm": 160.0,
+   "delta_vec_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "delta_source": "in_bag",
+   "delta_dir": "none",
+   "delta_mag_mm": 0.0,
+   "speed_cue": "natural",
+   "hand_start_cue": "hip_front",
+   "abort_flag": false,
+   "abort_cue_point": "none",
+   "start_location_id": "nominal",
+   "floor_mark": "none",
+   "start_elevation": "mid",
+   "start_radius": "far",
+   "standoff_level": "near",
+   "cap_engaged": false,
+   "cap_residual_mm": 0.0,
+   "defect": null,
+   "final_z_long_hold": false,
+   "commanded_commit_xyz": [
+    -0.2696374399362602,
+    0.714487772021443,
+    0.4752397168350162
+   ],
+   "commanded_commit_quat": [
+    -0.7074296622574028,
+    0.031177238501496066,
+    0.021202713490114194,
+    0.7057773712003341
+   ],
+   "achieved_commit": {
+    "at_switch": {
+     "xyz_base": [
+      -0.26932177675697283,
+      0.7147007657196237,
+      0.47501381409596544
+     ],
+     "quat_base": [
+      0.7075276187634717,
+      -0.030996613032498566,
+      -0.020692842964455622,
+      -0.7057022636476754
+     ],
+     "n_samples": 40,
+     "export_agree_mm": 0.029551119468952176
+    },
+    "w0_500ms": {
+     "xyz_base": [
+      -0.2674980785999931,
+      0.7153912316768525,
+      0.4750118030595991
+     ],
+     "quat_base": [
+      0.7075144634446278,
+      -0.03132816798845306,
+      -0.019223219854485503,
+      -0.7057423734802762
+     ],
+     "n_samples": 500,
+     "export_agree_mm": 0.35102683614336627
+    }
+   },
+   "commit_pos": [
+    -0.26932177675697283,
+    0.7147007657196237,
+    0.47501381409596544
+   ],
+   "u_horiz_mocap": [
+    -0.992722,
+    -0.120426,
+    0.0
+   ],
+   "up_base": [
+    0.9989381022229008,
+    0.00671719304169649,
+    -0.04558011896594749
+   ],
+   "u_horiz_base": [
+    0.0012915984324693907,
+    0.9848425527155147,
+    0.17344413767630712
+   ],
+   "p_fist_at_commit": [
+    -0.5784403719983039,
+    1.1958049344797697,
+    0.409871364487875
+   ],
+   "standoff_m": 1.2585228013649854,
+   "head_height": 1.681641,
+   "h_commit": 1.1277,
+   "own_alpha": 0.670595,
+   "reach_offset_mm": 312.785188,
+   "lateral_offset_mm": 331.283237,
+   "l6_source": "contact_ref_reyawed",
+   "reg_dev_mm": 0.28662693523132643,
+   "contact": {
+    "t": 1787585025.2688484,
+    "sep_mm": 42.41939502449867,
+    "dz_mm": -22.040914450621287,
+    "method": "mocap_closest_approach_positive_floor"
+   },
+   "n_frames": 604,
+   "duration_s": 2.512500286102295,
+   "fist_travel_mm": 480.57588364402255,
+   "ee_travel_mm": 136.93767960368157,
+   "hold_frac": 0.4262023217247098,
+   "hold_phase_frac": 0.4975124378109453,
+   "peak_fist_mps": 0.975986007936269,
+   "dt_med_ms": 4.166603088378906,
+   "dt_max_ms": 4.166841506958008,
+   "n_stall": 0,
+   "labelled_frac": {
+    "Observed_Hand": 1.0,
+    "Hat_Observed": 1.0,
+    "Observed_Torso": 1.0
+   },
+   "min_labelled_frac": 1.0,
+   "contact_state": {
+    "t": 1787585025.2646818,
+    "p_obs": [
+     -0.21970605267810717,
+     0.876661891206065,
+     0.4355258058403402
+    ],
+    "q_obs": [
+     -0.6874755507938995,
+     -0.009085575875331266,
+     -0.7153068886640662,
+     -0.12502349539735125
+    ],
+    "p_ctrl": [
+     -0.24426531595132253,
+     0.8421071527346183,
+     0.4315829350293496
+    ],
+    "q_ctrl": [
+     -0.7387467234430984,
+     0.036308960838005715,
+     0.016834426305867622,
+     0.6727938317611889
+    ]
+   }
+  },
+  {
+   "subject": "D3_P5_Session",
+   "segment_idx": 13,
+   "take_idx": 11,
+   "realized_order_idx": 13,
+   "donning_id": "1",
+   "seed": 20260825,
+   "droppable_rank": 0,
+   "cell": "X-lat",
+   "d_realized_mm": 160.0,
+   "d_commanded_mm": 160.0,
+   "delta_vec_mm": [
+    0.0,
+    -90.0,
+    0.0
+   ],
+   "delta_source": "in_bag",
+   "delta_dir": "left",
+   "delta_mag_mm": 90.0,
+   "speed_cue": "natural",
+   "hand_start_cue": "hip_front",
+   "abort_flag": false,
+   "abort_cue_point": "none",
+   "start_location_id": "nominal",
+   "floor_mark": "none",
+   "start_elevation": "mid",
+   "start_radius": "far",
+   "standoff_level": "nominal",
+   "cap_engaged": false,
+   "cap_residual_mm": 0.0,
+   "defect": null,
+   "final_z_long_hold": false,
+   "commanded_commit_xyz": [
+    -0.2752848109673447,
+    0.8521125766697046,
+    0.37908580887511567
+   ],
+   "commanded_commit_quat": [
+    -0.7255956557062302,
+    0.03075742991324264,
+    0.021091052373151477,
+    0.6871099565827662
+   ],
+   "achieved_commit": {
+    "at_switch": {
+     "xyz_base": [
+      -0.2756883401633245,
+      0.85223842771134,
+      0.3780433534062905
+     ],
+     "quat_base": [
+      0.7259353908021129,
+      -0.02976424815225731,
+      -0.020711176108380566,
+      -0.6868063374031446
+     ],
+     "n_samples": 40,
+     "export_agree_mm": 0.11736328527078714
+    },
+    "w0_500ms": {
+     "xyz_base": [
+      -0.2814745107096817,
+      0.852195724771116,
+      0.3777830582957707
+     ],
+     "quat_base": [
+      0.7262622464527184,
+      -0.024479350241562225,
+      -0.026074978888982497,
+      -0.6864867123733284
+     ],
+     "n_samples": 500,
+     "export_agree_mm": 1.0387419495231882
+    }
+   },
+   "commit_pos": [
+    -0.2756883401633245,
+    0.85223842771134,
+    0.3780433534062905
+   ],
+   "u_horiz_mocap": [
+    -0.997647,
+    -0.068561,
+    0.0
+   ],
+   "up_base": [
+    0.9989505394800214,
+    0.006865518017282746,
+    -0.04528448227514814
+   ],
+   "u_horiz_base": [
+    -0.0012955426713354224,
+    0.9925417464155329,
+    0.12189893568686375
+   ],
+   "p_fist_at_commit": [
+    -0.5782900848734085,
+    1.3050236438108043,
+    0.3855775524907913
+   ],
+   "standoff_m": 1.3823563746247503,
+   "head_height": 1.774367,
+   "h_commit": 1.1277,
+   "own_alpha": 0.63555,
+   "reach_offset_mm": 330.032329,
+   "lateral_offset_mm": 349.550369,
+   "l6_source": "contact_ref_reyawed",
+   "reg_dev_mm": 0.949271826191018,
+   "contact": {
+    "t": 1787585040.9397988,
+    "sep_mm": 44.56589863138178,
+    "dz_mm": -26.428945664290325,
+    "method": "mocap_closest_approach_positive_floor"
+   },
+   "n_frames": 604,
+   "duration_s": 2.520833730697632,
+   "fist_travel_mm": 478.2638410222645,
+   "ee_travel_mm": 91.0407424106826,
+   "hold_frac": 0.42786069651741293,
+   "hold_phase_frac": 0.5124378109452736,
+   "peak_fist_mps": 1.0874583170690466,
+   "dt_med_ms": 4.166603088378906,
+   "dt_max_ms": 8.333444595336914,
+   "n_stall": 0,
+   "labelled_frac": {
+    "Observed_Hand": 1.0,
+    "Hat_Observed": 1.0,
+    "Observed_Torso": 1.0
+   },
+   "min_labelled_frac": 1.0,
+   "contact_state": {
+    "t": 1787585040.9356322,
+    "p_obs": [
+     -0.2337660809711266,
+     0.9735831959547963,
+     0.37831351437971383
+    ],
+    "q_obs": [
+     -0.7042088843579114,
+     0.020859062180372423,
+     -0.7011301809502277,
+     -0.10986908608449475
+    ],
+    "p_ctrl": [
+     -0.262426409069759,
+     0.9415047621861259,
+     0.36587397776227926
+    ],
+    "q_ctrl": [
+     -0.7264857628801321,
+     -0.01559225580362811,
+     0.039622670005915905,
+     0.6858610368821288
+    ]
+   }
+  },
+  {
+   "subject": "D3_P5_Session",
+   "segment_idx": 14,
+   "take_idx": 25,
+   "realized_order_idx": 14,
+   "donning_id": "1",
+   "seed": 20260825,
+   "droppable_rank": 0,
+   "cell": "N",
+   "d_realized_mm": 130.0,
+   "d_commanded_mm": 130.0,
+   "delta_vec_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "delta_source": "in_bag",
+   "delta_dir": "none",
+   "delta_mag_mm": 0.0,
+   "speed_cue": "natural",
+   "hand_start_cue": "forty_five",
+   "abort_flag": false,
+   "abort_cue_point": "none",
+   "start_location_id": "nominal",
+   "floor_mark": "none",
+   "start_elevation": "mid",
+   "start_radius": "far",
+   "standoff_level": "nominal",
+   "cap_engaged": false,
+   "cap_residual_mm": 0.0,
+   "defect": null,
+   "final_z_long_hold": false,
+   "commanded_commit_xyz": [
+    -0.27026161400467896,
+    0.8575517257665404,
+    0.4808692153856402
+   ],
+   "commanded_commit_quat": [
+    -0.7220664699017979,
+    0.030846247024175242,
+    0.021120638546903214,
+    0.6908128840108955
+   ],
+   "achieved_commit": {
+    "at_switch": {
+     "xyz_base": [
+      -0.26989186964848566,
+      0.8576981759138109,
+      0.47968949847095194
+     ],
+     "quat_base": [
+      0.7223848377656809,
+      -0.03071848638362107,
+      -0.020358981841336436,
+      -0.6905085318943817
+     ],
+     "n_samples": 40,
+     "export_agree_mm": 0.030144053645079306
+    },
+    "w0_500ms": {
+     "xyz_base": [
+      -0.2699026488688114,
+      0.8577024732852331,
+      0.4796510576280532
+     ],
+     "quat_base": [
+      0.722398436477963,
+      -0.030693614315837614,
+      -0.020343639799110847,
+      -0.6904958633722208
+     ],
+     "n_samples": 500,
+     "export_agree_mm": 0.00599079445767045
+    }
+   },
+   "commit_pos": [
+    -0.26989186964848566,
+    0.8576981759138109,
+    0.47968949847095194
+   ],
+   "u_horiz_mocap": [
+    -0.996893,
+    -0.078766,
+    0.0
+   ],
+   "up_base": [
+    0.9989506112211723,
+    0.006439353227687683,
+    -0.045345463619363535
+   ],
+   "u_horiz_base": [
+    -0.0004060770444116379,
+    0.9912732517102826,
+    0.13182151474686085
+   ],
+   "p_fist_at_commit": [
+    -0.5977513521448439,
+    1.3659385533470874,
+    0.48563966728805197
+   ],
+   "standoff_m": 1.374861544606896,
+   "head_height": 1.781154,
+   "h_commit": 1.1277,
+   "own_alpha": 0.633129,
+   "reach_offset_mm": 331.294643,
+   "lateral_offset_mm": 350.887337,
+   "l6_source": "contact_ref_reyawed",
+   "reg_dev_mm": 0.8890674890016345,
+   "contact": {
+    "t": 1787585052.0772998,
+    "sep_mm": 52.74308170050486,
+    "dz_mm": -29.22874082619442,
+    "method": "mocap_closest_approach_positive_floor"
+   },
+   "n_frames": 594,
+   "duration_s": 2.4708335399627686,
+   "fist_travel_mm": 533.1197770582509,
+   "ee_travel_mm": 109.46848730675865,
+   "hold_frac": 0.40809443507588533,
+   "hold_phase_frac": 0.4924114671163575,
+   "peak_fist_mps": 1.081886505058377,
+   "dt_med_ms": 4.166603088378906,
+   "dt_max_ms": 4.166841506958008,
+   "n_stall": 0,
+   "labelled_frac": {
+    "Observed_Hand": 1.0,
+    "Hat_Observed": 1.0,
+    "Observed_Torso": 1.0
+   },
+   "min_labelled_frac": 1.0,
+   "contact_state": {
+    "t": 1787585052.0731332,
+    "p_obs": [
+     -0.20929664976610796,
+     1.002901918499755,
+     0.46976403470050165
+    ],
+    "q_obs": [
+     -0.6646134274809454,
+     -0.02820469776961382,
+     -0.7370042905653799,
+     -0.11965852549641466
+    ],
+    "p_ctrl": [
+     -0.2414162435583565,
+     0.961581289221132,
+     0.4602347182085758
+    ],
+    "q_ctrl": [
+     -0.7185189484312645,
+     0.03800894107614245,
+     0.020554743373849303,
+     0.6941637729443502
+    ]
+   }
+  },
+  {
+   "subject": "D3_P5_Session",
+   "segment_idx": 15,
+   "take_idx": 9,
+   "realized_order_idx": 15,
+   "donning_id": "1",
+   "seed": 20260825,
+   "droppable_rank": 0,
+   "cell": "X-lat",
+   "d_realized_mm": 160.0,
+   "d_commanded_mm": 160.0,
+   "delta_vec_mm": [
+    0.0,
+    -140.0,
+    0.0
+   ],
+   "delta_source": "in_bag",
+   "delta_dir": "left",
+   "delta_mag_mm": 140.0,
+   "speed_cue": "natural",
+   "hand_start_cue": "at_side",
+   "abort_flag": false,
+   "abort_cue_point": "none",
+   "start_location_id": "nominal",
+   "floor_mark": "none",
+   "start_elevation": "low",
+   "start_radius": "far",
+   "standoff_level": "nominal",
+   "cap_engaged": false,
+   "cap_residual_mm": 0.0,
+   "defect": null,
+   "final_z_long_hold": false,
+   "commanded_commit_xyz": [
+    -0.2767935678271405,
+    0.8513698811664006,
+    0.3382259012984372
+   ],
+   "commanded_commit_quat": [
+    -0.7228970731321316,
+    0.03082718521947555,
+    0.02111308978328895,
+    0.6899447396337223
+   ],
+   "achieved_commit": {
+    "at_switch": {
+     "xyz_base": [
+      -0.2763653101058897,
+      0.8513932442934573,
+      0.3370611448728504
+     ],
+     "quat_base": [
+      0.7232340196283469,
+      -0.030144568579517084,
+      -0.01998255430381892,
+      -0.6896553888434961
+     ],
+     "n_samples": 40,
+     "export_agree_mm": 0.027775500708460566
+    },
+    "w0_500ms": {
+     "xyz_base": [
+      -0.27486399370749276,
+      0.8511495932142314,
+      0.33540270366425035
+     ],
+     "quat_base": [
+      0.7236048630661926,
+      -0.02979943607798896,
+      -0.018187309362316155,
+      -0.6893309927274052
+     ],
+     "n_samples": 500,
+     "export_agree_mm": 0.14391211144780408
+    }
+   },
+   "commit_pos": [
+    -0.2763653101058897,
+    0.8513932442934573,
+    0.3370611448728504
+   ],
+   "u_horiz_mocap": [
+    -0.99708,
+    -0.07637,
+    0.0
+   ],
+   "up_base": [
+    0.9989547271088934,
+    0.006520083909448138,
+    -0.04524313972979277
+   ],
+   "u_horiz_base": [
+    -0.0006065161056908438,
+    0.9915788020538291,
+    0.1295068135493505
+   ],
+   "p_fist_at_commit": [
+    -0.5939559355315761,
+    1.4771740289550555,
+    0.516855951800661
+   ],
+   "standoff_m": 1.3807568401195225,
+   "head_height": 1.788109,
+   "h_commit": 1.1277,
+   "own_alpha": 0.630666,
+   "reach_offset_mm": 332.588205,
+   "lateral_offset_mm": 352.2574,
+   "l6_source": "contact_ref_reyawed",
+   "reg_dev_mm": 0.881092503656494,
+   "contact": {
+    "t": 1787585063.5357988,
+    "sep_mm": 62.30291071060696,
+    "dz_mm": -35.82771558057707,
+    "method": "mocap_closest_approach_positive_floor"
+   },
+   "n_frames": 556,
+   "duration_s": 2.312664747238159,
+   "fist_travel_mm": 642.2392070655309,
+   "ee_travel_mm": 85.4048967056842,
+   "hold_frac": 0.3945945945945946,
+   "hold_phase_frac": 0.4954954954954955,
+   "peak_fist_mps": 1.4230504885434805,
+   "dt_med_ms": 4.166603088378906,
+   "dt_max_ms": 4.331350326538086,
+   "n_stall": 0,
+   "labelled_frac": {
+    "Observed_Hand": 1.0,
+    "Hat_Observed": 1.0,
+    "Observed_Torso": 1.0
+   },
+   "min_labelled_frac": 1.0,
+   "contact_state": {
+    "t": 1787585063.5316322,
+    "p_obs": [
+     -0.22335079077127462,
+     0.9747326683647164,
+     0.36827566889011276
+    ],
+    "q_obs": [
+     -0.7045963534883087,
+     0.03695033343296173,
+     -0.7040144718138398,
+     -0.08088433091057608
+    ],
+    "p_ctrl": [
+     -0.2625061052991545,
+     0.9356468456897382,
+     0.3388060995563746
+    ],
+    "q_ctrl": [
+     -0.7128555579806627,
+     -0.015429995258932738,
+     0.02296401913141213,
+     0.7007649552651157
+    ]
+   }
+  },
+  {
+   "subject": "D3_P5_Session",
+   "segment_idx": 16,
+   "take_idx": 21,
+   "realized_order_idx": 16,
+   "donning_id": "1",
+   "seed": 20260825,
+   "droppable_rank": 0,
+   "cell": "X-obl",
+   "d_realized_mm": 160.0,
+   "d_commanded_mm": 160.0,
+   "delta_vec_mm": [
+    0.0,
+    63.64,
+    -63.64
+   ],
+   "delta_source": "in_bag",
+   "delta_dir": "right_down",
+   "delta_mag_mm": 90.0,
+   "speed_cue": "natural",
+   "hand_start_cue": "at_side",
+   "abort_flag": false,
+   "abort_cue_point": "none",
+   "start_location_id": "nominal",
+   "floor_mark": "none",
+   "start_elevation": "low",
+   "start_radius": "far",
+   "standoff_level": "nominal",
+   "cap_engaged": false,
+   "cap_residual_mm": 0.0,
+   "defect": null,
+   "final_z_long_hold": false,
+   "commanded_commit_xyz": [
+    -0.33119042343191807,
+    0.8026022645588079,
+    0.541156227504415
+   ],
+   "commanded_commit_quat": [
+    -0.7213921494457681,
+    0.030867165774979468,
+    0.0211178546348517,
+    0.6915161755235055
+   ],
+   "achieved_commit": {
+    "at_switch": {
+     "xyz_base": [
+      -0.33031905939766665,
+      0.8029484278045608,
+      0.5402295731999927
+     ],
+     "quat_base": [
+      0.7214906857418295,
+      -0.030902884793524543,
+      -0.020148449775808024,
+      -0.6914407003285638
+     ],
+     "n_samples": 40,
+     "export_agree_mm": 0.0333914345880918
+    },
+    "w0_500ms": {
+     "xyz_base": [
+      -0.329414542513762,
+      0.8030709318740944,
+      0.5400285023578835
+     ],
+     "quat_base": [
+      0.7216202154460857,
+      -0.02976483470478941,
+      -0.018283986535515776,
+      -0.6914072715201299
+     ],
+     "n_samples": 500,
+     "export_agree_mm": 0.17340458603094044
+    }
+   },
+   "commit_pos": [
+    -0.33031905939766665,
+    0.8029484278045608,
+    0.5402295731999927
+   ],
+   "u_horiz_mocap": [
+    -0.996738,
+    -0.080709,
+    0.0
+   ],
+   "up_base": [
+    0.9989721516465369,
+    0.006502189765394906,
+    -0.044859355355861386
+   ],
+   "u_horiz_base": [
+    -0.0004505924306087159,
+    0.9910338729484459,
+    0.13361228596302407
+   ],
+   "p_fist_at_commit": [
+    -0.5962246421649484,
+    1.4499740075521594,
+    0.5119049335526535
+   ],
+   "standoff_m": 1.358309129451421,
+   "head_height": 1.776611,
+   "h_commit": 1.1277,
+   "own_alpha": 0.634748,
+   "reach_offset_mm": 330.449692,
+   "lateral_offset_mm": 349.992416,
+   "l6_source": "contact_ref_reyawed",
+   "reg_dev_mm": 2.048101071724606,
+   "contact": {
+    "t": 1787585074.3774664,
+    "sep_mm": 61.71808737909489,
+    "dz_mm": -44.12533783770045,
+    "method": "mocap_closest_approach_positive_floor"
+   },
+   "n_frames": 558,
+   "duration_s": 2.320833683013916,
+   "fist_travel_mm": 572.2891664667566,
+   "ee_travel_mm": 165.85698666447786,
+   "hold_frac": 0.3375224416517056,
+   "hold_phase_frac": 0.4236983842010772,
+   "peak_fist_mps": 1.0585248655654602,
+   "dt_med_ms": 4.166603088378906,
+   "dt_max_ms": 4.166841506958008,
+   "n_stall": 0,
+   "labelled_frac": {
+    "Observed_Hand": 1.0,
+    "Hat_Observed": 1.0,
+    "Observed_Torso": 1.0
+   },
+   "min_labelled_frac": 1.0,
+   "contact_state": {
+    "t": 1787585074.3732998,
+    "p_obs": [
+     -0.25426016150907516,
+     0.9919314144840847,
+     0.4879908619526456
+    ],
+    "q_obs": [
+     -0.7024649078454313,
+     -0.009364842225558168,
+     -0.6953001286126291,
+     -0.15170063983735022
+    ],
+    "p_ctrl": [
+     -0.3003135531050347,
+     0.9525980445158604,
+     0.47537893963329536
+    ],
+    "q_ctrl": [
+     -0.7416403746925693,
+     0.026408532384329254,
+     0.025574572930222972,
+     0.6697895828262843
+    ]
+   }
+  },
+  {
+   "subject": "D3_P5_Session",
+   "segment_idx": 17,
+   "take_idx": 41,
+   "realized_order_idx": 17,
+   "donning_id": "1",
+   "seed": 20260825,
+   "droppable_rank": 0,
+   "cell": "Z",
+   "d_realized_mm": 160.0,
+   "d_commanded_mm": 160.0,
+   "delta_vec_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "delta_source": "in_bag",
+   "delta_dir": "none",
+   "delta_mag_mm": 0.0,
+   "speed_cue": "natural",
+   "hand_start_cue": "at_side",
+   "abort_flag": false,
+   "abort_cue_point": "none",
+   "start_location_id": "nominal",
+   "floor_mark": "none",
+   "start_elevation": "low",
+   "start_radius": "far",
+   "standoff_level": "nominal",
+   "cap_engaged": false,
+   "cap_residual_mm": 0.0,
+   "defect": null,
+   "final_z_long_hold": false,
+   "commanded_commit_xyz": [
+    -0.2693382261187873,
+    0.7953868389969034,
+    0.4896419164404704
+   ],
+   "commanded_commit_quat": [
+    -0.715311551247189,
+    0.030996820007978536,
+    0.021161606137771793,
+    0.6977970824153702
+   ],
+   "achieved_commit": {
+    "at_switch": {
+     "xyz_base": [
+      -0.26884067057669986,
+      0.7955761300709869,
+      0.4896434536584488
+     ],
+     "quat_base": [
+      0.7152619961998401,
+      -0.030697747572254075,
+      -0.020357746058188363,
+      -0.6978850100565568
+     ],
+     "n_samples": 40,
+     "export_agree_mm": 0.02216766857491236
+    },
+    "w0_500ms": {
+     "xyz_base": [
+      -0.2680086648116786,
+      0.7958564271143229,
+      0.489663171162591
+     ],
+     "quat_base": [
+      0.7152362498764764,
+      -0.031067244986851095,
+      -0.01998807941293607,
+      -0.6979057313369365
+     ],
+     "n_samples": 500,
+     "export_agree_mm": 0.23151397023498974
+    }
+   },
+   "commit_pos": [
+    -0.26884067057669986,
+    0.7955761300709869,
+    0.4896434536584488
+   ],
+   "u_horiz_mocap": [
+    -0.995174,
+    -0.098125,
+    0.0
+   ],
+   "up_base": [
+    0.9989268625553379,
+    0.00664661288629631,
+    -0.045836075339066806
+   ],
+   "u_horiz_base": [
+    0.0003637283328408146,
+    0.9884928374015363,
+    0.15126659911745055
+   ],
+   "p_fist_at_commit": [
+    -0.5902887816983489,
+    1.4552564282473164,
+    0.5257914678587505
+   ],
+   "standoff_m": 1.3514296465707367,
+   "head_height": 1.780781,
+   "h_commit": 1.1277,
+   "own_alpha": 0.633261,
+   "reach_offset_mm": 331.225265,
+   "lateral_offset_mm": 350.813856,
+   "l6_source": "contact_ref_reyawed",
+   "reg_dev_mm": 0.8869238975244396,
+   "contact": {
+    "t": 1787585086.281634,
+    "sep_mm": 56.28219206116505,
+    "dz_mm": -36.075531474481835,
+    "method": "mocap_closest_approach_positive_floor"
+   },
+   "n_frames": 540,
+   "duration_s": 2.245833396911621,
+   "fist_travel_mm": 617.0249294983729,
+   "ee_travel_mm": 151.7845082867839,
+   "hold_frac": 0.39517625231910947,
+   "hold_phase_frac": 0.4601113172541744,
+   "peak_fist_mps": 1.1200317496335077,
+   "dt_med_ms": 4.166603088378906,
+   "dt_max_ms": 4.166841506958008,
+   "n_stall": 0,
+   "labelled_frac": {
+    "Observed_Hand": 1.0,
+    "Hat_Observed": 1.0,
+    "Observed_Torso": 1.0
+   },
+   "min_labelled_frac": 1.0,
+   "contact_state": {
+    "t": 1787585086.2774673,
+    "p_obs": [
+     -0.20641868932425456,
+     0.9757102166069131,
+     0.4583892553190039
+    ],
+    "q_obs": [
+     -0.6967786812404412,
+     -0.00680420017047867,
+     -0.7099911997010988,
+     -0.10181192747348629
+    ],
+    "p_ctrl": [
+     -0.2456241627977789,
+     0.9377600087723695,
+     0.4418855814863507
+    ],
+    "q_ctrl": [
+     -0.7386488767901169,
+     0.0007142941636332487,
+     0.006649475749267904,
+     0.6740572016326257
+    ]
+   }
+  },
+  {
+   "subject": "D3_P5_Session",
+   "segment_idx": 18,
+   "take_idx": 33,
+   "realized_order_idx": 18,
+   "donning_id": "1",
+   "seed": 20260825,
+   "droppable_rank": 0,
+   "cell": "P",
+   "d_realized_mm": 160.0,
+   "d_commanded_mm": 160.0,
+   "delta_vec_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "delta_source": "in_bag",
+   "delta_dir": "none",
+   "delta_mag_mm": 0.0,
+   "speed_cue": "natural",
+   "hand_start_cue": "forty_five",
+   "abort_flag": false,
+   "abort_cue_point": "none",
+   "start_location_id": "nominal",
+   "floor_mark": "none",
+   "start_elevation": "mid",
+   "start_radius": "far",
+   "standoff_level": "near",
+   "cap_engaged": false,
+   "cap_residual_mm": 0.0,
+   "defect": null,
+   "final_z_long_hold": false,
+   "commanded_commit_xyz": [
+    -0.2699042041698392,
+    0.7032017506093654,
+    0.4609953446716606
+   ],
+   "commanded_commit_quat": [
+    -0.7192945075596562,
+    0.030907334431842615,
+    0.021140379260773147,
+    0.6936953455498608
+   ],
+   "achieved_commit": {
+    "at_switch": {
+     "xyz_base": [
+      -0.2698421273912909,
+      0.7034487801402168,
+      0.4602559074937892
+     ],
+     "quat_base": [
+      0.7196477786774698,
+      -0.030207095027266928,
+      -0.020388766165308755,
+      -0.6933822209062284
+     ],
+     "n_samples": 40,
+     "export_agree_mm": 0.026645520485822284
+    },
+    "w0_500ms": {
+     "xyz_base": [
+      -0.26943434358599466,
+      0.7036489006627072,
+      0.46005306249758776
+     ],
+     "quat_base": [
+      0.7197317239695754,
+      -0.030395658562292205,
+      -0.02015205233196866,
+      -0.6932937647485061
+     ],
+     "n_samples": 500,
+     "export_agree_mm": 0.04909724918277089
+    }
+   },
+   "commit_pos": [
+    -0.2698421273912909,
+    0.7034487801402168,
+    0.4602559074937892
+   ],
+   "u_horiz_mocap": [
+    -0.996231,
+    -0.086737,
+    0.0
+   ],
+   "up_base": [
+    0.9989365812726744,
+    0.006420867771914585,
+    -0.04565609545632615
+   ],
+   "u_horiz_base": [
+    1.643154483133881e-05,
+    0.9902052608169835,
+    0.13961752651574252
+   ],
+   "p_fist_at_commit": [
+    -0.5877644427544858,
+    1.2233424722417656,
+    0.41759022588044026
+   ],
+   "standoff_m": 1.2468561234711517,
+   "head_height": 1.753678,
+   "h_commit": 1.1277,
+   "own_alpha": 0.643048,
+   "reach_offset_mm": 326.184177,
+   "lateral_offset_mm": 345.474639,
+   "l6_source": "contact_ref_reyawed",
+   "reg_dev_mm": 1.1944245476377229,
+   "contact": {
+    "t": 1787585101.7234576,
+    "sep_mm": 64.3382878466779,
+    "dz_mm": -39.95617798422324,
+    "method": "mocap_closest_approach_positive_floor"
+   },
+   "n_frames": 609,
+   "duration_s": 2.5333335399627686,
+   "fist_travel_mm": 514.1708538058003,
+   "ee_travel_mm": 130.9296896193066,
+   "hold_frac": 0.4555921052631579,
+   "hold_phase_frac": 0.5131578947368421,
+   "peak_fist_mps": 1.225065890244427,
+   "dt_med_ms": 4.166603088378906,
+   "dt_max_ms": 4.166841506958008,
+   "n_stall": 0,
+   "labelled_frac": {
+    "Observed_Hand": 1.0,
+    "Hat_Observed": 1.0,
+    "Observed_Torso": 1.0
+   },
+   "min_labelled_frac": 1.0,
+   "contact_state": {
+    "t": 1787585101.719291,
+    "p_obs": [
+     -0.2195441497653765,
+     0.8644992974686446,
+     0.42789345015184965
+    ],
+    "q_obs": [
+     -0.6439830659647482,
+     0.0026880495172481034,
+     -0.7488085429168498,
+     -0.1567301859731555
+    ],
+    "p_ctrl": [
+     -0.26305523909572825,
+     0.8218718580626481,
+     0.4048753082785923
+    ],
+    "q_ctrl": [
+     -0.755117996676019,
+     0.02613279531309566,
+     0.02032660447418779,
+     0.6547524091255181
+    ]
+   }
+  },
+  {
+   "subject": "D3_P5_Session",
+   "segment_idx": 19,
+   "take_idx": 7,
+   "realized_order_idx": 19,
+   "donning_id": "1",
+   "seed": 20260825,
+   "droppable_rank": 0,
+   "cell": "X-lat",
+   "d_realized_mm": 160.0,
+   "d_commanded_mm": 160.0,
+   "delta_vec_mm": [
+    0.0,
+    -90.0,
+    0.0
+   ],
+   "delta_source": "in_bag",
+   "delta_dir": "left",
+   "delta_mag_mm": 90.0,
+   "speed_cue": "natural",
+   "hand_start_cue": "at_side",
+   "abort_flag": false,
+   "abort_cue_point": "none",
+   "start_location_id": "nominal",
+   "floor_mark": "none",
+   "start_elevation": "low",
+   "start_radius": "far",
+   "standoff_level": "nominal",
+   "cap_engaged": false,
+   "cap_residual_mm": 0.0,
+   "defect": null,
+   "final_z_long_hold": false,
+   "commanded_commit_xyz": [
+    -0.27406513857217574,
+    0.8197295321742224,
+    0.38509074719711034
+   ],
+   "commanded_commit_quat": [
+    -0.7209125485266369,
+    0.030846959436384193,
+    0.021141406972408915,
+    0.692016331730391
+   ],
+   "achieved_commit": {
+    "at_switch": {
+     "xyz_base": [
+      -0.2738987900346486,
+      0.8196024944966661,
+      0.3837117716951646
+     ],
+     "quat_base": [
+      0.7212115513551098,
+      -0.029923722783885442,
+      -0.019838304240235,
+      -0.6917838612540632
+     ],
+     "n_samples": 40,
+     "export_agree_mm": 0.06469535652466352
+    },
+    "w0_500ms": {
+     "xyz_base": [
+      -0.2745390431530927,
+      0.8195213883065969,
+      0.3807058406152188
+     ],
+     "quat_base": [
+      0.7216744685070854,
+      -0.02716126646129713,
+      -0.01721240498150695,
+      -0.6914853290012645
+     ],
+     "n_samples": 500,
+     "export_agree_mm": 0.4090319038327903
+    }
+   },
+   "commit_pos": [
+    -0.2738987900346486,
+    0.8196024944966661,
+    0.3837117716951646
+   ],
+   "u_horiz_mocap": [
+    -0.996625,
+    -0.082089,
+    0.0
+   ],
+   "up_base": [
+    0.9988695226575737,
+    0.006944549405106526,
+    -0.04702605596252735
+   ],
+   "u_horiz_base": [
+    -0.0004917758509537058,
+    0.9907279805023573,
+    0.1358595648168833
+   ],
+   "p_fist_at_commit": [
+    -0.5868299857235757,
+    1.4341615875679234,
+    0.5149877770960638
+   ],
+   "standoff_m": 1.3520539437881647,
+   "head_height": 1.760608,
+   "h_commit": 1.1277,
+   "own_alpha": 0.640518,
+   "reach_offset_mm": 327.473015,
+   "lateral_offset_mm": 346.839698,
+   "l6_source": "contact_ref_reyawed",
+   "reg_dev_mm": 4.406637833995528,
+   "contact": {
+    "t": 1787585117.3151257,
+    "sep_mm": 54.50697157494742,
+    "dz_mm": -51.034087613299974,
+    "method": "mocap_closest_approach_positive_floor"
+   },
+   "n_frames": 393,
+   "duration_s": 1.633333683013916,
+   "fist_travel_mm": 632.9954438984175,
+   "ee_travel_mm": 140.58493875663768,
+   "hold_frac": 0.37244897959183676,
+   "hold_phase_frac": 0.413265306122449,
+   "peak_fist_mps": 1.0399259419957425,
+   "dt_med_ms": 4.166603088378906,
+   "dt_max_ms": 4.166841506958008,
+   "n_stall": 0,
+   "labelled_frac": {
+    "Observed_Hand": 1.0,
+    "Hat_Observed": 1.0,
+    "Observed_Torso": 1.0
+   },
+   "min_labelled_frac": 1.0,
+   "contact_state": {
+    "t": 1787585117.310959,
+    "p_obs": [
+     -0.19454083916424247,
+     0.9518772930864547,
+     0.3903163448403639
+    ],
+    "q_obs": [
+     -0.7071126004252103,
+     0.053722740994535834,
+     -0.6969770096333152,
+     -0.10643629767392665
+    ],
+    "p_ctrl": [
+     -0.24704561756692994,
+     0.9570682600717124,
+     0.3713266694139825
+    ],
+    "q_ctrl": [
+     -0.7162844228039176,
+     -0.00684192489699477,
+     -1.8554962492811592e-05,
+     0.6977749016465669
+    ]
+   }
+  },
+  {
+   "subject": "D3_P5_Session",
+   "segment_idx": 20,
+   "take_idx": 18,
+   "realized_order_idx": 20,
+   "donning_id": "1",
+   "seed": 20260825,
+   "droppable_rank": 0,
+   "cell": "X-vert",
+   "d_realized_mm": 160.0,
+   "d_commanded_mm": 160.0,
+   "delta_vec_mm": [
+    0.0,
+    0.0,
+    -100.0
+   ],
+   "delta_source": "in_bag",
+   "delta_dir": "down",
+   "delta_mag_mm": 100.0,
+   "speed_cue": "natural",
+   "hand_start_cue": "forty_five",
+   "abort_flag": false,
+   "abort_cue_point": "none",
+   "start_location_id": "nominal",
+   "floor_mark": "none",
+   "start_elevation": "mid",
+   "start_radius": "far",
+   "standoff_level": "nominal",
+   "cap_engaged": false,
+   "cap_residual_mm": 0.0,
+   "defect": null,
+   "final_z_long_hold": false,
+   "commanded_commit_xyz": [
+    -0.37033415817273374,
+    0.8325808164138545,
+    0.473364039688116
+   ],
+   "commanded_commit_quat": [
+    -0.726031685694506,
+    0.03074936784320028,
+    0.021100665002683105,
+    0.6866492770558215
+   ],
+   "achieved_commit": {
+    "at_switch": {
+     "xyz_base": [
+      -0.369316530193625,
+      0.8328213932583527,
+      0.47322699809607843
+     ],
+     "quat_base": [
+      0.7259792567184437,
+      -0.03137272376225986,
+      -0.020893014762492137,
+      -0.686682861991187
+     ],
+     "n_samples": 40,
+     "export_agree_mm": 0.04076680630730548
+    },
+    "w0_500ms": {
+     "xyz_base": [
+      -0.36788015749987113,
+      0.8334319941013181,
+      0.4731954716873837
+     ],
+     "quat_base": [
+      0.7259698781543203,
+      -0.03201951275153603,
+      -0.020324250388260863,
+      -0.6866799921811548
+     ],
+     "n_samples": 500,
+     "export_agree_mm": 0.06290212677701854
+    }
+   },
+   "commit_pos": [
+    -0.369316530193625,
+    0.8328213932583527,
+    0.47322699809607843
+   ],
+   "u_horiz_mocap": [
+    -0.997733,
+    -0.067295,
+    0.0
+   ],
+   "up_base": [
+    0.998940078770125,
+    0.006428091678884251,
+    -0.045578489050255466
+   ],
+   "u_horiz_base": [
+    -0.0008904757090174701,
+    0.9927140903389511,
+    0.1204894111925234
+   ],
+   "p_fist_at_commit": [
+    -0.596919954756095,
+    1.3134507818740315,
+    0.41255354860025084
+   ],
+   "standoff_m": 1.376413809094922,
+   "head_height": 1.787815,
+   "h_commit": 1.1277,
+   "own_alpha": 0.63077,
+   "reach_offset_mm": 332.533594,
+   "lateral_offset_mm": 352.19956,
+   "l6_source": "contact_ref_reyawed",
+   "reg_dev_mm": 0.7786019522193043,
+   "contact": {
+    "t": 1787585129.0194438,
+    "sep_mm": 52.724470621837696,
+    "dz_mm": -34.09170672475037,
+    "method": "mocap_closest_approach_positive_floor"
+   },
+   "n_frames": 607,
+   "duration_s": 2.5250000953674316,
+   "fist_travel_mm": 469.3051378756795,
+   "ee_travel_mm": 88.29150359659543,
+   "hold_frac": 0.44554455445544555,
+   "hold_phase_frac": 0.5396039603960396,
+   "peak_fist_mps": 1.1214190077185413,
+   "dt_med_ms": 4.166603088378906,
+   "dt_max_ms": 4.166841506958008,
+   "n_stall": 0,
+   "labelled_frac": {
+    "Observed_Hand": 1.0,
+    "Hat_Observed": 1.0,
+    "Observed_Torso": 1.0
+   },
+   "min_labelled_frac": 1.0,
+   "contact_state": {
+    "t": 1787585129.0152771,
+    "p_obs": [
+     -0.30431279227583685,
+     0.9496513449611335,
+     0.4585930384202219
+    ],
+    "q_obs": [
+     -0.6604438775959278,
+     0.045944255940145395,
+     -0.7198192861082136,
+     -0.20871800410799157
+    ],
+    "p_ctrl": [
+     -0.3421878095468498,
+     0.9129549925206867,
+     0.4480409905911966
+    ],
+    "q_ctrl": [
+     -0.7419784794018041,
+     0.06096788528950094,
+     0.056183020023209566,
+     0.665277627257211
+    ]
+   }
+  },
+  {
+   "subject": "D3_P5_Session",
+   "segment_idx": 21,
+   "take_idx": 15,
+   "realized_order_idx": 21,
+   "donning_id": "1",
+   "seed": 20260825,
+   "droppable_rank": 0,
+   "cell": "X-vert",
+   "d_realized_mm": 160.0,
+   "d_commanded_mm": 160.0,
+   "delta_vec_mm": [
+    0.0,
+    0.0,
+    60.0
+   ],
+   "delta_source": "in_bag",
+   "delta_dir": "up",
+   "delta_mag_mm": 60.0,
+   "speed_cue": "natural",
+   "hand_start_cue": "forty_five",
+   "abort_flag": false,
+   "abort_cue_point": "none",
+   "start_location_id": "nominal",
+   "floor_mark": "none",
+   "start_elevation": "mid",
+   "start_radius": "far",
+   "standoff_level": "nominal",
+   "cap_engaged": false,
+   "cap_residual_mm": 0.0,
+   "defect": null,
+   "final_z_long_hold": false,
+   "commanded_commit_xyz": [
+    -0.21096487357901417,
+    0.8239309836067168,
+    0.4596226720763348
+   ],
+   "commanded_commit_quat": [
+    -0.7256737389843111,
+    0.03075698785323441,
+    0.02109762523517569,
+    0.6870273083773033
+   ],
+   "achieved_commit": {
+    "at_switch": {
+     "xyz_base": [
+      -0.2105834186608459,
+      0.8240818969545328,
+      0.45851395047322835
+     ],
+     "quat_base": [
+      0.7260111369201733,
+      -0.0300876008708284,
+      -0.01970638751568093,
+      -0.6867417444955543
+     ],
+     "n_samples": 40,
+     "export_agree_mm": 0.08452687616924567
+    },
+    "w0_500ms": {
+     "xyz_base": [
+      -0.20871575189684763,
+      0.8245619046436626,
+      0.45849236930104786
+     ],
+     "quat_base": [
+      0.7259830362494609,
+      -0.030898998920390164,
+      -0.018913646912339373,
+      -0.6867577133925814
+     ],
+     "n_samples": 500,
+     "export_agree_mm": 0.06738315409518489
+    }
+   },
+   "commit_pos": [
+    -0.2105834186608459,
+    0.8240818969545328,
+    0.45851395047322835
+   ],
+   "u_horiz_mocap": [
+    -0.997662,
+    -0.068334,
+    0.0
+   ],
+   "up_base": [
+    0.9989446449101926,
+    0.0066102637167387845,
+    -0.04545218167310022
+   ],
+   "u_horiz_base": [
+    -0.0010477256028924324,
+    0.9926109362835401,
+    0.12133191353215828
+   ],
+   "p_fist_at_commit": [
+    -0.6023319817378743,
+    1.3334525671706194,
+    0.43901405155236606
+   ],
+   "standoff_m": 1.360732814706477,
+   "head_height": 1.757543,
+   "h_commit": 1.1277,
+   "own_alpha": 0.641634,
+   "reach_offset_mm": 326.902995,
+   "lateral_offset_mm": 346.235968,
+   "l6_source": "contact_ref_reyawed",
+   "reg_dev_mm": 0.9137335497834016,
+   "contact": {
+    "t": 1787585140.3611116,
+    "sep_mm": 46.7677167455571,
+    "dz_mm": -20.955660089311934,
+    "method": "mocap_closest_approach_positive_floor"
+   },
+   "n_frames": 557,
+   "duration_s": 2.316666841506958,
+   "fist_travel_mm": 552.6560432642489,
+   "ee_travel_mm": 98.60463847447535,
+   "hold_frac": 0.4154676258992806,
+   "hold_phase_frac": 0.5143884892086331,
+   "peak_fist_mps": 1.3504171264478098,
+   "dt_med_ms": 4.166603088378906,
+   "dt_max_ms": 4.166841506958008,
+   "n_stall": 0,
+   "labelled_frac": {
+    "Observed_Hand": 1.0,
+    "Hat_Observed": 1.0,
+    "Observed_Torso": 1.0
+   },
+   "min_labelled_frac": 1.0,
+   "contact_state": {
+    "t": 1787585140.356945,
+    "p_obs": [
+     -0.19742989464479122,
+     0.9574729256246671,
+     0.4456388369062292
+    ],
+    "q_obs": [
+     -0.6699255592271242,
+     -0.01976972500348245,
+     -0.7336743548736752,
+     -0.11194125275432823
+    ],
+    "p_ctrl": [
+     -0.22172018964835216,
+     0.9187650017388039,
+     0.43334645206244915
+    ],
+    "q_ctrl": [
+     -0.7311235609126151,
+     -0.008529933382569839,
+     0.0067763982691710425,
+     0.6821580896987474
+    ]
+   }
+  },
+  {
+   "subject": "D3_P5_Session",
+   "segment_idx": 22,
+   "take_idx": 20,
+   "realized_order_idx": 22,
+   "donning_id": "1",
+   "seed": 20260825,
+   "droppable_rank": 3,
+   "cell": "X-obl",
+   "d_realized_mm": 160.0,
+   "d_commanded_mm": 160.0,
+   "delta_vec_mm": [
+    0.0,
+    -98.995,
+    98.995
+   ],
+   "delta_source": "in_bag",
+   "delta_dir": "left_up",
+   "delta_mag_mm": 140.0,
+   "speed_cue": "natural",
+   "hand_start_cue": "hip_front",
+   "abort_flag": false,
+   "abort_cue_point": "none",
+   "start_location_id": "nominal",
+   "floor_mark": "none",
+   "start_elevation": "mid",
+   "start_radius": "far",
+   "standoff_level": "nominal",
+   "cap_engaged": false,
+   "cap_residual_mm": 0.0,
+   "defect": null,
+   "final_z_long_hold": false,
+   "commanded_commit_xyz": [
+    -0.17634691099390998,
+    0.8399900069353529,
+    0.3625135891004361
+   ],
+   "commanded_commit_quat": [
+    -0.7270022991543734,
+    0.030710768003603693,
+    0.021098792895875643,
+    0.6856233271200891
+   ],
+   "achieved_commit": {
+    "at_switch": {
+     "xyz_base": [
+      -0.17685557793553733,
+      0.8399487511520128,
+      0.36223904115458627
+     ],
+     "quat_base": [
+      0.7271167179308616,
+      -0.02987908901531433,
+      -0.020713028670260092,
+      -0.6855505006842105
+     ],
+     "n_samples": 40,
+     "export_agree_mm": 0.08686602754046008
+    },
+    "w0_500ms": {
+     "xyz_base": [
+      -0.17934937309596385,
+      0.8394179299487322,
+      0.3622669402332678
+     ],
+     "quat_base": [
+      0.7271531061963318,
+      -0.02882026029111273,
+      -0.02175549759498273,
+      -0.6855249456220929
+     ],
+     "n_samples": 500,
+     "export_agree_mm": 0.2994389976589986
+    }
+   },
+   "commit_pos": [
+    -0.17685557793553733,
+    0.8399487511520128,
+    0.36223904115458627
+   ],
+   "u_horiz_mocap": [
+    -0.997919,
+    -0.064476,
+    0.0
+   ],
+   "up_base": [
+    0.9989136158764946,
+    0.006741470986868892,
+    -0.046110092013359916
+   ],
+   "u_horiz_base": [
+    -0.0012566784609961122,
+    0.9930174510828675,
+    0.11795866963106405
+   ],
+   "p_fist_at_commit": [
+    -0.5884922755423061,
+    1.2911347083738312,
+    0.36564865888998854
+   ],
+   "standoff_m": 1.3689303668097845,
+   "head_height": 1.783992,
+   "h_commit": 1.1277,
+   "own_alpha": 0.632122,
+   "reach_offset_mm": 331.822422,
+   "lateral_offset_mm": 351.446328,
+   "l6_source": "contact_ref_reyawed",
+   "reg_dev_mm": 1.6614267964615064,
+   "contact": {
+    "t": 1787585270.3533025,
+    "sep_mm": 48.07868618170516,
+    "dz_mm": -43.49320420867886,
+    "method": "mocap_closest_approach_positive_floor"
+   },
+   "n_frames": 415,
+   "duration_s": 1.7249999046325684,
+   "fist_travel_mm": 584.9062575800208,
+   "ee_travel_mm": 85.28927566669283,
+   "hold_frac": 0.5,
+   "hold_phase_frac": 0.5410628019323671,
+   "peak_fist_mps": 1.226518799925189,
+   "dt_med_ms": 4.166603088378906,
+   "dt_max_ms": 4.166841506958008,
+   "n_stall": 0,
+   "labelled_frac": {
+    "Observed_Hand": 1.0,
+    "Hat_Observed": 1.0,
+    "Observed_Torso": 1.0
+   },
+   "min_labelled_frac": 1.0,
+   "contact_state": {
+    "t": 1787585270.3491359,
+    "p_obs": [
+     -0.13471103323935152,
+     0.9214085485903959,
+     0.3534670395942261
+    ],
+    "q_obs": [
+     -0.6920887344970071,
+     -0.04011394147375518,
+     -0.7124051244440742,
+     -0.10900914616487192
+    ],
+    "p_ctrl": [
+     -0.17974837612484892,
+     0.9205000870421692,
+     0.3342849117637663
+    ],
+    "q_ctrl": [
+     -0.734013233317685,
+     0.021765066431576965,
+     0.01978236714298653,
+     0.6784979831568898
+    ]
+   }
+  },
+  {
+   "subject": "D3_P5_Session",
+   "segment_idx": 23,
+   "take_idx": 14,
+   "realized_order_idx": 23,
+   "donning_id": "1",
+   "seed": 20260825,
+   "droppable_rank": 0,
+   "cell": "X-lat",
+   "d_realized_mm": 160.0,
+   "d_commanded_mm": 160.0,
+   "delta_vec_mm": [
+    0.0,
+    140.0,
+    0.0
+   ],
+   "delta_source": "in_bag",
+   "delta_dir": "right",
+   "delta_mag_mm": 140.0,
+   "speed_cue": "natural",
+   "hand_start_cue": "hip_front",
+   "abort_flag": false,
+   "abort_cue_point": "none",
+   "start_location_id": "nominal",
+   "floor_mark": "none",
+   "start_elevation": "mid",
+   "start_radius": "far",
+   "standoff_level": "nominal",
+   "cap_engaged": false,
+   "cap_residual_mm": 0.0,
+   "defect": null,
+   "final_z_long_hold": false,
+   "commanded_commit_xyz": [
+    -0.26508613863453356,
+    0.7924380976903537,
+    0.5841123184326285
+   ],
+   "commanded_commit_quat": [
+    -0.7339717669864275,
+    0.03054638956018491,
+    0.02104982144534646,
+    0.6781661067679349
+   ],
+   "achieved_commit": {
+    "at_switch": {
+     "xyz_base": [
+      -0.2645866679215126,
+      0.7927692240712024,
+      0.5827067846024855
+     ],
+     "quat_base": [
+      0.73438618110416,
+      -0.030098211546509712,
+      -0.01979550325331391,
+      -0.6777751638381991
+     ],
+     "n_samples": 40,
+     "export_agree_mm": 0.04326988898898858
+    },
+    "w0_500ms": {
+     "xyz_base": [
+      -0.26165423467753296,
+      0.7937459362434319,
+      0.5826897553742828
+     ],
+     "quat_base": [
+      0.734577946627112,
+      -0.02512867912216521,
+      -0.012694568473711908,
+      -0.6779399956824622
+     ],
+     "n_samples": 492,
+     "export_agree_mm": 0.5336632449694161
+    }
+   },
+   "commit_pos": [
+    -0.2645866679215126,
+    0.7927692240712024,
+    0.5827067846024855
+   ],
+   "u_horiz_mocap": [
+    -0.999028,
+    -0.044089,
+    0.0
+   ],
+   "up_base": [
+    0.9989312481018959,
+    0.0066633692549743495,
+    -0.045737960992593585
+   ],
+   "u_horiz_base": [
+    -0.0021763835683705386,
+    0.9952375513813492,
+    0.09745903949875244
+   ],
+   "p_fist_at_commit": [
+    -0.5928065749840776,
+    1.2913070289685658,
+    0.3270078886712997
+   ],
+   "standoff_m": 1.3379554580561512,
+   "head_height": 1.783802,
+   "h_commit": 1.1277,
+   "own_alpha": 0.632189,
+   "reach_offset_mm": 331.787228,
+   "lateral_offset_mm": 351.409054,
+   "l6_source": "contact_ref_reyawed",
+   "reg_dev_mm": 0.6121421403563353,
+   "contact": {
+    "t": 1787585281.7950258,
+    "sep_mm": 51.87482464778333,
+    "dz_mm": -28.145533158292714,
+    "method": "mocap_closest_approach_positive_floor"
+   },
+   "n_frames": 501,
+   "duration_s": 2.083333730697632,
+   "fist_travel_mm": 523.3404365777959,
+   "ee_travel_mm": 143.3825726719193,
+   "hold_frac": 0.334,
+   "hold_phase_frac": 0.454,
+   "peak_fist_mps": 1.384501728594057,
+   "dt_med_ms": 4.166603088378906,
+   "dt_max_ms": 4.166841506958008,
+   "n_stall": 0,
+   "labelled_frac": {
+    "Observed_Hand": 1.0,
+    "Hat_Observed": 1.0,
+    "Observed_Torso": 1.0
+   },
+   "min_labelled_frac": 1.0,
+   "contact_state": {
+    "t": 1787585281.7908592,
+    "p_obs": [
+     -0.23292288335660438,
+     0.9433106331182677,
+     0.4797986199210713
+    ],
+    "q_obs": [
+     -0.6766590855807452,
+     -0.04309673510793228,
+     -0.6880239416656557,
+     -0.2586468809379327
+    ],
+    "p_ctrl": [
+     -0.2632327737993178,
+     0.9027191389260574,
+     0.49074567730339497
+    ],
+    "q_ctrl": [
+     -0.7517590193270476,
+     0.04002072035776423,
+     0.025386098958526906,
+     0.657732669693508
+    ]
+   }
+  },
+  {
+   "subject": "D3_P5_Session",
+   "segment_idx": 24,
+   "take_idx": 38,
+   "realized_order_idx": 24,
+   "donning_id": "1",
+   "seed": 20260825,
+   "droppable_rank": 1,
+   "cell": "A",
+   "d_realized_mm": 160.0,
+   "d_commanded_mm": 160.0,
+   "delta_vec_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "delta_source": "in_bag",
+   "delta_dir": "none",
+   "delta_mag_mm": 0.0,
+   "speed_cue": "natural",
+   "hand_start_cue": "at_side",
+   "abort_flag": true,
+   "abort_cue_point": "late",
+   "start_location_id": "nominal",
+   "floor_mark": "none",
+   "start_elevation": "low",
+   "start_radius": "far",
+   "standoff_level": "nominal",
+   "cap_engaged": false,
+   "cap_residual_mm": 0.0,
+   "defect": null,
+   "final_z_long_hold": false,
+   "commanded_commit_xyz": [
+    -0.27189777174991425,
+    0.818635778010047,
+    0.440822984065528
+   ],
+   "commanded_commit_quat": [
+    -0.7349267015620825,
+    0.030513006739186433,
+    0.021039882594319007,
+    0.677132943439639
+   ],
+   "achieved_commit": {
+    "at_switch": {
+     "xyz_base": [
+      -0.27207154609883377,
+      0.8187741056339544,
+      0.43981864118993064
+     ],
+     "quat_base": [
+      0.7352447878918861,
+      -0.02951591451822766,
+      -0.02019900676438164,
+      -0.676857379950681
+     ],
+     "n_samples": 40,
+     "export_agree_mm": 0.01700895413398502
+    },
+    "w0_500ms": {
+     "xyz_base": [
+      -0.2721073925592609,
+      0.8187794958161881,
+      0.439758472052065
+     ],
+     "quat_base": [
+      0.7352690967728285,
+      -0.029491265669038924,
+      -0.02020532404135281,
+      -0.6768318590761605
+     ],
+     "n_samples": 500,
+     "export_agree_mm": 0.013572737492287795
+    }
+   },
+   "commit_pos": [
+    -0.27207154609883377,
+    0.8187741056339544,
+    0.43981864118993064
+   ],
+   "u_horiz_mocap": [
+    -0.999148,
+    -0.041277,
+    0.0
+   ],
+   "up_base": [
+    0.9989246319735556,
+    0.006911135861028539,
+    -0.04584556508111315
+   ],
+   "u_horiz_base": [
+    -0.00253097898481797,
+    0.9954819607783864,
+    0.09491984272636109
+   ],
+   "p_fist_at_commit": [
+    -0.5933299588448107,
+    1.4097067701601138,
+    0.46116298863350813
+   ],
+   "standoff_m": 1.346272981167993,
+   "head_height": 1.767776,
+   "h_commit": 1.1277,
+   "own_alpha": 0.63792,
+   "reach_offset_mm": 328.806425,
+   "lateral_offset_mm": 348.251966,
+   "l6_source": "contact_ref_reyawed",
+   "reg_dev_mm": 1.0969731081481864,
+   "contact": {
+    "t": 1787585295.157527,
+    "sep_mm": 122.25268963989117,
+    "dz_mm": -83.94936483723203,
+    "method": "mocap_closest_approach_positive_floor"
+   },
+   "n_frames": 441,
+   "duration_s": 1.8333334922790527,
+   "fist_travel_mm": 634.0543594498025,
+   "ee_travel_mm": 37.74454778563765,
+   "hold_frac": 0.43636363636363634,
+   "hold_phase_frac": 0.4954545454545455,
+   "peak_fist_mps": 1.0849813734410145,
+   "dt_med_ms": 4.166603088378906,
+   "dt_max_ms": 4.166841506958008,
+   "n_stall": 0,
+   "labelled_frac": {
+    "Observed_Hand": 1.0,
+    "Hat_Observed": 1.0,
+    "Observed_Torso": 1.0
+   },
+   "min_labelled_frac": 1.0,
+   "contact_state": {
+    "t": 1787585295.1533604,
+    "p_obs": [
+     -0.17859841168223412,
+     0.9313879687445688,
+     0.46599744174576996
+    ],
+    "q_obs": [
+     -0.48527644413038223,
+     -0.04467882642104149,
+     -0.8552565320165598,
+     -0.17620113417574199
+    ],
+    "p_ctrl": [
+     -0.2642136225464011,
+     0.8530885504502251,
+     0.42622500261922425
+    ],
+    "q_ctrl": [
+     -0.7415968873289351,
+     0.028372341866575432,
+     0.017614743050196856,
+     0.6700140205610003
+    ]
+   }
+  },
+  {
+   "subject": "D3_P5_Session",
+   "segment_idx": 25,
+   "take_idx": 16,
+   "realized_order_idx": 25,
+   "donning_id": "1",
+   "seed": 20260825,
+   "droppable_rank": 0,
+   "cell": "X-vert",
+   "d_realized_mm": 160.0,
+   "d_commanded_mm": 160.0,
+   "delta_vec_mm": [
+    0.0,
+    0.0,
+    100.0
+   ],
+   "delta_source": "in_bag",
+   "delta_dir": "up",
+   "delta_mag_mm": 100.0,
+   "speed_cue": "natural",
+   "hand_start_cue": "at_side",
+   "abort_flag": false,
+   "abort_cue_point": "none",
+   "start_location_id": "nominal",
+   "floor_mark": "none",
+   "start_elevation": "low",
+   "start_radius": "far",
+   "standoff_level": "nominal",
+   "cap_engaged": false,
+   "cap_residual_mm": 0.0,
+   "defect": null,
+   "final_z_long_hold": false,
+   "commanded_commit_xyz": [
+    -0.1720974199340337,
+    0.8059077343260305,
+    0.4327786366181323
+   ],
+   "commanded_commit_quat": [
+    -0.736171749711754,
+    0.030492424429616676,
+    0.021027555457107057,
+    0.6757804442940304
+   ],
+   "achieved_commit": {
+    "at_switch": {
+     "xyz_base": [
+      -0.1716941267690162,
+      0.805877301639506,
+      0.4305393136818402
+     ],
+     "quat_base": [
+      0.7370202389603221,
+      -0.02980554360184673,
+      -0.019879423047391005,
+      -0.6749204438100619
+     ],
+     "n_samples": 40,
+     "export_agree_mm": 0.07991367504103082
+    },
+    "w0_500ms": {
+     "xyz_base": [
+      -0.16806278304457442,
+      0.8066291259142158,
+      0.43043833508572926
+     ],
+     "quat_base": [
+      0.736993360629695,
+      -0.031466551085895356,
+      -0.01835578834641309,
+      -0.674917556139036
+     ],
+     "n_samples": 500,
+     "export_agree_mm": 0.8640541428392159
+    }
+   },
+   "commit_pos": [
+    -0.1716941267690162,
+    0.805877301639506,
+    0.4305393136818402
+   ],
+   "u_horiz_mocap": [
+    -0.999293,
+    -0.037603,
+    0.0
+   ],
+   "up_base": [
+    0.9989382349687959,
+    0.006777815595901293,
+    -0.045568233816712544
+   ],
+   "u_horiz_base": [
+    -0.0026095487441453813,
+    0.9958552616849643,
+    0.09091739925736617
+   ],
+   "p_fist_at_commit": [
+    -0.5984727291364028,
+    1.4406716977427618,
+    0.472352771270202
+   ],
+   "standoff_m": 1.332367492065074,
+   "head_height": 1.774221,
+   "h_commit": 1.1277,
+   "own_alpha": 0.635603,
+   "reach_offset_mm": 330.005117,
+   "lateral_offset_mm": 349.521549,
+   "l6_source": "contact_ref_reyawed",
+   "reg_dev_mm": 0.21833460559412277,
+   "contact": {
+    "t": 1787585307.2618623,
+    "sep_mm": 49.51450350610361,
+    "dz_mm": -21.27999831126326,
+    "method": "mocap_closest_approach_positive_floor"
+   },
+   "n_frames": 551,
+   "duration_s": 2.2916669845581055,
+   "fist_travel_mm": 655.1675787300412,
+   "ee_travel_mm": 104.450483617323,
+   "hold_frac": 0.46545454545454545,
+   "hold_phase_frac": 0.5036363636363637,
+   "peak_fist_mps": 1.5360273343678938,
+   "dt_med_ms": 4.166603088378906,
+   "dt_max_ms": 4.166841506958008,
+   "n_stall": 0,
+   "labelled_frac": {
+    "Observed_Hand": 1.0,
+    "Hat_Observed": 1.0,
+    "Observed_Torso": 1.0
+   },
+   "min_labelled_frac": 1.0,
+   "contact_state": {
+    "t": 1787585307.2576957,
+    "p_obs": [
+     -0.17198871428649976,
+     0.9449139148057826,
+     0.42798309370877163
+    ],
+    "q_obs": [
+     -0.6660973634831882,
+     -0.025235130154896146,
+     -0.7350960532802541,
+     -0.12373876926252697
+    ],
+    "p_ctrl": [
+     -0.19731249455647792,
+     0.9053366662805775,
+     0.4115479656525273
+    ],
+    "q_ctrl": [
+     -0.7371358810921561,
+     -0.021357119024736224,
+     0.016784480627537592,
+     0.6751983763928331
+    ]
+   }
+  },
+  {
+   "subject": "D3_P5_Session",
+   "segment_idx": 26,
+   "take_idx": 42,
+   "realized_order_idx": 26,
+   "donning_id": "1",
+   "seed": 20260825,
+   "droppable_rank": 0,
+   "cell": "Z",
+   "d_realized_mm": 160.0,
+   "d_commanded_mm": 160.0,
+   "delta_vec_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "delta_source": "in_bag",
+   "delta_dir": "none",
+   "delta_mag_mm": 0.0,
+   "speed_cue": "natural",
+   "hand_start_cue": "at_side",
+   "abort_flag": false,
+   "abort_cue_point": "none",
+   "start_location_id": "nominal",
+   "floor_mark": "none",
+   "start_elevation": "low",
+   "start_radius": "far",
+   "standoff_level": "nominal",
+   "cap_engaged": false,
+   "cap_residual_mm": 0.0,
+   "defect": null,
+   "final_z_long_hold": false,
+   "commanded_commit_xyz": [
+    -0.2717627343392597,
+    0.8045444637792029,
+    0.4446426104901178
+   ],
+   "commanded_commit_quat": [
+    -0.7331960920697987,
+    0.030570589983246514,
+    0.021044102478670283,
+    0.6790037373627033
+   ],
+   "achieved_commit": {
+    "at_switch": {
+     "xyz_base": [
+      -0.2704043542454179,
+      0.8047165641867192,
+      0.44333382497669466
+     ],
+     "quat_base": [
+      0.733589510492833,
+      -0.030511573801597303,
+      -0.019597201802405487,
+      -0.6786246559332716
+     ],
+     "n_samples": 40,
+     "export_agree_mm": 0.04502443628814897
+    },
+    "w0_500ms": {
+     "xyz_base": [
+      -0.2676860989919846,
+      0.8042927574657315,
+      0.4414843400647792
+     ],
+     "quat_base": [
+      0.7342021753310771,
+      -0.03184189886017996,
+      -0.018262598685472677,
+      -0.6779378560792618
+     ],
+     "n_samples": 500,
+     "export_agree_mm": 0.47745255322439056
+    }
+   },
+   "commit_pos": [
+    -0.2704043542454179,
+    0.8047165641867192,
+    0.44333382497669466
+   ],
+   "u_horiz_mocap": [
+    -0.998924,
+    -0.046371,
+    0.0
+   ],
+   "up_base": [
+    0.9989447335373187,
+    0.006787021677312155,
+    -0.045424175004134815
+   ],
+   "u_horiz_base": [
+    -0.0022312437838356417,
+    0.9950245126590707,
+    0.09960255105044022
+   ],
+   "p_fist_at_commit": [
+    -0.6021017881093143,
+    1.4545837730145665,
+    0.4798600129773926
+   ],
+   "standoff_m": 1.335455388236424,
+   "head_height": 1.77429,
+   "h_commit": 1.1277,
+   "own_alpha": 0.635578,
+   "reach_offset_mm": 330.017954,
+   "lateral_offset_mm": 349.535145,
+   "l6_source": "contact_ref_reyawed",
+   "reg_dev_mm": 0.6066943217137971,
+   "contact": {
+    "t": 1787585318.845197,
+    "sep_mm": 51.42948403483913,
+    "dz_mm": -49.96369756206987,
+    "method": "mocap_closest_approach_positive_floor"
+   },
+   "n_frames": 483,
+   "duration_s": 2.008333444595337,
+   "fist_travel_mm": 679.4342912203185,
+   "ee_travel_mm": 124.09634301374905,
+   "hold_frac": 0.5456431535269709,
+   "hold_phase_frac": 0.6016597510373444,
+   "peak_fist_mps": 1.3894443171913213,
+   "dt_med_ms": 4.166603088378906,
+   "dt_max_ms": 4.166841506958008,
+   "n_stall": 0,
+   "labelled_frac": {
+    "Observed_Hand": 1.0,
+    "Hat_Observed": 1.0,
+    "Observed_Torso": 1.0
+   },
+   "min_labelled_frac": 1.0,
+   "contact_state": {
+    "t": 1787585318.8410301,
+    "p_obs": [
+     -0.19170519637747896,
+     0.9155130312216315,
+     0.4306304001453143
+    ],
+    "q_obs": [
+     -0.6938620727889684,
+     -0.034319007580164936,
+     -0.6957873531581468,
+     -0.1823666330469729
+    ],
+    "p_ctrl": [
+     -0.24221261232935976,
+     0.923854786100094,
+     0.4231233862456863
+    ],
+    "q_ctrl": [
+     -0.7371019467762034,
+     0.031037411397086594,
+     0.0052443205542259865,
+     0.6750480695879542
+    ]
+   }
+  },
+  {
+   "subject": "D3_P5_Session",
+   "segment_idx": 27,
+   "take_idx": 19,
+   "realized_order_idx": 27,
+   "donning_id": "1",
+   "seed": 20260825,
+   "droppable_rank": 0,
+   "cell": "X-obl",
+   "d_realized_mm": 160.0,
+   "d_commanded_mm": 160.0,
+   "delta_vec_mm": [
+    0.0,
+    -63.64,
+    63.64
+   ],
+   "delta_source": "in_bag",
+   "delta_dir": "left_up",
+   "delta_mag_mm": 90.0,
+   "speed_cue": "natural",
+   "hand_start_cue": "at_side",
+   "abort_flag": false,
+   "abort_cue_point": "none",
+   "start_location_id": "nominal",
+   "floor_mark": "none",
+   "start_elevation": "low",
+   "start_radius": "far",
+   "standoff_level": "nominal",
+   "cap_engaged": false,
+   "cap_residual_mm": 0.0,
+   "defect": null,
+   "final_z_long_hold": false,
+   "commanded_commit_xyz": [
+    -0.2104277907697618,
+    0.8072450295123059,
+    0.3889384255831001
+   ],
+   "commanded_commit_quat": [
+    -0.7289400845182104,
+    0.030670396597477133,
+    0.021079392572195377,
+    0.6835651681909525
+   ],
+   "achieved_commit": {
+    "at_switch": {
+     "xyz_base": [
+      -0.2098438528947315,
+      0.8071347676282061,
+      0.38721182491655126
+     ],
+     "quat_base": [
+      0.7294620394386823,
+      -0.029895021044007763,
+      -0.019066278776126266,
+      -0.6831016745319601
+     ],
+     "n_samples": 40,
+     "export_agree_mm": 0.03203445571806981
+    },
+    "w0_500ms": {
+     "xyz_base": [
+      -0.21038032907820567,
+      0.807083004875013,
+      0.3855177799501514
+     ],
+     "quat_base": [
+      0.7297940132471504,
+      -0.028092768349640695,
+      -0.017399285117782666,
+      -0.6828680395746032
+     ],
+     "n_samples": 500,
+     "export_agree_mm": 0.5080980556702339
+    }
+   },
+   "commit_pos": [
+    -0.2098438528947315,
+    0.8071347676282061,
+    0.38721182491655126
+   ],
+   "u_horiz_mocap": [
+    -0.998268,
+    -0.058832,
+    0.0
+   ],
+   "up_base": [
+    0.9989320018883493,
+    0.00674542005859563,
+    -0.04570946194791442
+   ],
+   "u_horiz_base": [
+    -0.0015736734517768007,
+    0.9936790937866107,
+    0.11224787824848687
+   ],
+   "p_fist_at_commit": [
+    -0.5958133999019738,
+    1.4685567129089825,
+    0.49105716672716654
+   ],
+   "standoff_m": 1.3361506085096966,
+   "head_height": 1.774298,
+   "h_commit": 1.1277,
+   "own_alpha": 0.635575,
+   "reach_offset_mm": 330.019508,
+   "lateral_offset_mm": 349.536791,
+   "l6_source": "contact_ref_reyawed",
+   "reg_dev_mm": 0.5307212074150839,
+   "contact": {
+    "t": 1787585330.453531,
+    "sep_mm": 58.555200943838265,
+    "dz_mm": -54.29283815726627,
+    "method": "mocap_closest_approach_positive_floor"
+   },
+   "n_frames": 370,
+   "duration_s": 1.5416667461395264,
+   "fist_travel_mm": 739.1198154755394,
+   "ee_travel_mm": 89.45718164431948,
+   "hold_frac": 0.47696476964769646,
+   "hold_phase_frac": 0.5392953929539296,
+   "peak_fist_mps": 1.8788642840437182,
+   "dt_med_ms": 4.166603088378906,
+   "dt_max_ms": 8.333206176757812,
+   "n_stall": 0,
+   "labelled_frac": {
+    "Observed_Hand": 1.0,
+    "Hat_Observed": 1.0,
+    "Observed_Torso": 1.0
+   },
+   "min_labelled_frac": 1.0,
+   "contact_state": {
+    "t": 1787585330.4493644,
+    "p_obs": [
+     -0.15681629588805923,
+     0.8797037608880764,
+     0.40581183452676317
+    ],
+    "q_obs": [
+     -0.7018445810317859,
+     0.014761886366297439,
+     -0.6802619454644689,
+     -0.21080786593512402
+    ],
+    "p_ctrl": [
+     -0.21149412654292002,
+     0.8965112595981386,
+     0.390729553410494
+    ],
+    "q_ctrl": [
+     -0.7247160182325467,
+     0.01733320513365682,
+     0.020926735066944896,
+     0.6885116735948603
+    ]
+   }
+  },
+  {
+   "subject": "D3_P5_Session",
+   "segment_idx": 28,
+   "take_idx": 26,
+   "realized_order_idx": 28,
+   "donning_id": "1",
+   "seed": 20260825,
+   "droppable_rank": 2,
+   "cell": "N",
+   "d_realized_mm": 130.0,
+   "d_commanded_mm": 130.0,
+   "delta_vec_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "delta_source": "in_bag",
+   "delta_dir": "none",
+   "delta_mag_mm": 0.0,
+   "speed_cue": "natural",
+   "hand_start_cue": "at_side",
+   "abort_flag": false,
+   "abort_cue_point": "none",
+   "start_location_id": "nominal",
+   "floor_mark": "none",
+   "start_elevation": "low",
+   "start_radius": "far",
+   "standoff_level": "nominal",
+   "cap_engaged": false,
+   "cap_residual_mm": 0.0,
+   "defect": null,
+   "final_z_long_hold": false,
+   "commanded_commit_xyz": [
+    -0.2705898566619076,
+    0.8125521353017134,
+    0.46452901118855694
+   ],
+   "commanded_commit_quat": [
+    -0.7258858010296702,
+    0.030733236240434503,
+    0.021103161974286935,
+    0.686804141373937
+   ],
+   "achieved_commit": {
+    "at_switch": {
+     "xyz_base": [
+      -0.27071482831616,
+      0.8125054382121635,
+      0.4629514809010578
+     ],
+     "quat_base": [
+      0.7265223577377475,
+      -0.0298578587090651,
+      -0.020372675094897347,
+      -0.6861914646000572
+     ],
+     "n_samples": 40,
+     "export_agree_mm": 0.05586425568259281
+    },
+    "w0_500ms": {
+     "xyz_base": [
+      -0.2724537484763693,
+      0.8121436654066481,
+      0.46148125419557484
+     ],
+     "quat_base": [
+      0.7273026919409986,
+      -0.02673314777491065,
+      -0.018909821547934625,
+      -0.6855352301336869
+     ],
+     "n_samples": 500,
+     "export_agree_mm": 0.5711521838269589
+    }
+   },
+   "commit_pos": [
+    -0.27071482831616,
+    0.8125054382121635,
+    0.4629514809010578
+   ],
+   "u_horiz_mocap": [
+    -0.997704,
+    -0.067719,
+    0.0
+   ],
+   "up_base": [
+    0.9989077808852387,
+    0.006956626361162066,
+    -0.04620444390531325
+   ],
+   "u_horiz_base": [
+    -0.0013102090113803842,
+    0.9926356860711143,
+    0.1211272581522217
+   ],
+   "p_fist_at_commit": [
+    -0.5903013846466362,
+    1.4112661023788644,
+    0.48687842030005574
+   ],
+   "standoff_m": 1.32336785042335,
+   "head_height": 1.775147,
+   "h_commit": 1.1277,
+   "own_alpha": 0.635271,
+   "reach_offset_mm": 330.1773,
+   "lateral_offset_mm": 349.703915,
+   "l6_source": "contact_ref_reyawed",
+   "reg_dev_mm": 1.6653504135766823,
+   "contact": {
+    "t": 1787585342.1828418,
+    "sep_mm": 48.610073752604194,
+    "dz_mm": -28.4171644465685,
+    "method": "mocap_closest_approach_positive_floor"
+   },
+   "n_frames": 572,
+   "duration_s": 2.379166841506958,
+   "fist_travel_mm": 579.7654697367084,
+   "ee_travel_mm": 110.05351443295659,
+   "hold_frac": 0.3975481611208406,
+   "hold_phase_frac": 0.46234676007005254,
+   "peak_fist_mps": 1.513854983579578,
+   "dt_med_ms": 4.166603088378906,
+   "dt_max_ms": 4.166841506958008,
+   "n_stall": 0,
+   "labelled_frac": {
+    "Observed_Hand": 1.0,
+    "Hat_Observed": 1.0,
+    "Observed_Torso": 1.0
+   },
+   "min_labelled_frac": 1.0,
+   "contact_state": {
+    "t": 1787585342.1786752,
+    "p_obs": [
+     -0.23149897617829307,
+     0.9576018850325295,
+     0.44303514708749336
+    ],
+    "q_obs": [
+     -0.6610877467048719,
+     -0.019878515429599508,
+     -0.7235555541484243,
+     -0.19757326702253264
+    ],
+    "p_ctrl": [
+     -0.26264660368472553,
+     0.9201585274259687,
+     0.44161481485894627
+    ],
+    "q_ctrl": [
+     -0.736545307329169,
+     0.011279558712252486,
+     0.01736955489343325,
+     0.6760710616269867
+    ]
+   }
+  },
+  {
+   "subject": "D3_P5_Session",
+   "segment_idx": 29,
+   "take_idx": 13,
+   "realized_order_idx": 29,
+   "donning_id": "1",
+   "seed": 20260825,
+   "droppable_rank": 0,
+   "cell": "X-lat",
+   "d_realized_mm": 160.0,
+   "d_commanded_mm": 160.0,
+   "delta_vec_mm": [
+    0.0,
+    -140.0,
+    0.0
+   ],
+   "delta_source": "in_bag",
+   "delta_dir": "left",
+   "delta_mag_mm": 140.0,
+   "speed_cue": "natural",
+   "hand_start_cue": "at_side",
+   "abort_flag": false,
+   "abort_cue_point": "none",
+   "start_location_id": "nominal",
+   "floor_mark": "none",
+   "start_elevation": "low",
+   "start_radius": "far",
+   "standoff_level": "nominal",
+   "cap_engaged": false,
+   "cap_residual_mm": 0.0,
+   "defect": null,
+   "final_z_long_hold": false,
+   "commanded_commit_xyz": [
+    -0.27689803908798605,
+    0.8183776380566691,
+    0.32570635795171543
+   ],
+   "commanded_commit_quat": [
+    -0.7262738869360121,
+    0.030716605553362412,
+    0.02111006649255976,
+    0.686394271822555
+   ],
+   "achieved_commit": {
+    "at_switch": {
+     "xyz_base": [
+      -0.2771454035863713,
+      0.8184360166884297,
+      0.3239148938198053
+     ],
+     "quat_base": [
+      0.7267550109611368,
+      -0.02946893080614832,
+      -0.02042746877663871,
+      -0.6859602427833553
+     ],
+     "n_samples": 40,
+     "export_agree_mm": 0.04010001344337888
+    },
+    "w0_500ms": {
+     "xyz_base": [
+      -0.27712128667873637,
+      0.8184283132079994,
+      0.32270388434981595
+     ],
+     "quat_base": [
+      0.7269430621829256,
+      -0.02843107669848366,
+      -0.019366836443424126,
+      -0.6858355370408051
+     ],
+     "n_samples": 500,
+     "export_agree_mm": 0.3346420967793339
+    }
+   },
+   "commit_pos": [
+    -0.2771454035863713,
+    0.8184360166884297,
+    0.3239148938198053
+   ],
+   "u_horiz_mocap": [
+    -0.99778,
+    -0.066593,
+    0.0
+   ],
+   "up_base": [
+    0.9988867612948764,
+    0.006888176061579154,
+    -0.046666809837155654
+   ],
+   "u_horiz_base": [
+    -0.0012350894269669878,
+    0.9927610292036168,
+    0.12009816608792614
+   ],
+   "p_fist_at_commit": [
+    -0.6102338298685193,
+    1.4640138726765564,
+    0.47001802506117246
+   ],
+   "standoff_m": 1.3440740578535637,
+   "head_height": 1.785817,
+   "h_commit": 1.1277,
+   "own_alpha": 0.631476,
+   "reach_offset_mm": 332.161951,
+   "lateral_offset_mm": 351.805937,
+   "l6_source": "contact_ref_reyawed",
+   "reg_dev_mm": 2.988247312389111,
+   "contact": {
+    "t": 1787585359.7370102,
+    "sep_mm": 64.45736444101213,
+    "dz_mm": -40.75767985304246,
+    "method": "mocap_closest_approach_positive_floor"
+   },
+   "n_frames": 508,
+   "duration_s": 2.1125001907348633,
+   "fist_travel_mm": 644.0438867499877,
+   "ee_travel_mm": 96.47195283523162,
+   "hold_frac": 0.2859960552268245,
+   "hold_phase_frac": 0.45956607495069035,
+   "peak_fist_mps": 1.494852402273326,
+   "dt_med_ms": 4.166603088378906,
+   "dt_max_ms": 4.166841506958008,
+   "n_stall": 0,
+   "labelled_frac": {
+    "Observed_Hand": 1.0,
+    "Hat_Observed": 1.0,
+    "Observed_Torso": 1.0
+   },
+   "min_labelled_frac": 1.0,
+   "contact_state": {
+    "t": 1787585359.7328434,
+    "p_obs": [
+     -0.2330709195308176,
+     0.9489558770298239,
+     0.381549041413928
+    ],
+    "q_obs": [
+     -0.6422279356332349,
+     -0.0003525638689196864,
+     -0.7549313060313347,
+     -0.1327474201813924
+    ],
+    "p_ctrl": [
+     -0.2781439581995176,
+     0.9101067758211132,
+     0.35398750135088564
+    ],
+    "q_ctrl": [
+     -0.7099495894425639,
+     -0.016013897552174864,
+     0.026789478893190232,
+     0.7035605584142384
+    ]
+   }
+  },
+  {
+   "subject": "D3_P5_Session",
+   "segment_idx": 30,
+   "take_idx": 32,
+   "realized_order_idx": 30,
+   "donning_id": "1",
+   "seed": 20260825,
+   "droppable_rank": 0,
+   "cell": "P",
+   "d_realized_mm": 160.0,
+   "d_commanded_mm": 160.0,
+   "delta_vec_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "delta_source": "in_bag",
+   "delta_dir": "none",
+   "delta_mag_mm": 0.0,
+   "speed_cue": "natural",
+   "hand_start_cue": "at_side",
+   "abort_flag": false,
+   "abort_cue_point": "none",
+   "start_location_id": "nominal",
+   "floor_mark": "none",
+   "start_elevation": "low",
+   "start_radius": "far",
+   "standoff_level": "far",
+   "cap_engaged": false,
+   "cap_residual_mm": 0.0,
+   "defect": null,
+   "final_z_long_hold": false,
+   "commanded_commit_xyz": [
+    -0.2701429865123326,
+    0.9374431164306127,
+    0.4930019260186447
+   ],
+   "commanded_commit_quat": [
+    -0.7220719072973681,
+    0.03083498446715622,
+    0.021123738875531484,
+    0.6908076085863342
+   ],
+   "achieved_commit": {
+    "at_switch": {
+     "xyz_base": [
+      -0.2709925975983037,
+      0.9374648578825597,
+      0.4918583831091115
+     ],
+     "quat_base": [
+      0.7226143062735796,
+      -0.029978974286148263,
+      -0.021093370334451543,
+      -0.690278853216175
+     ],
+     "n_samples": 40,
+     "export_agree_mm": 0.0651065165552361
+    },
+    "w0_500ms": {
+     "xyz_base": [
+      -0.2722724438306772,
+      0.9371179613458787,
+      0.49184118261823184
+     ],
+     "quat_base": [
+      0.7226428294330978,
+      -0.02945417822620433,
+      -0.021544295935148425,
+      -0.6902576589698983
+     ],
+     "n_samples": 500,
+     "export_agree_mm": 0.001740824130752344
+    }
+   },
+   "commit_pos": [
+    -0.2709925975983037,
+    0.9374648578825597,
+    0.4918583831091115
+   ],
+   "u_horiz_mocap": [
+    -0.996894,
+    -0.07875,
+    0.0
+   ],
+   "up_base": [
+    0.9989236790102995,
+    0.006742789849846331,
+    -0.045891374980153554
+   ],
+   "u_horiz_base": [
+    -0.0006238021409838892,
+    0.9912406030632073,
+    0.13206395210570723
+   ],
+   "p_fist_at_commit": [
+    -0.5883656611172418,
+    1.540983070522937,
+    0.4808631987211844
+   ],
+   "standoff_m": 1.4868417489617445,
+   "head_height": 1.78674,
+   "h_commit": 1.1277,
+   "own_alpha": 0.631149,
+   "reach_offset_mm": 332.333647,
+   "lateral_offset_mm": 351.987788,
+   "l6_source": "contact_ref_reyawed",
+   "reg_dev_mm": 0.9904680711664118,
+   "contact": {
+    "t": 1787585375.912134,
+    "sep_mm": 41.00429202972246,
+    "dz_mm": -23.935086492054225,
+    "method": "mocap_closest_approach_positive_floor"
+   },
+   "n_frames": 476,
+   "duration_s": 1.9791669845581055,
+   "fist_travel_mm": 611.5606562149959,
+   "ee_travel_mm": 102.97828062872196,
+   "hold_frac": 0.3431578947368421,
+   "hold_phase_frac": 0.3936842105263158,
+   "peak_fist_mps": 1.3678228796454999,
+   "dt_med_ms": 4.166603088378906,
+   "dt_max_ms": 4.166841506958008,
+   "n_stall": 0,
+   "labelled_frac": {
+    "Observed_Hand": 1.0,
+    "Hat_Observed": 1.0,
+    "Observed_Torso": 1.0
+   },
+   "min_labelled_frac": 1.0,
+   "contact_state": {
+    "t": 1787585375.9079673,
+    "p_obs": [
+     -0.219211869518686,
+     1.0527693994307465,
+     0.4558365635950541
+    ],
+    "q_obs": [
+     -0.6359080603744062,
+     -0.024472386365459724,
+     -0.747865019859021,
+     -0.18899723047628655
+    ],
+    "p_ctrl": [
+     -0.24659232535839273,
+     1.024272261160948,
+     0.4420946802844518
+    ],
+    "q_ctrl": [
+     -0.7341818056931547,
+     0.016153817615434274,
+     0.028467226714531425,
+     0.6781635107912911
+    ]
+   }
+  },
+  {
+   "subject": "D3_P5_Session",
+   "segment_idx": 31,
+   "take_idx": 10,
+   "realized_order_idx": 31,
+   "donning_id": "1",
+   "seed": 20260825,
+   "droppable_rank": 0,
+   "cell": "X-lat",
+   "d_realized_mm": 160.0,
+   "d_commanded_mm": 160.0,
+   "delta_vec_mm": [
+    0.0,
+    140.0,
+    0.0
+   ],
+   "delta_source": "in_bag",
+   "delta_dir": "right",
+   "delta_mag_mm": 140.0,
+   "speed_cue": "natural",
+   "hand_start_cue": "forty_five",
+   "abort_flag": false,
+   "abort_cue_point": "none",
+   "start_location_id": "nominal",
+   "floor_mark": "none",
+   "start_elevation": "mid",
+   "start_radius": "far",
+   "standoff_level": "nominal",
+   "cap_engaged": false,
+   "cap_residual_mm": 0.0,
+   "defect": null,
+   "final_z_long_hold": false,
+   "commanded_commit_xyz": [
+    -0.263954404941247,
+    0.7751825017755802,
+    0.6116714920622559
+   ],
+   "commanded_commit_quat": [
+    -0.7214020908593913,
+    0.03086091166732466,
+    0.02112095859423549,
+    0.6915059887975091
+   ],
+   "achieved_commit": {
+    "at_switch": {
+     "xyz_base": [
+      -0.2634361566925938,
+      0.7755233172120357,
+      0.6111858668391313
+     ],
+     "quat_base": [
+      0.7215047386132736,
+      -0.030536223802517637,
+      -0.0202480415717993,
+      -0.6914394174524482
+     ],
+     "n_samples": 40,
+     "export_agree_mm": 0.010115819263105738
+    },
+    "w0_500ms": {
+     "xyz_base": [
+      -0.26335106668003866,
+      0.7755139693178804,
+      0.6112970611137504
+     ],
+     "quat_base": [
+      0.7217764833251636,
+      -0.02280199034494923,
+      -0.012844553624372443,
+      -0.6916312563767338
+     ],
+     "n_samples": 500,
+     "export_agree_mm": 0.008611962282821028
+    }
+   },
+   "commit_pos": [
+    -0.2634361566925938,
+    0.7755233172120357,
+    0.6111858668391313
+   ],
+   "u_horiz_mocap": [
+    -0.99674,
+    -0.08068,
+    0.0
+   ],
+   "up_base": [
+    0.9989546949572882,
+    0.006618800423573712,
+    -0.04522951363594402
+   ],
+   "u_horiz_base": [
+    -0.0005084172846544907,
+    0.9910090751125223,
+    0.13379329040160123
+   ],
+   "p_fist_at_commit": [
+    -0.5980993330269364,
+    1.3271260992054792,
+    0.43411137072372713
+   ],
+   "standoff_m": 1.3405376596938805,
+   "head_height": 1.776079,
+   "h_commit": 1.1277,
+   "own_alpha": 0.634938,
+   "reach_offset_mm": 330.350733,
+   "lateral_offset_mm": 349.887604,
+   "l6_source": "contact_ref_reyawed",
+   "reg_dev_mm": 0.8190891282393887,
+   "contact": {
+    "t": 1787585391.7621353,
+    "sep_mm": 51.87272251676756,
+    "dz_mm": -31.20472141658892,
+    "method": "mocap_closest_approach_positive_floor"
+   },
+   "n_frames": 506,
+   "duration_s": 2.1041669845581055,
+   "fist_travel_mm": 535.0793641322447,
+   "ee_travel_mm": 154.4988529920687,
+   "hold_frac": 0.3920792079207921,
+   "hold_phase_frac": 0.4396039603960396,
+   "peak_fist_mps": 1.2565522494235482,
+   "dt_med_ms": 4.166603088378906,
+   "dt_max_ms": 4.166841506958008,
+   "n_stall": 0,
+   "labelled_frac": {
+    "Observed_Hand": 1.0,
+    "Hat_Observed": 1.0,
+    "Observed_Torso": 1.0
+   },
+   "min_labelled_frac": 1.0,
+   "contact_state": {
+    "t": 1787585391.7579687,
+    "p_obs": [
+     -0.24207600892495207,
+     0.9343021735811411,
+     0.5081124870749019
+    ],
+    "q_obs": [
+     -0.6196302895300767,
+     -0.05480225438751502,
+     -0.7411058699617392,
+     -0.2526204796115573
+    ],
+    "p_ctrl": [
+     -0.27558541361188016,
+     0.8950673564964893,
+     0.514082766975234
+    ],
+    "q_ctrl": [
+     -0.7652389718442675,
+     0.0029299644566213993,
+     0.03513172720062415,
+     0.6427802836295714
+    ]
+   }
+  },
+  {
+   "subject": "D3_P5_Session",
+   "segment_idx": 32,
+   "take_idx": 29,
+   "realized_order_idx": 32,
+   "donning_id": "1",
+   "seed": 20260825,
+   "droppable_rank": 0,
+   "cell": "N",
+   "d_realized_mm": 240.0,
+   "d_commanded_mm": 240.0,
+   "delta_vec_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "delta_source": "in_bag",
+   "delta_dir": "none",
+   "delta_mag_mm": 0.0,
+   "speed_cue": "natural",
+   "hand_start_cue": "at_side",
+   "abort_flag": false,
+   "abort_cue_point": "none",
+   "start_location_id": "nominal",
+   "floor_mark": "none",
+   "start_elevation": "low",
+   "start_radius": "far",
+   "standoff_level": "nominal",
+   "cap_engaged": false,
+   "cap_residual_mm": 0.0,
+   "defect": null,
+   "final_z_long_hold": false,
+   "commanded_commit_xyz": [
+    -0.2711043846612633,
+    0.7274968271462926,
+    0.44969588674267746
+   ],
+   "commanded_commit_quat": [
+    -0.7278842963130516,
+    0.0306999090838687,
+    0.021076648440113265,
+    0.6846880615679142
+   ],
+   "achieved_commit": {
+    "at_switch": {
+     "xyz_base": [
+      -0.2719466808545674,
+      0.727616868056086,
+      0.4481295198731029
+     ],
+     "quat_base": [
+      0.7288035545386873,
+      -0.029288056308293453,
+      -0.02102682225762231,
+      -0.6837729604153732
+     ],
+     "n_samples": 40,
+     "export_agree_mm": 0.1369873501960424
+    },
+    "w0_500ms": {
+     "xyz_base": [
+      -0.27399580078379604,
+      0.7273638270667472,
+      0.44701260677109383
+     ],
+     "quat_base": [
+      0.7298832940217053,
+      -0.027680442866467536,
+      -0.022716127937797745,
+      -0.6826332453977426
+     ],
+     "n_samples": 500,
+     "export_agree_mm": 0.4979039697389178
+    }
+   },
+   "commit_pos": [
+    -0.2719466808545674,
+    0.727616868056086,
+    0.4481295198731029
+   ],
+   "u_horiz_mocap": [
+    -0.998082,
+    -0.06191,
+    0.0
+   ],
+   "up_base": [
+    0.9989462675880105,
+    0.00690044764669101,
+    -0.04537332139328787
+   ],
+   "u_horiz_base": [
+    -0.001638113069741545,
+    0.9933635531822279,
+    0.1150073676715977
+   ],
+   "p_fist_at_commit": [
+    -0.5999023726338388,
+    1.4578274364321744,
+    0.4923477311964726
+   ],
+   "standoff_m": 1.3455585983592742,
+   "head_height": 1.778102,
+   "h_commit": 1.1277,
+   "own_alpha": 0.634216,
+   "reach_offset_mm": 330.726938,
+   "lateral_offset_mm": 350.286058,
+   "l6_source": "contact_ref_reyawed",
+   "reg_dev_mm": 0.8996782758297689,
+   "contact": {
+    "t": 1787585402.8039076,
+    "sep_mm": 48.688216230714694,
+    "dz_mm": -42.46469945418818,
+    "method": "mocap_closest_approach_positive_floor"
+   },
+   "n_frames": 416,
+   "duration_s": 1.7291667461395264,
+   "fist_travel_mm": 739.771299255245,
+   "ee_travel_mm": 133.1061656546046,
+   "hold_frac": 0.4457831325301205,
+   "hold_phase_frac": 0.5156626506024097,
+   "peak_fist_mps": 1.533798310386984,
+   "dt_med_ms": 4.166603088378906,
+   "dt_max_ms": 4.166841506958008,
+   "n_stall": 0,
+   "labelled_frac": {
+    "Observed_Hand": 1.0,
+    "Hat_Observed": 1.0,
+    "Observed_Torso": 1.0
+   },
+   "min_labelled_frac": 1.0,
+   "contact_state": {
+    "t": 1787585402.7997408,
+    "p_obs": [
+     -0.20151649397885407,
+     0.8370411597207202,
+     0.4392684845840473
+    ],
+    "q_obs": [
+     -0.7049148310659338,
+     0.019580354175846026,
+     -0.6671961495219438,
+     -0.2399187127689849
+    ],
+    "p_ctrl": [
+     -0.24440295270952112,
+     0.8555839323113769,
+     0.42397362875503725
+    ],
+    "q_ctrl": [
+     -0.7448839278081951,
+     0.03772009014722708,
+     0.011565313327291708,
+     0.6660265553414236
+    ]
+   }
+  },
+  {
+   "subject": "D3_P5_Session",
+   "segment_idx": 33,
+   "take_idx": 28,
+   "realized_order_idx": 33,
+   "donning_id": "1",
+   "seed": 20260825,
+   "droppable_rank": 2,
+   "cell": "N",
+   "d_realized_mm": 200.0,
+   "d_commanded_mm": 200.0,
+   "delta_vec_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "delta_source": "in_bag",
+   "delta_dir": "none",
+   "delta_mag_mm": 0.0,
+   "speed_cue": "natural",
+   "hand_start_cue": "hip_front",
+   "abort_flag": false,
+   "abort_cue_point": "none",
+   "start_location_id": "nominal",
+   "floor_mark": "none",
+   "start_elevation": "mid",
+   "start_radius": "far",
+   "standoff_level": "nominal",
+   "cap_engaged": false,
+   "cap_residual_mm": 0.0,
+   "defect": null,
+   "final_z_long_hold": false,
+   "commanded_commit_xyz": [
+    -0.27107228582517684,
+    0.7728817873254942,
+    0.4555769716104614
+   ],
+   "commanded_commit_quat": [
+    -0.7277414122436899,
+    0.030692505936950124,
+    0.021083882036248645,
+    0.6848400374563038
+   ],
+   "achieved_commit": {
+    "at_switch": {
+     "xyz_base": [
+      -0.27035086744143155,
+      0.7728554583170704,
+      0.45488673254676193
+     ],
+     "quat_base": [
+      0.7278937905065792,
+      -0.030405101644020105,
+      -0.020024925212165992,
+      -0.6847226897848706
+     ],
+     "n_samples": 40,
+     "export_agree_mm": 0.020179534037817515
+    },
+    "w0_500ms": {
+     "xyz_base": [
+      -0.2705480559141112,
+      0.7727856951754342,
+      0.4548480763310751
+     ],
+     "quat_base": [
+      0.7279060138884016,
+      -0.03027480604005961,
+      -0.020065605080392748,
+      -0.6847142780438369
+     ],
+     "n_samples": 500,
+     "export_agree_mm": 0.06681414985277853
+    }
+   },
+   "commit_pos": [
+    -0.27035086744143155,
+    0.7728554583170704,
+    0.45488673254676193
+   ],
+   "u_horiz_mocap": [
+    -0.998056,
+    -0.062326,
+    0.0
+   ],
+   "up_base": [
+    0.9989246741545947,
+    0.007021117051276893,
+    -0.045827931226372964
+   ],
+   "u_horiz_base": [
+    -0.0016711385639940992,
+    0.9932771525888551,
+    0.1157497941807093
+   ],
+   "p_fist_at_commit": [
+    -0.5896707213719115,
+    1.2869786229572024,
+    0.35686214647228065
+   ],
+   "standoff_m": 1.3514871801768769,
+   "head_height": 1.777503,
+   "h_commit": 1.1277,
+   "own_alpha": 0.634429,
+   "reach_offset_mm": 330.615642,
+   "lateral_offset_mm": 350.16818,
+   "l6_source": "contact_ref_reyawed",
+   "reg_dev_mm": 1.025150232892821,
+   "contact": {
+    "t": 1787585414.287242,
+    "sep_mm": 47.61254396569146,
+    "dz_mm": -30.430997178185095,
+    "method": "mocap_closest_approach_positive_floor"
+   },
+   "n_frames": 460,
+   "duration_s": 1.9124999046325684,
+   "fist_travel_mm": 522.6926017372774,
+   "ee_travel_mm": 97.58359912090039,
+   "hold_frac": 0.37254901960784315,
+   "hold_phase_frac": 0.4139433551198257,
+   "peak_fist_mps": 1.4608009714997883,
+   "dt_med_ms": 4.166603088378906,
+   "dt_max_ms": 4.166841506958008,
+   "n_stall": 0,
+   "labelled_frac": {
+    "Observed_Hand": 1.0,
+    "Hat_Observed": 1.0,
+    "Observed_Torso": 1.0
+   },
+   "min_labelled_frac": 1.0,
+   "contact_state": {
+    "t": 1787585414.283075,
+    "p_obs": [
+     -0.25344453024274016,
+     0.8905036646369582,
+     0.413005790474281
+    ],
+    "q_obs": [
+     -0.7056604887374179,
+     -0.005560485779491364,
+     -0.6789824206253643,
+     -0.2024727836389018
+    ],
+    "p_ctrl": [
+     -0.2859139487923271,
+     0.8561932384847609,
+     0.4065628975559168
+    ],
+    "q_ctrl": [
+     -0.7572282441313519,
+     0.00673522559872875,
+     0.03671828273026218,
+     0.652082656370513
+    ]
+   }
+  },
+  {
+   "subject": "D3_P5_Session",
+   "segment_idx": 34,
+   "take_idx": 43,
+   "realized_order_idx": 34,
+   "donning_id": "1",
+   "seed": 20260825,
+   "droppable_rank": 0,
+   "cell": "Z",
+   "d_realized_mm": 160.0,
+   "d_commanded_mm": 160.0,
+   "delta_vec_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "delta_source": "in_bag",
+   "delta_dir": "none",
+   "delta_mag_mm": 0.0,
+   "speed_cue": "natural",
+   "hand_start_cue": "at_side",
+   "abort_flag": false,
+   "abort_cue_point": "none",
+   "start_location_id": "nominal",
+   "floor_mark": "none",
+   "start_elevation": "low",
+   "start_radius": "far",
+   "standoff_level": "nominal",
+   "cap_engaged": false,
+   "cap_residual_mm": 0.0,
+   "defect": null,
+   "final_z_long_hold": false,
+   "commanded_commit_xyz": [
+    -0.27158023993415403,
+    0.8202822472685697,
+    0.4563327009988154
+   ],
+   "commanded_commit_quat": [
+    -0.7290286868148816,
+    0.030692338507453107,
+    0.021060166830122493,
+    0.6834702799178619
+   ],
+   "achieved_commit": {
+    "at_switch": {
+     "xyz_base": [
+      -0.271984370846213,
+      0.8202428491858271,
+      0.45579351622289616
+     ],
+     "quat_base": [
+      0.7290596358513717,
+      -0.03012662930182264,
+      -0.020851617096604075,
+      -0.683468831508528
+     ],
+     "n_samples": 40,
+     "export_agree_mm": 0.032043581297334686
+    },
+    "w0_500ms": {
+     "xyz_base": [
+      -0.2738480646636533,
+      0.8196215701111559,
+      0.45578686988087164
+     ],
+     "quat_base": [
+      0.7290930279196985,
+      -0.029295208744078427,
+      -0.02162408190095127,
+      -0.6834453500211026
+     ],
+     "n_samples": 500,
+     "export_agree_mm": 0.06769231829335672
+    }
+   },
+   "commit_pos": [
+    -0.271984370846213,
+    0.8202428491858271,
+    0.45579351622289616
+   ],
+   "u_horiz_mocap": [
+    -0.998283,
+    -0.058574,
+    0.0
+   ],
+   "up_base": [
+    0.9989806613276337,
+    0.006613698528733281,
+    -0.044653076995594954
+   ],
+   "u_horiz_base": [
+    -0.0016000942478678667,
+    0.9937750129951209,
+    0.11139355820668012
+   ],
+   "p_fist_at_commit": [
+    -0.5970207011197252,
+    1.447444279690015,
+    0.4993809067340692
+   ],
+   "standoff_m": 1.356483211838512,
+   "head_height": 1.774417,
+   "h_commit": 1.1277,
+   "own_alpha": 0.635533,
+   "reach_offset_mm": 330.041487,
+   "lateral_offset_mm": 349.56007,
+   "l6_source": "contact_ref_reyawed",
+   "reg_dev_mm": 2.969227003783837,
+   "contact": {
+    "t": 1787585424.3665183,
+    "sep_mm": 45.72527795322081,
+    "dz_mm": -42.690257469746975,
+    "method": "mocap_closest_approach_positive_floor"
+   },
+   "n_frames": 380,
+   "duration_s": 1.5791666507720947,
+   "fist_travel_mm": 673.9272142853201,
+   "ee_travel_mm": 89.6232574735763,
+   "hold_frac": 0.503957783641161,
+   "hold_phase_frac": 0.5303430079155673,
+   "peak_fist_mps": 1.5882198311043896,
+   "dt_med_ms": 4.166603088378906,
+   "dt_max_ms": 4.166841506958008,
+   "n_stall": 0,
+   "labelled_frac": {
+    "Observed_Hand": 1.0,
+    "Hat_Observed": 1.0,
+    "Observed_Torso": 1.0
+   },
+   "min_labelled_frac": 1.0,
+   "contact_state": {
+    "t": 1787585424.3623514,
+    "p_obs": [
+     -0.21737669650178915,
+     0.8949051862168127,
+     0.43767438878566467
+    ],
+    "q_obs": [
+     -0.7040286936559796,
+     -0.031200056593445658,
+     -0.6834761506575568,
+     -0.1903431282183553
+    ],
+    "p_ctrl": [
+     -0.2609628551306516,
+     0.9047648378658605,
+     0.4280760862135015
+    ],
+    "q_ctrl": [
+     -0.7414678308703809,
+     0.015979327266402873,
+     0.016394021080352483,
+     0.6705977579423469
+    ]
+   }
+  },
+  {
+   "subject": "D3_P5_Session",
+   "segment_idx": 35,
+   "take_idx": 1,
+   "realized_order_idx": 35,
+   "donning_id": "1",
+   "seed": 20260825,
+   "droppable_rank": 0,
+   "cell": "S",
+   "d_realized_mm": 200.0,
+   "d_commanded_mm": 200.0,
+   "delta_vec_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "delta_source": "in_bag",
+   "delta_dir": "none",
+   "delta_mag_mm": 0.0,
+   "speed_cue": "fast",
+   "hand_start_cue": "forty_five",
+   "abort_flag": false,
+   "abort_cue_point": "none",
+   "start_location_id": "nominal",
+   "floor_mark": "none",
+   "start_elevation": "mid",
+   "start_radius": "far",
+   "standoff_level": "nominal",
+   "cap_engaged": false,
+   "cap_residual_mm": 0.0,
+   "defect": null,
+   "final_z_long_hold": false,
+   "commanded_commit_xyz": [
+    -0.2711438787221405,
+    0.7721450590256793,
+    0.45545978187502256
+   ],
+   "commanded_commit_quat": [
+    -0.7278812072970501,
+    0.030700831313733027,
+    0.021077760389809613,
+    0.68469126987087
+   ],
+   "achieved_commit": {
+    "at_switch": {
+     "xyz_base": [
+      -0.270793571507557,
+      0.7724181342745354,
+      0.4545862060801958
+     ],
+     "quat_base": [
+      0.7280819527060839,
+      -0.029472293722551002,
+      -0.0192582024814716,
+      -0.6845854042291655
+     ],
+     "n_samples": 40,
+     "export_agree_mm": 0.05312813978879007
+    },
+    "w0_500ms": {
+     "xyz_base": [
+      -0.2716656041012246,
+      0.7727051176834422,
+      0.451172401714738
+     ],
+     "quat_base": [
+      0.7296243761361833,
+      -0.02912624186879509,
+      -0.019618176868828347,
+      -0.6829458682200438
+     ],
+     "n_samples": 500,
+     "export_agree_mm": 0.31666534010097114
+    }
+   },
+   "commit_pos": [
+    -0.270793571507557,
+    0.7724181342745354,
+    0.4545862060801958
+   ],
+   "u_horiz_mocap": [
+    -0.998081,
+    -0.061919,
+    0.0
+   ],
+   "up_base": [
+    0.9989463919736209,
+    0.006848945972973475,
+    -0.0453783858455164
+   ],
+   "u_horiz_base": [
+    -0.0015811831333415126,
+    0.99335034437358,
+    0.11511836653978921
+   ],
+   "p_fist_at_commit": [
+    -0.6041665842390571,
+    1.3244470792823329,
+    0.4251712205991371
+   ],
+   "standoff_m": 1.3510684955389753,
+   "head_height": 1.780631,
+   "h_commit": 1.1277,
+   "own_alpha": 0.633315,
+   "reach_offset_mm": 331.197327,
+   "lateral_offset_mm": 350.784265,
+   "l6_source": "contact_ref_reyawed",
+   "reg_dev_mm": 0.7077294680878048,
+   "contact": {
+    "t": 1787585435.3665192,
+    "sep_mm": 61.12798962176306,
+    "dz_mm": -34.57640562677056,
+    "method": "mocap_closest_approach_positive_floor"
+   },
+   "n_frames": 437,
+   "duration_s": 1.816666603088379,
+   "fist_travel_mm": 579.2450510332092,
+   "ee_travel_mm": 60.242215069693756,
+   "hold_frac": 0.4701834862385321,
+   "hold_phase_frac": 0.5435779816513762,
+   "peak_fist_mps": 1.7182288891649486,
+   "dt_med_ms": 4.166603088378906,
+   "dt_max_ms": 4.166841506958008,
+   "n_stall": 0,
+   "labelled_frac": {
+    "Observed_Hand": 1.0,
+    "Hat_Observed": 1.0,
+    "Observed_Torso": 1.0
+   },
+   "min_labelled_frac": 1.0,
+   "contact_state": {
+    "t": 1787585435.3623524,
+    "p_obs": [
+     -0.25277493372765325,
+     0.8646339329343122,
+     0.4490021223796581
+    ],
+    "q_obs": [
+     -0.5802132296224704,
+     -0.024260089702459124,
+     -0.7858366808110224,
+     -0.21266115609251807
+    ],
+    "p_ctrl": [
+     -0.2904146925657774,
+     0.8218005803178359,
+     0.42627598682350754
+    ],
+    "q_ctrl": [
+     -0.7475738720274866,
+     0.010745234690084116,
+     0.03751921026684358,
+     0.663031035966069
+    ]
+   }
+  },
+  {
+   "subject": "D3_P5_Session",
+   "segment_idx": 36,
+   "take_idx": 24,
+   "realized_order_idx": 36,
+   "donning_id": "1",
+   "seed": 20260825,
+   "droppable_rank": 0,
+   "cell": "N",
+   "d_realized_mm": 100.0,
+   "d_commanded_mm": 100.0,
+   "delta_vec_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "delta_source": "in_bag",
+   "delta_dir": "none",
+   "delta_mag_mm": 0.0,
+   "speed_cue": "natural",
+   "hand_start_cue": "at_side",
+   "abort_flag": false,
+   "abort_cue_point": "none",
+   "start_location_id": "nominal",
+   "floor_mark": "none",
+   "start_elevation": "low",
+   "start_radius": "far",
+   "standoff_level": "nominal",
+   "cap_engaged": false,
+   "cap_residual_mm": 0.0,
+   "defect": null,
+   "final_z_long_hold": false,
+   "commanded_commit_xyz": [
+    -0.271406508251699,
+    0.8892012078466582,
+    0.47650616011049407
+   ],
+   "commanded_commit_quat": [
+    -0.7243110219414431,
+    0.030793721309825745,
+    0.021090051386168304,
+    0.6884624172419028
+   ],
+   "achieved_commit": {
+    "at_switch": {
+     "xyz_base": [
+      -0.2717297191245325,
+      0.8895072517742892,
+      0.4741150754398899
+     ],
+     "quat_base": [
+      0.7251138913194116,
+      -0.029560903173596387,
+      -0.02006107381246416,
+      -0.6877016438374076
+     ],
+     "n_samples": 40,
+     "export_agree_mm": 0.058021690494284045
+    },
+    "w0_500ms": {
+     "xyz_base": [
+      -0.27295415271805595,
+      0.8896581972238402,
+      0.4741351703292493
+     ],
+     "quat_base": [
+      0.7245654061932147,
+      -0.024110396259985678,
+      -0.016608107741413303,
+      -0.6885839322097909
+     ],
+     "n_samples": 500,
+     "export_agree_mm": 0.21613599811026069
+    }
+   },
+   "commit_pos": [
+    -0.2717297191245325,
+    0.8895072517742892,
+    0.4741150754398899
+   ],
+   "u_horiz_mocap": [
+    -0.997384,
+    -0.072283,
+    0.0
+   ],
+   "up_base": [
+    0.9989716465537536,
+    0.006996778574461793,
+    -0.04479614348649408
+   ],
+   "u_horiz_base": [
+    -0.001331767508272031,
+    0.9921226128131386,
+    0.12526221730887302
+   ],
+   "p_fist_at_commit": [
+    -0.607360619138898,
+    1.4735319376239988,
+    0.4835127076851012
+   ],
+   "standoff_m": 1.371529426429814,
+   "head_height": 1.770332,
+   "h_commit": 1.1277,
+   "own_alpha": 0.636999,
+   "reach_offset_mm": 329.28178,
+   "lateral_offset_mm": 348.755433,
+   "l6_source": "contact_ref_reyawed",
+   "reg_dev_mm": 2.4919604732017486,
+   "contact": {
+    "t": 1787585446.9373536,
+    "sep_mm": 33.53149945897828,
+    "dz_mm": -19.534630364212546,
+    "method": "mocap_closest_approach_positive_floor"
+   },
+   "n_frames": 490,
+   "duration_s": 2.0375001430511475,
+   "fist_travel_mm": 598.8322965940864,
+   "ee_travel_mm": 69.16586726309667,
+   "hold_frac": 0.4233128834355828,
+   "hold_phase_frac": 0.5316973415132924,
+   "peak_fist_mps": 1.7249918834836124,
+   "dt_med_ms": 4.166603088378906,
+   "dt_max_ms": 4.166841506958008,
+   "n_stall": 0,
+   "labelled_frac": {
+    "Observed_Hand": 1.0,
+    "Hat_Observed": 1.0,
+    "Observed_Torso": 1.0
+   },
+   "min_labelled_frac": 1.0,
+   "contact_state": {
+    "t": 1787585446.933187,
+    "p_obs": [
+     -0.2661891615797538,
+     0.9819140571937223,
+     0.4757915050186299
+    ],
+    "q_obs": [
+     -0.6325602211232417,
+     -0.019170614209071346,
+     -0.7467124995630087,
+     -0.20474495646957092
+    ],
+    "p_ctrl": [
+     -0.2881759964156797,
+     0.9566361589969554,
+     0.4718221144218533
+    ],
+    "q_ctrl": [
+     -0.7200192318228952,
+     -0.0016312959828720136,
+     0.02926164396921586,
+     0.6933349846003756
+    ]
+   }
+  },
+  {
+   "subject": "D3_P5_Session",
+   "segment_idx": 37,
+   "take_idx": 35,
+   "realized_order_idx": 37,
+   "donning_id": "1",
+   "seed": 20260825,
+   "droppable_rank": 0,
+   "cell": "A",
+   "d_realized_mm": 160.0,
+   "d_commanded_mm": 160.0,
+   "delta_vec_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "delta_source": "in_bag",
+   "delta_dir": "none",
+   "delta_mag_mm": 0.0,
+   "speed_cue": "natural",
+   "hand_start_cue": "at_side",
+   "abort_flag": true,
+   "abort_cue_point": "early",
+   "start_location_id": "nominal",
+   "floor_mark": "none",
+   "start_elevation": "low",
+   "start_radius": "far",
+   "standoff_level": "nominal",
+   "cap_engaged": false,
+   "cap_residual_mm": 0.0,
+   "defect": null,
+   "final_z_long_hold": false,
+   "commanded_commit_xyz": [
+    -0.27082550389998494,
+    0.8050751157720815,
+    0.4631437255832458
+   ],
+   "commanded_commit_quat": [
+    -0.7265466042943713,
+    0.030724158277414995,
+    0.021093536556947172,
+    0.6861057648803014
+   ],
+   "achieved_commit": {
+    "at_switch": {
+     "xyz_base": [
+      -0.27120897102563457,
+      0.8051784645364934,
+      0.46235377583328513
+     ],
+     "quat_base": [
+      0.7268992795772451,
+      -0.029814527471353713,
+      -0.020551775193645674,
+      -0.6857887107835269
+     ],
+     "n_samples": 40,
+     "export_agree_mm": 0.03903077319293577
+    },
+    "w0_500ms": {
+     "xyz_base": [
+      -0.27179222167797384,
+      0.8050047109833122,
+      0.4622675920527264
+     ],
+     "quat_base": [
+      0.7269473910664859,
+      -0.029554235469327228,
+      -0.02080377074898197,
+      -0.6857413804854398
+     ],
+     "n_samples": 500,
+     "export_agree_mm": 0.2846583655315526
+    }
+   },
+   "commit_pos": [
+    -0.27120897102563457,
+    0.8051784645364934,
+    0.46235377583328513
+   ],
+   "u_horiz_mocap": [
+    -0.997833,
+    -0.065801,
+    0.0
+   ],
+   "up_base": [
+    0.9989253970135891,
+    0.006907832674813319,
+    -0.04582939066778463
+   ],
+   "u_horiz_base": [
+    -0.001403816352704188,
+    0.9928864651598737,
+    0.11905865819829789
+   ],
+   "p_fist_at_commit": [
+    -0.6086048554527375,
+    1.4600576073553495,
+    0.4902359778956932
+   ],
+   "standoff_m": 1.3463827485685336,
+   "head_height": 1.782323,
+   "h_commit": 1.1277,
+   "own_alpha": 0.632714,
+   "reach_offset_mm": 331.51208,
+   "lateral_offset_mm": 351.117633,
+   "l6_source": "contact_ref_reyawed",
+   "reg_dev_mm": 0.6370478788915038,
+   "contact": {
+    "t": 1787585458.4916306,
+    "sep_mm": 290.07815057559105,
+    "dz_mm": 121.95949121943106,
+    "method": "mocap_closest_approach_positive_floor"
+   },
+   "n_frames": 396,
+   "duration_s": 1.6458334922790527,
+   "fist_travel_mm": 380.6928976517524,
+   "ee_travel_mm": 77.94971164149595,
+   "hold_frac": 0.4911392405063291,
+   "hold_phase_frac": 0.5848101265822785,
+   "peak_fist_mps": 0.9835727500058449,
+   "dt_med_ms": 4.166603088378906,
+   "dt_max_ms": 4.166841506958008,
+   "n_stall": 0,
+   "labelled_frac": {
+    "Observed_Hand": 1.0,
+    "Hat_Observed": 1.0,
+    "Observed_Torso": 1.0
+   },
+   "min_labelled_frac": 1.0,
+   "contact_state": {
+    "t": 1787585458.4874637,
+    "p_obs": [
+     -0.407200016930678,
+     1.1371088277858976,
+     0.5093392174386202
+    ],
+    "q_obs": [
+     -0.25922470618706195,
+     0.043429882987567114,
+     -0.8899179332641936,
+     -0.37277670128470236
+    ],
+    "p_ctrl": [
+     -0.28572438777769904,
+     0.8806001423951056,
+     0.44912313237297685
+    ],
+    "q_ctrl": [
+     -0.7346011588707483,
+     0.007625373360210971,
+     0.02469386248735131,
+     0.6780067877405999
+    ]
+   }
+  },
+  {
+   "subject": "D3_P5_Session",
+   "segment_idx": 38,
+   "take_idx": 27,
+   "realized_order_idx": 38,
+   "donning_id": "1",
+   "seed": 20260825,
+   "droppable_rank": 0,
+   "cell": "N",
+   "d_realized_mm": 200.0,
+   "d_commanded_mm": 200.0,
+   "delta_vec_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "delta_source": "in_bag",
+   "delta_dir": "none",
+   "delta_mag_mm": 0.0,
+   "speed_cue": "natural",
+   "hand_start_cue": "at_side",
+   "abort_flag": false,
+   "abort_cue_point": "none",
+   "start_location_id": "nominal",
+   "floor_mark": "none",
+   "start_elevation": "low",
+   "start_radius": "far",
+   "standoff_level": "nominal",
+   "cap_engaged": false,
+   "cap_residual_mm": 0.0,
+   "defect": null,
+   "final_z_long_hold": false,
+   "commanded_commit_xyz": [
+    -0.2717499762253841,
+    0.7784678053333987,
+    0.4390017784421014
+   ],
+   "commanded_commit_quat": [
+    -0.7325909680582223,
+    0.030579608996031543,
+    0.021052484615773234,
+    0.6796559084747733
+   ],
+   "achieved_commit": {
+    "at_switch": {
+     "xyz_base": [
+      -0.2711686595249401,
+      0.7786561033074437,
+      0.43790257526396204
+     ],
+     "quat_base": [
+      0.7329493763294145,
+      -0.03033234873988766,
+      -0.020166446928360275,
+      -0.679307349273162
+     ],
+     "n_samples": 40,
+     "export_agree_mm": 0.03126033184414713
+    },
+    "w0_500ms": {
+     "xyz_base": [
+      -0.2711753721117018,
+      0.7786547940200331,
+      0.43789264374466863
+     ],
+     "quat_base": [
+      0.7331020796333159,
+      -0.026484739398310198,
+      -0.016605529659663873,
+      -0.6793998497210852
+     ],
+     "n_samples": 500,
+     "export_agree_mm": 0.0012155160396785498
+    }
+   },
+   "commit_pos": [
+    -0.2711686595249401,
+    0.7786561033074437,
+    0.43790257526396204
+   ],
+   "u_horiz_mocap": [
+    -0.99884,
+    -0.048148,
+    0.0
+   ],
+   "up_base": [
+    0.9989346869228548,
+    0.00682155127117462,
+    -0.045639431422761445
+   ],
+   "u_horiz_base": [
+    -0.0021504979358204835,
+    0.9948204538477142,
+    0.10162290818932566
+   ],
+   "p_fist_at_commit": [
+    -0.5956325380818841,
+    1.4228584109617666,
+    0.488697204148479
+   ],
+   "standoff_m": 1.3451725451345709,
+   "head_height": 1.750218,
+   "h_commit": 1.1277,
+   "own_alpha": 0.64432,
+   "reach_offset_mm": 325.540618,
+   "lateral_offset_mm": 344.79302,
+   "l6_source": "contact_ref_reyawed",
+   "reg_dev_mm": 0.48445639638690335,
+   "contact": {
+    "t": 1787585470.283298,
+    "sep_mm": 48.98347225276358,
+    "dz_mm": -25.33078166839342,
+    "method": "mocap_closest_approach_positive_floor"
+   },
+   "n_frames": 538,
+   "duration_s": 2.2375001907348633,
+   "fist_travel_mm": 616.0505518406278,
+   "ee_travel_mm": 112.64667865966787,
+   "hold_frac": 0.37243947858473,
+   "hold_phase_frac": 0.46741154562383613,
+   "peak_fist_mps": 1.1333449558967827,
+   "dt_med_ms": 4.166603088378906,
+   "dt_max_ms": 4.166841506958008,
+   "n_stall": 0,
+   "labelled_frac": {
+    "Observed_Hand": 1.0,
+    "Hat_Observed": 1.0,
+    "Observed_Torso": 1.0
+   },
+   "min_labelled_frac": 1.0,
+   "contact_state": {
+    "t": 1787585470.2791314,
+    "p_obs": [
+     -0.23925306543137093,
+     0.9264451991987747,
+     0.4302834885488327
+    ],
+    "q_obs": [
+     -0.642834141251388,
+     -0.012681309847621725,
+     -0.7452609923128556,
+     -0.1766055054606087
+    ],
+    "p_ctrl": [
+     -0.2676137487803794,
+     0.8889062219694819,
+     0.41512082310162257
+    ],
+    "q_ctrl": [
+     -0.7472351293250464,
+     0.0005359860591091999,
+     0.014293059464942446,
+     0.6644058117390736
+    ]
+   }
+  },
+  {
+   "subject": "D3_P5_Session",
+   "segment_idx": 39,
+   "take_idx": 8,
+   "realized_order_idx": 39,
+   "donning_id": "1",
+   "seed": 20260825,
+   "droppable_rank": 0,
+   "cell": "X-lat",
+   "d_realized_mm": 160.0,
+   "d_commanded_mm": 160.0,
+   "delta_vec_mm": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "delta_source": "in_bag",
+   "delta_dir": "right",
+   "delta_mag_mm": 90.0,
+   "speed_cue": "natural",
+   "hand_start_cue": "hip_front",
+   "abort_flag": false,
+   "abort_cue_point": "none",
+   "start_location_id": "nominal",
+   "floor_mark": "none",
+   "start_elevation": "mid",
+   "start_radius": "far",
+   "standoff_level": "nominal",
+   "cap_engaged": false,
+   "cap_residual_mm": 0.0,
+   "defect": null,
+   "final_z_long_hold": false,
+   "commanded_commit_xyz": [
+    -0.2676472451375935,
+    0.8259302130130867,
+    0.5434287193930833
+   ],
+   "commanded_commit_quat": [
+    -0.7316645062460339,
+    0.030603176523463452,
+    0.021048144286011344,
+    0.6806522397733931
+   ],
+   "achieved_commit": {
+    "at_switch": {
+     "xyz_base": [
+      -0.26773655305276256,
+      0.826152971326791,
+      0.5428776595033235
+     ],
+     "quat_base": [
+      0.7315716087174093,
+      -0.030111942208923437,
+      -0.020183364145710214,
+      -0.6808001792499689
+     ],
+     "n_samples": 40,
+     "export_agree_mm": 0.027563189793615956
+    },
+    "w0_500ms": {
+     "xyz_base": [
+      -0.26823430295654616,
+      0.826141854392466,
+      0.5424345539502994
+     ],
+     "quat_base": [
+      0.7318800936309311,
+      -0.02225346783004467,
+      -0.013006746491465795,
+      -0.6809457660210715
+     ],
+     "n_samples": 499,
+     "export_agree_mm": 0.17814958751322418
+    }
+   },
+   "commit_pos": [
+    -0.26773655305276256,
+    0.826152971326791,
+    0.5428776595033235
+   ],
+   "u_horiz_mocap": [
+    -0.998705,
+    -0.050866,
+    0.0
+   ],
+   "up_base": [
+    0.9989439762485471,
+    0.0070410264697453595,
+    -0.04540216143527198
+   ],
+   "u_horiz_base": [
+    -0.0022765215589067474,
+    0.9945585964698975,
+    0.10414913642666165
+   ],
+   "p_fist_at_commit": [
+    -0.5880520432009279,
+    1.2884197759789418,
+    0.36634360561135326
+   ],
+   "standoff_m": 1.3707826153491298,
+   "head_height": 1.785705,
+   "h_commit": 1.1277,
+   "own_alpha": 0.631515,
+   "reach_offset_mm": 332.141121,
+   "lateral_offset_mm": 351.783876,
+   "l6_source": "contact_ref_reyawed",
+   "reg_dev_mm": 0.8893559467390432,
+   "contact": {
+    "t": 1787585480.8124657,
+    "sep_mm": 56.96257915611739,
+    "dz_mm": -52.95809067352653,
+    "method": "mocap_closest_approach_positive_floor"
+   },
+   "n_frames": 456,
+   "duration_s": 1.8958332538604736,
+   "fist_travel_mm": 550.0029969358508,
+   "ee_travel_mm": 135.08775335351078,
+   "hold_frac": 0.5274725274725275,
+   "hold_phase_frac": 0.5736263736263736,
+   "peak_fist_mps": 1.2265866878298184,
+   "dt_med_ms": 4.166603088378906,
+   "dt_max_ms": 4.166841506958008,
+   "n_stall": 0,
+   "labelled_frac": {
+    "Observed_Hand": 1.0,
+    "Hat_Observed": 1.0,
+    "Observed_Torso": 1.0
+   },
+   "min_labelled_frac": 1.0,
+   "contact_state": {
+    "t": 1787585480.808299,
+    "p_obs": [
+     -0.19711738187831407,
+     0.9143814382129407,
+     0.4643271199337755
+    ],
+    "q_obs": [
+     -0.6081598195230632,
+     -0.0980280149567267,
+     -0.7688739645212342,
+     -0.17136209873457778
+    ],
+    "p_ctrl": [
+     -0.25132860844551747,
+     0.919718195520018,
+     0.4468471687754725
+    ],
+    "q_ctrl": [
+     -0.7642084865830923,
+     0.004011148976538489,
+     -0.009288603625394765,
+     0.6448899298027206
+    ]
+   }
+  },
+  {
+   "subject": "D3_P5_Session",
+   "segment_idx": 40,
+   "take_idx": 4,
+   "realized_order_idx": 40,
+   "donning_id": "1",
+   "seed": 20260825,
+   "droppable_rank": 0,
+   "cell": "S",
+   "d_realized_mm": 130.0,
+   "d_commanded_mm": 130.0,
+   "delta_vec_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "delta_source": "in_bag",
+   "delta_dir": "none",
+   "delta_mag_mm": 0.0,
+   "speed_cue": "slow",
+   "hand_start_cue": "at_side",
+   "abort_flag": false,
+   "abort_cue_point": "none",
+   "start_location_id": "nominal",
+   "floor_mark": "none",
+   "start_elevation": "low",
+   "start_radius": "far",
+   "standoff_level": "nominal",
+   "cap_engaged": false,
+   "cap_residual_mm": 0.0,
+   "defect": null,
+   "final_z_long_hold": false,
+   "commanded_commit_xyz": [
+    -0.27105764630966767,
+    0.860301489587471,
+    0.4625777406546985
+   ],
+   "commanded_commit_quat": [
+    -0.7306960629158347,
+    0.030634702066169466,
+    0.021068085894183623,
+    0.681689749391445
+   ],
+   "achieved_commit": {
+    "at_switch": {
+     "xyz_base": [
+      -0.2707132465072046,
+      0.8602627702246002,
+      0.4611702894634882
+     ],
+     "quat_base": [
+      0.7312962859282645,
+      -0.029895037349488507,
+      -0.020175447792094046,
+      -0.6811057041574289
+     ],
+     "n_samples": 40,
+     "export_agree_mm": 0.07832266382176703
+    },
+    "w0_500ms": {
+     "xyz_base": [
+      -0.26851389910539175,
+      0.8591350365114787,
+      0.45606838095365576
+     ],
+     "quat_base": [
+      0.7350966770413415,
+      -0.02977978486485422,
+      -0.02197216396919257,
+      -0.6769514486480488
+     ],
+     "n_samples": 500,
+     "export_agree_mm": 0.5071159146374647
+    }
+   },
+   "commit_pos": [
+    -0.2707132465072046,
+    0.8602627702246002,
+    0.4611702894634882
+   ],
+   "u_horiz_mocap": [
+    -0.998557,
+    -0.053702,
+    0.0
+   ],
+   "up_base": [
+    0.998941348587927,
+    0.006573500030492563,
+    -0.04552989324260287
+   ],
+   "u_horiz_base": [
+    -0.001671507314777994,
+    0.9942708308728601,
+    0.10687706953172536
+   ],
+   "p_fist_at_commit": [
+    -0.6037938323604133,
+    1.4415692973612537,
+    0.49344713401794654
+   ],
+   "standoff_m": 1.3706329740987722,
+   "head_height": 1.803052,
+   "h_commit": 1.1277,
+   "own_alpha": 0.62544,
+   "reach_offset_mm": 335.367644,
+   "lateral_offset_mm": 355.201214,
+   "l6_source": "contact_ref_reyawed",
+   "reg_dev_mm": 0.6737915107804296,
+   "contact": {
+    "t": 1787585492.0666676,
+    "sep_mm": 56.09026473654148,
+    "dz_mm": -34.932342894751,
+    "method": "mocap_closest_approach_positive_floor"
+   },
+   "n_frames": 574,
+   "duration_s": 2.387500047683716,
+   "fist_travel_mm": 632.9099013015259,
+   "ee_travel_mm": 93.80131881070709,
+   "hold_frac": 0.41361256544502617,
+   "hold_phase_frac": 0.5863874345549738,
+   "peak_fist_mps": 1.1901915483768093,
+   "dt_med_ms": 4.166603088378906,
+   "dt_max_ms": 4.166841506958008,
+   "n_stall": 0,
+   "labelled_frac": {
+    "Observed_Hand": 1.0,
+    "Hat_Observed": 1.0,
+    "Observed_Torso": 1.0
+   },
+   "min_labelled_frac": 1.0,
+   "contact_state": {
+    "t": 1787585492.0625007,
+    "p_obs": [
+     -0.20287206322808848,
+     0.9536353566633882,
+     0.46744861509551994
+    ],
+    "q_obs": [
+     -0.49351381671853617,
+     -0.11460714318436055,
+     -0.8537029773466492,
+     -0.12041819591942515
+    ],
+    "p_ctrl": [
+     -0.24058783463496244,
+     0.9420817119438455,
+     0.42664326806189423
+    ],
+    "q_ctrl": [
+     -0.7433564110499675,
+     0.009438611181229184,
+     -0.001394712488144799,
+     0.668827491620191
+    ]
+   }
+  },
+  {
+   "subject": "D3_P5_Session",
+   "segment_idx": 41,
+   "take_idx": 30,
+   "realized_order_idx": 41,
+   "donning_id": "1",
+   "seed": 20260825,
+   "droppable_rank": 0,
+   "cell": "N",
+   "d_realized_mm": 240.0,
+   "d_commanded_mm": 240.0,
+   "delta_vec_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "delta_source": "in_bag",
+   "delta_dir": "none",
+   "delta_mag_mm": 0.0,
+   "speed_cue": "natural",
+   "hand_start_cue": "at_side",
+   "abort_flag": false,
+   "abort_cue_point": "none",
+   "start_location_id": "nominal",
+   "floor_mark": "none",
+   "start_elevation": "low",
+   "start_radius": "far",
+   "standoff_level": "nominal",
+   "cap_engaged": false,
+   "cap_residual_mm": 0.0,
+   "defect": null,
+   "final_z_long_hold": false,
+   "commanded_commit_xyz": [
+    -0.2703177339996803,
+    0.730122075849933,
+    0.45180592667941455
+   ],
+   "commanded_commit_quat": [
+    -0.727492077017867,
+    0.03068978710683429,
+    0.021103812132939995,
+    0.6851044036911635
+   ],
+   "achieved_commit": {
+    "at_switch": {
+     "xyz_base": [
+      -0.26940953655987304,
+      0.7301590937298387,
+      0.45056135907633876
+     ],
+     "quat_base": [
+      0.7278535433986676,
+      -0.03048705298271226,
+      -0.019868470212353082,
+      -0.6847663856045023
+     ],
+     "n_samples": 40,
+     "export_agree_mm": 0.0580660105902216
+    },
+    "w0_500ms": {
+     "xyz_base": [
+      -0.26966355422886074,
+      0.7302628020578619,
+      0.44913841578424424
+     ],
+     "quat_base": [
+      0.7285020614658209,
+      -0.0303262216591349,
+      -0.019882330087366232,
+      -0.6840831525993221
+     ],
+     "n_samples": 500,
+     "export_agree_mm": 0.42685524620569293
+    }
+   },
+   "commit_pos": [
+    -0.26940953655987304,
+    0.7301590937298387,
+    0.45056135907633876
+   ],
+   "u_horiz_mocap": [
+    -0.99801,
+    -0.063051,
+    0.0
+   ],
+   "up_base": [
+    0.9988927975152484,
+    0.006765353148756037,
+    -0.046555440809144255
+   ],
+   "u_horiz_base": [
+    -0.0012810350083295942,
+    0.9931499810265779,
+    0.1168369069995234
+   ],
+   "p_fist_at_commit": [
+    -0.598333230559406,
+    1.4277886380981717,
+    0.4919504190501007
+   ],
+   "standoff_m": 1.3490302722232679,
+   "head_height": 1.778365,
+   "h_commit": 1.1277,
+   "own_alpha": 0.634122,
+   "reach_offset_mm": 330.775838,
+   "lateral_offset_mm": 350.33785,
+   "l6_source": "contact_ref_reyawed",
+   "reg_dev_mm": 3.1407893912200406,
+   "contact": {
+    "t": 1787585503.808335,
+    "sep_mm": 62.92410052477614,
+    "dz_mm": -56.979001415745856,
+    "method": "mocap_closest_approach_positive_floor"
+   },
+   "n_frames": 459,
+   "duration_s": 1.9083335399627686,
+   "fist_travel_mm": 717.5211167275343,
+   "ee_travel_mm": 145.06051695448068,
+   "hold_frac": 0.2794759825327511,
+   "hold_phase_frac": 0.5043668122270742,
+   "peak_fist_mps": 1.3899200724205854,
+   "dt_med_ms": 4.166603088378906,
+   "dt_max_ms": 4.166841506958008,
+   "n_stall": 0,
+   "labelled_frac": {
+    "Observed_Hand": 1.0,
+    "Hat_Observed": 1.0,
+    "Observed_Torso": 1.0
+   },
+   "min_labelled_frac": 1.0,
+   "contact_state": {
+    "t": 1787585503.8041685,
+    "p_obs": [
+     -0.17910763165133936,
+     0.8481955496743987,
+     0.4294497648036575
+    ],
+    "q_obs": [
+     -0.5956411218293207,
+     -0.04557535408037361,
+     -0.7645418534468559,
+     -0.2420956327867223
+    ],
+    "p_ctrl": [
+     -0.23684112941266458,
+     0.8642940306139711,
+     0.4060299584872836
+    ],
+    "q_ctrl": [
+     -0.749820696213132,
+     0.022357780372252906,
+     -0.0071787700646540505,
+     0.661224257304312
+    ]
+   }
+  },
+  {
+   "subject": "D3_P5_Session",
+   "segment_idx": 42,
+   "take_idx": 34,
+   "realized_order_idx": 42,
+   "donning_id": "1",
+   "seed": 20260825,
+   "droppable_rank": 0,
+   "cell": "P",
+   "d_realized_mm": 160.0,
+   "d_commanded_mm": 160.0,
+   "delta_vec_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "delta_source": "in_bag",
+   "delta_dir": "none",
+   "delta_mag_mm": 0.0,
+   "speed_cue": "natural",
+   "hand_start_cue": "at_side",
+   "abort_flag": false,
+   "abort_cue_point": "none",
+   "start_location_id": "nominal",
+   "floor_mark": "none",
+   "start_elevation": "low",
+   "start_radius": "far",
+   "standoff_level": "far",
+   "cap_engaged": false,
+   "cap_residual_mm": 0.0,
+   "defect": null,
+   "final_z_long_hold": false,
+   "commanded_commit_xyz": [
+    -0.2702778367306653,
+    0.926803710065231,
+    0.4891382292751094
+   ],
+   "commanded_commit_quat": [
+    -0.7227943299091973,
+    0.03080704250633345,
+    0.02112297727894054,
+    0.6900529708754256
+   ],
+   "achieved_commit": {
+    "at_switch": {
+     "xyz_base": [
+      -0.2706445341839908,
+      0.9268023373992337,
+      0.4876842803636494
+     ],
+     "quat_base": [
+      0.723384779445614,
+      -0.02986921598728598,
+      -0.020564424328562845,
+      -0.6894921284936907
+     ],
+     "n_samples": 40,
+     "export_agree_mm": 0.027328716640553544
+    },
+    "w0_500ms": {
+     "xyz_base": [
+      -0.27196729724419066,
+      0.9267874291595686,
+      0.48821825426180576
+     ],
+     "quat_base": [
+      0.7229168823628294,
+      -0.02549713209930149,
+      -0.01846989660123983,
+      -0.6902173138722747
+     ],
+     "n_samples": 500,
+     "export_agree_mm": 0.4844876720452535
+    }
+   },
+   "commit_pos": [
+    -0.2706445341839908,
+    0.9268023373992337,
+    0.4876842803636494
+   ],
+   "u_horiz_mocap": [
+    -0.997057,
+    -0.076667,
+    0.0
+   ],
+   "up_base": [
+    0.998898713426736,
+    0.006998495411387751,
+    -0.04639376441278181
+   ],
+   "u_horiz_base": [
+    -0.0009003829557604559,
+    0.9914901928423274,
+    0.1301801710938237
+   ],
+   "p_fist_at_commit": [
+    -0.5929896971529109,
+    1.5314996511122185,
+    0.5101478925295695
+   ],
+   "standoff_m": 1.4745083886865915,
+   "head_height": 1.783181,
+   "h_commit": 1.1277,
+   "own_alpha": 0.632409,
+   "reach_offset_mm": 331.671644,
+   "lateral_offset_mm": 351.286634,
+   "l6_source": "contact_ref_reyawed",
+   "reg_dev_mm": 2.423241217873326,
+   "contact": {
+    "t": 1787585518.7001574,
+    "sep_mm": 47.378282853434065,
+    "dz_mm": -23.67037929046245,
+    "method": "mocap_closest_approach_positive_floor"
+   },
+   "n_frames": 437,
+   "duration_s": 1.816666841506958,
+   "fist_travel_mm": 603.0615330343422,
+   "ee_travel_mm": 104.1567908953832,
+   "hold_frac": 0.3119266055045872,
+   "hold_phase_frac": 0.32798165137614677,
+   "peak_fist_mps": 1.3382137647669943,
+   "dt_med_ms": 4.166603088378906,
+   "dt_max_ms": 4.166841506958008,
+   "n_stall": 0,
+   "labelled_frac": {
+    "Observed_Hand": 1.0,
+    "Hat_Observed": 1.0,
+    "Observed_Torso": 1.0
+   },
+   "min_labelled_frac": 1.0,
+   "contact_state": {
+    "t": 1787585518.6959908,
+    "p_obs": [
+     -0.22756018123364785,
+     1.0527934396077148,
+     0.46546116974789586
+    ],
+    "q_obs": [
+     -0.6703293738390246,
+     -0.022758510148828848,
+     -0.723483170362427,
+     -0.1634401510850947
+    ],
+    "p_ctrl": [
+     -0.2553539075565735,
+     1.019911007310022,
+     0.44360430456249833
+    ],
+    "q_ctrl": [
+     -0.7315946511439025,
+     -0.004336710690407111,
+     0.014677785241333306,
+     0.6815680611490159
+    ]
+   }
+  },
+  {
+   "subject": "D3_P5_Session",
+   "segment_idx": 43,
+   "take_idx": 44,
+   "realized_order_idx": 43,
+   "donning_id": "1",
+   "seed": 20260825,
+   "droppable_rank": 0,
+   "cell": "Z",
+   "d_realized_mm": 160.0,
+   "d_commanded_mm": 160.0,
+   "delta_vec_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "delta_source": "in_bag",
+   "delta_dir": "none",
+   "delta_mag_mm": 0.0,
+   "speed_cue": "natural",
+   "hand_start_cue": "at_side",
+   "abort_flag": false,
+   "abort_cue_point": "none",
+   "start_location_id": "nominal",
+   "floor_mark": "none",
+   "start_elevation": "low",
+   "start_radius": "far",
+   "standoff_level": "nominal",
+   "cap_engaged": false,
+   "cap_residual_mm": 0.0,
+   "defect": null,
+   "final_z_long_hold": true,
+   "commanded_commit_xyz": [
+    -0.27039788550403143,
+    0.817692595669343,
+    0.46934992175859014
+   ],
+   "commanded_commit_quat": [
+    -0.7221705819223586,
+    0.03082838584922202,
+    0.02112470734542643,
+    0.6907047183648187
+   ],
+   "achieved_commit": {
+    "at_switch": {
+     "xyz_base": [
+      -0.26941296993619834,
+      0.817796675585569,
+      0.4686847870793778
+     ],
+     "quat_base": [
+      0.7222121448075712,
+      -0.03068504143866191,
+      -0.019636512690242056,
+      -0.6907115559288999
+     ],
+     "n_samples": 40,
+     "export_agree_mm": 0.08805146977486598
+    },
+    "w0_500ms": {
+     "xyz_base": [
+      -0.2695324712681129,
+      0.8177565205127761,
+      0.46868418326873734
+     ],
+     "quat_base": [
+      0.7222138179471291,
+      -0.03062808333107281,
+      -0.019680400308259523,
+      -0.6907110854195135
+     ],
+     "n_samples": 500,
+     "export_agree_mm": 0.011478680930805427
+    }
+   },
+   "commit_pos": [
+    -0.26941296993619834,
+    0.817796675585569,
+    0.4686847870793778
+   ],
+   "u_horiz_mocap": [
+    -0.996917,
+    -0.078466,
+    0.0
+   ],
+   "up_base": [
+    0.9989129255473004,
+    0.006844808540255376,
+    -0.046109822929406186
+   ],
+   "u_horiz_base": [
+    -0.0006969477458434797,
+    0.9912433725263387,
+    0.132047373057741
+   ],
+   "p_fist_at_commit": [
+    -0.6017423722935031,
+    1.4492748221328031,
+    0.48810659806977813
+   ],
+   "standoff_m": 1.357774103510213,
+   "head_height": 1.747728,
+   "h_commit": 1.1277,
+   "own_alpha": 0.645238,
+   "reach_offset_mm": 325.077327,
+   "lateral_offset_mm": 344.302331,
+   "l6_source": "contact_ref_reyawed",
+   "reg_dev_mm": 1.9797406395788337,
+   "contact": {
+    "t": 1787585571.2210515,
+    "sep_mm": 51.62485573004061,
+    "dz_mm": -34.57707243845532,
+    "method": "mocap_closest_approach_positive_floor"
+   },
+   "n_frames": 9659,
+   "duration_s": 40.24172616004944,
+   "fist_travel_mm": 651.2162271460726,
+   "ee_travel_mm": 61.23574740119628,
+   "hold_frac": 0.5450403810312694,
+   "hold_phase_frac": 0.03023400289915096,
+   "peak_fist_mps": 1.5813885290529077,
+   "dt_med_ms": 4.166603088378906,
+   "dt_max_ms": 4.222869873046875,
+   "n_stall": 0,
+   "labelled_frac": {
+    "Observed_Hand": 1.0,
+    "Hat_Observed": 1.0,
+    "Observed_Torso": 1.0
+   },
+   "min_labelled_frac": 1.0,
+   "contact_state": {
+    "t": 1787585571.2168846,
+    "p_obs": [
+     -0.2327862117158086,
+     0.9150462742799554,
+     0.4785766097847055
+    ],
+    "q_obs": [
+     -0.7048349942052143,
+     -0.04746903430873767,
+     -0.6949731492239198,
+     -0.1340397089795355
+    ],
+    "p_ctrl": [
+     -0.26973424673808233,
+     0.8785682511234756,
+     0.47639459142519147
+    ],
+    "q_ctrl": [
+     -0.7098553994154704,
+     0.03203811443226534,
+     0.01972322614366835,
+     0.703341926444609
+    ]
+   }
+  }
+ ]
+}

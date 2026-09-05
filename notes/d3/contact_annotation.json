@@ -1,0 +1,188 @@
+{
+ "test": "D3 contact-annotation reproduction + the documented D3_P1 drift",
+ "status": "INTERIM \u2014 3 of 8 subjects; magnitudes, not pass/fail",
+ "frozen_before_running": {
+  "reproduction_statistic": "export contact.sep_mm minus the loaded \u2016p_obs \u2212 p_ctrl\u2016 at the LAST PRE-CONTACT frame, signed, per take",
+  "one_frame_null": "the terminal closing rate (~0.2 mm/frame) predicts ~0.2 mm; anything above ~1 mm is not the frame offset",
+  "big_disagreement_mm": 3.0,
+  "d2_reference_median_mm": {
+   "D2_01": 0.41,
+   "D2_02": 0.4,
+   "D2_03": 0.34,
+   "D2_04": 0.46,
+   "D2_05": 0.25
+  },
+  "drift_statistic": "linregress(realized_order_idx, y) with quartile medians alongside; P2/P3 are the controls",
+  "export_claim": "DEFECTS.md \u00a74: +12.4\u00b0 relative orientation and +14 mm contact_dz_mm on P1 over 44 takes, P2/P3 flat (|t|<0.7)",
+  "no_pass_fail": "positional task tolerance is unmeasured, so no absolute millimetre bar can be pre-registered honestly"
+ },
+ "sessions": {
+  "D3_P1_Session": {
+   "n_takes": 44,
+   "reproduction": {
+    "median_signed_mm": -2.07,
+    "median_abs_mm": 2.12,
+    "p90_abs_mm": 3.08,
+    "max_abs_mm": 9.6,
+    "n_above_3mm": 6,
+    "takes_above_3mm": [
+     {
+      "segment_idx": 1,
+      "cell": "N",
+      "realized_order_idx": 1,
+      "diff_mm": -3.07
+     },
+     {
+      "segment_idx": 2,
+      "cell": "X-lat",
+      "realized_order_idx": 2,
+      "diff_mm": 7.53
+     },
+     {
+      "segment_idx": 17,
+      "cell": "Z",
+      "realized_order_idx": 17,
+      "diff_mm": 9.6
+     },
+     {
+      "segment_idx": 19,
+      "cell": "X-lat",
+      "realized_order_idx": 19,
+      "diff_mm": -3.08
+     },
+     {
+      "segment_idx": 30,
+      "cell": "X-lat",
+      "realized_order_idx": 30,
+      "diff_mm": -3.27
+     },
+     {
+      "segment_idx": 37,
+      "cell": "X-vert",
+      "realized_order_idx": 37,
+      "diff_mm": -3.35
+     }
+    ],
+    "terminal_closing_mm_per_frame": 0.163,
+    "one_frame_prediction_mm": 0.163
+   },
+   "drift": {
+    "rel_orient_deg": {
+     "slope_per_take": 0.2413,
+     "over_session": 10.37,
+     "t": 3.81,
+     "p": 0.0005,
+     "quartile_medians": [
+      151.8,
+      157.6,
+      156.8,
+      162.6
+     ],
+     "monotone_quartiles": false
+    },
+    "contact_dz_mm": {
+     "slope_per_take": -0.0583,
+     "over_session": -2.51,
+     "t": -0.14,
+     "p": 0.8882,
+     "quartile_medians": [
+      -52.0,
+      -44.9,
+      -39.7,
+      -46.4
+     ],
+     "monotone_quartiles": false
+    }
+   }
+  },
+  "D3_P2_Session": {
+   "n_takes": 44,
+   "reproduction": {
+    "median_signed_mm": -0.85,
+    "median_abs_mm": 0.89,
+    "p90_abs_mm": 2.43,
+    "max_abs_mm": 3.35,
+    "n_above_3mm": 1,
+    "takes_above_3mm": [
+     {
+      "segment_idx": 30,
+      "cell": "X-lat",
+      "realized_order_idx": 30,
+      "diff_mm": -3.35
+     }
+    ],
+    "terminal_closing_mm_per_frame": 0.191,
+    "one_frame_prediction_mm": 0.191
+   },
+   "drift": {
+    "rel_orient_deg": {
+     "slope_per_take": -0.0212,
+     "over_session": -0.91,
+     "t": -0.3,
+     "p": 0.7682,
+     "quartile_medians": [
+      139.4,
+      141.3,
+      141.9,
+      141.5
+     ],
+     "monotone_quartiles": false
+    },
+    "contact_dz_mm": {
+     "slope_per_take": -0.0822,
+     "over_session": -3.53,
+     "t": -0.54,
+     "p": 0.5931,
+     "quartile_medians": [
+      -51.1,
+      -53.3,
+      -55.6,
+      -46.3
+     ],
+     "monotone_quartiles": false
+    }
+   }
+  },
+  "D3_P3_Session": {
+   "n_takes": 44,
+   "reproduction": {
+    "median_signed_mm": -0.28,
+    "median_abs_mm": 0.5,
+    "p90_abs_mm": 1.28,
+    "max_abs_mm": 1.62,
+    "n_above_3mm": 0,
+    "takes_above_3mm": [],
+    "terminal_closing_mm_per_frame": 0.185,
+    "one_frame_prediction_mm": 0.185
+   },
+   "drift": {
+    "rel_orient_deg": {
+     "slope_per_take": -0.0191,
+     "over_session": -0.82,
+     "t": -0.43,
+     "p": 0.6672,
+     "quartile_medians": [
+      142.5,
+      145.5,
+      146.3,
+      144.3
+     ],
+     "monotone_quartiles": false
+    },
+    "contact_dz_mm": {
+     "slope_per_take": 0.3012,
+     "over_session": 12.95,
+     "t": 1.69,
+     "p": 0.0987,
+     "quartile_medians": [
+      -48.6,
+      -48.8,
+      -49.0,
+      -44.3
+     ],
+     "monotone_quartiles": false
+    }
+   }
+  }
+ }
+}

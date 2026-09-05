@@ -1,0 +1,39 @@
+[guard] slot 11 of 14
+[guard] mem ceiling 4G, swap off, BLAS=1 thread, nice 10
+[guard] free before: 11730 MB available
+[recut] gate redirected: notes/d3/take_qc.json -> notes/d3/take_qc_recut.json
+load 59.1s  n=352  subjects=8  train=288  score=320
+
+=== D3_P1_Session: 258 train (47510 frames) -> 40 score | 6 arms x 14 k ===
+  checkpointed D3_P1_Session  [3360 scored, 2.2 min, 40 ms/pred]
+
+=== D3_P2_Session: 253 train (45432 frames) -> 40 score | 6 arms x 14 k ===
+  checkpointed D3_P2_Session  [6720 scored, 3.9 min, 35 ms/pred]
+
+=== D3_P3_Session: 256 train (47012 frames) -> 40 score | 6 arms x 14 k ===
+  checkpointed D3_P3_Session  [10080 scored, 5.9 min, 35 ms/pred]
+
+=== D3_P4_Session: 249 train (46312 frames) -> 40 score | 6 arms x 14 k ===
+  checkpointed D3_P4_Session  [13440 scored, 8.2 min, 37 ms/pred]
+
+=== D3_P5_Session: 250 train (43944 frames) -> 40 score | 6 arms x 14 k ===
+  checkpointed D3_P5_Session  [16800 scored, 10.6 min, 38 ms/pred]
+
+=== D3_P6_Session: 254 train (47635 frames) -> 40 score | 6 arms x 14 k ===
+  checkpointed D3_P6_Session  [20160 scored, 12.2 min, 36 ms/pred]
+
+=== D3_P7_Session: 246 train (44469 frames) -> 40 score | 6 arms x 14 k ===
+  checkpointed D3_P7_Session  [23520 scored, 13.5 min, 34 ms/pred]
+
+=== D3_P8_Session: 250 train (46369 frames) -> 40 score | 6 arms x 14 k ===
+  checkpointed D3_P8_Session  [26880 scored, 14.5 min, 32 ms/pred]
+
+G0 predictor  worst |Δ| = 0.000e+00  PASS  (13 checks)
+G3 degenerate worst |Δ| = 0.000e+00  PASS  (42 checks)
+wrote notes/d3/knn_gap_recut.json  [26880 scored, 14.5 min]
+
+[recut] wrote notes/d3/knn_gap_recut.json  (shipped comparator: notes/d3/knn_gap.json)
+[guard] Elapsed (wall clock) time (h:mm:ss or m:ss): 15:31.17
+[guard] Maximum resident set size (kbytes): 653416
+[guard] free after: 6968 MB available
+[guard] exit 0 after 931s

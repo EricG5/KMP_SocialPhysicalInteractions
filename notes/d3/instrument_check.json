@@ -1,0 +1,533 @@
+{
+ "status": "INTERIM \u2014 3 of 8 subjects; pre-registered magnitudes against D2 references, never coefficients",
+ "item_3_1_d": {
+  "frame": "model commit frame (+X = robot->fist bearing)",
+  "pooled_slope_dX_dd": 0.915,
+  "pooled_r2": 0.722,
+  "n": 132,
+  "cell_N_only_slope": 1.068,
+  "cell_N_only_r2": 0.414,
+  "cell_N_note": "per-cell fits are contaminated by the hand-start crossing inside an 8-take cell \u2014 fit pooled with the cue as a covariate",
+  "d2_reference": 1.0,
+  "export_reference": 0.95,
+  "verdict": "instrument working"
+ },
+ "item_3_2_delta": {
+  "frames": {
+   "delta": "derivation frame (+Y = the person's RIGHT)",
+   "query": "model commit frame (+X = robot->fist bearing, so Y ~ 0 BY CONSTRUCTION)"
+  },
+  "per_subject": {
+   "D3_P1_Session": {
+    "commanded_lateral_ladder_mm": 280.0,
+    "realized_query_separation_deriv_frame_mm": 212.0,
+    "realized_query_separation_model_frame_mm": 72.7,
+    "export_reference_mm": 230,
+    "n_left": 6,
+    "n_right": 6,
+    "vertical_ladder_mm": 200.0,
+    "n_nonzero": 16,
+    "levels": [
+     -140.0,
+     -99.0,
+     -90.0,
+     -63.6,
+     0.0,
+     63.6,
+     90.0,
+     99.0,
+     140.0
+    ]
+   },
+   "D3_P2_Session": {
+    "commanded_lateral_ladder_mm": 280.0,
+    "realized_query_separation_deriv_frame_mm": 203.3,
+    "realized_query_separation_model_frame_mm": 62.8,
+    "export_reference_mm": 221,
+    "n_left": 6,
+    "n_right": 6,
+    "vertical_ladder_mm": 200.0,
+    "n_nonzero": 16,
+    "levels": [
+     -140.0,
+     -99.0,
+     -90.0,
+     -63.6,
+     0.0,
+     63.6,
+     90.0,
+     99.0,
+     140.0
+    ]
+   },
+   "D3_P3_Session": {
+    "commanded_lateral_ladder_mm": 280.0,
+    "realized_query_separation_deriv_frame_mm": 233.9,
+    "realized_query_separation_model_frame_mm": 67.3,
+    "export_reference_mm": 256,
+    "n_left": 6,
+    "n_right": 6,
+    "vertical_ladder_mm": 200.0,
+    "n_nonzero": 16,
+    "levels": [
+     -140.0,
+     -99.0,
+     -90.0,
+     -63.6,
+     0.0,
+     63.6,
+     90.0,
+     99.0,
+     140.0
+    ]
+   }
+  },
+  "query_spread_per_subject_sd_mm": {
+   "D3_P1_Session": [
+    73.6,
+    0.9,
+    37.4
+   ],
+   "D3_P2_Session": [
+    81.3,
+    1.1,
+    37.5
+   ],
+   "D3_P3_Session": [
+    77.4,
+    1.0,
+    37.3
+   ]
+  },
+  "delta_spread_per_subject_sd_mm": {
+   "D3_P1_Session": [
+    0.0,
+    56.1,
+    35.3
+   ],
+   "D3_P2_Session": [
+    0.0,
+    56.1,
+    35.3
+   ],
+   "D3_P3_Session": [
+    0.0,
+    56.1,
+    35.3
+   ]
+  },
+  "lateral_enters_as": "frame rotation, not a lateral coordinate \u2014 the mechanical form of the bearing/displacement confound",
+  "export_reference_spread": "sd ~85 X / 73 Y / 37 Z in the DERIVATION frame"
+ },
+ "item_3_3_hand_start_cue": {
+  "frame": "model commit frame, X at commit",
+  "bar_d_prime": 1.0,
+  "excluded": "cell Z (the factor is crossed over non-Z takes only)",
+  "per_subject": {
+   "D3_P1_Session": {
+    "levels": {
+     "forty_five": {
+      "n": 10,
+      "mean_mm": 494.0,
+      "sd_mm": 37.4
+     },
+     "at_side": {
+      "n": 18,
+      "mean_mm": 596.8,
+      "sd_mm": 43.3
+     },
+     "hip_front": {
+      "n": 10,
+      "mean_mm": 465.4,
+      "sd_mm": 35.8
+     }
+    },
+    "pairs": {
+     "at_side|forty_five": {
+      "gap_mm": 102.7,
+      "d_prime": 2.54,
+      "separated": true
+     },
+     "at_side|hip_front": {
+      "gap_mm": 131.3,
+      "d_prime": 3.3,
+      "separated": true
+     },
+     "forty_five|hip_front": {
+      "gap_mm": 28.6,
+      "d_prime": 0.78,
+      "separated": false
+     }
+    },
+    "n_separated": 2,
+    "n_pairs": 3
+   },
+   "D3_P2_Session": {
+    "levels": {
+     "forty_five": {
+      "n": 10,
+      "mean_mm": 478.1,
+      "sd_mm": 29.9
+     },
+     "hip_front": {
+      "n": 10,
+      "mean_mm": 416.3,
+      "sd_mm": 36.2
+     },
+     "at_side": {
+      "n": 18,
+      "mean_mm": 582.3,
+      "sd_mm": 42.6
+     }
+    },
+    "pairs": {
+     "at_side|forty_five": {
+      "gap_mm": 104.3,
+      "d_prime": 2.83,
+      "separated": true
+     },
+     "at_side|hip_front": {
+      "gap_mm": 166.0,
+      "d_prime": 4.2,
+      "separated": true
+     },
+     "forty_five|hip_front": {
+      "gap_mm": 61.8,
+      "d_prime": 1.86,
+      "separated": true
+     }
+    },
+    "n_separated": 3,
+    "n_pairs": 3
+   },
+   "D3_P3_Session": {
+    "levels": {
+     "hip_front": {
+      "n": 10,
+      "mean_mm": 386.0,
+      "sd_mm": 67.5
+     },
+     "at_side": {
+      "n": 18,
+      "mean_mm": 543.9,
+      "sd_mm": 38.4
+     },
+     "forty_five": {
+      "n": 10,
+      "mean_mm": 458.0,
+      "sd_mm": 35.5
+     }
+    },
+    "pairs": {
+     "at_side|forty_five": {
+      "gap_mm": 85.9,
+      "d_prime": 2.32,
+      "separated": true
+     },
+     "at_side|hip_front": {
+      "gap_mm": 157.9,
+      "d_prime": 2.87,
+      "separated": true
+     },
+     "forty_five|hip_front": {
+      "gap_mm": 72.0,
+      "d_prime": 1.33,
+      "separated": true
+     }
+    },
+    "n_separated": 3,
+    "n_pairs": 3
+   },
+   "pooled": {
+    "levels": {
+     "forty_five": {
+      "n": 30,
+      "mean_mm": 476.7,
+      "sd_mm": 37.5
+     },
+     "at_side": {
+      "n": 54,
+      "mean_mm": 574.3,
+      "sd_mm": 47.1
+     },
+     "hip_front": {
+      "n": 30,
+      "mean_mm": 422.6,
+      "sd_mm": 58.8
+     }
+    },
+    "pairs": {
+     "at_side|forty_five": {
+      "gap_mm": 97.6,
+      "d_prime": 2.29,
+      "separated": true
+     },
+     "at_side|hip_front": {
+      "gap_mm": 151.8,
+      "d_prime": 2.85,
+      "separated": true
+     },
+     "forty_five|hip_front": {
+      "gap_mm": 54.1,
+      "d_prime": 1.1,
+      "separated": true
+     }
+    },
+    "n_separated": 3,
+    "n_pairs": 3
+   }
+  }
+ },
+ "item_3_4_standoff": {
+  "prediction": "0.0 mm \u2014 an identity, not an effect: R_derivation is built from the robot->torso bearing, so a person who steps and turns to face the robot moves 0 mm in the commit frame",
+  "method": "per subject, the query is regressed on [d_realized, cue dummies] over NON-P takes; P takes are scored as residuals from that fit",
+  "confound_found": "the raw P-vs-Z form is confounded \u2014 the P cell crosses hand_start_cue (and d on P3) while Z does not",
+  "scored_against": "the Z cell's own residual scatter",
+  "excluded": "DEFECTS.md \u00a72 \u2014 P2/seg23 commanded `near`, realized -30 mm",
+  "per_subject": {
+   "D3_P1_Session": {
+    "n_P_used": 4,
+    "n_moved": 4,
+    "P_cell_cues": [
+     "forty_five",
+     "at_side",
+     "hip_front",
+     "forty_five"
+    ],
+    "P_cell_d_mm": [
+     160.0,
+     160.0,
+     160.0,
+     160.0
+    ],
+    "stance_movement_mm": [
+     -113.3,
+     -99.6,
+     136.6,
+     111.8
+    ],
+    "residual_query_shift_mm": [
+     41.0,
+     8.9,
+     40.7,
+     7.7
+    ],
+    "median_residual_shift_mm": 24.8,
+    "Z_residual_scatter_mm": 20.6,
+    "cancels": true
+   },
+   "D3_P2_Session": {
+    "n_P_used": 3,
+    "n_moved": 3,
+    "P_cell_cues": [
+     "at_side",
+     "at_side",
+     "at_side"
+    ],
+    "P_cell_d_mm": [
+     160.0,
+     160.0,
+     160.0
+    ],
+    "stance_movement_mm": [
+     77.7,
+     -138.5,
+     83.4
+    ],
+    "residual_query_shift_mm": [
+     31.6,
+     44.5,
+     38.9
+    ],
+    "median_residual_shift_mm": 38.9,
+    "Z_residual_scatter_mm": 45.9,
+    "cancels": true
+   },
+   "D3_P3_Session": {
+    "n_P_used": 4,
+    "n_moved": 4,
+    "P_cell_cues": [
+     "at_side",
+     "forty_five",
+     "forty_five",
+     "at_side"
+    ],
+    "P_cell_d_mm": [
+     160.0,
+     190.0,
+     180.0,
+     160.0
+    ],
+    "stance_movement_mm": [
+     -102.9,
+     113.3,
+     102.6,
+     -115.8
+    ],
+    "residual_query_shift_mm": [
+     33.4,
+     56.7,
+     14.7,
+     23.5
+    ],
+    "median_residual_shift_mm": 28.4,
+    "Z_residual_scatter_mm": 18.1,
+    "cancels": true
+   }
+  }
+ },
+ "item_3_5_commit_height": {
+  "h_commit_m": [
+   1.1277
+  ],
+  "head_heights_m": {
+   "D3_P1_Session": 1.6751,
+   "D3_P2_Session": 1.5215,
+   "D3_P3_Session": 1.5137
+  },
+  "head_height_span_mm": 161.4,
+  "step2_recovered": {
+   "D3_P1_Session": [
+    {
+     "calibration_pass": 1,
+     "preferred_bump_height_m": 1.5749923276959148,
+     "plateau_s": 0.5458333333333333,
+     "plateau_sd_mm": 12.221580423233561,
+     "dose_mm": -447.2923276959149
+    },
+    {
+     "calibration_pass": 2,
+     "preferred_bump_height_m": 1.142729911583066,
+     "plateau_s": 5.875,
+     "plateau_sd_mm": 0.3425149221881604,
+     "dose_mm": -15.029911583066102
+    }
+   ],
+   "D3_P2_Session": [
+    {
+     "calibration_pass": 1,
+     "preferred_bump_height_m": 1.1221926262678479,
+     "plateau_s": 6.670833333333333,
+     "plateau_sd_mm": 0.9265293553673546,
+     "dose_mm": 5.507373732152043
+    },
+    {
+     "calibration_pass": 2,
+     "preferred_bump_height_m": 1.1689153808653914,
+     "plateau_s": 8.358333333333333,
+     "plateau_sd_mm": 0.3194621499301813,
+     "dose_mm": -41.21538086539145
+    }
+   ],
+   "D3_P3_Session": [
+    {
+     "calibration_pass": 1,
+     "preferred_bump_height_m": 1.1256234542677739,
+     "plateau_s": 6.1875,
+     "plateau_sd_mm": 0.5675946139607146,
+     "dose_mm": 2.0765457322260428
+    },
+    {
+     "calibration_pass": 2,
+     "preferred_bump_height_m": 1.1440721810129277,
+     "plateau_s": 5.85,
+     "plateau_sd_mm": 0.11616077448724821,
+     "dose_mm": -16.37218101292781
+    }
+   ]
+  },
+  "note": "the preferred-height figures come from the export's own recovery (step2_recovered.json); the `h` press was missed in all three sessions, so gate R1 has no in-bag scoring set",
+  "confound": "n = 3 and the covariates are rank-collinear; this reproduces D2's falsification of alpha in DIRECTION, and is not a coefficient"
+ },
+ "item_3_6_fixture_offset": {
+  "per_subject": {
+   "D3_P1_Session": {
+    "fixture_offset_mm": 81.49,
+    "median_contact_sep_mm": 68.18
+   },
+   "D3_P2_Session": {
+    "fixture_offset_mm": 74.73,
+    "median_contact_sep_mm": 62.87
+   },
+   "D3_P3_Session": {
+    "fixture_offset_mm": 67.59,
+    "median_contact_sep_mm": 58.64
+   }
+  },
+  "pairwise": {
+   "P1-P2": {
+    "d_fixture_mm": 6.8,
+    "d_contact_sep_mm": 5.3
+   },
+   "P1-P3": {
+    "d_fixture_mm": 13.9,
+    "d_contact_sep_mm": 9.5
+   },
+   "P2-P3": {
+    "d_fixture_mm": 7.1,
+    "d_contact_sep_mm": 4.2
+   }
+  },
+  "slope": 0.685,
+  "r2": 0.993,
+  "n_points": 3,
+  "export_reference_slope": 0.75,
+  "threat": "`Observed_Hand` IS the model input, so this is a per-subject constant inside the model's own input space with NO deployment counterpart",
+  "confound": "3 points, and a slope through 3 points with no replication is a magnitude, not a coefficient. NOT IDENTIFIED at n = 3"
+ },
+ "item_3_7_cell_A": {
+  "reference_ee_travel_mm": 89.2,
+  "export_reference": "early 1-4 % EE travel, fist stops at 186-319 mm; late 18-56 %, fist reaches 90-120 mm",
+  "excluded": "DEFECTS.md \u00a73 \u2014 P2/seg33, an early-cue abort that ran at 83 %",
+  "by_cue_point": {
+   "early": {
+    "n": 6,
+    "n_flagged": 1,
+    "ee_travel_pct_of_normal": [
+     2.8,
+     1.0,
+     4.1,
+     3.4,
+     1.8
+    ],
+    "fist_min_sep_mm": [
+     318.8,
+     272.9,
+     205.7,
+     184.9,
+     203.6
+    ],
+    "flagged_takes": [
+     {
+      "subject": "D3_P2_Session",
+      "segment_idx": 33,
+      "ee_travel_pct": 97.2,
+      "fist_min_sep_mm": 140.1
+     }
+    ]
+   },
+   "late": {
+    "n": 6,
+    "n_flagged": 0,
+    "ee_travel_pct_of_normal": [
+     66.0,
+     25.4,
+     33.7,
+     21.1,
+     43.6,
+     16.1
+    ],
+    "fist_min_sep_mm": [
+     136.5,
+     128.5,
+     120.9,
+     113.7,
+     133.2,
+     89.4
+    ],
+    "flagged_takes": []
+   }
+  },
+  "pre_registered": "aborts are held OUT of training and scored as a separate safety probe: a map trained on both learns to stop"
+ }
+}

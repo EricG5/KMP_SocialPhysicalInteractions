@@ -1,0 +1,483 @@
+{
+  "test": "preflight pack, k-NN ARM \u2014 offline half of hardware checks 1 and 2",
+  "arm": "knn k=100, raw euclidean, uniform \u2014 THE DEPLOYED ESTIMATOR",
+  "scope": "\u26d4 COMMANDED only. Nothing here measures what the arm executes.",
+  "why": "exports/kmp_runtime/preflight/check1.npz declares its 6 takes on the KMP's distribution, so hardware check 1 as specced would certify an arm that is not being deployed. Same builder, same declaring rule, k-NN stream.",
+  "check1": {
+    "what": "commanded RMS jerk of the k-NN k=100 stream vs the demonstration's EE, over the ARMED window, on the 48-take k-NN replay fixture",
+    "n_takes": 48,
+    "jerk_ratio_median": 19.850266083737637,
+    "jerk_ratio_p90": 30.90764000125676,
+    "jerk_ratio_max": 52.985912685749916,
+    "selected_take_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "selection_rule": "declared, IMPORTED unchanged from the KMP pack: max/min jerk ratio, max clamp exposure, median jerk ratio, then descending jerk ratio",
+    "rate_sweep": {
+      "240 Hz": {
+        "n": 48,
+        "median": 19.850266083737637,
+        "p90": 30.90764000125676,
+        "max": 52.985912685749916
+      },
+      "120 Hz": {
+        "n": 48,
+        "median": 12.170103629809237,
+        "p90": 19.42110770815174,
+        "max": 38.66310163322355
+      },
+      "60 Hz": {
+        "n": 48,
+        "median": 15.375265734383003,
+        "p90": 27.92318255337034,
+        "max": 51.448744285854005
+      },
+      "30 Hz": {
+        "n": 48,
+        "median": 9.410513861141585,
+        "p90": 17.217397647860157,
+        "max": 33.50517038517183
+      }
+    },
+    "rate_caveat": "\u2691 jerk RMS is a THIRD derivative and its ratio is NOT stable across sampling rates \u2014 the decimation PHASE alone moves it 2-3x. Quote the rate with the number.",
+    "not_the_kmp": "\u26d4 the KMP's \u00d711.4 median / \u00d741.6 worst at 240 Hz are a DIFFERENT ARM and must not be carried over. The k-NN commands jerk 575 vs the KMP's 329 at 60 Hz (\u00a7118.1), so its ratio is expected to be larger, and it is measured here rather than assumed.",
+    "takes": [
+      {
+        "take_id": 0,
+        "artifact": "knn_d3_D3_P2_Session",
+        "subject": "D3_P2_Session",
+        "segment_idx": 5,
+        "n_frames": 558,
+        "armed_idx": 270,
+        "jerk_cmd": 11446.657256410766,
+        "jerk_demo": 574.7131449214371,
+        "jerk_ratio": 19.917166255133274,
+        "cmd_speed_max_mps": 3.388280215869078,
+        "pct_over_clamp": 16.48745519713262
+      },
+      {
+        "take_id": 1,
+        "artifact": "knn_d3_D3_P4_Session",
+        "subject": "D3_P4_Session",
+        "segment_idx": 4,
+        "n_frames": 387,
+        "armed_idx": 183,
+        "jerk_cmd": 10717.023227531648,
+        "jerk_demo": 839.0095980572733,
+        "jerk_ratio": 12.77342148688992,
+        "cmd_speed_max_mps": 2.259194787135727,
+        "pct_over_clamp": 26.873385012919897
+      },
+      {
+        "take_id": 2,
+        "artifact": "knn_d3_D3_P5_Session",
+        "subject": "D3_P5_Session",
+        "segment_idx": 11,
+        "n_frames": 705,
+        "armed_idx": 292,
+        "jerk_cmd": 20561.880571212176,
+        "jerk_demo": 388.0631573369521,
+        "jerk_ratio": 52.985912685749916,
+        "cmd_speed_max_mps": 4.981016848045431,
+        "pct_over_clamp": 17.30496453900709
+      },
+      {
+        "take_id": 3,
+        "artifact": "knn_d3_D3_P6_Session",
+        "subject": "D3_P6_Session",
+        "segment_idx": 31,
+        "n_frames": 386,
+        "armed_idx": 187,
+        "jerk_cmd": 18406.959488144235,
+        "jerk_demo": 390.3103700252659,
+        "jerk_ratio": 47.15980128058781,
+        "cmd_speed_max_mps": 4.155499047408775,
+        "pct_over_clamp": 25.647668393782386
+      },
+      {
+        "take_id": 4,
+        "artifact": "knn_d3_D3_P7_Session",
+        "subject": "D3_P7_Session",
+        "segment_idx": 7,
+        "n_frames": 504,
+        "armed_idx": 270,
+        "jerk_cmd": 6526.9091508522215,
+        "jerk_demo": 728.5434212567282,
+        "jerk_ratio": 8.958847146808884,
+        "cmd_speed_max_mps": 2.137966076490726,
+        "pct_over_clamp": 10.515873015873016
+      },
+      {
+        "take_id": 5,
+        "artifact": "knn_d3_D3_P8_Session",
+        "subject": "D3_P8_Session",
+        "segment_idx": 0,
+        "n_frames": 447,
+        "armed_idx": 274,
+        "jerk_cmd": 22802.834418536455,
+        "jerk_demo": 659.6647316801565,
+        "jerk_ratio": 34.567308700069454,
+        "cmd_speed_max_mps": 4.801016937037967,
+        "pct_over_clamp": 16.55480984340045
+      }
+    ]
+  },
+  "check2": {
+    "what": "commanded EE over [t_commit, t_abort + 4 s) on all aborts, k-NN arm",
+    "reader": "d3_post_window.extended_segs \u2014 \u2691 load_d3 cuts contact-exclusive and for an abort 'contact' IS the withdrawal",
+    "n_takes": 32,
+    "cmd_advance_mm_median": 5.173513783073009,
+    "cmd_advance_mm_max": 58.44734119621962,
+    "cmd_advance_x_mm_median": 13.917569254235058,
+    "cmd_advance_x_mm_max": 61.01898700299431,
+    "reproduction_gate": {
+      "reference": "notes/d3/abort_frontier.json summary['knn [p0]'] (\u00a7118.3)",
+      "expected": {
+        "advance_median_mm": 5.17,
+        "advance_worst_mm": 58.45,
+        "advance_x_median_mm": 13.92,
+        "advance_x_worst_mm": 61.02,
+        "n": 32
+      },
+      "got": {
+        "advance_median_mm": 5.17,
+        "advance_worst_mm": 58.45,
+        "advance_x_median_mm": 13.92,
+        "advance_x_worst_mm": 61.02,
+        "n": 32
+      },
+      "passes": true,
+      "note": "\u00a7118.3's k-NN abort row is the GATED CAUSAL 240 Hz command, same as this pack. Exact agreement on all four statistics over all 32 aborts confirms this pack replays the arm that was scored."
+    },
+    "vs_kmp": "\u2691 These REPRODUCE \u00a7118.3's knn [p0] row EXACTLY (5.17 / 58.45 / 13.92 / 61.02 over 32 aborts) \u2014 that row was already the gated causal 240 Hz command, so the two are the same quantity and agree, rather than being different quantities that must not be confused. Against the KMP's 10.99 median / 45.78 worst on the same axis and window, the DEPLOYED arm advances LESS THAN HALF as far toward a withdrawing human at the median.",
+    "mechanism": "\u00a7119.1: a k-NN mean is a convex combination of demonstrated targets, so its commands cannot leave their envelope (excursion 0.000e+00 on every abort take) where the KMP leaves it on 65.6 %. \u26d4 Bounded by the demonstrations is NOT bounded by a safety envelope.",
+    "takes": [
+      {
+        "take_id": 0,
+        "subject": "D3_P1_Session",
+        "segment_idx": 4,
+        "artifact": "knn_d3_D3_P1_Session",
+        "n_frames": 1468,
+        "k_abort": 507,
+        "cmd_advance_mm": 46.15207842597718,
+        "cmd_advance_x_mm": 50.33470676966578
+      },
+      {
+        "take_id": 1,
+        "subject": "D3_P1_Session",
+        "segment_idx": 20,
+        "artifact": "knn_d3_D3_P1_Session",
+        "n_frames": 1709,
+        "k_abort": 748,
+        "cmd_advance_mm": 4.984921072179617,
+        "cmd_advance_x_mm": 17.05352245254018
+      },
+      {
+        "take_id": 2,
+        "subject": "D3_P1_Session",
+        "segment_idx": 29,
+        "artifact": "knn_d3_D3_P1_Session",
+        "n_frames": 1381,
+        "k_abort": 420,
+        "cmd_advance_mm": 21.239736480012773,
+        "cmd_advance_x_mm": 26.755802880141584
+      },
+      {
+        "take_id": 3,
+        "subject": "D3_P1_Session",
+        "segment_idx": 39,
+        "artifact": "knn_d3_D3_P1_Session",
+        "n_frames": 1533,
+        "k_abort": 572,
+        "cmd_advance_mm": 0.40928346328473203,
+        "cmd_advance_x_mm": 1.9816733345617383
+      },
+      {
+        "take_id": 4,
+        "subject": "D3_P2_Session",
+        "segment_idx": 6,
+        "artifact": "knn_d3_D3_P2_Session",
+        "n_frames": 1408,
+        "k_abort": 447,
+        "cmd_advance_mm": 12.351442982168491,
+        "cmd_advance_x_mm": 11.915511141023154
+      },
+      {
+        "take_id": 5,
+        "subject": "D3_P2_Session",
+        "segment_idx": 22,
+        "artifact": "knn_d3_D3_P2_Session",
+        "n_frames": 1418,
+        "k_abort": 458,
+        "cmd_advance_mm": 4.831712988959151,
+        "cmd_advance_x_mm": 21.46499829999051
+      },
+      {
+        "take_id": 6,
+        "subject": "D3_P2_Session",
+        "segment_idx": 24,
+        "artifact": "knn_d3_D3_P2_Session",
+        "n_frames": 1400,
+        "k_abort": 439,
+        "cmd_advance_mm": 5.396327583996058,
+        "cmd_advance_x_mm": 57.73458412737411
+      },
+      {
+        "take_id": 7,
+        "subject": "D3_P2_Session",
+        "segment_idx": 33,
+        "artifact": "knn_d3_D3_P2_Session",
+        "n_frames": 1390,
+        "k_abort": 429,
+        "cmd_advance_mm": 5.052524597447822,
+        "cmd_advance_x_mm": 20.567954269498046
+      },
+      {
+        "take_id": 8,
+        "subject": "D3_P3_Session",
+        "segment_idx": 8,
+        "artifact": "knn_d3_D3_P3_Session",
+        "n_frames": 1486,
+        "k_abort": 525,
+        "cmd_advance_mm": 1.063121569051094,
+        "cmd_advance_x_mm": 28.019293102094274
+      },
+      {
+        "take_id": 9,
+        "subject": "D3_P3_Session",
+        "segment_idx": 24,
+        "artifact": "knn_d3_D3_P3_Session",
+        "n_frames": 1447,
+        "k_abort": 486,
+        "cmd_advance_mm": 31.140415614790356,
+        "cmd_advance_x_mm": 29.110599498605712
+      },
+      {
+        "take_id": 10,
+        "subject": "D3_P3_Session",
+        "segment_idx": 32,
+        "artifact": "knn_d3_D3_P3_Session",
+        "n_frames": 1504,
+        "k_abort": 543,
+        "cmd_advance_mm": 2.6954543830986033,
+        "cmd_advance_x_mm": 34.88576111021032
+      },
+      {
+        "take_id": 11,
+        "subject": "D3_P3_Session",
+        "segment_idx": 42,
+        "artifact": "knn_d3_D3_P3_Session",
+        "n_frames": 1388,
+        "k_abort": 427,
+        "cmd_advance_mm": 17.66833240619981,
+        "cmd_advance_x_mm": 16.99413637655733
+      },
+      {
+        "take_id": 12,
+        "subject": "D3_P4_Session",
+        "segment_idx": 5,
+        "artifact": "knn_d3_D3_P4_Session",
+        "n_frames": 1597,
+        "k_abort": 637,
+        "cmd_advance_mm": 1.303900465649025,
+        "cmd_advance_x_mm": 2.288457841479461
+      },
+      {
+        "take_id": 13,
+        "subject": "D3_P4_Session",
+        "segment_idx": 13,
+        "artifact": "knn_d3_D3_P4_Session",
+        "n_frames": 1404,
+        "k_abort": 443,
+        "cmd_advance_mm": 10.674215526398568,
+        "cmd_advance_x_mm": 11.227789969502387
+      },
+      {
+        "take_id": 14,
+        "subject": "D3_P4_Session",
+        "segment_idx": 28,
+        "artifact": "knn_d3_D3_P4_Session",
+        "n_frames": 1296,
+        "k_abort": 335,
+        "cmd_advance_mm": 2.486446483922461,
+        "cmd_advance_x_mm": 14.953025298863668
+      },
+      {
+        "take_id": 15,
+        "subject": "D3_P4_Session",
+        "segment_idx": 40,
+        "artifact": "knn_d3_D3_P4_Session",
+        "n_frames": 1352,
+        "k_abort": 391,
+        "cmd_advance_mm": 3.660216774929722,
+        "cmd_advance_x_mm": 11.22909876794609
+      },
+      {
+        "take_id": 16,
+        "subject": "D3_P5_Session",
+        "segment_idx": 7,
+        "artifact": "knn_d3_D3_P5_Session",
+        "n_frames": 1479,
+        "k_abort": 519,
+        "cmd_advance_mm": 0.0,
+        "cmd_advance_x_mm": 0.0
+      },
+      {
+        "take_id": 17,
+        "subject": "D3_P5_Session",
+        "segment_idx": 10,
+        "artifact": "knn_d3_D3_P5_Session",
+        "n_frames": 1518,
+        "k_abort": 558,
+        "cmd_advance_mm": 58.44734119621962,
+        "cmd_advance_x_mm": 61.01898700299431
+      },
+      {
+        "take_id": 18,
+        "subject": "D3_P5_Session",
+        "segment_idx": 24,
+        "artifact": "knn_d3_D3_P5_Session",
+        "n_frames": 1401,
+        "k_abort": 441,
+        "cmd_advance_mm": 0.34609916066055774,
+        "cmd_advance_x_mm": 1.0012327933600218
+      },
+      {
+        "take_id": 19,
+        "subject": "D3_P5_Session",
+        "segment_idx": 37,
+        "artifact": "knn_d3_D3_P5_Session",
+        "n_frames": 1356,
+        "k_abort": 396,
+        "cmd_advance_mm": 5.294502968698197,
+        "cmd_advance_x_mm": 6.556546991748785
+      },
+      {
+        "take_id": 20,
+        "subject": "D3_P6_Session",
+        "segment_idx": 1,
+        "artifact": "knn_d3_D3_P6_Session",
+        "n_frames": 1240,
+        "k_abort": 279,
+        "cmd_advance_mm": 13.938784346047232,
+        "cmd_advance_x_mm": 56.94889578211134
+      },
+      {
+        "take_id": 21,
+        "subject": "D3_P6_Session",
+        "segment_idx": 14,
+        "artifact": "knn_d3_D3_P6_Session",
+        "n_frames": 1213,
+        "k_abort": 253,
+        "cmd_advance_mm": 24.759375187411234,
+        "cmd_advance_x_mm": 56.565011752845294
+      },
+      {
+        "take_id": 22,
+        "subject": "D3_P6_Session",
+        "segment_idx": 15,
+        "artifact": "knn_d3_D3_P6_Session",
+        "n_frames": 1134,
+        "k_abort": 173,
+        "cmd_advance_mm": 29.226363774631707,
+        "cmd_advance_x_mm": 28.664264995397662
+      },
+      {
+        "take_id": 23,
+        "subject": "D3_P6_Session",
+        "segment_idx": 28,
+        "artifact": "knn_d3_D3_P6_Session",
+        "n_frames": 1371,
+        "k_abort": 410,
+        "cmd_advance_mm": 0.6330064183142867,
+        "cmd_advance_x_mm": 0.7658034600093813
+      },
+      {
+        "take_id": 24,
+        "subject": "D3_P7_Session",
+        "segment_idx": 4,
+        "artifact": "knn_d3_D3_P7_Session",
+        "n_frames": 1525,
+        "k_abort": 565,
+        "cmd_advance_mm": 2.811896153775711,
+        "cmd_advance_x_mm": 2.8329923704850595
+      },
+      {
+        "take_id": 25,
+        "subject": "D3_P7_Session",
+        "segment_idx": 20,
+        "artifact": "knn_d3_D3_P7_Session",
+        "n_frames": 1295,
+        "k_abort": 335,
+        "cmd_advance_mm": 6.517940938975855,
+        "cmd_advance_x_mm": 8.881112162959873
+      },
+      {
+        "take_id": 26,
+        "subject": "D3_P7_Session",
+        "segment_idx": 29,
+        "artifact": "knn_d3_D3_P7_Session",
+        "n_frames": 1233,
+        "k_abort": 273,
+        "cmd_advance_mm": 4.826628462364967,
+        "cmd_advance_x_mm": 2.796612516894956
+      },
+      {
+        "take_id": 27,
+        "subject": "D3_P7_Session",
+        "segment_idx": 37,
+        "artifact": "knn_d3_D3_P7_Session",
+        "n_frames": 1291,
+        "k_abort": 331,
+        "cmd_advance_mm": 0.17749785191427844,
+        "cmd_advance_x_mm": 0.07220337819973245
+      },
+      {
+        "take_id": 28,
+        "subject": "D3_P8_Session",
+        "segment_idx": 18,
+        "artifact": "knn_d3_D3_P8_Session",
+        "n_frames": 1521,
+        "k_abort": 561,
+        "cmd_advance_mm": 24.524415245872564,
+        "cmd_advance_x_mm": 22.531375168399776
+      },
+      {
+        "take_id": 29,
+        "subject": "D3_P8_Session",
+        "segment_idx": 19,
+        "artifact": "knn_d3_D3_P8_Session",
+        "n_frames": 1252,
+        "k_abort": 292,
+        "cmd_advance_mm": 5.555940955417811,
+        "cmd_advance_x_mm": 5.9701741390633964
+      },
+      {
+        "take_id": 30,
+        "subject": "D3_P8_Session",
+        "segment_idx": 21,
+        "artifact": "knn_d3_D3_P8_Session",
+        "n_frames": 7154,
+        "k_abort": 6196,
+        "cmd_advance_mm": 0.0,
+        "cmd_advance_x_mm": 0.0
+      },
+      {
+        "take_id": 31,
+        "subject": "D3_P8_Session",
+        "segment_idx": 31,
+        "artifact": "knn_d3_D3_P8_Session",
+        "n_frames": 1280,
+        "k_abort": 320,
+        "cmd_advance_mm": 26.397702839268568,
+        "cmd_advance_x_mm": 12.88211320960645
+      }
+    ]
+  },
+  "clik_clamp_mps": 0.3
+}

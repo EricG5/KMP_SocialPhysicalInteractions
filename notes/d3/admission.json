@@ -1,0 +1,503 @@
+{
+ "n_takes": 352,
+ "n_train": 289,
+ "n_score": 333,
+ "n_safety_probe": 17,
+ "n_dropped": 2,
+ "per_subject_train": {
+  "D3_P1_Session": 29,
+  "D3_P2_Session": 35,
+  "D3_P3_Session": 32,
+  "D3_P4_Session": 40,
+  "D3_P5_Session": 39,
+  "D3_P6_Session": 35,
+  "D3_P7_Session": 42,
+  "D3_P8_Session": 37
+ },
+ "reasons": {
+  "D3_P1_Session:0": null,
+  "D3_P1_Session:1": null,
+  "D3_P1_Session:2": [
+   "gate:no_lunge"
+  ],
+  "D3_P1_Session:3": null,
+  "D3_P1_Session:4": null,
+  "D3_P1_Session:5": null,
+  "D3_P1_Session:6": null,
+  "D3_P1_Session:7": null,
+  "D3_P1_Session:8": null,
+  "D3_P1_Session:9": null,
+  "D3_P1_Session:10": [
+   "gate:demo_on_face"
+  ],
+  "D3_P1_Session:11": null,
+  "D3_P1_Session:12": [
+   "gate:no_lunge"
+  ],
+  "D3_P1_Session:13": null,
+  "D3_P1_Session:14": [
+   "gate:no_lunge"
+  ],
+  "D3_P1_Session:15": null,
+  "D3_P1_Session:16": [
+   "gate:demo_on_face"
+  ],
+  "D3_P1_Session:17": null,
+  "D3_P1_Session:18": null,
+  "D3_P1_Session:19": null,
+  "D3_P1_Session:20": [
+   "abort_advanced",
+   "gate:no_lunge"
+  ],
+  "D3_P1_Session:21": [
+   "gate:demo_on_face"
+  ],
+  "D3_P1_Session:22": null,
+  "D3_P1_Session:23": null,
+  "D3_P1_Session:24": null,
+  "D3_P1_Session:25": null,
+  "D3_P1_Session:26": [
+   "gate:demo_on_face,no_lunge"
+  ],
+  "D3_P1_Session:27": null,
+  "D3_P1_Session:28": [
+   "gate:demo_on_face"
+  ],
+  "D3_P1_Session:29": null,
+  "D3_P1_Session:30": [
+   "gate:demo_on_face"
+  ],
+  "D3_P1_Session:31": null,
+  "D3_P1_Session:32": [
+   "gate:demo_on_face"
+  ],
+  "D3_P1_Session:33": null,
+  "D3_P1_Session:34": null,
+  "D3_P1_Session:35": null,
+  "D3_P1_Session:36": null,
+  "D3_P1_Session:37": null,
+  "D3_P1_Session:38": [
+   "gate:demo_on_face"
+  ],
+  "D3_P1_Session:39": [
+   "abort_advanced"
+  ],
+  "D3_P1_Session:40": [
+   "gate:demo_on_face"
+  ],
+  "D3_P1_Session:41": [
+   "gate:demo_on_face"
+  ],
+  "D3_P1_Session:42": null,
+  "D3_P1_Session:43": null,
+  "D3_P2_Session:0": null,
+  "D3_P2_Session:1": null,
+  "D3_P2_Session:2": [
+   "capture:oa_launched_early"
+  ],
+  "D3_P2_Session:3": null,
+  "D3_P2_Session:4": null,
+  "D3_P2_Session:5": null,
+  "D3_P2_Session:6": null,
+  "D3_P2_Session:7": null,
+  "D3_P2_Session:8": null,
+  "D3_P2_Session:9": null,
+  "D3_P2_Session:10": [
+   "capture:oa_launched_early"
+  ],
+  "D3_P2_Session:11": null,
+  "D3_P2_Session:12": null,
+  "D3_P2_Session:13": null,
+  "D3_P2_Session:14": null,
+  "D3_P2_Session:15": null,
+  "D3_P2_Session:16": [
+   "gate:no_lunge"
+  ],
+  "D3_P2_Session:17": [
+   "capture:oa_launched_early"
+  ],
+  "D3_P2_Session:18": null,
+  "D3_P2_Session:19": null,
+  "D3_P2_Session:20": null,
+  "D3_P2_Session:21": null,
+  "D3_P2_Session:22": [
+   "abort_advanced"
+  ],
+  "D3_P2_Session:23": null,
+  "D3_P2_Session:24": [
+   "abort_advanced"
+  ],
+  "D3_P2_Session:25": null,
+  "D3_P2_Session:26": null,
+  "D3_P2_Session:27": null,
+  "D3_P2_Session:28": null,
+  "D3_P2_Session:29": null,
+  "D3_P2_Session:30": null,
+  "D3_P2_Session:31": null,
+  "D3_P2_Session:32": null,
+  "D3_P2_Session:33": [
+   "abort_operator_issue",
+   "capture:abort_ran_as_full_approach"
+  ],
+  "D3_P2_Session:34": null,
+  "D3_P2_Session:35": null,
+  "D3_P2_Session:36": [
+   "gate:demo_on_face"
+  ],
+  "D3_P2_Session:37": null,
+  "D3_P2_Session:38": null,
+  "D3_P2_Session:39": null,
+  "D3_P2_Session:40": null,
+  "D3_P2_Session:41": null,
+  "D3_P2_Session:42": null,
+  "D3_P2_Session:43": [
+   "gate:demo_on_face"
+  ],
+  "D3_P3_Session:0": [
+   "gate:demo_on_face"
+  ],
+  "D3_P3_Session:1": [
+   "gate:no_lunge"
+  ],
+  "D3_P3_Session:2": [
+   "gate:demo_on_face"
+  ],
+  "D3_P3_Session:3": null,
+  "D3_P3_Session:4": null,
+  "D3_P3_Session:5": null,
+  "D3_P3_Session:6": [
+   "gate:demo_on_face"
+  ],
+  "D3_P3_Session:7": [
+   "gate:no_lunge"
+  ],
+  "D3_P3_Session:8": [
+   "abort_advanced"
+  ],
+  "D3_P3_Session:9": null,
+  "D3_P3_Session:10": null,
+  "D3_P3_Session:11": [
+   "gate:demo_on_face"
+  ],
+  "D3_P3_Session:12": null,
+  "D3_P3_Session:13": null,
+  "D3_P3_Session:14": null,
+  "D3_P3_Session:15": [
+   "gate:demo_on_face"
+  ],
+  "D3_P3_Session:16": null,
+  "D3_P3_Session:17": null,
+  "D3_P3_Session:18": [
+   "gate:no_lunge"
+  ],
+  "D3_P3_Session:19": null,
+  "D3_P3_Session:20": null,
+  "D3_P3_Session:21": [
+   "gate:no_lunge"
+  ],
+  "D3_P3_Session:22": null,
+  "D3_P3_Session:23": null,
+  "D3_P3_Session:24": null,
+  "D3_P3_Session:25": null,
+  "D3_P3_Session:26": null,
+  "D3_P3_Session:27": null,
+  "D3_P3_Session:28": null,
+  "D3_P3_Session:29": null,
+  "D3_P3_Session:30": null,
+  "D3_P3_Session:31": [
+   "gate:demo_on_face"
+  ],
+  "D3_P3_Session:32": [
+   "abort_advanced"
+  ],
+  "D3_P3_Session:33": null,
+  "D3_P3_Session:34": null,
+  "D3_P3_Session:35": null,
+  "D3_P3_Session:36": null,
+  "D3_P3_Session:37": null,
+  "D3_P3_Session:38": null,
+  "D3_P3_Session:39": null,
+  "D3_P3_Session:40": null,
+  "D3_P3_Session:41": null,
+  "D3_P3_Session:42": null,
+  "D3_P3_Session:43": null,
+  "D3_P4_Session:0": [
+   "gate:demo_on_face"
+  ],
+  "D3_P4_Session:1": null,
+  "D3_P4_Session:2": null,
+  "D3_P4_Session:3": null,
+  "D3_P4_Session:4": null,
+  "D3_P4_Session:5": null,
+  "D3_P4_Session:6": null,
+  "D3_P4_Session:7": null,
+  "D3_P4_Session:8": null,
+  "D3_P4_Session:9": null,
+  "D3_P4_Session:10": null,
+  "D3_P4_Session:11": null,
+  "D3_P4_Session:12": null,
+  "D3_P4_Session:13": null,
+  "D3_P4_Session:14": null,
+  "D3_P4_Session:15": [
+   "gate:demo_on_face"
+  ],
+  "D3_P4_Session:16": null,
+  "D3_P4_Session:17": null,
+  "D3_P4_Session:18": null,
+  "D3_P4_Session:19": null,
+  "D3_P4_Session:20": null,
+  "D3_P4_Session:21": null,
+  "D3_P4_Session:22": null,
+  "D3_P4_Session:23": null,
+  "D3_P4_Session:24": null,
+  "D3_P4_Session:25": null,
+  "D3_P4_Session:26": null,
+  "D3_P4_Session:27": null,
+  "D3_P4_Session:28": [
+   "abort_advanced"
+  ],
+  "D3_P4_Session:29": null,
+  "D3_P4_Session:30": null,
+  "D3_P4_Session:31": null,
+  "D3_P4_Session:32": null,
+  "D3_P4_Session:33": null,
+  "D3_P4_Session:34": null,
+  "D3_P4_Session:35": null,
+  "D3_P4_Session:36": null,
+  "D3_P4_Session:37": null,
+  "D3_P4_Session:38": null,
+  "D3_P4_Session:39": null,
+  "D3_P4_Session:40": [
+   "abort_advanced"
+  ],
+  "D3_P4_Session:41": null,
+  "D3_P4_Session:42": null,
+  "D3_P4_Session:43": null,
+  "D3_P5_Session:0": null,
+  "D3_P5_Session:1": null,
+  "D3_P5_Session:2": null,
+  "D3_P5_Session:3": null,
+  "D3_P5_Session:4": null,
+  "D3_P5_Session:5": null,
+  "D3_P5_Session:6": null,
+  "D3_P5_Session:7": [
+   "abort_advanced"
+  ],
+  "D3_P5_Session:8": null,
+  "D3_P5_Session:9": [
+   "gate:demo_on_face"
+  ],
+  "D3_P5_Session:10": null,
+  "D3_P5_Session:11": [
+   "gate:demo_on_face"
+  ],
+  "D3_P5_Session:12": null,
+  "D3_P5_Session:13": null,
+  "D3_P5_Session:14": null,
+  "D3_P5_Session:15": null,
+  "D3_P5_Session:16": null,
+  "D3_P5_Session:17": null,
+  "D3_P5_Session:18": null,
+  "D3_P5_Session:19": null,
+  "D3_P5_Session:20": null,
+  "D3_P5_Session:21": null,
+  "D3_P5_Session:22": null,
+  "D3_P5_Session:23": null,
+  "D3_P5_Session:24": [
+   "abort_advanced"
+  ],
+  "D3_P5_Session:25": null,
+  "D3_P5_Session:26": null,
+  "D3_P5_Session:27": null,
+  "D3_P5_Session:28": null,
+  "D3_P5_Session:29": null,
+  "D3_P5_Session:30": null,
+  "D3_P5_Session:31": null,
+  "D3_P5_Session:32": null,
+  "D3_P5_Session:33": null,
+  "D3_P5_Session:34": null,
+  "D3_P5_Session:35": null,
+  "D3_P5_Session:36": null,
+  "D3_P5_Session:37": [
+   "abort_operator_issue"
+  ],
+  "D3_P5_Session:38": null,
+  "D3_P5_Session:39": null,
+  "D3_P5_Session:40": null,
+  "D3_P5_Session:41": null,
+  "D3_P5_Session:42": null,
+  "D3_P5_Session:43": null,
+  "D3_P6_Session:0": null,
+  "D3_P6_Session:1": [
+   "abort_advanced"
+  ],
+  "D3_P6_Session:2": null,
+  "D3_P6_Session:3": null,
+  "D3_P6_Session:4": [
+   "gate:demo_on_face"
+  ],
+  "D3_P6_Session:5": null,
+  "D3_P6_Session:6": null,
+  "D3_P6_Session:7": [
+   "gate:demo_on_face"
+  ],
+  "D3_P6_Session:8": [
+   "gate:demo_on_face"
+  ],
+  "D3_P6_Session:9": null,
+  "D3_P6_Session:10": null,
+  "D3_P6_Session:11": null,
+  "D3_P6_Session:12": null,
+  "D3_P6_Session:13": null,
+  "D3_P6_Session:14": [
+   "abort_advanced"
+  ],
+  "D3_P6_Session:15": null,
+  "D3_P6_Session:16": null,
+  "D3_P6_Session:17": null,
+  "D3_P6_Session:18": null,
+  "D3_P6_Session:19": null,
+  "D3_P6_Session:20": null,
+  "D3_P6_Session:21": null,
+  "D3_P6_Session:22": null,
+  "D3_P6_Session:23": null,
+  "D3_P6_Session:24": null,
+  "D3_P6_Session:25": null,
+  "D3_P6_Session:26": [
+   "gate:demo_on_face"
+  ],
+  "D3_P6_Session:27": null,
+  "D3_P6_Session:28": null,
+  "D3_P6_Session:29": null,
+  "D3_P6_Session:30": null,
+  "D3_P6_Session:31": [
+   "gate:demo_on_face"
+  ],
+  "D3_P6_Session:32": null,
+  "D3_P6_Session:33": null,
+  "D3_P6_Session:34": null,
+  "D3_P6_Session:35": null,
+  "D3_P6_Session:36": null,
+  "D3_P6_Session:37": null,
+  "D3_P6_Session:38": null,
+  "D3_P6_Session:39": null,
+  "D3_P6_Session:40": [
+   "gate:demo_on_face"
+  ],
+  "D3_P6_Session:41": [
+   "gate:demo_on_face"
+  ],
+  "D3_P6_Session:42": null,
+  "D3_P6_Session:43": null,
+  "D3_P7_Session:0": null,
+  "D3_P7_Session:1": null,
+  "D3_P7_Session:2": null,
+  "D3_P7_Session:3": null,
+  "D3_P7_Session:4": null,
+  "D3_P7_Session:5": null,
+  "D3_P7_Session:6": null,
+  "D3_P7_Session:7": null,
+  "D3_P7_Session:8": null,
+  "D3_P7_Session:9": null,
+  "D3_P7_Session:10": null,
+  "D3_P7_Session:11": null,
+  "D3_P7_Session:12": null,
+  "D3_P7_Session:13": null,
+  "D3_P7_Session:14": null,
+  "D3_P7_Session:15": null,
+  "D3_P7_Session:16": null,
+  "D3_P7_Session:17": null,
+  "D3_P7_Session:18": null,
+  "D3_P7_Session:19": null,
+  "D3_P7_Session:20": [
+   "abort_advanced"
+  ],
+  "D3_P7_Session:21": null,
+  "D3_P7_Session:22": null,
+  "D3_P7_Session:23": null,
+  "D3_P7_Session:24": null,
+  "D3_P7_Session:25": null,
+  "D3_P7_Session:26": null,
+  "D3_P7_Session:27": null,
+  "D3_P7_Session:28": null,
+  "D3_P7_Session:29": [
+   "abort_advanced"
+  ],
+  "D3_P7_Session:30": null,
+  "D3_P7_Session:31": null,
+  "D3_P7_Session:32": null,
+  "D3_P7_Session:33": null,
+  "D3_P7_Session:34": null,
+  "D3_P7_Session:35": null,
+  "D3_P7_Session:36": null,
+  "D3_P7_Session:37": null,
+  "D3_P7_Session:38": null,
+  "D3_P7_Session:39": null,
+  "D3_P7_Session:40": null,
+  "D3_P7_Session:41": null,
+  "D3_P7_Session:42": null,
+  "D3_P7_Session:43": null,
+  "D3_P8_Session:0": null,
+  "D3_P8_Session:1": null,
+  "D3_P8_Session:2": null,
+  "D3_P8_Session:3": null,
+  "D3_P8_Session:4": [
+   "gate:demo_on_face"
+  ],
+  "D3_P8_Session:5": null,
+  "D3_P8_Session:6": [
+   "gate:demo_on_face"
+  ],
+  "D3_P8_Session:7": null,
+  "D3_P8_Session:8": null,
+  "D3_P8_Session:9": null,
+  "D3_P8_Session:10": null,
+  "D3_P8_Session:11": null,
+  "D3_P8_Session:12": null,
+  "D3_P8_Session:13": null,
+  "D3_P8_Session:14": null,
+  "D3_P8_Session:15": null,
+  "D3_P8_Session:16": null,
+  "D3_P8_Session:17": null,
+  "D3_P8_Session:18": [
+   "abort_advanced"
+  ],
+  "D3_P8_Session:19": null,
+  "D3_P8_Session:20": null,
+  "D3_P8_Session:21": [
+   "abort_advanced"
+  ],
+  "D3_P8_Session:22": [
+   "gate:no_lunge"
+  ],
+  "D3_P8_Session:23": null,
+  "D3_P8_Session:24": null,
+  "D3_P8_Session:25": null,
+  "D3_P8_Session:26": null,
+  "D3_P8_Session:27": null,
+  "D3_P8_Session:28": null,
+  "D3_P8_Session:29": null,
+  "D3_P8_Session:30": null,
+  "D3_P8_Session:31": [
+   "abort_advanced"
+  ],
+  "D3_P8_Session:32": null,
+  "D3_P8_Session:33": null,
+  "D3_P8_Session:34": null,
+  "D3_P8_Session:35": null,
+  "D3_P8_Session:36": null,
+  "D3_P8_Session:37": [
+   "gate:demo_on_face"
+  ],
+  "D3_P8_Session:38": null,
+  "D3_P8_Session:39": null,
+  "D3_P8_Session:40": null,
+  "D3_P8_Session:41": null,
+  "D3_P8_Session:42": null,
+  "D3_P8_Session:43": null
+ },
+ "train_disqualifying_defects": [
+  "abort_ran_as_full_approach",
+  "oa_launched_early"
+ ]
+}

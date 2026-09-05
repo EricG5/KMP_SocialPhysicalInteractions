@@ -1,0 +1,924 @@
+{
+ "test": "\u00a7123 W-KNN-GAP read",
+ "source": "notes/d3/knn_gap.json",
+ "gates": {
+  "G1_G2_identity_with_117_3": {
+   "what": "every k=100 arm reproduces \u00a7117.3 take-for-take",
+   "worst_abs_delta": 0.0,
+   "passes": true,
+   "rows": [
+    {
+     "arm": "Kp0 [sep,closing] gated",
+     "ref": "knn k=100 [p0,gated]",
+     "n_takes": 320,
+     "n_mine": 320,
+     "n_ref": 320,
+     "n_values": 1280,
+     "worst_abs_delta": 0.0,
+     "discordant_flags": 0,
+     "coverage_complete": true,
+     "passes": true
+    },
+    {
+     "arm": "Kg x0.5",
+     "ref": "knn k=100 [gap x0.5]",
+     "n_takes": 320,
+     "n_mine": 320,
+     "n_ref": 320,
+     "n_values": 1280,
+     "worst_abs_delta": 0.0,
+     "discordant_flags": 0,
+     "coverage_complete": true,
+     "passes": true
+    },
+    {
+     "arm": "Kg x1",
+     "ref": "knn k=100 [gap x1]",
+     "n_takes": 320,
+     "n_mine": 320,
+     "n_ref": 320,
+     "n_values": 1280,
+     "worst_abs_delta": 0.0,
+     "discordant_flags": 0,
+     "coverage_complete": true,
+     "passes": true
+    }
+   ]
+  },
+  "inherited": {
+   "G0_predictor_identity": {
+    "what": "local _knn_k == imported d3_phase_within._knn_predict at every k >= 2 (the imported one is undefined at k=1: scipy returns a scalar index and .mean collapses to 0-d)",
+    "n_checked": 13,
+    "worst_abs_delta_m": 0.0,
+    "passes": true,
+    "rows": [
+     {
+      "k": 2,
+      "worst": 0.0
+     },
+     {
+      "k": 3,
+      "worst": 0.0
+     },
+     {
+      "k": 5,
+      "worst": 0.0
+     },
+     {
+      "k": 8,
+      "worst": 0.0
+     },
+     {
+      "k": 13,
+      "worst": 0.0
+     },
+     {
+      "k": 21,
+      "worst": 0.0
+     },
+     {
+      "k": 34,
+      "worst": 0.0
+     },
+     {
+      "k": 55,
+      "worst": 0.0
+     },
+     {
+      "k": 89,
+      "worst": 0.0
+     },
+     {
+      "k": 100,
+      "worst": 0.0
+     },
+     {
+      "k": 144,
+      "worst": 0.0
+     },
+     {
+      "k": 233,
+      "worst": 0.0
+     },
+     {
+      "k": 377,
+      "worst": 0.0
+     }
+    ]
+   },
+   "G3_degenerate": {
+    "what": "_deg Kg0 == Kp0 at every k (constant-zero appended dim cannot change a Euclidean KD-tree query)",
+    "n_checked": 42,
+    "worst_abs_delta_m": 0.0,
+    "passes": true,
+    "rows": [
+     {
+      "subject": "D3_P1_Session",
+      "k": 1,
+      "worst": 0.0
+     },
+     {
+      "subject": "D3_P1_Session",
+      "k": 2,
+      "worst": 0.0
+     },
+     {
+      "subject": "D3_P1_Session",
+      "k": 3,
+      "worst": 0.0
+     },
+     {
+      "subject": "D3_P1_Session",
+      "k": 5,
+      "worst": 0.0
+     },
+     {
+      "subject": "D3_P1_Session",
+      "k": 8,
+      "worst": 0.0
+     },
+     {
+      "subject": "D3_P1_Session",
+      "k": 13,
+      "worst": 0.0
+     },
+     {
+      "subject": "D3_P1_Session",
+      "k": 21,
+      "worst": 0.0
+     },
+     {
+      "subject": "D3_P1_Session",
+      "k": 34,
+      "worst": 0.0
+     },
+     {
+      "subject": "D3_P1_Session",
+      "k": 55,
+      "worst": 0.0
+     },
+     {
+      "subject": "D3_P1_Session",
+      "k": 89,
+      "worst": 0.0
+     },
+     {
+      "subject": "D3_P1_Session",
+      "k": 100,
+      "worst": 0.0
+     },
+     {
+      "subject": "D3_P1_Session",
+      "k": 144,
+      "worst": 0.0
+     },
+     {
+      "subject": "D3_P1_Session",
+      "k": 233,
+      "worst": 0.0
+     },
+     {
+      "subject": "D3_P1_Session",
+      "k": 377,
+      "worst": 0.0
+     },
+     {
+      "subject": "D3_P1_Session",
+      "k": 1,
+      "worst": 0.0
+     },
+     {
+      "subject": "D3_P1_Session",
+      "k": 2,
+      "worst": 0.0
+     },
+     {
+      "subject": "D3_P1_Session",
+      "k": 3,
+      "worst": 0.0
+     },
+     {
+      "subject": "D3_P1_Session",
+      "k": 5,
+      "worst": 0.0
+     },
+     {
+      "subject": "D3_P1_Session",
+      "k": 8,
+      "worst": 0.0
+     },
+     {
+      "subject": "D3_P1_Session",
+      "k": 13,
+      "worst": 0.0
+     },
+     {
+      "subject": "D3_P1_Session",
+      "k": 21,
+      "worst": 0.0
+     },
+     {
+      "subject": "D3_P1_Session",
+      "k": 34,
+      "worst": 0.0
+     },
+     {
+      "subject": "D3_P1_Session",
+      "k": 55,
+      "worst": 0.0
+     },
+     {
+      "subject": "D3_P1_Session",
+      "k": 89,
+      "worst": 0.0
+     },
+     {
+      "subject": "D3_P1_Session",
+      "k": 100,
+      "worst": 0.0
+     },
+     {
+      "subject": "D3_P1_Session",
+      "k": 144,
+      "worst": 0.0
+     },
+     {
+      "subject": "D3_P1_Session",
+      "k": 233,
+      "worst": 0.0
+     },
+     {
+      "subject": "D3_P1_Session",
+      "k": 377,
+      "worst": 0.0
+     },
+     {
+      "subject": "D3_P1_Session",
+      "k": 1,
+      "worst": 0.0
+     },
+     {
+      "subject": "D3_P1_Session",
+      "k": 2,
+      "worst": 0.0
+     },
+     {
+      "subject": "D3_P1_Session",
+      "k": 3,
+      "worst": 0.0
+     },
+     {
+      "subject": "D3_P1_Session",
+      "k": 5,
+      "worst": 0.0
+     },
+     {
+      "subject": "D3_P1_Session",
+      "k": 8,
+      "worst": 0.0
+     },
+     {
+      "subject": "D3_P1_Session",
+      "k": 13,
+      "worst": 0.0
+     },
+     {
+      "subject": "D3_P1_Session",
+      "k": 21,
+      "worst": 0.0
+     },
+     {
+      "subject": "D3_P1_Session",
+      "k": 34,
+      "worst": 0.0
+     },
+     {
+      "subject": "D3_P1_Session",
+      "k": 55,
+      "worst": 0.0
+     },
+     {
+      "subject": "D3_P1_Session",
+      "k": 89,
+      "worst": 0.0
+     },
+     {
+      "subject": "D3_P1_Session",
+      "k": 100,
+      "worst": 0.0
+     },
+     {
+      "subject": "D3_P1_Session",
+      "k": 144,
+      "worst": 0.0
+     },
+     {
+      "subject": "D3_P1_Session",
+      "k": 233,
+      "worst": 0.0
+     },
+     {
+      "subject": "D3_P1_Session",
+      "k": 377,
+      "worst": 0.0
+     }
+    ]
+   },
+   "G4_corpus": {
+    "n_segments": 352,
+    "n_subjects": 8,
+    "n_train": 289,
+    "n_score": 320,
+    "passes": true
+   },
+   "G1_G2_reference": {
+    "what": "\u00a7117.3 rows available for the k=100 comparison; the numeric identity check is done in the read step against pooled takes",
+    "rows": [
+     {
+      "arm": "Kp0 [sep,closing] gated",
+      "ref": "knn k=100 [p0,gated]",
+      "ref_arr_face": 87.5,
+      "n_folds_here": 8
+     },
+     {
+      "arm": "Kg x0.5",
+      "ref": "knn k=100 [gap x0.5]",
+      "ref_arr_face": 88.1,
+      "n_folds_here": 8
+     },
+     {
+      "arm": "Kg x1",
+      "ref": "knn k=100 [gap x1]",
+      "ref_arr_face": 86.6,
+      "n_folds_here": 8
+     }
+    ]
+   }
+  }
+ },
+ "table": {
+  "Kp0 [sep,closing] gated": {
+   "k_pooled": 21,
+   "pooled": {
+    "n": 320,
+    "rmse_approach_mm": 26.91,
+    "frac_err": 0.421,
+    "on_face_pct": 94.4,
+    "accept_pct": 80.6,
+    "n_accept_scored": 160,
+    "never_arrives_rate": 0.0875,
+    "arrives_and_on_face_pct": 88.8,
+    "place_mm": 19.41,
+    "along_mm": -4.58,
+    "overshoot_over_10mm_pct": 27.8,
+    "overshoot_p90_mm": 25.3,
+    "short_over_10mm_pct": 40.3,
+    "v_star_mps": 0.0954,
+    "v_peak_mps": 0.5505,
+    "stalled_pct": 3.4,
+    "retreating_pct": 31.9,
+    "jerk_rms": 924.1
+   },
+   "per_k": {
+    "1": 85.0,
+    "2": 87.5,
+    "3": 88.1,
+    "5": 88.4,
+    "8": 88.1,
+    "13": 87.2,
+    "21": 88.8,
+    "34": 88.4,
+    "55": 87.8,
+    "89": 88.4,
+    "100": 87.5,
+    "144": 85.9,
+    "233": 84.7,
+    "377": 82.2
+   },
+   "k_per_fold": [
+    5,
+    2,
+    2,
+    1,
+    2,
+    55,
+    5,
+    89
+   ],
+   "per_fold_oracle_arr_face": 92.2,
+   "per_fold_arr_face": [
+    97.5,
+    97.5,
+    97.5,
+    97.5,
+    97.5,
+    77.5,
+    85.0,
+    87.5
+   ]
+  },
+  "Kg x0.25": {
+   "k_pooled": 13,
+   "pooled": {
+    "n": 320,
+    "rmse_approach_mm": 27.05,
+    "frac_err": 0.416,
+    "on_face_pct": 93.4,
+    "accept_pct": 78.1,
+    "n_accept_scored": 160,
+    "never_arrives_rate": 0.0781,
+    "arrives_and_on_face_pct": 88.8,
+    "place_mm": 19.4,
+    "along_mm": -1.21,
+    "overshoot_over_10mm_pct": 30.0,
+    "overshoot_p90_mm": 26.6,
+    "short_over_10mm_pct": 37.2,
+    "v_star_mps": 0.1171,
+    "v_peak_mps": 0.5615,
+    "stalled_pct": 3.4,
+    "retreating_pct": 30.9,
+    "jerk_rms": 971.6
+   },
+   "per_k": {
+    "1": 84.7,
+    "2": 86.6,
+    "3": 88.1,
+    "5": 88.4,
+    "8": 87.2,
+    "13": 88.8,
+    "21": 88.4,
+    "34": 88.1,
+    "55": 88.1,
+    "89": 88.8,
+    "100": 87.5,
+    "144": 85.9,
+    "233": 85.0,
+    "377": 82.8
+   },
+   "k_per_fold": [
+    5,
+    3,
+    2,
+    3,
+    3,
+    55,
+    3,
+    89
+   ],
+   "per_fold_oracle_arr_face": 91.6,
+   "per_fold_arr_face": [
+    95.0,
+    97.5,
+    97.5,
+    97.5,
+    97.5,
+    77.5,
+    82.5,
+    87.5
+   ]
+  },
+  "Kg x0.5": {
+   "k_pooled": 21,
+   "pooled": {
+    "n": 320,
+    "rmse_approach_mm": 24.68,
+    "frac_err": 0.396,
+    "on_face_pct": 93.8,
+    "accept_pct": 77.5,
+    "n_accept_scored": 160,
+    "never_arrives_rate": 0.075,
+    "arrives_and_on_face_pct": 89.1,
+    "place_mm": 18.89,
+    "along_mm": -2.21,
+    "overshoot_over_10mm_pct": 28.7,
+    "overshoot_p90_mm": 26.8,
+    "short_over_10mm_pct": 37.5,
+    "v_star_mps": 0.0949,
+    "v_peak_mps": 0.5034,
+    "stalled_pct": 3.8,
+    "retreating_pct": 28.4,
+    "jerk_rms": 771.8
+   },
+   "per_k": {
+    "1": 84.1,
+    "2": 85.9,
+    "3": 86.9,
+    "5": 85.3,
+    "8": 86.6,
+    "13": 86.2,
+    "21": 89.1,
+    "34": 89.1,
+    "55": 88.1,
+    "89": 88.1,
+    "100": 88.1,
+    "144": 85.9,
+    "233": 84.7,
+    "377": 84.1
+   },
+   "k_per_fold": [
+    3,
+    2,
+    3,
+    5,
+    21,
+    21,
+    34,
+    89
+   ],
+   "per_fold_oracle_arr_face": 91.6,
+   "per_fold_arr_face": [
+    95.0,
+    97.5,
+    97.5,
+    97.5,
+    95.0,
+    80.0,
+    82.5,
+    87.5
+   ]
+  },
+  "Kg x1": {
+   "k_pooled": 55,
+   "pooled": {
+    "n": 320,
+    "rmse_approach_mm": 24.23,
+    "frac_err": 0.378,
+    "on_face_pct": 92.8,
+    "accept_pct": 75.0,
+    "n_accept_scored": 160,
+    "never_arrives_rate": 0.0875,
+    "arrives_and_on_face_pct": 86.9,
+    "place_mm": 18.04,
+    "along_mm": -2.3,
+    "overshoot_over_10mm_pct": 26.6,
+    "overshoot_p90_mm": 24.5,
+    "short_over_10mm_pct": 36.2,
+    "v_star_mps": 0.1152,
+    "v_peak_mps": 0.4368,
+    "stalled_pct": 4.4,
+    "retreating_pct": 25.0,
+    "jerk_rms": 564.6
+   },
+   "per_k": {
+    "1": 77.5,
+    "2": 81.2,
+    "3": 81.6,
+    "5": 82.8,
+    "8": 82.2,
+    "13": 83.4,
+    "21": 86.2,
+    "34": 86.6,
+    "55": 86.9,
+    "89": 86.9,
+    "100": 86.6,
+    "144": 85.0,
+    "233": 84.1,
+    "377": 82.8
+   },
+   "k_per_fold": [
+    2,
+    55,
+    8,
+    5,
+    21,
+    89,
+    13,
+    233
+   ],
+   "per_fold_oracle_arr_face": 90.3,
+   "per_fold_arr_face": [
+    92.5,
+    100.0,
+    97.5,
+    97.5,
+    87.5,
+    82.5,
+    77.5,
+    87.5
+   ]
+  },
+  "Kg x2": {
+   "k_pooled": 55,
+   "pooled": {
+    "n": 320,
+    "rmse_approach_mm": 24.88,
+    "frac_err": 0.401,
+    "on_face_pct": 87.5,
+    "accept_pct": 69.4,
+    "n_accept_scored": 160,
+    "never_arrives_rate": 0.1062,
+    "arrives_and_on_face_pct": 80.9,
+    "place_mm": 19.62,
+    "along_mm": -2.54,
+    "overshoot_over_10mm_pct": 25.9,
+    "overshoot_p90_mm": 26.1,
+    "short_over_10mm_pct": 36.9,
+    "v_star_mps": 0.11,
+    "v_peak_mps": 0.4162,
+    "stalled_pct": 4.1,
+    "retreating_pct": 24.4,
+    "jerk_rms": 530.2
+   },
+   "per_k": {
+    "1": 70.0,
+    "2": 71.2,
+    "3": 73.1,
+    "5": 72.5,
+    "8": 73.1,
+    "13": 73.8,
+    "21": 77.5,
+    "34": 79.1,
+    "55": 80.9,
+    "89": 79.1,
+    "100": 79.1,
+    "144": 77.5,
+    "233": 75.0,
+    "377": 73.8
+   },
+   "k_per_fold": [
+    21,
+    13,
+    2,
+    34,
+    8,
+    55,
+    55,
+    233
+   ],
+   "per_fold_oracle_arr_face": 83.4,
+   "per_fold_arr_face": [
+    77.5,
+    95.0,
+    95.0,
+    97.5,
+    65.0,
+    77.5,
+    72.5,
+    87.5
+   ]
+  },
+  "Kg x4": {
+   "k_pooled": 89,
+   "pooled": {
+    "n": 320,
+    "rmse_approach_mm": 25.91,
+    "frac_err": 0.435,
+    "on_face_pct": 79.1,
+    "accept_pct": 57.5,
+    "n_accept_scored": 160,
+    "never_arrives_rate": 0.1625,
+    "arrives_and_on_face_pct": 69.1,
+    "place_mm": 20.71,
+    "along_mm": -3.04,
+    "overshoot_over_10mm_pct": 24.7,
+    "overshoot_p90_mm": 23.4,
+    "short_over_10mm_pct": 39.1,
+    "v_star_mps": 0.0866,
+    "v_peak_mps": 0.4048,
+    "stalled_pct": 2.8,
+    "retreating_pct": 28.4,
+    "jerk_rms": 454.1
+   },
+   "per_k": {
+    "1": 61.9,
+    "2": 63.1,
+    "3": 64.7,
+    "5": 64.1,
+    "8": 62.8,
+    "13": 64.1,
+    "21": 67.5,
+    "34": 67.8,
+    "55": 68.4,
+    "89": 69.1,
+    "100": 68.8,
+    "144": 68.1,
+    "233": 67.2,
+    "377": 65.9
+   },
+   "k_per_fold": [
+    21,
+    21,
+    3,
+    3,
+    2,
+    144,
+    2,
+    89
+   ],
+   "per_fold_oracle_arr_face": 73.1,
+   "per_fold_arr_face": [
+    57.5,
+    87.5,
+    92.5,
+    95.0,
+    50.0,
+    60.0,
+    57.5,
+    85.0
+   ]
+  }
+ },
+ "pairing": {
+  "Kg x0.25": {
+   "gap_pts": 0.0,
+   "per_fold_gap": [
+    2.5,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    -5.0,
+    2.5,
+    0.0
+   ],
+   "spread_of_pairing": 7.5,
+   "n_folds_positive": 2,
+   "n_folds": 8
+  },
+  "Kg x0.5": {
+   "gap_pts": 0.3,
+   "per_fold_gap": [
+    0.0,
+    0.0,
+    2.5,
+    0.0,
+    0.0,
+    5.0,
+    0.0,
+    -5.0
+   ],
+   "spread_of_pairing": 10.0,
+   "n_folds_positive": 2,
+   "n_folds": 8
+  },
+  "Kg x1": {
+   "gap_pts": -1.9,
+   "per_fold_gap": [
+    -10.0,
+    2.5,
+    2.5,
+    0.0,
+    -12.5,
+    0.0,
+    -2.5,
+    5.0
+   ],
+   "spread_of_pairing": 17.5,
+   "n_folds_positive": 3,
+   "n_folds": 8
+  },
+  "Kg x2": {
+   "gap_pts": -7.9,
+   "per_fold_gap": [
+    -15.0,
+    -7.5,
+    0.0,
+    -2.5,
+    -35.0,
+    2.5,
+    -7.5,
+    2.5
+   ],
+   "spread_of_pairing": 37.5,
+   "n_folds_positive": 2,
+   "n_folds": 8
+  },
+  "Kg x4": {
+   "gap_pts": -19.7,
+   "per_fold_gap": [
+    -37.5,
+    -12.5,
+    -2.5,
+    -12.5,
+    -57.5,
+    -17.5,
+    -25.0,
+    7.5
+   ],
+   "spread_of_pairing": 65.0,
+   "n_folds_positive": 1,
+   "n_folds": 8
+  }
+ },
+ "predictions": {
+  "N1": {
+   "claim": "best-of-grid Kg* does NOT beat Kp0 by > 3.59 pts",
+   "best_gap_pts": 0.3,
+   "best_arm": "Kg x0.5",
+   "floor": 3.59,
+   "held": true
+  },
+  "N2": {
+   "claim": "winning k is LOWER for the gap arms than for Kp0",
+   "k_base": 21,
+   "k_gap": {
+    "Kg x0.25": 13,
+    "Kg x0.5": 21,
+    "Kg x1": 55,
+    "Kg x2": 55,
+    "Kg x4": 89
+   },
+   "held": false
+  },
+  "N3": {
+   "claim": "scale is INERT above zero (\u00a7122 pattern) \u2014 contradicts \u00a7116.2's 'the weight matters more than the idea' (KMP)",
+   "arr_face_spread_across_scales_pts": 20.0,
+   "floor": 3.59,
+   "held": false
+  },
+  "N4": {
+   "claim": "v* does not improve on any gap arm",
+   "v_base": 0.0954,
+   "v_gap": {
+    "Kg x0.25": 0.1171,
+    "Kg x0.5": 0.0949,
+    "Kg x1": 0.1152,
+    "Kg x2": 0.11,
+    "Kg x4": 0.0866
+   },
+   "floor": 0.0517,
+   "held": true
+  },
+  "N5": {
+   "claim": "place_mm does not improve beyond its 3.45 mm floor",
+   "place_base": 19.41,
+   "place_gap": {
+    "Kg x0.25": 19.4,
+    "Kg x0.5": 18.89,
+    "Kg x1": 18.04,
+    "Kg x2": 19.62,
+    "Kg x4": 20.71
+   },
+   "floor": 3.45,
+   "held": true
+  }
+ },
+ "scope": {
+  "question": "\u00a7117.3 gave the k-NN the gap channel at k=100, which \u00a7121.7/\u00a7122 show is NOT its operating point (best-of-grid k ~ 21). Its +0.6 / -0.9 are both inside the 3.59 pt floor. Prior state: NOBODY HAS MEASURED IT.",
+  "k_grid": [
+   1,
+   2,
+   3,
+   5,
+   8,
+   13,
+   21,
+   34,
+   55,
+   89,
+   100,
+   144,
+   233,
+   377
+  ],
+  "k_reading": "BEST-OF-GRID per fold, winner reported with k/pool (\u00a7121.7) \u2014 an oracle in the BASELINE's favour (\u00a769)",
+  "scales": [
+   0.25,
+   0.5,
+   1.0,
+   2.0,
+   4.0
+  ],
+  "arms": [
+   "Kp0 [sep,closing] gated",
+   "Kg x0.25",
+   "Kg x0.5",
+   "Kg x1",
+   "Kg x2",
+   "Kg x4"
+  ],
+  "rollout": "d3_phase_within._rollout IMPORTED, not copied \u2014 the gate, the closed loop and the loop body cannot drift from \u00a7117.3",
+  "gate": "\u00a757 closing-speed gate at 0.10, applied INSIDE the rollout",
+  "score_population": "BUMP takes only (cell A never reaches the prop)",
+  "builder": "n/a \u2014 no KMP is fitted here; KMP rows read from frozen phase_eval.json / phase_within_loso.json",
+  "primary": [
+   "arrives_and_on_face_pct",
+   "place_mm"
+  ],
+  "secondary": [
+   "v_star_mps",
+   "jerk_rms",
+   "never_arrives_rate"
+  ],
+  "floors": {
+   "arr_face_pts": 3.59,
+   "arr_face_pts_per_fold": 19.05,
+   "place_mm": 3.45,
+   "jerk": 210.2,
+   "v_star": 0.0517
+  },
+  "floor_note": "a per-fold floor and a pooled floor are DIFFERENT quantities (\u00a7117.1) \u2014 never read one against the other",
+  "paired": "every comparison paired, read against the spread OF THE PAIRING (\u00a7120.3), not against per-arm nulls",
+  "not_comparable_across_arms": "cov_median / support_dist are functions of the input space (\u00a790.3)",
+  "commanded_not_executed": "\u00a778, \u00a7115.2 \u2014 COMMANDED, frozen partner",
+  "d2": "\u26d4 NOT REPORTABLE \u2014 ethics covers D3 (\u00a7117 scope banner)",
+  "adoption_blocker": "\u26d4 \u00a7118's abort battery FAILED the gap arms (advance 234.9 mm vs 45.8; latency +35.4 ms). NOT re-tested here. A win does not license adoption.",
+  "predictions": {
+   "N1": "best-of-grid Kg* does NOT beat best-of-grid Kp0 by more than 3.59 pts. Expected TRUE (no gain).",
+   "N2": "the winning k for the gap arms is LOWER than for Kp0",
+   "N3": "\u2691 scale is INERT above zero (\u00a7122's velocity pattern) \u2014 which DIRECTLY CONTRADICTS \u00a7116.2's 'the weight matters more than the idea' for the KMP. One reading must lose.",
+   "N4": "v* does not improve on any gap arm (\u00a7116: the channel buys arrival and phase, NOT terminal velocity)",
+   "N5": "place_mm does not improve beyond its 3.45 mm floor"
+  }
+ }
+}

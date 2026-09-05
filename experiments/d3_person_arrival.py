@@ -85,6 +85,7 @@ from experiments.d3_ref_construction import (                        # noqa: E40
 from experiments.dataset_d3 import load_d3, subjects                 # noqa: E402
 from experiments.features_d2 import featurize_take, subsample_hold   # noqa: E402
 from kmp_core.reactive import fit_reactive_kmp                       # noqa: E402
+from experiments.d3_floors import floor as _floor, source as _fsrc  # noqa: E402
 
 OUT = Path("notes/d3/person_arrival.json")
 KS = (1, 2, 3, 4, 7)
@@ -94,8 +95,13 @@ K_GRID = (25, 50, 100, 200, 400, 800)     # k-NN oracle grid, per cell
 ORACLE_ON = "arr_face_pct"                # the metric the oracle maximises
 
 # Floors, quoted so no cell is read below them.
-FLOORS = dict(arr_face_pooled_pts=3.59, arr_face_per_fold_pts=19.05,
-              place_mm=3.45, v_star_mps=0.0517,
+# ⚑ READ LIVE (§128.6) — these are MEASUREMENTS, not thresholds.  The literals
+# that stood here (3.59 / 19.05 / 3.45 / 0.0517) were measured under the RETIRED
+# contact cut; the conjunction's re-cut floor alone is 2.3x larger.
+FLOORS = dict(arr_face_pooled_pts=_floor("arr_face_pts", "median_spread"),
+              arr_face_per_fold_pts=_floor("arr_face_pts"),
+              place_mm=_floor("place_mm"), v_star_mps=_floor("v_star"),
+              _source={k: _fsrc(k) for k in ("arr_face_pts", "place_mm", "v_star")},
               never_arrives="PER FOLD only — a paired, single-reference "
                             "statistic (§82); never compared across test sets")
 # §120.4's two endpoints, the only prior arrival-side evidence.

@@ -1,0 +1,88 @@
+[guard] slot 1 of 14
+[guard] mem ceiling 4G, swap off, BLAS=1 thread, nice 10
+[guard] free before: 11803 MB available
+[recut] gate redirected: notes/d3/take_qc.json -> notes/d3/take_qc_recut.json
+  P1: 258 takes, 47510 frames, 11 k values, 40 test takes
+  P2: 253 takes, 45432 frames, 11 k values, 40 test takes
+  P3: 256 takes, 47012 frames, 11 k values, 40 test takes
+  P4: 249 takes, 46312 frames, 11 k values, 40 test takes
+  P5: 250 takes, 43944 frames, 11 k values, 40 test takes
+  P6: 254 takes, 47635 frames, 11 k values, 40 test takes
+  P7: 246 takes, 44469 frames, 11 k values, 40 test takes
+  P8: 250 takes, 46369 frames, 11 k values, 40 test takes
+  [checkpoint] 25 arms written
+
+=== 8 volume-matched control draws on P0 [sep,closing] (jerk + v* floors) ===
+  draw 0: jerk60   155.0  jerk240   5375.9  v* -0.0515  arr^face  35.0  place 15.17
+  draw 1: jerk60   150.8  jerk240   5251.4  v* -0.0446  arr^face  40.0  place 11.81
+  draw 2: jerk60   133.2  jerk240   5369.3  v* -0.0360  arr^face  30.0  place 14.44
+  draw 3: jerk60   107.2  jerk240   4515.5  v* -0.0165  arr^face  32.5  place 16.15
+  draw 4: jerk60   115.2  jerk240   4740.1  v* -0.0417  arr^face  22.5  place 14.05
+  draw 5: jerk60   132.3  jerk240   5821.8  v* -0.0346  arr^face  27.5  place 15.28
+  draw 6: jerk60   135.4  jerk240   5568.9  v* +0.0036  arr^face  32.5  place 14.79
+  draw 7: jerk60   113.7  jerk240   4619.9  v* -0.0272  arr^face  37.5  place 15.16
+
+  ⚑ NEW FLOORS  jerk@60Hz 47.8   jerk@240Hz 1306.3   v* 0.0551
+[recut] gate redirected: notes/d3/phase_eval.json -> notes/d3/phase_eval_recut.json
+
+demonstration gate (unfitted, per take): worst |Δ| = 4.219e-15 over 1760 values  PASS
+reproduction gate (knn k=100 vs phase_eval, per take per metric): worst |Δ| = 0.000e+00 over 3200 values  PASS
+
+arm                             k/pool   arr^f   place    RMSE  onface  never   jerk60   jerk240       v*   along
+demonstration                        —   74.1%    0.00    0.00   91.2%  0.209     24.2     828.9   0.2340    0.00
+P0 [sep,closing]                     —   39.4%   16.18   20.67   95.3%  0.600    139.8    5824.2  -0.0171  -17.97
+knn k=10                         0.000   49.7%   19.04   25.95   90.6%  0.472    974.6   31431.2   0.0154  -16.84
+knn k=25                         0.001   42.8%   16.89   24.06   91.9%  0.547    659.7   20351.7  -0.0088  -18.19
+knn k=50                         0.001   40.9%   17.17   22.93   92.8%  0.575    502.4   14538.8  -0.0271  -18.16
+knn k=100                        0.002   38.4%   16.46   22.23   93.1%  0.600    374.4   11054.8  -0.0450  -17.58
+knn k=200                        0.004   37.2%   16.61   21.38   93.8%  0.609    279.6    7684.0  -0.0416  -17.54
+knn k=400                        0.009   35.0%   16.92   21.23   92.5%  0.625    213.3    5755.2  -0.0401  -17.57
+knn k=800                        0.017   33.8%   17.43   20.98   90.6%  0.625    155.1    4556.0  -0.0411  -17.19
+knn k=1600                       0.035   30.9%   17.99   20.96   87.5%  0.647    115.3    3567.6  -0.0318  -17.72
+knn k=3200                       0.069   31.2%   18.14   20.96   83.8%  0.625     87.3    2661.6  -0.0200  -17.00
+knn k=6400                       0.138   34.7%   19.10   22.43   80.9%  0.588     62.1    1845.3  -0.0006  -15.79
+knn k=12800                      0.276   27.5%   21.56   24.59   77.2%  0.662     42.9    1042.0  -0.0006  -21.32
+knn k=N_train (global mean)          —    5.6%   35.06   35.34   68.4%  0.934      0.0       0.0  -0.0000  -58.65
+
+⚑ NEW FLOORS (8 volume-matched draws, §97): jerk@60Hz 47.8   jerk@240Hz 1306.3   v* 0.0551
+   (accuracy floors, §105.2: arr^face 3.59 pts, place 3.45 mm)
+
+--- matched set [two_sided] ---
+  matched k: ['knn k=25', 'knn k=50', 'knn k=100', 'knn k=200']
+  beats P0 on jerk @60hz beyond the floor: (none)
+  beats P0 on jerk @240hz beyond the floor: (none)
+  BRANCH B1 — smoothness SURVIVES — writable only WITH THE GRID ATTACHED, never as 'smoother than a k-NN' unqualified
+
+--- matched set [one_sided] ---
+  matched k: ['knn k=10', 'knn k=25', 'knn k=50', 'knn k=100', 'knn k=200']
+  beats P0 on jerk @60hz beyond the floor: (none)
+  beats P0 on jerk @240hz beyond the floor: (none)
+  BRANCH B1 — smoothness SURVIVES — writable only WITH THE GRID ATTACHED, never as 'smoother than a k-NN' unqualified
+
+--- §91: the gate applied to the k-NN (phase_eval does NOT) ---
+  worst jerk@60Hz shift from gating the k-NN: 0.40  (floor 47.8)
+  knn k=10       jerk60    974.6 vs    974.6 ungated   arr^face  +0.0 pts
+  knn k=25       jerk60    659.7 vs    659.7 ungated   arr^face  +0.0 pts
+  knn k=50       jerk60    502.4 vs    502.4 ungated   arr^face  +0.0 pts
+  knn k=100      jerk60    374.4 vs    374.4 ungated   arr^face  +0.0 pts
+  knn k=200      jerk60    279.6 vs    279.6 ungated   arr^face  +0.0 pts
+  knn k=400      jerk60    213.3 vs    213.3 ungated   arr^face  +0.0 pts
+  knn k=800      jerk60    155.1 vs    155.1 ungated   arr^face  +0.0 pts
+  knn k=1600     jerk60    115.3 vs    115.3 ungated   arr^face  +0.0 pts
+  knn k=3200     jerk60     87.3 vs     87.0 ungated   arr^face  +0.0 pts
+  knn k=6400     jerk60     62.1 vs     62.0 ungated   arr^face  +0.0 pts
+  knn k=12800    jerk60     42.9 vs     42.5 ungated   arr^face  +0.0 pts
+
+--- v* dose-response (§97's mechanism) ---
+  KMP P0 -0.0171   demonstration +0.2340
+  k10:+0.015  k25:-0.009  k50:-0.027  k100:-0.045  k200:-0.042  k400:-0.040  k800:-0.041  k1600:-0.032  k3200:-0.020  k6400:-0.001  k12800:-0.001
+  monotone decreasing in k: False (5 increases)   total drop +0.0160   floor 0.0551  inside floor
+
+wrote notes/d3/knn_k_sweep_recut.json
+⛔ COMMANDED, not executed (§78, §115.2).
+
+[recut] wrote notes/d3/knn_k_sweep_recut.json  (shipped comparator: notes/d3/knn_k_sweep.json)
+[guard] Elapsed (wall clock) time (h:mm:ss or m:ss): 13:43.23
+[guard] Maximum resident set size (kbytes): 609436
+[guard] free after: 11823 MB available
+[guard] exit 0 after 823s

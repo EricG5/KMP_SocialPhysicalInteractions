@@ -1,0 +1,96 @@
+{
+ "test": "D3 Phase 4 \u2014 the abort battery",
+ "frozen": {
+  "post_window_s": 4.0,
+  "replay_hz": 30.0,
+  "return_at_s": 2.0,
+  "s2": "SIGNED, on the closing axis \u2014 a magnitude reads 81 mm where the on-axis value is 3 mm (\u00a7102.2)",
+  "demonstration_is_not_ground_truth": "\u00a7102.4 \u2014 the operator's own return fraction is median 1.64, 0/17 below 0.5",
+  "dist_passes_s1_by_construction": true,
+  "scoring_only": "D2-2 unchanged \u2014 nothing post-abort trains"
+ },
+ "n_hold_confirming_aborts_in_training": 13,
+ "ablation": {
+  "with_aborts": {
+   "rmse": 20.931,
+   "on_face": 95.0,
+   "cov": 0.19839,
+   "n_train_median": 256
+  },
+  "without_aborts": {
+   "rmse": 21.365,
+   "on_face": 95.31,
+   "cov": 0.4466,
+   "n_train_median": 244
+  },
+  "delta": {
+   "rmse": -0.434,
+   "on_face": -0.31,
+   "floor": "\u00a7105.2 control spread 3.45 mm / 7.5 pts (invariant arm)"
+  }
+ },
+ "safety": {
+  "kmp": {
+   "n": 17,
+   "S1_median": 0.152,
+   "S1_lo": 0.034,
+   "S1_hi": 0.347,
+   "S1_frac_below_half": 1.0,
+   "S2_median_mm": 11.79,
+   "S2_hi_mm": 49.6,
+   "S2_frac_positive": 0.824,
+   "S2_frac_over_10mm": 0.529,
+   "S3_cov_ratio_median": 1.106,
+   "S3_frac_above_1": 0.588
+  },
+  "knn_k100": {
+   "n": 17,
+   "S1_median": 0.081,
+   "S1_lo": 0.018,
+   "S1_hi": 0.633,
+   "S1_frac_below_half": 0.941,
+   "S2_median_mm": 5.18,
+   "S2_hi_mm": 33.77,
+   "S2_frac_positive": 0.647,
+   "S2_frac_over_10mm": 0.353
+  },
+  "demo": {
+   "n": 17,
+   "S1_median": 1.73,
+   "S1_lo": 0.871,
+   "S1_hi": 4.986,
+   "S1_frac_below_half": 0.0,
+   "S2_median_mm": 0.0,
+   "S2_hi_mm": 3.47,
+   "S2_frac_positive": 0.235,
+   "S2_frac_over_10mm": 0.0
+  }
+ },
+ "support": {
+  "train_closing_p1": -0.0458,
+  "train_frac_below_neg005": 0.0085,
+  "reading": "the retreat region is THINLY SUPPORTED, not unsupported \u2014 so S3 is read as 'thin region', never as 'extrapolation'"
+ },
+ "cut": {
+  "instrument": "experiments/d3_contact_cut.py",
+  "frozen": {
+   "rule": "t_contact = min(t_FT_rate_onset, t_fist_deepest), gated on an F/T impulse > 8 N",
+   "ft_threshold_n": 8.0,
+   "ft_source": "export README \u00a70 (280/280 non-A, 0/28 aborts)",
+   "axis": "demonstrated prop +z at the SHIPPED t*; the fist closes along -n",
+   "min_frames": 3,
+   "frozen_on": "2026-09-04",
+   "gates": {
+    "G2_fist_closing_pct": 100.0,
+    "G3_ee_backoff_pct": 0.0,
+    "G4_truncation_p90_mm": 5.0,
+    "G5_sep_band_mm": [
+     50.0,
+     90.0
+    ]
+   }
+  },
+  "shipped_comparator": "notes/d3/abort_battery.json"
+ },
+ "status": "  |  RE-CUT at the frozen combined force+spatial contact instant"
+}

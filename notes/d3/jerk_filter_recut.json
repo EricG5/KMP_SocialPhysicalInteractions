@@ -1,0 +1,434 @@
+{
+ "test": "matched low-pass: is smoothing an acceptable treatment for jerk?",
+ "status": "FULL CORPUS \u2014 8 of 8 subjects  |  RE-CUT at the frozen combined force+spatial contact instant",
+ "frozen": {
+  "cutoffs_hz": [
+   "none",
+   20.0,
+   12.0,
+   8.0,
+   5.0
+  ],
+  "cutoff_rationale": "brackets physiological tremor (8-12 Hz) from both sides; NOT chosen from the answer",
+  "filter": "4th-order Butterworth, ZERO-PHASE (filtfilt) \u2014 a causal filter would add lag, and lag is what along_mm measures",
+  "applied_to": "EVERY arm identically, demonstration included (\u00a791)",
+  "n_shuffles": 5,
+  "seed": 20260905,
+  "decisive_statistic": "the ORDER FLOOR, not the value: jerk240's floor is 1970.6/3076.7 unfiltered (\u00a7128.9)",
+  "scope": "a spectral DECOMPOSITION of existing signals, NOT a proposal to ship filtered commands (\u00a771: COMMANDED vs EXECUTED)",
+  "report": "the FRONTIER; do not adopt the best cell"
+ },
+ "by_cutoff": {
+  "none": {
+   "median_jerk": {
+    "demo": {
+     "j60": 24.25,
+     "j240": 821.54
+    },
+    "kmp_gated": {
+     "j60": 133.22,
+     "j240": 5129.39
+    },
+    "knn_k100": {
+     "j60": 402.34,
+     "j240": 11404.27
+    },
+    "hold": {
+     "j60": 0.0,
+     "j240": 0.0
+    }
+   },
+   "order_floor": {
+    "demo": {
+     "j60": {
+      "median": 0.0,
+      "max": 0.0
+     },
+     "j240": {
+      "median": 0.0,
+      "max": 0.0
+     }
+    },
+    "kmp_gated": {
+     "j60": {
+      "median": 36.74,
+      "max": 70.28
+     },
+     "j240": {
+      "median": 1970.65,
+      "max": 3076.7
+     }
+    },
+    "knn_k100": {
+     "j60": {
+      "median": 0.0,
+      "max": 0.0
+     },
+     "j240": {
+      "median": 0.0,
+      "max": 0.0
+     }
+    },
+    "hold": {
+     "j60": {
+      "median": 0.0,
+      "max": 0.0
+     },
+     "j240": {
+      "median": 0.0,
+      "max": 0.0
+     }
+    }
+   },
+   "ratio_to_demo": {
+    "kmp_gated": {
+     "j60": 5.49,
+     "j240": 6.24
+    },
+    "knn_k100": {
+     "j60": 16.59,
+     "j240": 13.88
+    },
+    "hold": {
+     "j60": 0.0,
+     "j240": 0.0
+    }
+   },
+   "usable_240hz": true,
+   "usable_60hz": true
+  },
+  "20Hz": {
+   "median_jerk": {
+    "demo": {
+     "j60": 17.52,
+     "j240": 83.49
+    },
+    "kmp_gated": {
+     "j60": 110.26,
+     "j240": 384.17
+    },
+    "knn_k100": {
+     "j60": 328.09,
+     "j240": 1076.84
+    },
+    "hold": {
+     "j60": 0.0,
+     "j240": 0.0
+    }
+   },
+   "order_floor": {
+    "demo": {
+     "j60": {
+      "median": 0.0,
+      "max": 0.0
+     },
+     "j240": {
+      "median": 0.0,
+      "max": 0.0
+     }
+    },
+    "kmp_gated": {
+     "j60": {
+      "median": 33.66,
+      "max": 61.33
+     },
+     "j240": {
+      "median": 133.08,
+      "max": 197.98
+     }
+    },
+    "knn_k100": {
+     "j60": {
+      "median": 0.0,
+      "max": 0.0
+     },
+     "j240": {
+      "median": 0.0,
+      "max": 0.0
+     }
+    },
+    "hold": {
+     "j60": {
+      "median": 0.0,
+      "max": 0.0
+     },
+     "j240": {
+      "median": 0.0,
+      "max": 0.0
+     }
+    }
+   },
+   "ratio_to_demo": {
+    "kmp_gated": {
+     "j60": 6.29,
+     "j240": 4.6
+    },
+    "knn_k100": {
+     "j60": 18.73,
+     "j240": 12.9
+    },
+    "hold": {
+     "j60": 0.0,
+     "j240": 0.0
+    }
+   },
+   "usable_240hz": true,
+   "usable_60hz": true
+  },
+  "12Hz": {
+   "median_jerk": {
+    "demo": {
+     "j60": 12.66,
+     "j240": 36.58
+    },
+    "kmp_gated": {
+     "j60": 79.47,
+     "j240": 132.66
+    },
+    "knn_k100": {
+     "j60": 226.92,
+     "j240": 399.61
+    },
+    "hold": {
+     "j60": 0.0,
+     "j240": 0.0
+    }
+   },
+   "order_floor": {
+    "demo": {
+     "j60": {
+      "median": 0.0,
+      "max": 0.0
+     },
+     "j240": {
+      "median": 0.0,
+      "max": 0.0
+     }
+    },
+    "kmp_gated": {
+     "j60": {
+      "median": 22.17,
+      "max": 64.94
+     },
+     "j240": {
+      "median": 38.17,
+      "max": 88.58
+     }
+    },
+    "knn_k100": {
+     "j60": {
+      "median": 0.0,
+      "max": 0.0
+     },
+     "j240": {
+      "median": 0.0,
+      "max": 0.0
+     }
+    },
+    "hold": {
+     "j60": {
+      "median": 0.0,
+      "max": 0.0
+     },
+     "j240": {
+      "median": 0.0,
+      "max": 0.0
+     }
+    }
+   },
+   "ratio_to_demo": {
+    "kmp_gated": {
+     "j60": 6.28,
+     "j240": 3.63
+    },
+    "knn_k100": {
+     "j60": 17.92,
+     "j240": 10.92
+    },
+    "hold": {
+     "j60": 0.0,
+     "j240": 0.0
+    }
+   },
+   "usable_240hz": true,
+   "usable_60hz": true
+  },
+  "8Hz": {
+   "median_jerk": {
+    "demo": {
+     "j60": 21.8,
+     "j240": 62.86
+    },
+    "kmp_gated": {
+     "j60": 52.67,
+     "j240": 74.48
+    },
+    "knn_k100": {
+     "j60": 125.72,
+     "j240": 168.4
+    },
+    "hold": {
+     "j60": 0.0,
+     "j240": 0.0
+    }
+   },
+   "order_floor": {
+    "demo": {
+     "j60": {
+      "median": 0.0,
+      "max": 0.0
+     },
+     "j240": {
+      "median": 0.0,
+      "max": 0.0
+     }
+    },
+    "kmp_gated": {
+     "j60": {
+      "median": 10.16,
+      "max": 54.49
+     },
+     "j240": {
+      "median": 14.19,
+      "max": 70.5
+     }
+    },
+    "knn_k100": {
+     "j60": {
+      "median": 0.0,
+      "max": 0.0
+     },
+     "j240": {
+      "median": 0.0,
+      "max": 0.0
+     }
+    },
+    "hold": {
+     "j60": {
+      "median": 0.0,
+      "max": 0.0
+     },
+     "j240": {
+      "median": 0.0,
+      "max": 0.0
+     }
+    }
+   },
+   "ratio_to_demo": {
+    "kmp_gated": {
+     "j60": 2.42,
+     "j240": 1.18
+    },
+    "knn_k100": {
+     "j60": 5.77,
+     "j240": 2.68
+    },
+    "hold": {
+     "j60": 0.0,
+     "j240": 0.0
+    }
+   },
+   "usable_240hz": false,
+   "usable_60hz": false
+  },
+  "5Hz": {
+   "median_jerk": {
+    "demo": {
+     "j60": 25.75,
+     "j240": 40.66
+    },
+    "kmp_gated": {
+     "j60": 39.04,
+     "j240": 46.58
+    },
+    "knn_k100": {
+     "j60": 49.86,
+     "j240": 64.33
+    },
+    "hold": {
+     "j60": 0.0,
+     "j240": 0.0
+    }
+   },
+   "order_floor": {
+    "demo": {
+     "j60": {
+      "median": 0.0,
+      "max": 0.0
+     },
+     "j240": {
+      "median": 0.0,
+      "max": 0.0
+     }
+    },
+    "kmp_gated": {
+     "j60": {
+      "median": 5.65,
+      "max": 23.23
+     },
+     "j240": {
+      "median": 7.04,
+      "max": 26.15
+     }
+    },
+    "knn_k100": {
+     "j60": {
+      "median": 0.0,
+      "max": 0.0
+     },
+     "j240": {
+      "median": 0.0,
+      "max": 0.0
+     }
+    },
+    "hold": {
+     "j60": {
+      "median": 0.0,
+      "max": 0.0
+     },
+     "j240": {
+      "median": 0.0,
+      "max": 0.0
+     }
+    }
+   },
+   "ratio_to_demo": {
+    "kmp_gated": {
+     "j60": 1.52,
+     "j240": 1.15
+    },
+    "knn_k100": {
+     "j60": 1.94,
+     "j240": 1.58
+    },
+    "hold": {
+     "j60": 0.0,
+     "j240": 0.0
+    }
+   },
+   "usable_240hz": false,
+   "usable_60hz": false
+  }
+ },
+ "cut": {
+  "instrument": "experiments/d3_contact_cut.py",
+  "frozen": {
+   "rule": "t_contact = min(t_FT_rate_onset, t_fist_deepest), gated on an F/T impulse > 8 N",
+   "ft_threshold_n": 8.0,
+   "ft_source": "export README \u00a70 (280/280 non-A, 0/28 aborts)",
+   "axis": "demonstrated prop +z at the SHIPPED t*; the fist closes along -n",
+   "min_frames": 3,
+   "frozen_on": "2026-09-04",
+   "gates": {
+    "G2_fist_closing_pct": 100.0,
+    "G3_ee_backoff_pct": 0.0,
+    "G4_truncation_p90_mm": 5.0,
+    "G5_sep_band_mm": [
+     50.0,
+     90.0
+    ]
+   }
+  },
+  "shipped_comparator": "notes/d3/jerk_filter.json"
+ }
+}

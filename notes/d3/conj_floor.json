@@ -1,0 +1,295 @@
+{
+ "test": "D3 \u2014 training-ORDER floor for the CONJUNCTION `arr \u2227 face`",
+ "status": "the floor \u00a7117's PRIMARY metric was quoted without",
+ "frozen": {
+  "manipulation": "same training demos, different ORDER; nothing else",
+  "must_be": "zero",
+  "n_shuffles": 5,
+  "seed": 20260823,
+  "arm": "kmp_gated",
+  "why": "\u00a7104 measured floors for RMSE / on-face / covariance; \u00a7111.1 for never_arrives (20.51 pts on P4). The CONJUNCTION contains never_arrives and had no floor at all",
+  "gate": "the \u00a7104 metrics must reproduce order_dependence_n8.json EXACTLY \u2014 this module changes no fit, it reads a quantity _fold previously aggregated away"
+ },
+ "folds": {
+  "D3_P1_Session": {
+   "loader_order": 59.5238,
+   "mean": 62.3016,
+   "spread": 16.6667,
+   "sd": 6.6354,
+   "values": [
+    57.1429,
+    54.7619,
+    71.4286,
+    69.0476,
+    61.9048,
+    59.5238
+   ]
+  },
+  "D3_P2_Session": {
+   "loader_order": 95.122,
+   "mean": 95.122,
+   "spread": 0.0,
+   "sd": 0.0,
+   "values": [
+    95.122,
+    95.122,
+    95.122,
+    95.122,
+    95.122,
+    95.122
+   ]
+  },
+  "D3_P3_Session": {
+   "loader_order": 90.4762,
+   "mean": 90.4762,
+   "spread": 0.0,
+   "sd": 0.0,
+   "values": [
+    90.4762,
+    90.4762,
+    90.4762,
+    90.4762,
+    90.4762,
+    90.4762
+   ]
+  },
+  "D3_P4_Session": {
+   "loader_order": 71.4286,
+   "mean": 82.5397,
+   "spread": 19.0476,
+   "sd": 8.4739,
+   "values": [
+    90.4762,
+    73.8095,
+    88.0952,
+    80.9524,
+    90.4762,
+    71.4286
+   ]
+  },
+  "D3_P5_Session": {
+   "loader_order": 73.1707,
+   "mean": 73.1707,
+   "spread": 12.1951,
+   "sd": 4.3631,
+   "values": [
+    78.0488,
+    75.6098,
+    65.8537,
+    70.7317,
+    75.6098,
+    73.1707
+   ]
+  },
+  "D3_P6_Session": {
+   "loader_order": 69.0476,
+   "mean": 68.254,
+   "spread": 2.381,
+   "sd": 1.2295,
+   "values": [
+    69.0476,
+    69.0476,
+    66.6667,
+    66.6667,
+    69.0476,
+    69.0476
+   ]
+  },
+  "D3_P7_Session": {
+   "loader_order": 76.1905,
+   "mean": 75.0,
+   "spread": 4.7619,
+   "sd": 1.992,
+   "values": [
+    71.4286,
+    76.1905,
+    73.8095,
+    76.1905,
+    76.1905,
+    76.1905
+   ]
+  },
+  "D3_P8_Session": {
+   "loader_order": 82.9268,
+   "mean": 83.3333,
+   "spread": 4.878,
+   "sd": 1.836,
+   "values": [
+    85.3659,
+    80.4878,
+    82.9268,
+    82.9268,
+    85.3659,
+    82.9268
+   ]
+  }
+ },
+ "reproduction_gate": {
+  "what": "\u00a7104 metrics vs order_dependence_n8.json, per fold",
+  "worst_abs_delta": 0.0,
+  "passes": true,
+  "rows": [
+   {
+    "subject": "D3_P1_Session",
+    "key": "rmse_approach_mm",
+    "got": 23.9577,
+    "want": 23.9577
+   },
+   {
+    "subject": "D3_P1_Session",
+    "key": "on_face_pct",
+    "got": 92.9,
+    "want": 92.9
+   },
+   {
+    "subject": "D3_P1_Session",
+    "key": "cov_median",
+    "got": 0.1049,
+    "want": 0.1049
+   },
+   {
+    "subject": "D3_P2_Session",
+    "key": "rmse_approach_mm",
+    "got": 21.0157,
+    "want": 21.0157
+   },
+   {
+    "subject": "D3_P2_Session",
+    "key": "on_face_pct",
+    "got": 97.6,
+    "want": 97.6
+   },
+   {
+    "subject": "D3_P2_Session",
+    "key": "cov_median",
+    "got": 0.4563,
+    "want": 0.4563
+   },
+   {
+    "subject": "D3_P3_Session",
+    "key": "rmse_approach_mm",
+    "got": 20.0266,
+    "want": 20.0266
+   },
+   {
+    "subject": "D3_P3_Session",
+    "key": "on_face_pct",
+    "got": 95.2,
+    "want": 95.2
+   },
+   {
+    "subject": "D3_P3_Session",
+    "key": "cov_median",
+    "got": 0.1294,
+    "want": 0.1294
+   },
+   {
+    "subject": "D3_P4_Session",
+    "key": "rmse_approach_mm",
+    "got": 30.3339,
+    "want": 30.3339
+   },
+   {
+    "subject": "D3_P4_Session",
+    "key": "on_face_pct",
+    "got": 100.0,
+    "want": 100.0
+   },
+   {
+    "subject": "D3_P4_Session",
+    "key": "cov_median",
+    "got": 0.0746,
+    "want": 0.0746
+   },
+   {
+    "subject": "D3_P5_Session",
+    "key": "rmse_approach_mm",
+    "got": 35.2409,
+    "want": 35.2409
+   },
+   {
+    "subject": "D3_P5_Session",
+    "key": "on_face_pct",
+    "got": 95.1,
+    "want": 95.1
+   },
+   {
+    "subject": "D3_P5_Session",
+    "key": "cov_median",
+    "got": 0.0672,
+    "want": 0.0672
+   },
+   {
+    "subject": "D3_P6_Session",
+    "key": "rmse_approach_mm",
+    "got": 25.276,
+    "want": 25.276
+   },
+   {
+    "subject": "D3_P6_Session",
+    "key": "on_face_pct",
+    "got": 85.7,
+    "want": 85.7
+   },
+   {
+    "subject": "D3_P6_Session",
+    "key": "cov_median",
+    "got": 0.0396,
+    "want": 0.0396
+   },
+   {
+    "subject": "D3_P7_Session",
+    "key": "rmse_approach_mm",
+    "got": 21.6861,
+    "want": 21.6861
+   },
+   {
+    "subject": "D3_P7_Session",
+    "key": "on_face_pct",
+    "got": 90.5,
+    "want": 90.5
+   },
+   {
+    "subject": "D3_P7_Session",
+    "key": "cov_median",
+    "got": 0.0389,
+    "want": 0.0389
+   },
+   {
+    "subject": "D3_P8_Session",
+    "key": "rmse_approach_mm",
+    "got": 25.0842,
+    "want": 25.0842
+   },
+   {
+    "subject": "D3_P8_Session",
+    "key": "on_face_pct",
+    "got": 97.6,
+    "want": 97.6
+   },
+   {
+    "subject": "D3_P8_Session",
+    "key": "cov_median",
+    "got": 0.9749,
+    "want": 0.9749
+   }
+  ]
+ },
+ "resolution_floor": {
+  "arr_and_face_pct": {
+   "max_spread": 19.05,
+   "median_spread": 4.82,
+   "per_fold": {
+    "D3_P1_Session": 16.6667,
+    "D3_P2_Session": 0.0,
+    "D3_P3_Session": 0.0,
+    "D3_P4_Session": 19.0476,
+    "D3_P5_Session": 12.1951,
+    "D3_P6_Session": 2.381,
+    "D3_P7_Session": 4.7619,
+    "D3_P8_Session": 4.878
+   }
+  },
+  "reading": "\u2691 Quote a per-fold `arr \u2227 face` delta ONLY where it exceeds THAT fold's spread. A pooled floor hides heterogeneity \u2014 \u00a789's within-fold-vs-pooled lesson, and \u00a7111.1's on the component metric."
+ }
+}

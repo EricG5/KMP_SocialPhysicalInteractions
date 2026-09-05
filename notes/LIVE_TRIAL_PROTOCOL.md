@@ -10,9 +10,11 @@ support and they spend the credibility the offline work has earned. The delivera
 system works with strangers, here is what happened, here is what broke"* — plus **two specific
 questions that only a live run can answer** (§§4–5 below).
 
-**Prerequisite:** `notes/HARDWARE_CHECKS_FIRST_HOUR.md`, both checks, **no participant in the
-room**. If check 2 finds the commanded back-off executes, §5 changes from a preference question
-into a safety-adjacent one and the protocol must be re-read before anyone is recruited.
+**Prerequisite:** `notes/HARDWARE_CHECKS_FIRST_HOUR.md`, **all three checks**, **no participant in
+the room**. ✅ Check 0 (the streaming gate) **passed on the D3 artifact** 2026-08-26. If check 2
+finds the commanded back-off executes, §5 changes from a preference question into a safety-adjacent
+one; ⚑ **and if it finds the ABORT ADVANCE executes (§5b, new), recruitment does not start until
+there is a mitigation.** Re-read this protocol after check 2 either way.
 
 ---
 
@@ -121,13 +123,34 @@ specifically whether the robot ever felt like it **pulled away** at the moment o
 the same unprompted-first ordering. **If it does not execute, do not ask** — a question about a
 behaviour the arm does not exhibit manufactures a false positive.
 
+### ⚑ 5b. ADDED 2026-08-26 — the abort advance, and it is the safety-relevant half (§109, §115.3)
+
+D3 added an abort cell. ⚑ **When the human turns away, the model keeps closing**, where the
+demonstration never exceeds 3.5 mm. Measured on the **gated, causal, 240 Hz command** over all 32
+aborts: **11.0 mm median, 45.8 mm worst** toward the withdrawing fist (**18.2 / 63.4 mm** on
+§109's commit-frame +X axis; §109's *ungated, centred* 15.1 / 58 mm is a different quantity).
+
+⛔ **This is COMMANDED.** Hardware check 2 now measures the executed advance as well as the
+back-off, using `exports/kmp_runtime/preflight/check2_abort.npz`, and the fork is:
+
+| check 2 finds | consequence for this protocol |
+|---|---|
+| compliance **absorbs** it | a **disclosure**. Record it in the limitations; do not raise it with participants |
+| the arm **executes** it | a **defect**. ⛔ **Do not recruit** until a mitigation is in place — the human is moving away so the gap is opening, but the *direction* is wrong, and it is not something to discover with a person in front of the arm |
+
+⚑ **Mitigating context, not an excuse:** the arm **returns toward commit on 82 % of aborts within
+2 s**, which falls out of the commit-relative structure for free. That bounds how long the wrong
+direction lasts; it does not make the first 45 mm acceptable by itself.
+
 ---
 
 ## 6. What this trial can and cannot establish
 
 **Can:** that the system meets unseen strangers at all, with zero enrollment; whether the on-face
 rate transfers off the D2 corpus; whether the covariance operating point fires usefully on new
-bodies; the first **executed** terminal velocity; and an incident record. **It is the existence
+bodies — ⚑ **but read §110 first: on D3 eq.26 is a faithful DISTANCE-TO-SUPPORT meter (ρ = +0.93)
+and support no longer predicts error (ρ = +0.24), so it is ⛔ not an error predictor and ⛔ not an
+abort detector**; the first **executed** terminal velocity; and an incident record. **It is the existence
 proof the third contribution rests on** (§76, §78).
 
 **Cannot — and must not be written as establishing:**

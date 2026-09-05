@@ -1,0 +1,181 @@
+{
+ "method": "marker->contact vector estimated from the reference presses (whose contact point is FACE_CENTRE by construction), then applied at the bound latches",
+ "per_subject": {
+  "D3_P1_Session": {
+   "v_hand_mm": [
+    2.8,
+    26.0,
+    -92.8
+   ],
+   "v_hand_norm_mm": 96.4,
+   "v_hand_spread_mm": 12.5,
+   "marker_tilt_deg": [
+    -32.1,
+    -12.2
+   ],
+   "contact_tilt_deg": [
+    -12.9,
+    -31.4
+   ],
+   "contact_plane_resid_mm": 0.32,
+   "band_contact_mm": {
+    "up": [
+     19.0,
+     -10.8
+    ],
+    "down": [
+     -9.1,
+     -2.1
+    ],
+    "left": [
+     -4.7,
+     11.5
+    ],
+    "right": [
+     11.4,
+     -25.4
+    ]
+   }
+  },
+  "D3_P2_Session": {
+   "v_hand_mm": [
+    8.7,
+    17.9,
+    -92.0
+   ],
+   "v_hand_norm_mm": 94.1,
+   "v_hand_spread_mm": 9.0,
+   "marker_tilt_deg": [
+    -24.9,
+    -2.7
+   ],
+   "contact_tilt_deg": [
+    -4.5,
+    -18.8
+   ],
+   "contact_plane_resid_mm": 1.92,
+   "band_contact_mm": {
+    "up": [
+     19.3,
+     11.3
+    ],
+    "down": [
+     -25.5,
+     4.9
+    ],
+    "left": [
+     0.8,
+     24.2
+    ],
+    "right": [
+     6.5,
+     -21.0
+    ]
+   }
+  },
+  "D3_P3_Session": {
+   "v_hand_mm": [
+    17.1,
+    10.8,
+    -87.3
+   ],
+   "v_hand_norm_mm": 89.6,
+   "v_hand_spread_mm": 4.7,
+   "marker_tilt_deg": [
+    -26.1,
+    -14.6
+   ],
+   "contact_tilt_deg": [
+    -28.3,
+    -27.1
+   ],
+   "contact_plane_resid_mm": 1.53,
+   "band_contact_mm": {
+    "up": [
+     16.3,
+     -6.3
+    ],
+    "down": [
+     -15.0,
+     1.0
+    ],
+    "left": [
+     -0.7,
+     24.3
+    ],
+    "right": [
+     2.3,
+     -26.8
+    ]
+   }
+  },
+  "D3_P7_Session": {
+   "v_hand_mm": [
+    -6.7,
+    -2.4,
+    -90.4
+   ],
+   "v_hand_norm_mm": 90.6,
+   "v_hand_spread_mm": 10.8,
+   "marker_tilt_deg": [
+    -24.4,
+    -18.0
+   ],
+   "contact_tilt_deg": [
+    -15.7,
+    -36.5
+   ],
+   "contact_plane_resid_mm": 1.46,
+   "band_contact_mm": {
+    "up": [
+     32.3,
+     3.4
+    ],
+    "down": [
+     -4.8,
+     5.2
+    ],
+    "left": [
+     7.5,
+     10.3
+    ],
+    "right": [
+     13.2,
+     -9.9
+    ]
+   }
+  },
+  "D3_P8_Session": {
+   "v_hand_mm": [
+    47.8,
+    38.4,
+    -73.4
+   ],
+   "v_hand_norm_mm": 95.6,
+   "v_hand_spread_mm": 8.0,
+   "marker_tilt_deg": [
+    -24.2,
+    -20.1
+   ],
+   "contact_tilt_deg": [
+    -20.9,
+    -11.9
+   ],
+   "contact_plane_resid_mm": 0.0,
+   "band_contact_mm": {
+    "up": [
+     15.6,
+     -2.6
+    ],
+    "left": [
+     3.6,
+     21.3
+    ],
+    "right": [
+     3.9,
+     -20.6
+    ]
+   }
+  }
+ }
+}

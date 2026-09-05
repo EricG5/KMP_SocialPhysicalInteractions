@@ -1,0 +1,1137 @@
+{
+ "test": "D3 per-subject fixture offset from the corpus's own `k` latches",
+ "status": "INTERIM \u2014 3 of 8 subjects",
+ "frozen_before_running": {
+  "quantity": "r = R_ee^T (p_fist - p_EE) in prop coords, mm; median over the 3 s latch window",
+  "pass_choice": "PASS 2 ONLY \u2014 all takes ran under it; the pass is assigned by timestamp against calibration_steps",
+  "per_latch": "window samples, never the node's published latch pose (it accumulates with no reset)",
+  "stillness_bar_mm": 20.0,
+  "gate": "|r| reproduces corpus_index.fixture_offset_mm_donning2 within 2.0 mm",
+  "d2_reference": {
+   "within_donning_mm": [
+    2.3,
+    4.5
+   ],
+   "between_donning_mm": [
+    5.9,
+    11.8
+   ],
+   "between_subject_spread_mm": 21.0
+  },
+  "never_a_model_input": true
+ },
+ "per_subject": {
+  "D3_P1_Session": {
+   "n_latches": 6,
+   "n_admitted": 5,
+   "n_dropped_for_motion": 1,
+   "passes": {
+    "1": 2,
+    "2": 3
+   },
+   "r_ref_mm": [
+    69.49573029448719,
+    -42.53963497023546,
+    -0.8108946114366593
+   ],
+   "r_ref_norm_mm": 81.48579399279264,
+   "within_donning_sd_mm": [
+    1.7715399412710917,
+    4.085273674839377,
+    2.381402458162355
+   ],
+   "within_donning_sd_max_mm": 4.085273674839377,
+   "stillness": {
+    "pass1_max_mm": 13.92,
+    "pass2_max_mm": 14.28
+   },
+   "latches": [
+    {
+     "rep": 1,
+     "calibration_pass": 1,
+     "r_mm": [
+      61.94,
+      -62.7,
+      8.6
+     ],
+     "r_norm_mm": 88.56,
+     "still_max_mm": 13.92,
+     "admitted": true
+    },
+    {
+     "rep": 2,
+     "calibration_pass": 1,
+     "r_mm": [
+      55.99,
+      -64.27,
+      7.53
+     ],
+     "r_norm_mm": 85.57,
+     "still_max_mm": 9.92,
+     "admitted": true
+    },
+    {
+     "rep": 3,
+     "calibration_pass": 1,
+     "r_mm": [
+      54.44,
+      -56.96,
+      6.2
+     ],
+     "r_norm_mm": 79.03,
+     "still_max_mm": 55.39,
+     "admitted": false
+    },
+    {
+     "rep": 4,
+     "calibration_pass": 2,
+     "r_mm": [
+      71.51,
+      -46.73,
+      2.43
+     ],
+     "r_norm_mm": 85.45,
+     "still_max_mm": 0.97,
+     "admitted": true
+    },
+    {
+     "rep": 5,
+     "calibration_pass": 2,
+     "r_mm": [
+      69.79,
+      -43.89,
+      -1.64
+     ],
+     "r_norm_mm": 82.46,
+     "still_max_mm": 6.72,
+     "admitted": true
+    },
+    {
+     "rep": 6,
+     "calibration_pass": 2,
+     "r_mm": [
+      67.2,
+      -37.0,
+      -3.22
+     ],
+     "r_norm_mm": 76.78,
+     "still_max_mm": 14.28,
+     "admitted": true
+    }
+   ],
+   "pass1_r_mm": [
+    58.966335020556954,
+    -63.48779718178925,
+    8.065748874450836
+   ],
+   "between_donning_shift_mm": 25.069672204713473,
+   "pass1_within_donning_sd_max_mm": 2.9724231728564163,
+   "gate_vs_export": {
+    "export_fixture_offset_mm_donning2": 81.58,
+    "reproduced_export_rule_mm": 81.58,
+    "delta_mm": 0.0,
+    "computed_mm_filtered": 81.49,
+    "filter_effect_mm": -0.1,
+    "rule": "mean |d_ee_frame_mm| over ALL pass-2 latches, no stillness filter \u2014 the exporter's rule, reproduced here",
+    "primary": "computed_mm_filtered: the 20 mm stillness bar is kept, because a latch whose fist moved 128 mm is not a reference",
+    "pass_": true
+   },
+   "registration_agreement": {
+    "geometric_displacement_at_commit_mm": 3.21,
+    "translation_component_mm": 9.04,
+    "ratio": 2.81,
+    "note": "the geometric figure is the one to read; the translation component is origin-dependent and overstates it (\u00a785)"
+   }
+  },
+  "D3_P2_Session": {
+   "n_latches": 6,
+   "n_admitted": 6,
+   "n_dropped_for_motion": 0,
+   "passes": {
+    "1": 3,
+    "2": 3
+   },
+   "r_ref_mm": [
+    69.48485944422895,
+    -25.255516093167756,
+    -10.90803797922577
+   ],
+   "r_ref_norm_mm": 74.73267075163807,
+   "within_donning_sd_mm": [
+    2.147498630897324,
+    1.1656013468854045,
+    1.072133237309425
+   ],
+   "within_donning_sd_max_mm": 2.147498630897324,
+   "stillness": {
+    "pass1_max_mm": 2.65,
+    "pass2_max_mm": 4.16
+   },
+   "latches": [
+    {
+     "rep": 1,
+     "calibration_pass": 1,
+     "r_mm": [
+      63.38,
+      -18.68,
+      -11.15
+     ],
+     "r_norm_mm": 67.01,
+     "still_max_mm": 1.99,
+     "admitted": true
+    },
+    {
+     "rep": 2,
+     "calibration_pass": 1,
+     "r_mm": [
+      71.07,
+      -20.07,
+      -10.85
+     ],
+     "r_norm_mm": 74.64,
+     "still_max_mm": 1.74,
+     "admitted": true
+    },
+    {
+     "rep": 3,
+     "calibration_pass": 1,
+     "r_mm": [
+      67.8,
+      -15.24,
+      -18.73
+     ],
+     "r_norm_mm": 71.97,
+     "still_max_mm": 2.65,
+     "admitted": true
+    },
+    {
+     "rep": 4,
+     "calibration_pass": 2,
+     "r_mm": [
+      71.81,
+      -23.89,
+      -12.32
+     ],
+     "r_norm_mm": 76.68,
+     "still_max_mm": 3.64,
+     "admitted": true
+    },
+    {
+     "rep": 5,
+     "calibration_pass": 2,
+     "r_mm": [
+      66.63,
+      -26.74,
+      -9.73
+     ],
+     "r_norm_mm": 72.45,
+     "still_max_mm": 0.82,
+     "admitted": true
+    },
+    {
+     "rep": 6,
+     "calibration_pass": 2,
+     "r_mm": [
+      70.01,
+      -25.14,
+      -10.67
+     ],
+     "r_norm_mm": 75.15,
+     "still_max_mm": 4.16,
+     "admitted": true
+    }
+   ],
+   "pass1_r_mm": [
+    67.41499805142631,
+    -17.998034778772006,
+    -13.576934300825025
+   ],
+   "between_donning_shift_mm": 8.00489655084089,
+   "pass1_within_donning_sd_max_mm": 3.643847331497115,
+   "gate_vs_export": {
+    "export_fixture_offset_mm_donning2": 74.75,
+    "reproduced_export_rule_mm": 74.75,
+    "delta_mm": 0.0,
+    "computed_mm_filtered": 74.73,
+    "filter_effect_mm": -0.02,
+    "rule": "mean |d_ee_frame_mm| over ALL pass-2 latches, no stillness filter \u2014 the exporter's rule, reproduced here",
+    "primary": "computed_mm_filtered: the 20 mm stillness bar is kept, because a latch whose fist moved 128 mm is not a reference",
+    "pass_": true
+   },
+   "registration_agreement": {
+    "geometric_displacement_at_commit_mm": 1.57,
+    "translation_component_mm": 4.37,
+    "ratio": 2.78,
+    "note": "the geometric figure is the one to read; the translation component is origin-dependent and overstates it (\u00a785)"
+   }
+  },
+  "D3_P3_Session": {
+   "n_latches": 6,
+   "n_admitted": 6,
+   "n_dropped_for_motion": 0,
+   "passes": {
+    "1": 3,
+    "2": 3
+   },
+   "r_ref_mm": [
+    66.26269972961332,
+    -11.992857881397747,
+    -5.773919322754344
+   ],
+   "r_ref_norm_mm": 67.58633116219563,
+   "within_donning_sd_mm": [
+    2.145363119121161,
+    1.4354679884506847,
+    0.39170966745655067
+   ],
+   "within_donning_sd_max_mm": 2.145363119121161,
+   "stillness": {
+    "pass1_max_mm": 4.91,
+    "pass2_max_mm": 3.38
+   },
+   "latches": [
+    {
+     "rep": 1,
+     "calibration_pass": 1,
+     "r_mm": [
+      58.73,
+      -19.63,
+      -11.75
+     ],
+     "r_norm_mm": 63.03,
+     "still_max_mm": 1.99,
+     "admitted": true
+    },
+    {
+     "rep": 2,
+     "calibration_pass": 1,
+     "r_mm": [
+      64.54,
+      -14.98,
+      -15.47
+     ],
+     "r_norm_mm": 68.04,
+     "still_max_mm": 4.91,
+     "admitted": true
+    },
+    {
+     "rep": 3,
+     "calibration_pass": 1,
+     "r_mm": [
+      62.6,
+      -10.04,
+      -11.41
+     ],
+     "r_norm_mm": 64.42,
+     "still_max_mm": 2.76,
+     "admitted": true
+    },
+    {
+     "rep": 4,
+     "calibration_pass": 2,
+     "r_mm": [
+      69.03,
+      -12.03,
+      -5.78
+     ],
+     "r_norm_mm": 70.31,
+     "still_max_mm": 2.39,
+     "admitted": true
+    },
+    {
+     "rep": 5,
+     "calibration_pass": 2,
+     "r_mm": [
+      65.95,
+      -10.22,
+      -6.25
+     ],
+     "r_norm_mm": 67.03,
+     "still_max_mm": 2.82,
+     "admitted": true
+    },
+    {
+     "rep": 6,
+     "calibration_pass": 2,
+     "r_mm": [
+      63.81,
+      -13.73,
+      -5.29
+     ],
+     "r_norm_mm": 65.48,
+     "still_max_mm": 3.38,
+     "admitted": true
+    }
+   ],
+   "pass1_r_mm": [
+    61.95843979970946,
+    -14.88266683499066,
+    -12.87916080958083
+   ],
+   "between_donning_shift_mm": 8.79557308642035,
+   "pass1_within_donning_sd_max_mm": 3.916627757954859,
+   "gate_vs_export": {
+    "export_fixture_offset_mm_donning2": 67.56,
+    "reproduced_export_rule_mm": 67.56,
+    "delta_mm": 0.0,
+    "computed_mm_filtered": 67.59,
+    "filter_effect_mm": 0.03,
+    "rule": "mean |d_ee_frame_mm| over ALL pass-2 latches, no stillness filter \u2014 the exporter's rule, reproduced here",
+    "primary": "computed_mm_filtered: the 20 mm stillness bar is kept, because a latch whose fist moved 128 mm is not a reference",
+    "pass_": true
+   },
+   "registration_agreement": {
+    "geometric_displacement_at_commit_mm": 0.76,
+    "translation_component_mm": 1.95,
+    "ratio": 2.57,
+    "note": "the geometric figure is the one to read; the translation component is origin-dependent and overstates it (\u00a785)"
+   }
+  },
+  "D3_P4_Session": {
+   "n_latches": 7,
+   "n_admitted": 6,
+   "n_dropped_for_motion": 1,
+   "passes": {
+    "1": 3,
+    "2": 3
+   },
+   "r_ref_mm": [
+    66.23930254849593,
+    -22.973937230941413,
+    -18.49323256509247
+   ],
+   "r_ref_norm_mm": 72.50825225247821,
+   "within_donning_sd_mm": [
+    2.4251193095916577,
+    3.089156809426549,
+    1.7752822347101054
+   ],
+   "within_donning_sd_max_mm": 3.089156809426549,
+   "stillness": {
+    "pass1_max_mm": 6.64,
+    "pass2_max_mm": 15.73
+   },
+   "latches": [
+    {
+     "rep": 1,
+     "calibration_pass": 1,
+     "r_mm": [
+      63.05,
+      -31.37,
+      -17.95
+     ],
+     "r_norm_mm": 72.67,
+     "still_max_mm": 1.56,
+     "admitted": true
+    },
+    {
+     "rep": 2,
+     "calibration_pass": 1,
+     "r_mm": [
+      63.44,
+      -32.95,
+      -20.83
+     ],
+     "r_norm_mm": 74.45,
+     "still_max_mm": 1.68,
+     "admitted": true
+    },
+    {
+     "rep": 3,
+     "calibration_pass": 1,
+     "r_mm": [
+      68.48,
+      -26.96,
+      -24.15
+     ],
+     "r_norm_mm": 77.46,
+     "still_max_mm": 6.64,
+     "admitted": true
+    },
+    {
+     "rep": 4,
+     "calibration_pass": 2,
+     "r_mm": [
+      69.1,
+      -22.5,
+      -18.52
+     ],
+     "r_norm_mm": 74.99,
+     "still_max_mm": 15.73,
+     "admitted": true
+    },
+    {
+     "rep": 5,
+     "calibration_pass": 2,
+     "r_mm": [
+      66.45,
+      -19.45,
+      -20.65
+     ],
+     "r_norm_mm": 72.26,
+     "still_max_mm": 0.26,
+     "admitted": true
+    },
+    {
+     "rep": 6,
+     "calibration_pass": 2,
+     "r_mm": [
+      69.93,
+      -22.86,
+      -17.7
+     ],
+     "r_norm_mm": 75.67,
+     "still_max_mm": 128.18,
+     "admitted": false
+    },
+    {
+     "rep": 7,
+     "calibration_pass": 2,
+     "r_mm": [
+      63.17,
+      -26.97,
+      -16.31
+     ],
+     "r_norm_mm": 70.59,
+     "still_max_mm": 3.9,
+     "admitted": true
+    }
+   ],
+   "pass1_r_mm": [
+    64.98728950558923,
+    -30.427182180947735,
+    -20.975196390074817
+   ],
+   "between_donning_shift_mm": 7.954781038653687,
+   "pass1_within_donning_sd_max_mm": 2.535448455509803,
+   "gate_vs_export": {
+    "export_fixture_offset_mm_donning2": 65.8,
+    "reproduced_export_rule_mm": 65.8,
+    "delta_mm": -0.0,
+    "computed_mm_filtered": 72.51,
+    "filter_effect_mm": 6.71,
+    "rule": "mean |d_ee_frame_mm| over ALL pass-2 latches, no stillness filter \u2014 the exporter's rule, reproduced here",
+    "primary": "computed_mm_filtered: the 20 mm stillness bar is kept, because a latch whose fist moved 128 mm is not a reference",
+    "pass_": true
+   },
+   "registration_agreement": {
+    "geometric_displacement_at_commit_mm": 1.79,
+    "translation_component_mm": 4.89,
+    "ratio": 2.73,
+    "note": "the geometric figure is the one to read; the translation component is origin-dependent and overstates it (\u00a785)"
+   }
+  },
+  "D3_P5_Session": {
+   "n_latches": 7,
+   "n_admitted": 4,
+   "n_dropped_for_motion": 3,
+   "passes": {
+    "1": 2,
+    "2": 2
+   },
+   "r_ref_mm": [
+    67.1707284916341,
+    -18.67570773376817,
+    -9.654136962889618
+   ],
+   "r_ref_norm_mm": 70.38388441931991,
+   "within_donning_sd_mm": [
+    1.17292612950407,
+    1.2922844021460786,
+    0.6575228799465496
+   ],
+   "within_donning_sd_max_mm": 1.2922844021460786,
+   "stillness": {
+    "pass1_max_mm": 1.37,
+    "pass2_max_mm": 11.53
+   },
+   "latches": [
+    {
+     "rep": 1,
+     "calibration_pass": 1,
+     "r_mm": [
+      71.31,
+      -12.69,
+      -1.52
+     ],
+     "r_norm_mm": 72.44,
+     "still_max_mm": 1.37,
+     "admitted": true
+    },
+    {
+     "rep": 2,
+     "calibration_pass": 1,
+     "r_mm": [
+      69.66,
+      -8.63,
+      -11.98
+     ],
+     "r_norm_mm": 71.21,
+     "still_max_mm": 0.72,
+     "admitted": true
+    },
+    {
+     "rep": 3,
+     "calibration_pass": 1,
+     "r_mm": [
+      69.73,
+      -12.4,
+      -9.19
+     ],
+     "r_norm_mm": 71.42,
+     "still_max_mm": 28.42,
+     "admitted": false
+    },
+    {
+     "rep": 4,
+     "calibration_pass": 2,
+     "r_mm": [
+      68.34,
+      -19.97,
+      -9.0
+     ],
+     "r_norm_mm": 71.77,
+     "still_max_mm": 11.53,
+     "admitted": true
+    },
+    {
+     "rep": 5,
+     "calibration_pass": 2,
+     "r_mm": [
+      74.67,
+      -20.05,
+      -7.94
+     ],
+     "r_norm_mm": 77.72,
+     "still_max_mm": 21.57,
+     "admitted": false
+    },
+    {
+     "rep": 6,
+     "calibration_pass": 2,
+     "r_mm": [
+      66.98,
+      -23.56,
+      -8.99
+     ],
+     "r_norm_mm": 71.57,
+     "still_max_mm": 69.79,
+     "admitted": false
+    },
+    {
+     "rep": 7,
+     "calibration_pass": 2,
+     "r_mm": [
+      66.0,
+      -17.38,
+      -10.31
+     ],
+     "r_norm_mm": 69.02,
+     "still_max_mm": 6.62,
+     "admitted": true
+    }
+   ],
+   "pass1_r_mm": [
+    70.48661954178438,
+    -10.657029352412899,
+    -6.750106496387418
+   ],
+   "between_donning_shift_mm": 9.150285754579151,
+   "pass1_within_donning_sd_max_mm": 5.229966129956082,
+   "gate_vs_export": {
+    "export_fixture_offset_mm_donning2": 73.37,
+    "reproduced_export_rule_mm": 73.37,
+    "delta_mm": 0.0,
+    "computed_mm_filtered": 70.38,
+    "filter_effect_mm": -2.99,
+    "rule": "mean |d_ee_frame_mm| over ALL pass-2 latches, no stillness filter \u2014 the exporter's rule, reproduced here",
+    "primary": "computed_mm_filtered: the 20 mm stillness bar is kept, because a latch whose fist moved 128 mm is not a reference",
+    "pass_": true
+   },
+   "registration_agreement": {
+    "geometric_displacement_at_commit_mm": 0.65,
+    "translation_component_mm": 2.27,
+    "ratio": 3.49,
+    "note": "the geometric figure is the one to read; the translation component is origin-dependent and overstates it (\u00a785)"
+   }
+  },
+  "D3_P6_Session": {
+   "n_latches": 7,
+   "n_admitted": 6,
+   "n_dropped_for_motion": 1,
+   "passes": {
+    "1": 3,
+    "2": 3
+   },
+   "r_ref_mm": [
+    60.17616970320506,
+    -26.265137789632295,
+    -21.6295466353132
+   ],
+   "r_ref_norm_mm": 69.12934363138778,
+   "within_donning_sd_mm": [
+    2.240330023128084,
+    2.104736234336977,
+    0.9049177511331922
+   ],
+   "within_donning_sd_max_mm": 2.240330023128084,
+   "stillness": {
+    "pass1_max_mm": 1.83,
+    "pass2_max_mm": 4.86
+   },
+   "latches": [
+    {
+     "rep": 1,
+     "calibration_pass": 1,
+     "r_mm": [
+      58.63,
+      -24.27,
+      -6.65
+     ],
+     "r_norm_mm": 63.8,
+     "still_max_mm": 0.53,
+     "admitted": true
+    },
+    {
+     "rep": 2,
+     "calibration_pass": 1,
+     "r_mm": [
+      61.34,
+      -25.01,
+      -12.93
+     ],
+     "r_norm_mm": 67.49,
+     "still_max_mm": 1.22,
+     "admitted": true
+    },
+    {
+     "rep": 3,
+     "calibration_pass": 1,
+     "r_mm": [
+      53.83,
+      -20.54,
+      -3.79
+     ],
+     "r_norm_mm": 57.74,
+     "still_max_mm": 1.83,
+     "admitted": true
+    },
+    {
+     "rep": 4,
+     "calibration_pass": 2,
+     "r_mm": [
+      61.46,
+      -27.5,
+      -21.69
+     ],
+     "r_norm_mm": 70.74,
+     "still_max_mm": 0.43,
+     "admitted": true
+    },
+    {
+     "rep": 5,
+     "calibration_pass": 2,
+     "r_mm": [
+      57.03,
+      -28.0,
+      -22.71
+     ],
+     "r_norm_mm": 67.46,
+     "still_max_mm": 4.86,
+     "admitted": true
+    },
+    {
+     "rep": 6,
+     "calibration_pass": 2,
+     "r_mm": [
+      64.0,
+      -27.55,
+      -23.64
+     ],
+     "r_norm_mm": 73.58,
+     "still_max_mm": 72.33,
+     "admitted": false
+    },
+    {
+     "rep": 7,
+     "calibration_pass": 2,
+     "r_mm": [
+      62.04,
+      -23.3,
+      -20.49
+     ],
+     "r_norm_mm": 69.37,
+     "still_max_mm": 0.29,
+     "admitted": true
+    }
+   ],
+   "pass1_r_mm": [
+    57.932361424049965,
+    -23.272436632061346,
+    -7.789280541307114
+   ],
+   "between_donning_shift_mm": 14.336802341004285,
+   "pass1_within_donning_sd_max_mm": 3.8143168607736273,
+   "gate_vs_export": {
+    "export_fixture_offset_mm_donning2": 65.36,
+    "reproduced_export_rule_mm": 65.36,
+    "delta_mm": 0.0,
+    "computed_mm_filtered": 69.13,
+    "filter_effect_mm": 3.77,
+    "rule": "mean |d_ee_frame_mm| over ALL pass-2 latches, no stillness filter \u2014 the exporter's rule, reproduced here",
+    "primary": "computed_mm_filtered: the 20 mm stillness bar is kept, because a latch whose fist moved 128 mm is not a reference",
+    "pass_": true
+   },
+   "registration_agreement": {
+    "geometric_displacement_at_commit_mm": 1.7,
+    "translation_component_mm": 4.75,
+    "ratio": 2.8,
+    "note": "the geometric figure is the one to read; the translation component is origin-dependent and overstates it (\u00a785)"
+   }
+  },
+  "D3_P7_Session": {
+   "n_latches": 8,
+   "n_admitted": 6,
+   "n_dropped_for_motion": 2,
+   "passes": {
+    "1": 3,
+    "2": 3
+   },
+   "r_ref_mm": [
+    68.23718696501923,
+    -28.115799298029117,
+    -16.37968628675847
+   ],
+   "r_ref_norm_mm": 75.59831994111158,
+   "within_donning_sd_mm": [
+    5.553925434874163,
+    8.670215914631443,
+    0.7469442409386964
+   ],
+   "within_donning_sd_max_mm": 8.670215914631443,
+   "stillness": {
+    "pass1_max_mm": 12.99,
+    "pass2_max_mm": 4.35
+   },
+   "latches": [
+    {
+     "rep": 1,
+     "calibration_pass": 1,
+     "r_mm": [
+      64.7,
+      -21.22,
+      -10.61
+     ],
+     "r_norm_mm": 68.91,
+     "still_max_mm": 1.89,
+     "admitted": true
+    },
+    {
+     "rep": 2,
+     "calibration_pass": 1,
+     "r_mm": [
+      61.2,
+      -13.98,
+      -20.41
+     ],
+     "r_norm_mm": 66.01,
+     "still_max_mm": 3.72,
+     "admitted": true
+    },
+    {
+     "rep": 3,
+     "calibration_pass": 1,
+     "r_mm": [
+      67.68,
+      -14.3,
+      -23.55
+     ],
+     "r_norm_mm": 73.07,
+     "still_max_mm": 12.99,
+     "admitted": true
+    },
+    {
+     "rep": 4,
+     "calibration_pass": 2,
+     "r_mm": [
+      65.41,
+      -21.37,
+      -16.97
+     ],
+     "r_norm_mm": 70.87,
+     "still_max_mm": 3.24,
+     "admitted": true
+    },
+    {
+     "rep": 5,
+     "calibration_pass": 2,
+     "r_mm": [
+      68.41,
+      -19.53,
+      -20.43
+     ],
+     "r_norm_mm": 74.02,
+     "still_max_mm": 39.27,
+     "admitted": false
+    },
+    {
+     "rep": 6,
+     "calibration_pass": 2,
+     "r_mm": [
+      70.83,
+      -25.63,
+      -20.13
+     ],
+     "r_norm_mm": 77.97,
+     "still_max_mm": 66.06,
+     "admitted": false
+    },
+    {
+     "rep": 7,
+     "calibration_pass": 2,
+     "r_mm": [
+      76.0,
+      -40.36,
+      -15.33
+     ],
+     "r_norm_mm": 87.4,
+     "still_max_mm": 0.48,
+     "admitted": true
+    },
+    {
+     "rep": 8,
+     "calibration_pass": 2,
+     "r_mm": [
+      63.3,
+      -22.62,
+      -16.85
+     ],
+     "r_norm_mm": 69.3,
+     "still_max_mm": 4.35,
+     "admitted": true
+    }
+   ],
+   "pass1_r_mm": [
+    64.52588269023157,
+    -16.496669483646382,
+    -18.1901319758142
+   ],
+   "between_donning_shift_mm": 12.331085542504173,
+   "pass1_within_donning_sd_max_mm": 5.511002790725501,
+   "gate_vs_export": {
+    "export_fixture_offset_mm_donning2": 70.36,
+    "reproduced_export_rule_mm": 70.36,
+    "delta_mm": -0.0,
+    "computed_mm_filtered": 75.6,
+    "filter_effect_mm": 5.24,
+    "rule": "mean |d_ee_frame_mm| over ALL pass-2 latches, no stillness filter \u2014 the exporter's rule, reproduced here",
+    "primary": "computed_mm_filtered: the 20 mm stillness bar is kept, because a latch whose fist moved 128 mm is not a reference",
+    "pass_": true
+   },
+   "registration_agreement": {
+    "geometric_displacement_at_commit_mm": 1.22,
+    "translation_component_mm": 3.63,
+    "ratio": 2.96,
+    "note": "the geometric figure is the one to read; the translation component is origin-dependent and overstates it (\u00a785)"
+   }
+  },
+  "D3_P8_Session": {
+   "n_latches": 7,
+   "n_admitted": 6,
+   "n_dropped_for_motion": 1,
+   "passes": {
+    "1": 3,
+    "2": 3
+   },
+   "r_ref_mm": [
+    61.52313222768358,
+    22.37372393269315,
+    0.5966413561195099
+   ],
+   "r_ref_norm_mm": 65.4678188320738,
+   "within_donning_sd_mm": [
+    1.4591850137749365,
+    1.1212396834633056,
+    2.228742799795864
+   ],
+   "within_donning_sd_max_mm": 2.228742799795864,
+   "stillness": {
+    "pass1_max_mm": 9.63,
+    "pass2_max_mm": 5.86
+   },
+   "latches": [
+    {
+     "rep": 1,
+     "calibration_pass": 1,
+     "r_mm": [
+      64.23,
+      22.43,
+      3.95
+     ],
+     "r_norm_mm": 68.15,
+     "still_max_mm": 2.21,
+     "admitted": true
+    },
+    {
+     "rep": 2,
+     "calibration_pass": 1,
+     "r_mm": [
+      66.38,
+      28.66,
+      3.92
+     ],
+     "r_norm_mm": 72.41,
+     "still_max_mm": 9.63,
+     "admitted": true
+    },
+    {
+     "rep": 3,
+     "calibration_pass": 1,
+     "r_mm": [
+      62.68,
+      25.0,
+      1.99
+     ],
+     "r_norm_mm": 67.51,
+     "still_max_mm": 0.83,
+     "admitted": true
+    },
+    {
+     "rep": 4,
+     "calibration_pass": 2,
+     "r_mm": [
+      61.47,
+      23.29,
+      -2.55
+     ],
+     "r_norm_mm": 65.78,
+     "still_max_mm": 0.8,
+     "admitted": true
+    },
+    {
+     "rep": 5,
+     "calibration_pass": 2,
+     "r_mm": [
+      63.34,
+      23.04,
+      2.13
+     ],
+     "r_norm_mm": 67.43,
+     "still_max_mm": 5.86,
+     "admitted": true
+    },
+    {
+     "rep": 6,
+     "calibration_pass": 2,
+     "r_mm": [
+      62.18,
+      24.02,
+      3.1
+     ],
+     "r_norm_mm": 66.73,
+     "still_max_mm": 34.37,
+     "admitted": false
+    },
+    {
+     "rep": 7,
+     "calibration_pass": 2,
+     "r_mm": [
+      59.77,
+      20.79,
+      2.22
+     ],
+     "r_norm_mm": 63.32,
+     "still_max_mm": 0.65,
+     "admitted": true
+    }
+   ],
+   "pass1_r_mm": [
+    64.43027173325241,
+    25.3630695919463,
+    3.287066817856079
+   ],
+   "between_donning_shift_mm": 4.962462769683522,
+   "pass1_within_donning_sd_max_mm": 2.5576351141698823,
+   "gate_vs_export": {
+    "export_fixture_offset_mm_donning2": 65.52,
+    "reproduced_export_rule_mm": 65.52,
+    "delta_mm": -0.0,
+    "computed_mm_filtered": 65.47,
+    "filter_effect_mm": -0.06,
+    "rule": "mean |d_ee_frame_mm| over ALL pass-2 latches, no stillness filter \u2014 the exporter's rule, reproduced here",
+    "primary": "computed_mm_filtered: the 20 mm stillness bar is kept, because a latch whose fist moved 128 mm is not a reference",
+    "pass_": true
+   },
+   "registration_agreement": {
+    "geometric_displacement_at_commit_mm": 0.59,
+    "translation_component_mm": 1.42,
+    "ratio": 2.41,
+    "note": "the geometric figure is the one to read; the translation component is origin-dependent and overstates it (\u00a785)"
+   }
+  }
+ },
+ "reference_mm": {
+  "D3_P1_Session": [
+   69.49573029448719,
+   -42.53963497023546,
+   -0.8108946114366593
+  ],
+  "D3_P2_Session": [
+   69.48485944422895,
+   -25.255516093167756,
+   -10.90803797922577
+  ],
+  "D3_P3_Session": [
+   66.26269972961332,
+   -11.992857881397747,
+   -5.773919322754344
+  ],
+  "D3_P4_Session": [
+   66.23930254849593,
+   -22.973937230941413,
+   -18.49323256509247
+  ],
+  "D3_P5_Session": [
+   67.1707284916341,
+   -18.67570773376817,
+   -9.654136962889618
+  ],
+  "D3_P6_Session": [
+   60.17616970320506,
+   -26.265137789632295,
+   -21.6295466353132
+  ],
+  "D3_P7_Session": [
+   68.23718696501923,
+   -28.115799298029117,
+   -16.37968628675847
+  ],
+  "D3_P8_Session": [
+   61.52313222768358,
+   22.37372393269315,
+   0.5966413561195099
+  ]
+ },
+ "between_subject": {
+  "per_subject_norm_mm": {
+   "D3_P1_Session": 81.49,
+   "D3_P2_Session": 74.73,
+   "D3_P3_Session": 67.59,
+   "D3_P4_Session": 72.51,
+   "D3_P5_Session": 70.38,
+   "D3_P6_Session": 69.13,
+   "D3_P7_Session": 75.6,
+   "D3_P8_Session": 65.47
+  },
+  "norm_range_mm": 16.02,
+  "vector_spread_sd_mm": [
+   3.26,
+   17.7,
+   7.6
+  ],
+  "max_pairwise_mm": 65.42,
+  "d2_reference_spread_mm": 21.0,
+  "note": "`Observed_Hand` IS the model input, so this spread is a per-subject constant inside the model's own input space with no deployment counterpart. At n=3 it is a magnitude, not a result."
+ },
+ "gate_all_pass": true
+}

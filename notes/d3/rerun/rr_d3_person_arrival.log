@@ -1,0 +1,25 @@
+[guard] slot 10 of 14
+[guard] mem ceiling 4G, swap off, BLAS=1 thread, nice 10
+[guard] free before: 5278 MB available
+[recut] gate redirected: notes/d3/take_qc.json -> notes/d3/take_qc_recut.json
+resuming — have {'volume_matched': ['1', '2', '3', '4', '7'], 'natural': ['1', '2', '3', '4', '7']}
+volume_matched k=1  (done, skipping)
+volume_matched k=2  (done, skipping)
+volume_matched k=3  (done, skipping)
+volume_matched k=4  (done, skipping)
+volume_matched k=7  (done, skipping)
+natural        k=1  (done, skipping)
+natural        k=2  (done, skipping)
+natural        k=3  (done, skipping)
+natural        k=4  (done, skipping)
+natural        k=7  (done, skipping)
+
+degenerate k=1: worst |Δ| 4.14 on kmp_gated.arrives_pct over 18 comparisons -> FAIL
+
+wrote notes/d3/person_arrival_recut.json
+
+[recut] wrote notes/d3/person_arrival_recut.json  (shipped comparator: notes/d3/person_arrival.json)
+[guard] Elapsed (wall clock) time (h:mm:ss or m:ss): 0:36.68
+[guard] Maximum resident set size (kbytes): 588260
+[guard] free after: 5217 MB available
+[guard] exit 0 after 37s

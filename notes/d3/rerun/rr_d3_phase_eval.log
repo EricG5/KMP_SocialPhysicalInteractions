@@ -1,0 +1,54 @@
+[guard] slot 7 of 14
+[guard] mem ceiling 4G, swap off, BLAS=1 thread, nice 10
+[guard] free before: 11743 MB available
+[recut] gate redirected: notes/d3/take_qc.json -> notes/d3/take_qc_recut.json
+
+=== reference builder: invariant ===
+  P1: 3 arms on 258 takes
+  P2: 3 arms on 253 takes
+  P3: 3 arms on 256 takes
+  P4: 3 arms on 249 takes
+  P5: 3 arms on 250 takes
+  P6: 3 arms on 254 takes
+  P7: 3 arms on 246 takes
+  P8: 3 arms on 250 takes
+
+=== reference builder: shipped ===
+  P1: 3 arms on 258 takes
+  P2: 3 arms on 253 takes
+  P3: 3 arms on 256 takes
+  P4: 3 arms on 249 takes
+  P5: 3 arms on 250 takes
+  P6: 3 arms on 254 takes
+  P7: 3 arms on 246 takes
+  P8: 3 arms on 250 takes
+
+reproduction gate (P0 vs loso_n8): worst |Δ| = 8.099e+00 mm  FAIL
+
+--- reference builder: invariant ---
+arm                 RMSE  onface  accept   arr+f  never  place   along  over10       v*    jerk
+demonstration          —   91.2%   59.4%       —      —      —       —       —   0.2340    24.2
+P0 [sep,closing]   20.67   95.3%   73.1%   39.4%  0.600  16.18  -17.97    5.6%  -0.0171   139.8
+gap x0.5           20.44   94.7%   72.5%   39.7%  0.600  15.58  -18.63    4.7%  -0.0305   115.1
+gap x1             21.17   94.1%   73.8%   42.8%  0.556  16.10  -17.66    6.6%  -0.0353   114.2
+hold               51.69   58.4%   30.0%    2.2%  0.978  43.85  -78.74    0.6%  -0.0000     0.0
+dist               28.30   83.1%   46.2%   23.8%  0.750  23.75  -27.96    3.8%  -0.0418    95.2
+knn k=100          22.23   93.1%   73.1%   38.4%  0.600  16.46  -17.58    6.6%  -0.0450   374.4
+
+--- reference builder: shipped ---
+arm                 RMSE  onface  accept   arr+f  never  place   along  over10       v*    jerk
+demonstration          —   91.2%   59.4%       —      —      —       —       —   0.2340    24.2
+P0 [sep,closing]   20.87   95.0%   71.2%   38.1%  0.613  15.84  -18.33    4.1%  -0.0394   129.8
+gap x0.5           20.24   95.6%   72.5%   39.7%  0.600  15.72  -18.90    4.7%  -0.0459   116.3
+gap x1             20.12   95.3%   71.2%   41.6%  0.578  15.72  -17.93    6.6%  -0.0275   113.1
+hold               51.69   58.4%   30.0%    2.2%  0.978  43.85  -78.74    0.6%  -0.0000     0.0
+dist               28.30   83.1%   46.2%   23.8%  0.750  23.75  -27.96    3.8%  -0.0418    95.2
+knn k=100          22.23   93.1%   73.1%   38.4%  0.600  16.46  -17.58    6.6%  -0.0450   374.4
+
+wrote notes/d3/phase_eval_recut.json
+
+[recut] wrote notes/d3/phase_eval_recut.json  (shipped comparator: notes/d3/phase_eval.json)
+[guard] Elapsed (wall clock) time (h:mm:ss or m:ss): 18:20.15
+[guard] Maximum resident set size (kbytes): 606768
+[guard] free after: 7516 MB available
+[guard] exit 0 after 1100s

@@ -1,0 +1,118 @@
+{
+ "preregistered_reading": "if the operator family is largely disjoint from both automatic families it earns a permanent place in the pipeline; if it is a subset, the automatic gate already covers it and the finding is that the gate suffices \u2014 both are useful, neither is a failure",
+ "asymmetry": "the two automatic families are EXHAUSTIVE (all 352 takes scored); the operator family is NOT \u2014 absence from it is not a judgement. No false-negative rate for the automatic gates is estimable from this.",
+ "n_takes": 352,
+ "sizes": {
+  "contact": 32,
+  "coordination": 11,
+  "operator": 6,
+  "automatic_union": 44,
+  "abort_screen_drop": 2
+ },
+ "venn": {
+  "contact_only": 30,
+  "coordination_only": 10,
+  "operator_only": 4,
+  "operator_and_abort_screen": 1,
+  "contact_and_coordination": 1,
+  "contact_and_operator": 1,
+  "coordination_and_operator": 0,
+  "all_three": 0
+ },
+ "members": {
+  "contact_only": [
+   "D3_P1_Session:10",
+   "D3_P1_Session:16",
+   "D3_P1_Session:21",
+   "D3_P1_Session:28",
+   "D3_P1_Session:30",
+   "D3_P1_Session:32",
+   "D3_P1_Session:38",
+   "D3_P1_Session:40",
+   "D3_P1_Session:41",
+   "D3_P2_Session:36",
+   "D3_P2_Session:43",
+   "D3_P3_Session:0",
+   "D3_P3_Session:11",
+   "D3_P3_Session:15",
+   "D3_P3_Session:2",
+   "D3_P3_Session:31",
+   "D3_P3_Session:6",
+   "D3_P4_Session:0",
+   "D3_P4_Session:15",
+   "D3_P5_Session:11",
+   "D3_P5_Session:9",
+   "D3_P6_Session:26",
+   "D3_P6_Session:4",
+   "D3_P6_Session:40",
+   "D3_P6_Session:41",
+   "D3_P6_Session:7",
+   "D3_P6_Session:8",
+   "D3_P8_Session:37",
+   "D3_P8_Session:4",
+   "D3_P8_Session:6"
+  ],
+  "coordination_only": [
+   "D3_P1_Session:12",
+   "D3_P1_Session:14",
+   "D3_P1_Session:2",
+   "D3_P1_Session:20",
+   "D3_P2_Session:16",
+   "D3_P3_Session:1",
+   "D3_P3_Session:18",
+   "D3_P3_Session:21",
+   "D3_P3_Session:7",
+   "D3_P8_Session:22"
+  ],
+  "operator_only": [
+   "D3_P1_Session:24",
+   "D3_P2_Session:2",
+   "D3_P2_Session:23",
+   "D3_P8_Session:24"
+  ],
+  "operator_and_abort_screen": [
+   "D3_P2_Session:33"
+  ],
+  "contact_and_coordination": [
+   "D3_P1_Session:26"
+  ],
+  "contact_and_operator": [
+   "D3_P6_Session:31"
+  ],
+  "coordination_and_operator": [],
+  "all_three": []
+ },
+ "operator_caught_by_automatic": {
+  "n": 2,
+  "of": 6,
+  "takes": [
+   "D3_P2_Session:33",
+   "D3_P6_Session:31"
+  ]
+ },
+ "capture_family": {
+  "n": 5,
+  "takes": [
+   "D3_P2_Session:10",
+   "D3_P2_Session:17",
+   "D3_P2_Session:2",
+   "D3_P2_Session:23",
+   "D3_P2_Session:33"
+  ],
+  "caught_by_automatic": [
+   "D3_P2_Session:33"
+  ],
+  "n_caught_by_automatic": 1,
+  "in_operator_list": [
+   "D3_P2_Session:2",
+   "D3_P2_Session:23",
+   "D3_P2_Session:33"
+  ],
+  "note": "the export's DEFECTS.md is EXHAUSTIVE over what the capture side chose to register, which is not the same as over takes"
+ },
+ "operator_verdict": "LARGELY DISJOINT \u2014 the operator family sees takes the gates do not",
+ "abort_screen_drop": [
+  "D3_P2_Session:33",
+  "D3_P5_Session:37"
+ ]
+}

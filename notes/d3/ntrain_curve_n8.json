@@ -1,0 +1,334 @@
+{
+ "test": "D3 person curve to k = 7 \u2014 \u00a789.5's prediction, tested",
+ "preregistered": {
+  "accuracy": "FLAT past k = 2",
+  "coverage_and_covariance": "STILL MOVING at k = 7",
+  "falsifier": "if accuracy moves, D2's plateau was a five-body artefact",
+  "null": "drawn WITHIN fold (\u00a789.2) \u2014 the pooled spread is dominated by which body is TESTED",
+  "n_draws": 4,
+  "ks": [
+   1,
+   2,
+   3,
+   4,
+   7
+  ],
+  "reference_arm": "invariant (order floor 0.000, \u00a7104) \u2014 so the k=4 point is NOT head-to-head with D2's k=4",
+  "volume_matched_budget_takes": 29
+ },
+ "d2_curve": {
+  "1": {
+   "on_face_pct": 88.4,
+   "rmse_approach_mm": 23.83
+  },
+  "2": {
+   "on_face_pct": 91.7,
+   "rmse_approach_mm": 22.01
+  },
+  "3": {
+   "on_face_pct": 91.5,
+   "rmse_approach_mm": 21.4
+  },
+  "4": {
+   "on_face_pct": 91.7,
+   "rmse_approach_mm": 21.43
+  }
+ },
+ "cells": {
+  "natural": {
+   "1": {
+    "n_train_median": 36,
+    "rmse": 29.96,
+    "on_face": 88.75,
+    "cov": 2.90862,
+    "dsup": 0.04426,
+    "within_fold_spread_rmse": 12.994,
+    "within_fold_spread_on_face": 25.938,
+    "pooled_spread_on_face": 70.0,
+    "n_fits": 32,
+    "source": "stdout of the 2026-08-25 run, which completed the natural arm and was killed during volume_matched \u2014 PER-FOLD DETAIL NOT RETAINED. Re-run this arm to recover it; the aggregates are the program's own output, transcribed, not recomputed."
+   },
+   "2": {
+    "n_train_median": 73,
+    "rmse": 26.6,
+    "on_face": 95.47,
+    "cov": 0.95337,
+    "dsup": 0.02519,
+    "within_fold_spread_rmse": 8.963,
+    "within_fold_spread_on_face": 7.188,
+    "pooled_spread_on_face": 25.0,
+    "n_fits": 32,
+    "source": "stdout of the 2026-08-25 run, which completed the natural arm and was killed during volume_matched \u2014 PER-FOLD DETAIL NOT RETAINED. Re-run this arm to recover it; the aggregates are the program's own output, transcribed, not recomputed."
+   },
+   "3": {
+    "n_train_median": 109,
+    "rmse": 25.62,
+    "on_face": 96.72,
+    "cov": 0.43354,
+    "dsup": 0.02027,
+    "within_fold_spread_rmse": 7.406,
+    "within_fold_spread_on_face": 3.438,
+    "pooled_spread_on_face": 12.5,
+    "n_fits": 32,
+    "source": "stdout of the 2026-08-25 run, which completed the natural arm and was killed during volume_matched \u2014 PER-FOLD DETAIL NOT RETAINED. Re-run this arm to recover it; the aggregates are the program's own output, transcribed, not recomputed."
+   },
+   "4": {
+    "n_train_median": 147,
+    "rmse": 25.07,
+    "on_face": 96.25,
+    "cov": 0.39025,
+    "dsup": 0.01856,
+    "within_fold_spread_rmse": 4.106,
+    "within_fold_spread_on_face": 4.062,
+    "pooled_spread_on_face": 12.5,
+    "n_fits": 32,
+    "source": "stdout of the 2026-08-25 run, which completed the natural arm and was killed during volume_matched \u2014 PER-FOLD DETAIL NOT RETAINED. Re-run this arm to recover it; the aggregates are the program's own output, transcribed, not recomputed."
+   },
+   "7": {
+    "n_train_median": 253,
+    "rmse": 25.06,
+    "on_face": 97.19,
+    "cov": 0.22656,
+    "dsup": 0.0114,
+    "within_fold_spread_rmse": null,
+    "within_fold_spread_on_face": null,
+    "pooled_spread_on_face": 10.0,
+    "n_fits": 8,
+    "source": "stdout of the 2026-08-25 run, which completed the natural arm and was killed during volume_matched \u2014 PER-FOLD DETAIL NOT RETAINED. Re-run this arm to recover it; the aggregates are the program's own output, transcribed, not recomputed."
+   }
+  },
+  "volume_matched": {
+   "1": {
+    "n_fits": 32,
+    "n_train_median": 29,
+    "rmse": 30.641,
+    "frac": 0.4889,
+    "on_face": 88.67,
+    "cov": 3.64538,
+    "dsup": 0.042323,
+    "within_fold_spread_rmse": 19.069,
+    "within_fold_spread_on_face": 19.688,
+    "pooled_spread_on_face": 55.0,
+    "per_fold": {
+     "D3_P1_Session": {
+      "rmse": 35.04,
+      "on_face": 78.8
+     },
+     "D3_P2_Session": {
+      "rmse": 24.77,
+      "on_face": 95.0
+     },
+     "D3_P3_Session": {
+      "rmse": 25.48,
+      "on_face": 99.4
+     },
+     "D3_P4_Session": {
+      "rmse": 29.68,
+      "on_face": 95.6
+     },
+     "D3_P5_Session": {
+      "rmse": 42.07,
+      "on_face": 87.5
+     },
+     "D3_P6_Session": {
+      "rmse": 22.81,
+      "on_face": 84.4
+     },
+     "D3_P7_Session": {
+      "rmse": 33.2,
+      "on_face": 73.8
+     },
+     "D3_P8_Session": {
+      "rmse": 32.07,
+      "on_face": 95.0
+     }
+    }
+   },
+   "2": {
+    "n_fits": 32,
+    "n_train_median": 29,
+    "rmse": 29.191,
+    "frac": 0.4792,
+    "on_face": 92.34,
+    "cov": 1.10326,
+    "dsup": 0.037135,
+    "within_fold_spread_rmse": 13.52,
+    "within_fold_spread_on_face": 12.812,
+    "pooled_spread_on_face": 45.0,
+    "per_fold": {
+     "D3_P1_Session": {
+      "rmse": 28.84,
+      "on_face": 96.2
+     },
+     "D3_P2_Session": {
+      "rmse": 27.01,
+      "on_face": 93.8
+     },
+     "D3_P3_Session": {
+      "rmse": 24.2,
+      "on_face": 98.8
+     },
+     "D3_P4_Session": {
+      "rmse": 31.42,
+      "on_face": 96.9
+     },
+     "D3_P5_Session": {
+      "rmse": 35.63,
+      "on_face": 94.4
+     },
+     "D3_P6_Session": {
+      "rmse": 24.92,
+      "on_face": 76.9
+     },
+     "D3_P7_Session": {
+      "rmse": 26.14,
+      "on_face": 93.8
+     },
+     "D3_P8_Session": {
+      "rmse": 35.37,
+      "on_face": 88.1
+     }
+    }
+   },
+   "3": {
+    "n_fits": 32,
+    "n_train_median": 29,
+    "rmse": 27.932,
+    "frac": 0.4525,
+    "on_face": 93.05,
+    "cov": 0.69107,
+    "dsup": 0.034281,
+    "within_fold_spread_rmse": 7.001,
+    "within_fold_spread_on_face": 10.938,
+    "pooled_spread_on_face": 27.5,
+    "per_fold": {
+     "D3_P1_Session": {
+      "rmse": 31.5,
+      "on_face": 88.1
+     },
+     "D3_P2_Session": {
+      "rmse": 23.96,
+      "on_face": 96.9
+     },
+     "D3_P3_Session": {
+      "rmse": 23.18,
+      "on_face": 99.4
+     },
+     "D3_P4_Session": {
+      "rmse": 31.21,
+      "on_face": 95.0
+     },
+     "D3_P5_Session": {
+      "rmse": 35.17,
+      "on_face": 96.9
+     },
+     "D3_P6_Session": {
+      "rmse": 28.53,
+      "on_face": 84.4
+     },
+     "D3_P7_Session": {
+      "rmse": 27.16,
+      "on_face": 86.9
+     },
+     "D3_P8_Session": {
+      "rmse": 22.74,
+      "on_face": 96.9
+     }
+    }
+   },
+   "4": {
+    "n_fits": 32,
+    "n_train_median": 29,
+    "rmse": 27.083,
+    "frac": 0.4332,
+    "on_face": 93.12,
+    "cov": 0.89042,
+    "dsup": 0.033773,
+    "within_fold_spread_rmse": 9.024,
+    "within_fold_spread_on_face": 11.875,
+    "pooled_spread_on_face": 30.0,
+    "per_fold": {
+     "D3_P1_Session": {
+      "rmse": 27.45,
+      "on_face": 92.5
+     },
+     "D3_P2_Session": {
+      "rmse": 22.89,
+      "on_face": 99.4
+     },
+     "D3_P3_Session": {
+      "rmse": 21.2,
+      "on_face": 95.6
+     },
+     "D3_P4_Session": {
+      "rmse": 29.22,
+      "on_face": 93.1
+     },
+     "D3_P5_Session": {
+      "rmse": 38.71,
+      "on_face": 88.8
+     },
+     "D3_P6_Session": {
+      "rmse": 24.76,
+      "on_face": 86.2
+     },
+     "D3_P7_Session": {
+      "rmse": 28.55,
+      "on_face": 91.9
+     },
+     "D3_P8_Session": {
+      "rmse": 23.89,
+      "on_face": 97.5
+     }
+    }
+   },
+   "7": {
+    "n_fits": 8,
+    "n_train_median": 29,
+    "rmse": 25.912,
+    "frac": 0.4223,
+    "on_face": 90.62,
+    "cov": 0.30473,
+    "dsup": 0.029305,
+    "within_fold_spread_rmse": null,
+    "within_fold_spread_on_face": null,
+    "pooled_spread_on_face": 30.0,
+    "per_fold": {
+     "D3_P1_Session": {
+      "rmse": 26.31,
+      "on_face": 97.5
+     },
+     "D3_P2_Session": {
+      "rmse": 23.76,
+      "on_face": 92.5
+     },
+     "D3_P3_Session": {
+      "rmse": 17.02,
+      "on_face": 100.0
+     },
+     "D3_P4_Session": {
+      "rmse": 31.09,
+      "on_face": 97.5
+     },
+     "D3_P5_Session": {
+      "rmse": 34.3,
+      "on_face": 70.0
+     },
+     "D3_P6_Session": {
+      "rmse": 18.5,
+      "on_face": 87.5
+     },
+     "D3_P7_Session": {
+      "rmse": 21.61,
+      "on_face": 90.0
+     },
+     "D3_P8_Session": {
+      "rmse": 34.71,
+      "on_face": 90.0
+     }
+    }
+   }
+  }
+ },
+ "status": "COMPLETE"
+}

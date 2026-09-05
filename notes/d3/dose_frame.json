@@ -1,0 +1,105 @@
+{
+ "test": "does the commit-height dose difference two points on the same chain?",
+ "status": "INTERIM (D3 n = 3); the D2 arm is a re-measurement, not a re-score",
+ "finding": "the published dose differences a prop CONTACT FACE against a fist MARKER; reconciled, the commit sits ABOVE preference in every session of both corpora, not below",
+ "h_commit_identity": "h_commit 1.1277 m IS the EE tracked point height in floor coordinates \u2014 reproduced to 0.1 mm on all three D3 sessions",
+ "sign_robust": "marker offsets are 49-83 mm in every session; no plausible value leaves the published negative dose intact",
+ "magnitude_caveat": "+/-~25 mm: the offset is marker-above-TRACKED-POINT and contact lands within the 50 mm below it. Both corpora use the identical convention, so the CORPUS COMPARISON is the reliable part",
+ "not_the_on_face_mechanism": "D2's excess is LARGER (+61.3 mm mean vs D3's +50.4) and D2 scored 93.4 % \u2014 so the commit-height excess does not explain D3's on-face deficit. Checked and eliminated",
+ "per_subject": {
+  "D2": {
+   "D2_01": {
+    "commit_tracked_point_m": 1.1342891674951328,
+    "marker_above_tracked_point_mm": 48.50932006355535,
+    "preferred_marker_m": 1.1643192,
+    "dose_published_mm": -30.030032504867243,
+    "dose_contact_referenced_mm": 18.479287558688107
+   },
+   "D2_02": {
+    "commit_tracked_point_m": 1.1987341744327051,
+    "marker_above_tracked_point_mm": 53.369400971525536,
+    "preferred_marker_m": 1.1489109599999998,
+    "dose_published_mm": 49.82321443270532,
+    "dose_contact_referenced_mm": 103.19261540423085
+   },
+   "D2_03": {
+    "commit_tracked_point_m": 1.1434903865371753,
+    "marker_above_tracked_point_mm": 54.32256064764829,
+    "preferred_marker_m": 1.1559954099999998,
+    "dose_published_mm": -12.50502346282456,
+    "dose_contact_referenced_mm": 41.81753718482373
+   },
+   "D2_04": {
+    "commit_tracked_point_m": 1.078982899401721,
+    "marker_above_tracked_point_mm": 52.2495547552948,
+    "preferred_marker_m": 1.07550231,
+    "dose_published_mm": 3.4805894017209127,
+    "dose_contact_referenced_mm": 55.730144157015715
+   },
+   "D2_05": {
+    "commit_tracked_point_m": 1.1336643206258366,
+    "marker_above_tracked_point_mm": 48.70094632160915,
+    "preferred_marker_m": 1.09519616,
+    "dose_published_mm": 38.468160625836575,
+    "dose_contact_referenced_mm": 87.16910694744573
+   }
+  },
+  "D3": {
+   "D3_P1_Session": {
+    "commit_tracked_point_m": 1.1276504329639399,
+    "h_commit_declared_m": 1.1277,
+    "h_commit_check_mm": -0.049567036060071956,
+    "marker_above_tracked_point_mm": 46.301121255663325,
+    "preferred_marker_m": 1.1427299,
+    "dose_published_mm": -15.079467036060112,
+    "dose_contact_referenced_mm": 31.221654219603213
+   },
+   "D3_P2_Session": {
+    "commit_tracked_point_m": 1.1276103562392188,
+    "h_commit_declared_m": 1.1277,
+    "h_commit_check_mm": -0.0896437607811329,
+    "marker_above_tracked_point_mm": 52.722179389157574,
+    "preferred_marker_m": 1.1689154,
+    "dose_published_mm": -41.305043760781146,
+    "dose_contact_referenced_mm": 11.417135628376428
+   },
+   "D3_P3_Session": {
+    "commit_tracked_point_m": 1.1277565511312564,
+    "h_commit_declared_m": 1.1277,
+    "h_commit_check_mm": 0.056551131256465936,
+    "marker_above_tracked_point_mm": 48.18323363770827,
+    "preferred_marker_m": 1.1440722,
+    "dose_published_mm": -16.315648868743704,
+    "dose_contact_referenced_mm": 31.867584768964566
+   }
+  }
+ },
+ "summary": {
+  "D2": {
+   "n": 5,
+   "dose_published_mean_mm": 9.847381698514202,
+   "dose_published_spread_mm": 79.85324693757256,
+   "dose_contact_mean_mm": 61.27773825044083,
+   "dose_contact_spread_mm": 84.71332784554275,
+   "dose_contact_min_mm": 18.479287558688107,
+   "dose_contact_max_mm": 103.19261540423085,
+   "marker_offset_range_mm": [
+    48.50932006355535,
+    54.32256064764829
+   ]
+  },
+  "D3": {
+   "n": 3,
+   "dose_published_mean_mm": -24.233386555194986,
+   "dose_published_spread_mm": 26.225576724721034,
+   "dose_contact_mean_mm": 24.835458205648067,
+   "dose_contact_spread_mm": 20.450449140588137,
+   "dose_contact_min_mm": 11.417135628376428,
+   "dose_contact_max_mm": 31.867584768964566,
+   "marker_offset_range_mm": [
+    46.301121255663325,
+    52.722179389157574
+   ]
+  }
+ }
+}

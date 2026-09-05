@@ -1,0 +1,122 @@
+{
+ "scope": "the DEMONSTRATION's landing point, bump takes only (n=320)",
+ "status": "capture-side diagnostic + counterfactual \u2014 NOTHING is re-scored",
+ "face_mm": {
+  "half_vertical": 25.0,
+  "half_lateral": 43.0
+ },
+ "vertical": {
+  "median": -11.2,
+  "mean": -11.0,
+  "sd": 10.9,
+  "n_below_edge": 31,
+  "n_above_edge": 1
+ },
+ "lateral": {
+  "median": -5.8,
+  "sd": 11.0,
+  "n_outside_edge": 1
+ },
+ "counterfactual_commit_shift": {
+  "0": 90.0,
+  "-5": 94.7,
+  "-10": 97.2,
+  "-15": 96.9,
+  "-20": 95.0
+ },
+ "counterfactual_face_half_height": {
+  "25": 90.0,
+  "30": 95.0,
+  "35": 98.1,
+  "40": 99.7,
+  "43": 99.7
+ },
+ "per_subject": {
+  "D3_P1_Session": {
+   "n": 40,
+   "vert_median": -17.4,
+   "vert_sd": 10.4,
+   "n_fail": 10,
+   "fail_vert_range": [
+    -39.3,
+    -25.4
+   ],
+   "fail_direction": "all_low"
+  },
+  "D3_P2_Session": {
+   "n": 40,
+   "vert_median": -11.1,
+   "vert_sd": 9.9,
+   "n_fail": 2,
+   "fail_vert_range": [
+    -28.6,
+    -26.3
+   ],
+   "fail_direction": "all_low"
+  },
+  "D3_P3_Session": {
+   "n": 40,
+   "vert_median": -16.4,
+   "vert_sd": 9.0,
+   "n_fail": 6,
+   "fail_vert_range": [
+    -34.4,
+    -25.5
+   ],
+   "fail_direction": "all_low"
+  },
+  "D3_P4_Session": {
+   "n": 40,
+   "vert_median": -6.1,
+   "vert_sd": 8.7,
+   "n_fail": 2,
+   "fail_vert_range": [
+    -25.9,
+    -25.6
+   ],
+   "fail_direction": "all_low"
+  },
+  "D3_P5_Session": {
+   "n": 40,
+   "vert_median": -6.6,
+   "vert_sd": 10.7,
+   "n_fail": 2,
+   "fail_vert_range": [
+    -29.9,
+    -25.4
+   ],
+   "fail_direction": "all_low"
+  },
+  "D3_P6_Session": {
+   "n": 40,
+   "vert_median": -10.5,
+   "vert_sd": 13.8,
+   "n_fail": 7,
+   "fail_vert_range": [
+    -36.2,
+    39.0
+   ],
+   "fail_direction": "mixed"
+  },
+  "D3_P7_Session": {
+   "n": 40,
+   "vert_median": -8.9,
+   "vert_sd": 8.0,
+   "n_fail": 0,
+   "fail_vert_range": null,
+   "fail_direction": null
+  },
+  "D3_P8_Session": {
+   "n": 40,
+   "vert_median": -8.4,
+   "vert_sd": 11.1,
+   "n_fail": 3,
+   "fail_vert_range": [
+    -31.5,
+    -29.5
+   ],
+   "fail_direction": "all_low"
+  }
+ },
+ "reading": "every subject lands LOW and 31 of 32 face misses are the BOTTOM edge \u2014 a corpus-level systematic offset under a constant commit height, not per-subject scatter. Lateral is nowhere near binding, replicating \u00a781 on a second corpus."
+}

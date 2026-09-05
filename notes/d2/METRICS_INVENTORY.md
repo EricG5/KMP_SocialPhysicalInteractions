@@ -1,5 +1,97 @@
 # D2 metric inventory — everything scored, what it means, and what it is worth
 
+> **STATUS — D2 INVENTORY; still the metric reference, but READ THE D3 AMENDMENTS.** Written for
+> D2; several statuses changed on D3 and the corpus itself is now **internal-only** for reporting
+> (ethics approval covers D3). ⚑ **D3 changes:** `never_arrives` needs §111.1's **per-fold** order
+> floor (20.51 pts on P4, 0.00 on three folds) rather than a blanket retirement; **`arr∧face` now
+> has a measured floor** (per-fold max 19.05, **pooled 3.59** — `notes/d3/conj_floor.json`); every
+> contact metric is read through a **~90 mm fist lever** (no marker on the D3 prop, ±12–17 mm); and
+> §70's amplification gate **does not discriminate on D3** (§110, §117.4, §117.8).
+> ⚑ Current metric status for D3: [`../d3/D3_STATE_OF_PLAY.md`](../d3/D3_STATE_OF_PLAY.md) §3.
+>
+> ⛔ **AMENDED 2026-09-04/05 — TWO STATUS CHANGES THAT OVERRIDE THE TABLES BELOW.**
+> **(a) `v_star` is DEMOTED to continuity (§127.20).** It is a speed sampled at the
+> *demonstration's* `t*`, and it cannot distinguish an arm that peaks 30 ms early and eases 1 mm
+> from one that parks 500 ms early and withdraws 40 mm. ⚑ **PRIMARY is now `apex_lead_ms` +
+> `backoff_mm`, quoted ONLY as a pair** (a large lead with a sub-millimetre back-off is a plateau,
+> not a retreat); **`survival` = `v_star`/`v_peak` is the mechanism statistic** (self-normalised,
+> demonstration **0.979**). `v_star` keeps §92's own rule — never without `v_peak`.
+> ⚠ **Neither new metric has a measured order floor**; mandatory before quoting
+> (`W_TERMINAL_PHASE_WORK_ORDER.md` §1b). ⚑ Under the corrected D3 contact cut the demonstration's
+> `v_star` is **+0.234 m/s** and it retreats on **0.3 %** of takes — the D2 row below (+0.160,
+> 10.7 %) was scored at a cut that landed **after** the bump.
+> **(b) ⛔ THE WHOLE ARRIVAL FAMILY IS UNDER AUDIT — `never_arrives`, `arrives_pct`, `arr∧face`.**
+> On D3's re-cut the **demonstration** fails arrival on **21 %** of takes while an F/T impulse is
+> proven on **280/280** non-abort takes. `notes/d3/demo_arrival_audit_recut.json`: the gap
+> `g = (p_obs − p_EE)·û − s₀` is a **1-D projection**, but the fixture offset is **57–58 mm
+> PERPENDICULAR** to `û` against only **2–13 mm along** it, so `s₀` corrects a fraction of a ~66 mm
+> lever whose orientation D2 §84 established is **behavioural, not a fixture constant**. Failures
+> are a **threshold** (median 6.5 mm short, no bimodality), not a miss. ⚑ **This is D2 §84's
+> warning replicated on D3:** across the cut `on-face %` moves 90.0 → 91.25 while arrival swings
+> **95.62 → 79.06**. ⛔ **Do not quote any arrival-family number until this is settled** — and note
+> `arr∧face` is currently the PRIMARY metric (§125), so the suspension reaches §121.4 and §125.
+> ⚑ **REFINED TWICE, same session — and the second refinement OVERTURNS the first.**
+> `demo_arrival_probe_recut.json`, same gap function, only `s₀`'s reference changing:
+> corpus-mean demo-derived (**ships**) **79.06 %**, `min_gap` median **−12.07 mm**; per-subject
+> demo-derived **87.50 %**, **−13.81 mm**; **per-subject LATCH 50.62 %, `min_gap` median
+> −0.22 mm, p90 +19.84**; per-take oracle (**circular**) 100 %.
+> ⚑ **The LATCH reference is the ACCURATE one, and that is exactly why it scores 50 %.** Measured
+> independently from calibration presses, it predicts bump contact geometry to **−0.22 mm** in the
+> median — a **validation of the latch instrument**. Being unbiased, a zero-crossing test on it is
+> a **coin flip**: the per-take spread is **±20 mm** (D2 §84's behavioural marker→contact vector),
+> so the bar sits at the centre of a distribution 100× its own precision. ⛔ **The demo-derived
+> reference only "works" because it is ~13 mm BIASED GENEROUS.**
+> ⛔ **So the arrival family's defect is NOT a bad constant a better constant fixes — a RATE is the
+> wrong functional form for a quantity measured to ±20 mm.** ⛔ *"Make the demonstration read
+> 100 %"* is reachable only by biasing the bar or by the circular oracle, and **a positive control
+> true by construction is not a control** (§23's tautology, D1 block E).
+> ⚑ **What the measurement supports: report the RESIDUAL GAP against the latch reference**, floored
+> by the demonstration's own spread — no threshold to misplace, and it is the residual the human's
+> own loop must close (§78).
+> ⚠ **A reference INCONSISTENCY sits inside `arr∧face` today:** `on-face` uses the per-subject
+> LATCH reference while `arrival` uses a corpus-mean DEMO-DERIVED one. D2 §82 forbids swapping
+> them; the conjunction uses **both at once**.
+> ⚠ Also found: `crossing_time` tests `g <= 0.0` exactly and **44/320** takes sit at `g[-1] == 0`
+> — **a boundary-exact float comparison is a silent censor**.
+>
+> ✅ **RESOLVED IN PRINCIPLE, same session — `notes/d3/contact_envelope_recut.json`.** The fix is
+> to calibrate the acceptance region on the **ground truth's own contact distribution** (per
+> person, from the force-verified contacts) and cross-validate it **on the ground truth**, before
+> any model is scored. ⚑ **The static press does not predict the dynamic bump:** the demonstration
+> centroid sits **(−11.1, −6.2) mm** from the latch reference, **negative vertically on all 8
+> subjects** (between-subject sd 3.1 mm) — an ~11 mm systematic offset on a **±25 mm** axis.
+> ⚑ **The stated bounds are CONSERVATIVE on 3 of the 4 scorable subjects** (narrower than those
+> people's own realized bumps), so `accept %` 56.9 is largely the band's fault, not the
+> interaction's. ⚑ **Scatter is within-person, not between-person** (within sd 9.8/8.5 vs
+> between-centroid 3.1/7.1). ⚑ **Leave-one-take-out coverage** of `centroid ± k·sd`: 75.9 / 88.1 /
+> 95.9 / 97.5 % at k = 1.5 / 2.0 / 2.5 / 3.0. ⚑ **AND THE ORDERING IS RESTORED AT EVERY k** —
+> at k = 2.5: **demo 95.6**, kmp 78.4, knn 74.7, `dist` 53.4, `hold` 23.8, against `on-face`'s
+> inverted demo 91.2 / **kmp 95.0**. The KMP is **17.2 pts BELOW the human**, which the old metric
+> was hiding. ⛔ Declarations that must travel with it: the envelope is a **scoring covariate**
+> from the test subject, never a model input or training signal; the demonstration is scored
+> **leave-one-take-out** while models get the full envelope, so a demonstration lead is a **LOWER
+> BOUND**; **report the curve over k** — no k chosen from a coverage target. ⛔ It shows a
+> divergence **occurred**, not that it was **acceptable** — that stays the live trial's question.
+>
+> ✅ **PRECONDITIONS CLEARED 2026-09-05 — the re-evaluation is unblocked (§128.9).**
+> **(a) Order floors MEASURED** for the whole reported set (`order_floor_v2_recut.json`, 8 folds ×
+> 6 fits). ⛔ *"Models beat the human on on-face"* is **3.75 pts against a 5.00 max floor — never
+> resolvable in either direction**, retiring it independently of the central-tendency mechanism.
+> ⛔ **`jerk240` is unusable** (floor **1971/3077**). ⚠ **`apex_lead_ms`'s max floor 58.3 ms EQUALS
+> §127.20's effect** — pooled only, never per fold. ✅ Robust: `survival`, `v_star`, `backoff_mm`,
+> `along_mm`-vs-zero, and the **envelope gap 18.13 pts at the frozen k = 2**.
+> ⚑ **`place_mm` / `along_mm` ARE usable against ground truth** (KMP 15.74 mm = 4.4× its floor;
+> `dist` − KMP = +8.67 mm = 2.4×) — **only the KMP-vs-k-NN contrast fails**.
+> **(b) The 10 stale constants are FIXED** — `experiments/d3_floors.py` is the single live source,
+> resolving with provenance and **raising** on a missing floor rather than defaulting. ⚑ Values
+> moved **both ways**: conjunction **3.59 → 8.33 (2.3× larger)**, `v_star` **0.0517 → 0.0967**,
+> but **jerk 210.2 → 70.28 (3× SMALLER)** — the old jerk floor was suppressing real differences.
+> ⛔ **Every affected verdict must be re-read; none may be assumed to stand.** ⚑ Count corrected
+> 11 → 10: `DEMO_CEILING_MM` is measured on **aborts**, which `recut` returns unchanged.
+> ⚑ **`on-face %` is unaffected and stays quotable — but it is BLIND TO ARRIVAL (§90.6)**, which
+> is why models score above the human demonstration on it (KMP 95.0 on-face while never arriving
+> on 55 % of takes). **Only the conjunction is honest, and the conjunction inherits the broken bar.**
+
 *Assembled 2026-08-17, amended 2026-08-19 (§90–§92) from the frozen artifacts in `notes/d2/`. Numbers are LOSO,
 5 folds, 290 takes unless stated. **This is a reference, not a results table** — where a
 metric is superseded or conflated, that is recorded here rather than fixed silently.*
@@ -132,7 +224,7 @@ questions: `arrival.json` (demo-derived — where the *detector fires*) and `arr
 
 | metric | what it measures | kmp | knn k=100 | `dist` | `hold` | status |
 |---|---|---|---|---|---|---|
-| `never_arrives_pct` | % of takes the predicted EE never reaches the contact plane | 50.4 | 43.8 | 84.5 | 100.0 | ⚠️ **paired only** — draw noise ~25 pts across different test sets; swings 49 pts per fold on a reference swap |
+| `never_arrives_pct` | % of takes the predicted EE never reaches the contact plane | 50.4 | 43.8 | 84.5 | 100.0 | ⛔ **RETIRED ON D3 (§111.1)** — was ⚠️ paired-only on D2 (draw noise ~25 pts; 49 pts per fold on a reference swap). On D3 at n = 8 the **training-ORDER floor alone is 20.5 pts on one fold** (0.00 on three others) against a 14.0 pt effect, so its noise exceeds anything the corpus can produce. **Mirror of §91's `hold_drift_mm` retirement: retired explicitly, not quietly dropped.** `min_gap_mm` remains its mandatory companion |
 | `dt_median_ms` | signed arrival error (+ = robot late) | +5.1 | +12.2 | −8.3 | n/a | ⚠️ **floored at ~25 ms** by the mocap↔robot ceiling (D2-5) — never claim tighter |
 | `perp_median_mm` | perpendicular miss at the meeting event | 14.6 | 15.6 | 20.9 | 60.7 | ✅ the residual the human's own loop must close |
 | `min_gap_mm` | closest approach when arrival never happens | 4.1 | 1.7 | 17.1 | 71.1 | ✅ mandatory companion to `never_arrives` |
@@ -200,7 +292,7 @@ every arm — the deployment configuration, scored fairly.**
 | `hold_drift_mm` (creep) | EE drift during the hold | 2.18 | **0.00** | **0.00** | **0.00** | ⛔ **NON-DISCRIMINATING (§91)** — the gate takes *every* arm to exactly 0. Retire it from the comparison; it prices the **gate**, not the estimator |
 | `launch_err_ms` | signed launch timing error | 0 | −33.3 | **−25.0** | −66.7 | ⛔ **WITHDRAWN as a KMP win (§91)** — gated, the k-NN is *better*. Read the ~25 ms ceiling (D2-5): this is one frame |
 | `launch_late_pct` | % launching late — the worse direction | — | 34.1 | 35.2 | 27.9 | ⚠️ stated cost of the gate; no separation |
-| **RMS jerk ratio** | command roughness ÷ demonstration | 1.0 | **4.3** | 13.5 | — | ⚠️ **NARROWED (§91)** — true at k=100, but jerk is **monotone in k**. See the Pareto row |
+| **RMS jerk ratio** | command roughness ÷ demonstration | 1.0 | **4.3** | 13.5 | — | ⚠️ **NARROWED (§91)** — true at k=100, but jerk is **monotone in k**. See the Pareto row. ⚑ **D2-ONLY, and at 60 Hz (§115.1):** the shipped **D3** command stream is **×11.4 at 240 Hz**, and the ratio is a third derivative that is **not stable across rates** — carry the rate |
 | **jerk/accuracy Pareto** | both axes swept over the same `k` grid | — | 4.3 × / 20.86 mm | `k=2000`: **3.64 ×** / 20.94 mm | — | ⚑ **KMP is NOT strictly dominated but is NOT separated.** `k=2000` is **11 % smoother** for **+0.08 mm** RMSE — inside the 0.5 mm control-draw floor |
 | `speed_r` (profile shaping) | within-approach velocity-profile fidelity | — | −0.05 | +0.19 | — | ⛔ **r ≈ 0 for EVERY arm (§74)** — nothing reproduces it; a constant ramp fits best |
 
@@ -305,7 +397,7 @@ a disclosure and not a defect.
 
 | metric | what it measures | kmp eq.26 | knn dist-k | knn var | status |
 |---|---|---|---|---|---|
-| **amplification** | uncertainty rise ÷ error rise, per fold | **1.18 / 1.29 / 1.21 / 3.06 / 4.65** | 0.82–1.90 | 0.69–1.20 | ⚑ **eq.26 never drops below 1; both k-NN proxies do** (§70) |
+| **amplification** | uncertainty rise ÷ error rise, per fold | **1.18 / 1.29 / 1.21 / 3.06 / 4.65** | 0.82–1.90 | 0.69–1.20 | ⚑ **eq.26 never drops below 1; both k-NN proxies do** (§70). ⛔ **DOES NOT REPLICATE ON D3 (§110):** median **0.660**, below 1 on **5 of 8** folds, and the failure is the one genuinely hard body. **eq.26 is a faithful distance-to-support meter (ρ = +0.93); on D3 support no longer predicts error (ρ = +0.24). §70 was a property of a CORPUS.** |
 | detection rate @ 10 % FA | flags off-support queries | **79.7 %** | — | — | ✅ usable operating point (§71) |
 | `uncertainty_rho` | correlation of predicted σ with realized error | 0.126 (p = 0.032) | 0.080 (p = 0.17) | — | ✅ only the KMP's is significant |
 

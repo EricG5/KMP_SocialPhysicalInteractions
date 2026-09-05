@@ -1,0 +1,461 @@
+{
+ "test": "D3 Phase 6.1 \u2014 cross-corpus transfer at MATCHED volume, both arms",
+ "status": "FULL CORPUS \u2014 8 D3 subjects",
+ "frozen": {
+  "n_draws": 4,
+  "n_bodies": 5,
+  "matched_budget_takes": 171,
+  "seed": 20260826,
+  "read": "against the SPREAD across draws, never the mean alone (\u00a797)",
+  "degenerate_cell": "one cell with the budget set to the FULL pool, where subsampling is the identity \u2014 must reproduce the unmatched fit exactly",
+  "confounds": [
+   "different commit rule (alpha vs corpus constant)",
+   "hand_start_cue exists only in D3 \u2014 ASYMMETRIC, should make D2->D3 harder",
+   "different cells (H vs A)",
+   "D3's demonstration lands 10.8 pts lower \u2014 the D3 test is harder independently of any model"
+  ],
+  "scope": "matching volume removes ONE confound of five; this is NOT a controlled experiment and the reading is 'transfer survives the protocol change', never 'corpus X is better'",
+  "aborts": "excluded from every test set",
+  "merging": "D2 and D3 are COMPARED, never merged into one pool"
+ },
+ "arms": {
+  "invariant": {
+   "reference_builder": "input_sorted_gmr_reference",
+   "draws": {
+    "D2_to_D3": [
+     {
+      "on_face": {
+       "demo": 90.0,
+       "kmp_gated": 94.1,
+       "knn_k100": 78.8,
+       "dist": 79.7,
+       "hold": 58.1
+      },
+      "rmse": 23.859,
+      "cov": 0.09747726450934247,
+      "support": 0.011980546230486784,
+      "n_train": 171,
+      "n_test": 320
+     },
+     {
+      "on_face": {
+       "demo": 90.0,
+       "kmp_gated": 93.1,
+       "knn_k100": 74.1,
+       "dist": 78.4,
+       "hold": 58.1
+      },
+      "rmse": 24.321,
+      "cov": 0.09345970606107756,
+      "support": 0.012048354575576117,
+      "n_train": 171,
+      "n_test": 320
+     },
+     {
+      "on_face": {
+       "demo": 90.0,
+       "kmp_gated": 94.1,
+       "knn_k100": 61.3,
+       "dist": 77.2,
+       "hold": 58.1
+      },
+      "rmse": 24.806,
+      "cov": 0.14872338545785846,
+      "support": 0.013171654271734204,
+      "n_train": 171,
+      "n_test": 320
+     },
+     {
+      "on_face": {
+       "demo": 90.0,
+       "kmp_gated": 81.9,
+       "knn_k100": 65.9,
+       "dist": 75.3,
+       "hold": 58.1
+      },
+      "rmse": 24.739,
+      "cov": 0.08736914608528656,
+      "support": 0.011378920809552641,
+      "n_train": 171,
+      "n_test": 320
+     }
+    ],
+    "D3_to_D2": [
+     {
+      "on_face": {
+       "demo": 93.4,
+       "kmp_gated": 81.7,
+       "knn_k100": 77.6,
+       "dist": 28.3,
+       "hold": 9.7
+      },
+      "rmse": 22.972,
+      "cov": 0.03657084913543107,
+      "support": 0.008726581588192941,
+      "n_train": 171,
+      "n_test": 290
+     },
+     {
+      "on_face": {
+       "demo": 93.4,
+       "kmp_gated": 83.4,
+       "knn_k100": 83.4,
+       "dist": 23.1,
+       "hold": 9.7
+      },
+      "rmse": 28.448,
+      "cov": 0.2468697862547864,
+      "support": 0.011120670459174802,
+      "n_train": 171,
+      "n_test": 290
+     },
+     {
+      "on_face": {
+       "demo": 93.4,
+       "kmp_gated": 83.4,
+       "knn_k100": 82.1,
+       "dist": 26.9,
+       "hold": 9.7
+      },
+      "rmse": 27.919,
+      "cov": 0.046893894662908275,
+      "support": 0.010241406667615348,
+      "n_train": 171,
+      "n_test": 290
+     },
+     {
+      "on_face": {
+       "demo": 93.4,
+       "kmp_gated": 75.9,
+       "knn_k100": 76.9,
+       "dist": 32.4,
+       "hold": 9.7
+      },
+      "rmse": 26.574,
+      "cov": 0.030052288677741013,
+      "support": 0.008242365551352982,
+      "n_train": 171,
+      "n_test": 290
+     }
+    ]
+   },
+   "summary": {
+    "D2_to_D3": {
+     "demo": {
+      "mean": 90.0,
+      "spread": 0.0,
+      "lo": 90.0,
+      "hi": 90.0
+     },
+     "kmp_gated": {
+      "mean": 90.8,
+      "spread": 12.2,
+      "lo": 81.9,
+      "hi": 94.1
+     },
+     "knn_k100": {
+      "mean": 70.03,
+      "spread": 17.5,
+      "lo": 61.3,
+      "hi": 78.8
+     },
+     "dist": {
+      "mean": 77.65,
+      "spread": 4.4,
+      "lo": 75.3,
+      "hi": 79.7
+     },
+     "hold": {
+      "mean": 58.1,
+      "spread": 0.0,
+      "lo": 58.1,
+      "hi": 58.1
+     },
+     "_rmse_kmp": {
+      "mean": 24.43,
+      "spread": 0.95
+     },
+     "sep_vs_knn_k100": {
+      "mean": 20.77,
+      "spread": 17.5,
+      "exceeds_spread": true
+     },
+     "sep_vs_dist": {
+      "mean": 13.15,
+      "spread": 10.3,
+      "exceeds_spread": true
+     }
+    },
+    "D3_to_D2": {
+     "demo": {
+      "mean": 93.4,
+      "spread": 0.0,
+      "lo": 93.4,
+      "hi": 93.4
+     },
+     "kmp_gated": {
+      "mean": 81.1,
+      "spread": 7.5,
+      "lo": 75.9,
+      "hi": 83.4
+     },
+     "knn_k100": {
+      "mean": 80.0,
+      "spread": 6.5,
+      "lo": 76.9,
+      "hi": 83.4
+     },
+     "dist": {
+      "mean": 27.68,
+      "spread": 9.3,
+      "lo": 23.1,
+      "hi": 32.4
+     },
+     "hold": {
+      "mean": 9.7,
+      "spread": 0.0,
+      "lo": 9.7,
+      "hi": 9.7
+     },
+     "_rmse_kmp": {
+      "mean": 26.48,
+      "spread": 5.48
+     },
+     "sep_vs_knn_k100": {
+      "mean": 1.1,
+      "spread": 5.1,
+      "exceeds_spread": false
+     },
+     "sep_vs_dist": {
+      "mean": 53.43,
+      "spread": 16.8,
+      "exceeds_spread": true
+     }
+    }
+   },
+   "degenerate_cell": {
+    "abs_delta": 0.0,
+    "must_be_zero": true
+   }
+  },
+  "shipped": {
+   "reference_builder": "correspondence_gmr_reference",
+   "draws": {
+    "D2_to_D3": [
+     {
+      "on_face": {
+       "demo": 90.0,
+       "kmp_gated": 86.6,
+       "knn_k100": 59.7,
+       "dist": 76.2,
+       "hold": 58.1
+      },
+      "rmse": 26.712,
+      "cov": 0.12590040420741966,
+      "support": 0.012128376226103504,
+      "n_train": 171,
+      "n_test": 320
+     },
+     {
+      "on_face": {
+       "demo": 90.0,
+       "kmp_gated": 77.2,
+       "knn_k100": 59.1,
+       "dist": 60.6,
+       "hold": 58.1
+      },
+      "rmse": 26.031,
+      "cov": 0.12126501834432979,
+      "support": 0.012271792468309572,
+      "n_train": 171,
+      "n_test": 320
+     },
+     {
+      "on_face": {
+       "demo": 90.0,
+       "kmp_gated": 90.0,
+       "knn_k100": 70.6,
+       "dist": 77.2,
+       "hold": 58.1
+      },
+      "rmse": 23.919,
+      "cov": 0.16449608246061231,
+      "support": 0.011820536502296137,
+      "n_train": 171,
+      "n_test": 320
+     },
+     {
+      "on_face": {
+       "demo": 90.0,
+       "kmp_gated": 94.4,
+       "knn_k100": 66.6,
+       "dist": 72.5,
+       "hold": 58.1
+      },
+      "rmse": 24.377,
+      "cov": 0.1468193982800814,
+      "support": 0.012938646687526199,
+      "n_train": 171,
+      "n_test": 320
+     }
+    ],
+    "D3_to_D2": [
+     {
+      "on_face": {
+       "demo": 93.4,
+       "kmp_gated": 84.1,
+       "knn_k100": 77.6,
+       "dist": 28.3,
+       "hold": 9.7
+      },
+      "rmse": 23.189,
+      "cov": 0.036922190583299486,
+      "support": 0.008726581588192941,
+      "n_train": 171,
+      "n_test": 290
+     },
+     {
+      "on_face": {
+       "demo": 93.4,
+       "kmp_gated": 86.2,
+       "knn_k100": 82.4,
+       "dist": 25.2,
+       "hold": 9.7
+      },
+      "rmse": 27.072,
+      "cov": 0.07816870064516479,
+      "support": 0.011036893350978311,
+      "n_train": 171,
+      "n_test": 290
+     },
+     {
+      "on_face": {
+       "demo": 93.4,
+       "kmp_gated": 82.1,
+       "knn_k100": 81.7,
+       "dist": 27.9,
+       "hold": 9.7
+      },
+      "rmse": 25.93,
+      "cov": 0.04024861499627552,
+      "support": 0.010025852026839864,
+      "n_train": 171,
+      "n_test": 290
+     },
+     {
+      "on_face": {
+       "demo": 93.4,
+       "kmp_gated": 75.2,
+       "knn_k100": 80.0,
+       "dist": 33.8,
+       "hold": 9.7
+      },
+      "rmse": 26.008,
+      "cov": 0.03135327269294885,
+      "support": 0.008315566185971554,
+      "n_train": 171,
+      "n_test": 290
+     }
+    ]
+   },
+   "summary": {
+    "D2_to_D3": {
+     "demo": {
+      "mean": 90.0,
+      "spread": 0.0,
+      "lo": 90.0,
+      "hi": 90.0
+     },
+     "kmp_gated": {
+      "mean": 87.05,
+      "spread": 17.2,
+      "lo": 77.2,
+      "hi": 94.4
+     },
+     "knn_k100": {
+      "mean": 64.0,
+      "spread": 11.5,
+      "lo": 59.1,
+      "hi": 70.6
+     },
+     "dist": {
+      "mean": 71.62,
+      "spread": 16.6,
+      "lo": 60.6,
+      "hi": 77.2
+     },
+     "hold": {
+      "mean": 58.1,
+      "spread": 0.0,
+      "lo": 58.1,
+      "hi": 58.1
+     },
+     "_rmse_kmp": {
+      "mean": 25.26,
+      "spread": 2.79
+     },
+     "sep_vs_knn_k100": {
+      "mean": 23.05,
+      "spread": 9.7,
+      "exceeds_spread": true
+     },
+     "sep_vs_dist": {
+      "mean": 15.42,
+      "spread": 11.5,
+      "exceeds_spread": true
+     }
+    },
+    "D3_to_D2": {
+     "demo": {
+      "mean": 93.4,
+      "spread": 0.0,
+      "lo": 93.4,
+      "hi": 93.4
+     },
+     "kmp_gated": {
+      "mean": 81.9,
+      "spread": 11.0,
+      "lo": 75.2,
+      "hi": 86.2
+     },
+     "knn_k100": {
+      "mean": 80.42,
+      "spread": 4.8,
+      "lo": 77.6,
+      "hi": 82.4
+     },
+     "dist": {
+      "mean": 28.8,
+      "spread": 8.6,
+      "lo": 25.2,
+      "hi": 33.8
+     },
+     "hold": {
+      "mean": 9.7,
+      "spread": 0.0,
+      "lo": 9.7,
+      "hi": 9.7
+     },
+     "_rmse_kmp": {
+      "mean": 25.55,
+      "spread": 3.88
+     },
+     "sep_vs_knn_k100": {
+      "mean": 1.47,
+      "spread": 11.3,
+      "exceeds_spread": false
+     },
+     "sep_vs_dist": {
+      "mean": 53.1,
+      "spread": 19.6,
+      "exceeds_spread": true
+     }
+    }
+   },
+   "degenerate_cell": {
+    "abs_delta": 0.0,
+    "must_be_zero": true
+   }
+  }
+ }
+}

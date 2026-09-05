@@ -1,0 +1,22 @@
+[guard] slot 10 of 14
+[guard] mem ceiling 4G, swap off, BLAS=1 thread, nice 10
+[guard] free before: 5698 MB available
+[recut] gate redirected: notes/d3/take_qc.json -> notes/d3/take_qc_recut.json
+  P1: arr∧face spread   2.38 pts (loader order 7.1)
+  P2: arr∧face spread   4.88 pts (loader order 65.9)
+  P3: arr∧face spread   7.14 pts (loader order 71.4)
+  P4: arr∧face spread   9.52 pts (loader order 31.0)
+  P5: arr∧face spread   4.88 pts (loader order 4.9)
+  P6: arr∧face spread  16.67 pts (loader order 50.0)
+  P7: arr∧face spread  16.67 pts (loader order 38.1)
+  P8: arr∧face spread  14.63 pts (loader order 24.4)
+
+reproduction gate: worst |Δ| = 9.700e+00  FAIL
+arr∧face order floor: max 16.67 pts, median 8.33 pts
+wrote notes/d3/conj_floor_recut.json
+
+[recut] wrote notes/d3/conj_floor_recut.json  (shipped comparator: notes/d3/conj_floor.json)
+[guard] Elapsed (wall clock) time (h:mm:ss or m:ss): 18:16.36
+[guard] Maximum resident set size (kbytes): 601888
+[guard] free after: 9265 MB available
+[guard] exit 0 after 1097s

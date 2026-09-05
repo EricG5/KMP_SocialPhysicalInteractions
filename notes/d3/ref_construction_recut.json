@@ -1,0 +1,365 @@
+{
+ "test": "does the reference construction cause \u00a7103.5's order floor?",
+ "frozen": {
+  "mechanism": "correspondence_gmr_reference picks reference inputs by POSITION in the concatenated sample array (reactive.py line 134), so permuting demos picks different samples",
+  "test_A": "n_ref sweep; prediction: spread FALLS MONOTONICALLY with n_ref. A flat sweep FALSIFIES the mechanism.",
+  "test_B": "order-invariant builder at n_ref=120; prediction: spread EXACTLY 0. Levels reported too \u2014 a fix that moves the levels is not free.",
+  "folds": [
+   "D3_P6_Session",
+   "D3_P8_Session"
+  ],
+  "fold_choice": "the two WORST folds of \u00a7103.5 \u2014 a fold at ~0 spread cannot discriminate. These are an UPPER bound, not the typical case.",
+  "n_orderings": 4,
+  "adopted": "NOTHING \u2014 this is a measurement"
+ },
+ "test_A": {
+  "D3_P6_Session": {
+   "60": {
+    "rmse_approach_mm": {
+     "values": [
+      20.5773,
+      16.7713,
+      17.8778,
+      16.3847
+     ],
+     "mean": 17.9028,
+     "spread": 4.1927
+    },
+    "on_face_pct": {
+     "values": [
+      83.3,
+      88.1,
+      85.7,
+      90.5
+     ],
+     "mean": 86.9,
+     "spread": 7.2
+    },
+    "cov_median": {
+     "values": [
+      0.0649,
+      0.0388,
+      0.0296,
+      0.0344
+     ],
+     "mean": 0.0419,
+     "spread": 0.0353
+    }
+   },
+   "120": {
+    "rmse_approach_mm": {
+     "values": [
+      19.706,
+      20.0763,
+      17.804,
+      25.556
+     ],
+     "mean": 20.7856,
+     "spread": 7.7521
+    },
+    "on_face_pct": {
+     "values": [
+      85.7,
+      83.3,
+      83.3,
+      83.3
+     ],
+     "mean": 83.9,
+     "spread": 2.4
+    },
+    "cov_median": {
+     "values": [
+      0.0153,
+      0.0263,
+      0.0429,
+      0.0332
+     ],
+     "mean": 0.0294,
+     "spread": 0.0276
+    }
+   },
+   "240": {
+    "rmse_approach_mm": {
+     "values": [
+      15.5707,
+      18.1791,
+      19.8175,
+      15.8612
+     ],
+     "mean": 17.3571,
+     "spread": 4.2468
+    },
+    "on_face_pct": {
+     "values": [
+      83.3,
+      83.3,
+      83.3,
+      83.3
+     ],
+     "mean": 83.3,
+     "spread": 0.0
+    },
+    "cov_median": {
+     "values": [
+      0.0234,
+      0.0197,
+      0.0279,
+      0.0557
+     ],
+     "mean": 0.0317,
+     "spread": 0.036
+    }
+   },
+   "480": {
+    "rmse_approach_mm": {
+     "values": [
+      15.9135,
+      16.1926,
+      16.0502,
+      14.7761
+     ],
+     "mean": 15.7331,
+     "spread": 1.4165
+    },
+    "on_face_pct": {
+     "values": [
+      83.3,
+      83.3,
+      83.3,
+      83.3
+     ],
+     "mean": 83.3,
+     "spread": 0.0
+    },
+    "cov_median": {
+     "values": [
+      0.0182,
+      0.0238,
+      0.0185,
+      0.0234
+     ],
+     "mean": 0.021,
+     "spread": 0.0056
+    }
+   }
+  },
+  "D3_P8_Session": {
+   "60": {
+    "rmse_approach_mm": {
+     "values": [
+      21.5011,
+      20.3409,
+      24.9043,
+      22.0123
+     ],
+     "mean": 22.1896,
+     "spread": 4.5635
+    },
+    "on_face_pct": {
+     "values": [
+      97.6,
+      100.0,
+      100.0,
+      97.6
+     ],
+     "mean": 98.8,
+     "spread": 2.4
+    },
+    "cov_median": {
+     "values": [
+      0.245,
+      1.3197,
+      0.9368,
+      1.8224
+     ],
+     "mean": 1.081,
+     "spread": 1.5774
+    }
+   },
+   "120": {
+    "rmse_approach_mm": {
+     "values": [
+      21.1121,
+      21.1686,
+      20.3363,
+      20.7398
+     ],
+     "mean": 20.8392,
+     "spread": 0.8323
+    },
+    "on_face_pct": {
+     "values": [
+      97.6,
+      97.6,
+      97.6,
+      97.6
+     ],
+     "mean": 97.6,
+     "spread": 0.0
+    },
+    "cov_median": {
+     "values": [
+      0.9007,
+      1.7646,
+      1.696,
+      0.5598
+     ],
+     "mean": 1.2303,
+     "spread": 1.2049
+    }
+   },
+   "240": {
+    "rmse_approach_mm": {
+     "values": [
+      22.4222,
+      21.3047,
+      20.7239,
+      23.1846
+     ],
+     "mean": 21.9088,
+     "spread": 2.4607
+    },
+    "on_face_pct": {
+     "values": [
+      97.6,
+      97.6,
+      97.6,
+      97.6
+     ],
+     "mean": 97.6,
+     "spread": 0.0
+    },
+    "cov_median": {
+     "values": [
+      1.4529,
+      0.4642,
+      1.3805,
+      0.7472
+     ],
+     "mean": 1.0112,
+     "spread": 0.9887
+    }
+   },
+   "480": {
+    "rmse_approach_mm": {
+     "values": [
+      20.7625,
+      20.4294,
+      21.7467,
+      20.3477
+     ],
+     "mean": 20.8216,
+     "spread": 1.399
+    },
+    "on_face_pct": {
+     "values": [
+      100.0,
+      97.6,
+      97.6,
+      97.6
+     ],
+     "mean": 98.2,
+     "spread": 2.4
+    },
+    "cov_median": {
+     "values": [
+      0.4634,
+      0.5979,
+      0.3286,
+      0.3902
+     ],
+     "mean": 0.445,
+     "spread": 0.2693
+    }
+   }
+  }
+ },
+ "test_B": {
+  "D3_P6_Session": {
+   "rmse_approach_mm": {
+    "values": [
+     20.1127,
+     20.1127,
+     20.1127,
+     20.1127
+    ],
+    "mean": 20.1127,
+    "spread": 0.0
+   },
+   "on_face_pct": {
+    "values": [
+     85.7,
+     85.7,
+     85.7,
+     85.7
+    ],
+    "mean": 85.7,
+    "spread": 0.0
+   },
+   "cov_median": {
+    "values": [
+     0.0323,
+     0.0323,
+     0.0323,
+     0.0323
+    ],
+    "mean": 0.0323,
+    "spread": 0.0
+   }
+  },
+  "D3_P8_Session": {
+   "rmse_approach_mm": {
+    "values": [
+     21.2799,
+     21.2799,
+     21.2799,
+     21.2799
+    ],
+    "mean": 21.2799,
+    "spread": 0.0
+   },
+   "on_face_pct": {
+    "values": [
+     97.6,
+     97.6,
+     97.6,
+     97.6
+    ],
+    "mean": 97.6,
+    "spread": 0.0
+   },
+   "cov_median": {
+    "values": [
+     1.5531,
+     1.5531,
+     1.5531,
+     1.5531
+    ],
+    "mean": 1.5531,
+    "spread": 0.0
+   }
+  }
+ },
+ "cut": {
+  "instrument": "experiments/d3_contact_cut.py",
+  "frozen": {
+   "rule": "t_contact = min(t_FT_rate_onset, t_fist_deepest), gated on an F/T impulse > 8 N",
+   "ft_threshold_n": 8.0,
+   "ft_source": "export README \u00a70 (280/280 non-A, 0/28 aborts)",
+   "axis": "demonstrated prop +z at the SHIPPED t*; the fist closes along -n",
+   "min_frames": 3,
+   "frozen_on": "2026-09-04",
+   "gates": {
+    "G2_fist_closing_pct": 100.0,
+    "G3_ee_backoff_pct": 0.0,
+    "G4_truncation_p90_mm": 5.0,
+    "G5_sep_band_mm": [
+     50.0,
+     90.0
+    ]
+   }
+  },
+  "shipped_comparator": "notes/d3/ref_construction.json"
+ },
+ "status": "  |  RE-CUT at the frozen combined force+spatial contact instant"
+}

@@ -1,0 +1,108 @@
+{
+ "question": "is a plate tilt REQUIRED, or does the fist lever explain it?",
+ "cannot": "prove the plate is perfectly square \u2014 a few degrees hides inside the same effect; only whether a tilt is REQUIRED",
+ "per_subject": {
+  "D3_P1_Session": {
+   "up-down": {
+    "d_attitude_deg": 8.4,
+    "d_normal_mm": 12.1,
+    "lever_required_mm": 82.8,
+    "lever_measured_mm": 81.6,
+    "ratio": 1.01
+   },
+   "left-right": {
+    "d_attitude_deg": 15.0,
+    "d_normal_mm": -1.2,
+    "lever_required_mm": 4.6,
+    "lever_measured_mm": 81.6,
+    "ratio": 0.06
+   }
+  },
+  "D3_P2_Session": {
+   "up-down": {
+    "d_attitude_deg": 11.2,
+    "d_normal_mm": 17.1,
+    "lever_required_mm": 87.9,
+    "lever_measured_mm": 74.7,
+    "ratio": 1.18
+   },
+   "left-right": {
+    "d_attitude_deg": 12.8,
+    "d_normal_mm": 0.7,
+    "lever_required_mm": 3.2,
+    "lever_measured_mm": 74.7,
+    "ratio": 0.04
+   }
+  },
+  "D3_P3_Session": {
+   "up-down": {
+    "d_attitude_deg": 7.7,
+    "d_normal_mm": 13.3,
+    "lever_required_mm": 99.6,
+    "lever_measured_mm": 67.6,
+    "ratio": 1.47
+   },
+   "left-right": {
+    "d_attitude_deg": 8.2,
+    "d_normal_mm": 12.7,
+    "lever_required_mm": 89.5,
+    "lever_measured_mm": 67.6,
+    "ratio": 1.32
+   }
+  },
+  "D3_P4_Session": {
+   "left-right": {
+    "d_attitude_deg": 11.7,
+    "d_normal_mm": 16.5,
+    "lever_required_mm": 81.5,
+    "lever_measured_mm": 65.8,
+    "ratio": 1.24
+   }
+  },
+  "D3_P5_Session": {},
+  "D3_P6_Session": {},
+  "D3_P7_Session": {
+   "up-down": {
+    "d_attitude_deg": 7.8,
+    "d_normal_mm": 12.0,
+    "lever_required_mm": 89.1,
+    "lever_measured_mm": 70.4,
+    "ratio": 1.27
+   },
+   "left-right": {
+    "d_attitude_deg": 9.0,
+    "d_normal_mm": 8.9,
+    "lever_required_mm": 57.0,
+    "lever_measured_mm": 70.4,
+    "ratio": 0.81
+   }
+  },
+  "D3_P8_Session": {
+   "left-right": {
+    "d_attitude_deg": 4.6,
+    "d_normal_mm": 15.6,
+    "lever_required_mm": 193.5,
+    "lever_measured_mm": 65.5,
+    "ratio": 2.95
+   }
+  }
+ },
+ "pooled": {
+  "n_pairs": 10,
+  "lever_required_mm": {
+   "median": 85.3,
+   "lo": 3.2,
+   "hi": 193.5
+  },
+  "lever_measured_mm": {
+   "lo": 65.5,
+   "hi": 81.6
+  },
+  "ratio": {
+   "median": 1.21,
+   "lo": 0.04,
+   "hi": 2.95
+  },
+  "verdict": "the lever ACCOUNTS for the apparent tilt \u2014 no plate tilt is required"
+ }
+}

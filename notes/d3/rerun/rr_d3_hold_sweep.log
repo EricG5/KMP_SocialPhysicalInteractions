@@ -1,0 +1,20 @@
+[guard] slot 1 of 14
+[guard] mem ceiling 4G, swap off, BLAS=1 thread, nice 10
+[guard] free before: 6284 MB available
+[recut] gate redirected: notes/d3/take_qc.json -> notes/d3/take_qc_recut.json
+raw     [cached]
+40Hz    [cached]
+20Hz    [cached]
+10Hz    [cached]
+5Hz     [cached]
+2.5Hz   [cached]
+
+span: on-face 2.81 pts (floor 4.8), RMSE 1.52 mm (floor 4.43)  -> INSIDE THE FLOOR
+
+wrote notes/d3/hold_sweep_n8_recut.json
+
+[recut] wrote notes/d3/hold_sweep_n8_recut.json  (shipped comparator: notes/d3/hold_sweep_n8.json)
+[guard] Elapsed (wall clock) time (h:mm:ss or m:ss): 0:36.33
+[guard] Maximum resident set size (kbytes): 596636
+[guard] free after: 5684 MB available
+[guard] exit 0 after 36s

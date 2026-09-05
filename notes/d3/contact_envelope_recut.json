@@ -1,0 +1,383 @@
+{
+ "test": "per-person CONTACT ENVELOPE from force-verified demonstrations (Eric, 2026-09-05)",
+ "frozen_before_running": {
+  "coordinates": "face coords, FACE_CENTRE-relative; latch reference at (0,0)",
+  "instant": "the demonstration's own F/T-verified contact frame",
+  "population": "admitted, scored, non-abort (cell != A)",
+  "ks": [
+   1.0,
+   1.5,
+   2.0,
+   2.5,
+   3.0
+  ],
+  "refusals": [
+   "no k chosen from a coverage target",
+   "acceptability is NOT measured -- only occurrence"
+  ]
+ },
+ "pooled": {
+  "n": 320,
+  "centroid_vert_mm": -11.12,
+  "centroid_lat_mm": -6.24,
+  "sd_vert_mm": 10.29,
+  "sd_lat_mm": 11.0,
+  "within_subject_sd_vert_mm": 9.82,
+  "within_subject_sd_lat_mm": 8.54,
+  "between_subject_sd_of_centroid_vert_mm": 3.14,
+  "between_subject_sd_of_centroid_lat_mm": 7.06
+ },
+ "loto_coverage_pct": {
+  "1.0": 48.12,
+  "1.5": 75.94,
+  "2.0": 88.12,
+  "2.5": 95.94,
+  "3.0": 97.5
+ },
+ "per_subject": {
+  "D3_P1_Session": {
+   "n": 40,
+   "centroid_vert_mm": -17.17,
+   "centroid_lat_mm": -9.88,
+   "centroid_radius_mm": 19.81,
+   "sd_vert_mm": 9.5,
+   "sd_lat_mm": 9.41,
+   "demo_vert_p5_p95": [
+    -31.9,
+    -3.6
+   ],
+   "demo_lat_p5_p95": [
+    -24.0,
+    2.8
+   ],
+   "band_25": {
+    "up": 16.8,
+    "down": -13.3,
+    "left": 26.4,
+    "right": -24.9
+   },
+   "band_complete": true,
+   "band_vs_demo": {
+    "up_band": 16.8,
+    "up_demo_p95": -3.6,
+    "down_band": -13.3,
+    "down_demo_p5": -31.9,
+    "left_band": 26.4,
+    "left_demo_p95": 2.8,
+    "right_band": -24.9,
+    "right_demo_p5": -24.0,
+    "band_narrower_than_bumps": true
+   }
+  },
+  "D3_P2_Session": {
+   "n": 40,
+   "centroid_vert_mm": -9.14,
+   "centroid_lat_mm": 0.23,
+   "centroid_radius_mm": 9.14,
+   "sd_vert_mm": 9.98,
+   "sd_lat_mm": 6.99,
+   "demo_vert_p5_p95": [
+    -22.3,
+    5.2
+   ],
+   "demo_lat_p5_p95": [
+    -13.8,
+    11.3
+   ],
+   "band_25": {
+    "up": 16.7,
+    "down": -26.1,
+    "left": 25.2,
+    "right": -19.0
+   },
+   "band_complete": true,
+   "band_vs_demo": {
+    "up_band": 16.7,
+    "up_demo_p95": 5.2,
+    "down_band": -26.1,
+    "down_demo_p5": -22.3,
+    "left_band": 25.2,
+    "left_demo_p95": 11.3,
+    "right_band": -19.0,
+    "right_demo_p5": -13.8,
+    "band_narrower_than_bumps": false
+   }
+  },
+  "D3_P3_Session": {
+   "n": 40,
+   "centroid_vert_mm": -14.75,
+   "centroid_lat_mm": -15.48,
+   "centroid_radius_mm": 21.38,
+   "sd_vert_mm": 9.04,
+   "sd_lat_mm": 6.53,
+   "demo_vert_p5_p95": [
+    -30.7,
+    0.0
+   ],
+   "demo_lat_p5_p95": [
+    -22.2,
+    -6.8
+   ],
+   "band_25": {
+    "up": 14.6,
+    "down": -16.7,
+    "left": 28.9,
+    "right": -26.6
+   },
+   "band_complete": true,
+   "band_vs_demo": {
+    "up_band": 14.6,
+    "up_demo_p95": 0.0,
+    "down_band": -16.7,
+    "down_demo_p5": -30.7,
+    "left_band": 28.9,
+    "left_demo_p95": -6.8,
+    "right_band": -26.6,
+    "right_demo_p5": -22.2,
+    "band_narrower_than_bumps": true
+   }
+  },
+  "D3_P4_Session": {
+   "n": 40,
+   "centroid_vert_mm": -9.1,
+   "centroid_lat_mm": -9.27,
+   "centroid_radius_mm": 12.99,
+   "sd_vert_mm": 8.05,
+   "sd_lat_mm": 7.06,
+   "demo_vert_p5_p95": [
+    -23.2,
+    1.9
+   ],
+   "demo_lat_p5_p95": [
+    -17.0,
+    3.9
+   ],
+   "band_25": {
+    "up": null,
+    "down": null,
+    "left": 30.0,
+    "right": -29.6
+   },
+   "band_complete": false
+  },
+  "D3_P5_Session": {
+   "n": 40,
+   "centroid_vert_mm": -8.44,
+   "centroid_lat_mm": -13.42,
+   "centroid_radius_mm": 15.85,
+   "sd_vert_mm": 9.45,
+   "sd_lat_mm": 10.92,
+   "demo_vert_p5_p95": [
+    -23.4,
+    3.7
+   ],
+   "demo_lat_p5_p95": [
+    -37.5,
+    -0.9
+   ],
+   "band_25": {
+    "up": null,
+    "down": null,
+    "left": null,
+    "right": null
+   },
+   "band_complete": false
+  },
+  "D3_P6_Session": {
+   "n": 40,
+   "centroid_vert_mm": -10.83,
+   "centroid_lat_mm": -2.33,
+   "centroid_radius_mm": 11.07,
+   "sd_vert_mm": 14.05,
+   "sd_lat_mm": 13.35,
+   "demo_vert_p5_p95": [
+    -34.5,
+    4.5
+   ],
+   "demo_lat_p5_p95": [
+    -16.1,
+    26.8
+   ],
+   "band_25": {
+    "up": 29.5,
+    "down": null,
+    "left": 33.0,
+    "right": null
+   },
+   "band_complete": false
+  },
+  "D3_P7_Session": {
+   "n": 40,
+   "centroid_vert_mm": -10.18,
+   "centroid_lat_mm": 5.18,
+   "centroid_radius_mm": 11.42,
+   "sd_vert_mm": 8.51,
+   "sd_lat_mm": 8.52,
+   "demo_vert_p5_p95": [
+    -22.5,
+    2.2
+   ],
+   "demo_lat_p5_p95": [
+    -8.3,
+    19.0
+   ],
+   "band_25": {
+    "up": 27.0,
+    "down": -8.3,
+    "left": 20.6,
+    "right": -13.5
+   },
+   "band_complete": true,
+   "band_vs_demo": {
+    "up_band": 27.0,
+    "up_demo_p95": 2.2,
+    "down_band": -8.3,
+    "down_demo_p5": -22.5,
+    "left_band": 20.6,
+    "left_demo_p95": 19.0,
+    "right_band": -13.5,
+    "right_demo_p5": -8.3,
+    "band_narrower_than_bumps": true
+   }
+  },
+  "D3_P8_Session": {
+   "n": 40,
+   "centroid_vert_mm": -9.32,
+   "centroid_lat_mm": -4.98,
+   "centroid_radius_mm": 10.56,
+   "sd_vert_mm": 9.96,
+   "sd_lat_mm": 5.58,
+   "demo_vert_p5_p95": [
+    -23.8,
+    8.3
+   ],
+   "demo_lat_p5_p95": [
+    -12.8,
+    4.1
+   ],
+   "band_25": {
+    "up": 14.4,
+    "down": null,
+    "left": 25.8,
+    "right": -17.6
+   },
+   "band_complete": false
+  }
+ },
+ "envelope_by_arm_pct": {
+  "1.0": {
+   "demo": 49.06,
+   "kmp_gated": 29.38,
+   "knn_k100": 27.81,
+   "dist": 14.06,
+   "hold": 4.69
+  },
+  "1.5": {
+   "demo": 75.31,
+   "kmp_gated": 49.69,
+   "knn_k100": 50.0,
+   "dist": 24.69,
+   "hold": 12.19
+  },
+  "2.0": {
+   "demo": 86.88,
+   "kmp_gated": 68.75,
+   "knn_k100": 64.38,
+   "dist": 38.75,
+   "hold": 17.5
+  },
+  "2.5": {
+   "demo": 95.62,
+   "kmp_gated": 78.44,
+   "knn_k100": 74.69,
+   "dist": 53.44,
+   "hold": 23.75
+  },
+  "3.0": {
+   "demo": 97.19,
+   "kmp_gated": 86.56,
+   "knn_k100": 82.81,
+   "dist": 62.81,
+   "hold": 30.31
+  }
+ },
+ "arrival_axis": {
+  "note": "the demonstration's OWN along-normal gap at force-verified contact. A non-zero centre means `g <= 0` is mis-placed by construction.",
+  "pooled_median_mm": -1.13,
+  "pooled_sd_mm": 13.14,
+  "pooled_p5_p95_mm": [
+   -13.75,
+   35.16
+  ],
+  "frac_at_or_below_zero_pct": 54.37,
+  "per_subject": {
+   "D3_P1_Session": {
+    "median_mm": 0.53,
+    "sd_mm": 6.99,
+    "frac_le_zero_pct": 47.5
+   },
+   "D3_P2_Session": {
+    "median_mm": -1.2,
+    "sd_mm": 8.04,
+    "frac_le_zero_pct": 52.5
+   },
+   "D3_P3_Session": {
+    "median_mm": 0.62,
+    "sd_mm": 6.87,
+    "frac_le_zero_pct": 45.0
+   },
+   "D3_P4_Session": {
+    "median_mm": 2.48,
+    "sd_mm": 8.52,
+    "frac_le_zero_pct": 25.0
+   },
+   "D3_P5_Session": {
+    "median_mm": -7.56,
+    "sd_mm": 9.65,
+    "frac_le_zero_pct": 72.5
+   },
+   "D3_P6_Session": {
+    "median_mm": -4.05,
+    "sd_mm": 24.01,
+    "frac_le_zero_pct": 55.0
+   },
+   "D3_P7_Session": {
+    "median_mm": -3.25,
+    "sd_mm": 17.54,
+    "frac_le_zero_pct": 60.0
+   },
+   "D3_P8_Session": {
+    "median_mm": -4.46,
+    "sd_mm": 5.13,
+    "frac_le_zero_pct": 77.5
+   }
+  }
+ },
+ "envelope_declarations": [
+  "the envelope is a SCORING COVARIATE from the test subject's own demonstrations; never a model input, never in training",
+  "the demonstration is scored LEAVE-ONE-TAKE-OUT and the models against the full envelope, so a demonstration lead is a LOWER BOUND",
+  "report the CURVE over k; no k is chosen from a coverage target"
+ ],
+ "status": "MEASUREMENT -- no metric adopted, no threshold chosen  |  RE-CUT at the frozen combined force+spatial contact instant",
+ "cut": {
+  "instrument": "experiments/d3_contact_cut.py",
+  "frozen": {
+   "rule": "t_contact = min(t_FT_rate_onset, t_fist_deepest), gated on an F/T impulse > 8 N",
+   "ft_threshold_n": 8.0,
+   "ft_source": "export README \u00a70 (280/280 non-A, 0/28 aborts)",
+   "axis": "demonstrated prop +z at the SHIPPED t*; the fist closes along -n",
+   "min_frames": 3,
+   "frozen_on": "2026-09-04",
+   "gates": {
+    "G2_fist_closing_pct": 100.0,
+    "G3_ee_backoff_pct": 0.0,
+    "G4_truncation_p90_mm": 5.0,
+    "G5_sep_band_mm": [
+     50.0,
+     90.0
+    ]
+   }
+  },
+  "shipped_comparator": "notes/d3/contact_envelope.json"
+ }
+}

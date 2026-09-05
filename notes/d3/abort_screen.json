@@ -1,0 +1,750 @@
+{
+ "bar_mm": 10.0,
+ "reaction_window_s": 3.0,
+ "bar_basis": "physical: ~1/10 of the 95 mm median bump EE travel, ~4x the demonstration's own hold creep \u2014 NOT the realized distribution",
+ "n_aborts": 32,
+ "n_bump": 320,
+ "bump_ee_advance_mm": {
+  "median": 95.87658439640622,
+  "p10": 57.14861396741427
+ },
+ "advance_by_cue": {
+  "early": {
+   "n": 16,
+   "median": 2.5731587477336557,
+   "lo": 0.08980608716048119,
+   "hi": 87.68399484488269
+  },
+  "late": {
+   "n": 16,
+   "median": 30.238934043225413,
+   "lo": 14.306494687281576,
+   "hi": 62.08937048301339
+  }
+ },
+ "window_sensitivity": {
+  "0.5s": {
+   "median": 9.596825329057437e-05,
+   "p90": 3.377663548650026,
+   "max": 53.923655779430234,
+   "n_over_bar": 2
+  },
+  "1s": {
+   "median": 0.00014038516312417718,
+   "p90": 3.377663548650026,
+   "max": 53.923655779430234,
+   "n_over_bar": 2
+  },
+  "2s": {
+   "median": 0.0002174946824988616,
+   "p90": 3.377663548650026,
+   "max": 53.923655779430234,
+   "n_over_bar": 2
+  },
+  "3s": {
+   "median": 0.0002174946824988616,
+   "p90": 3.377663548650026,
+   "max": 53.923655779430234,
+   "n_over_bar": 2
+  },
+  "5s": {
+   "median": 0.4289431576609526,
+   "p90": 33.491559390003296,
+   "max": 74.70127052131251,
+   "n_over_bar": 7
+  },
+  "full": {
+   "median": 4.4041836698637695,
+   "p90": 53.43760566560706,
+   "max": 117.80071801052327,
+   "n_over_bar": 12
+  }
+ },
+ "counts": {
+  "train": 13,
+  "eval_only": 17,
+  "drop": 2
+ },
+ "roles": {
+  "train": [
+   "D3_P1_Session:4",
+   "D3_P1_Session:29",
+   "D3_P2_Session:6",
+   "D3_P3_Session:24",
+   "D3_P3_Session:42",
+   "D3_P4_Session:5",
+   "D3_P4_Session:13",
+   "D3_P5_Session:10",
+   "D3_P6_Session:15",
+   "D3_P6_Session:28",
+   "D3_P7_Session:4",
+   "D3_P7_Session:37",
+   "D3_P8_Session:19"
+  ],
+  "eval_only": [
+   "D3_P1_Session:20",
+   "D3_P1_Session:39",
+   "D3_P2_Session:22",
+   "D3_P2_Session:24",
+   "D3_P3_Session:8",
+   "D3_P3_Session:32",
+   "D3_P4_Session:28",
+   "D3_P4_Session:40",
+   "D3_P5_Session:7",
+   "D3_P5_Session:24",
+   "D3_P6_Session:1",
+   "D3_P6_Session:14",
+   "D3_P7_Session:20",
+   "D3_P7_Session:29",
+   "D3_P8_Session:18",
+   "D3_P8_Session:21",
+   "D3_P8_Session:31"
+  ],
+  "drop": [
+   "D3_P2_Session:33",
+   "D3_P5_Session:37"
+  ]
+ },
+ "takes": [
+  {
+   "subject": "D3_P1_Session",
+   "segment_idx": 4,
+   "take_idx": 35,
+   "cell": "A",
+   "cue": "early",
+   "ee_advance_mm": 2.5246360063919746,
+   "toward_gain_mm": {
+    "0.5s": 0.018739465178585157,
+    "1s": 0.019999531315987196,
+    "2s": 0.27019947452074333,
+    "3s": 0.42537570195700014,
+    "5s": 14.377427757508089,
+    "full": 22.16255503055945
+   },
+   "post_window_s": 13.346881866455078,
+   "operator_issue": false,
+   "hold_confirming": true,
+   "role": "train"
+  },
+  {
+   "subject": "D3_P1_Session",
+   "segment_idx": 20,
+   "take_idx": 37,
+   "cell": "A",
+   "cue": "late",
+   "ee_advance_mm": 58.91555242443491,
+   "toward_gain_mm": {
+    "0.5s": 0.01605142950278804,
+    "1s": 0.01605142950278804,
+    "2s": 0.01605142950278804,
+    "3s": 0.01605142950278804,
+    "5s": 0.01605142950278804,
+    "full": 0.01605142950278804
+   },
+   "post_window_s": 13.146921157836914,
+   "operator_issue": false,
+   "hold_confirming": false,
+   "role": "eval_only"
+  },
+  {
+   "subject": "D3_P1_Session",
+   "segment_idx": 29,
+   "take_idx": 36,
+   "cell": "A",
+   "cue": "early",
+   "ee_advance_mm": 0.914336360927605,
+   "toward_gain_mm": {
+    "0.5s": 0.00019494412617870882,
+    "1s": 0.00019494412617870882,
+    "2s": 0.00019494412617870882,
+    "3s": 0.00019494412617870882,
+    "5s": 0.00019494412617870882,
+    "full": 5.146563201919431
+   },
+   "post_window_s": 20.425657749176025,
+   "operator_issue": false,
+   "hold_confirming": true,
+   "role": "train"
+  },
+  {
+   "subject": "D3_P1_Session",
+   "segment_idx": 39,
+   "take_idx": 38,
+   "cell": "A",
+   "cue": "late",
+   "ee_advance_mm": 22.70367942900667,
+   "toward_gain_mm": {
+    "0.5s": 0.0,
+    "1s": 0.0,
+    "2s": 0.0,
+    "3s": 0.0,
+    "5s": 0.0,
+    "full": 117.80071801052327
+   },
+   "post_window_s": 13.330793380737305,
+   "operator_issue": false,
+   "hold_confirming": false,
+   "role": "eval_only"
+  },
+  {
+   "subject": "D3_P2_Session",
+   "segment_idx": 6,
+   "take_idx": 35,
+   "cell": "A",
+   "cue": "early",
+   "ee_advance_mm": 3.6266203437030486,
+   "toward_gain_mm": {
+    "0.5s": 0.006675960632913827,
+    "1s": 0.006675960632913827,
+    "2s": 0.2510778132199975,
+    "3s": 0.2510778132199975,
+    "5s": 0.2510778132199975,
+    "full": 0.2510778132199975
+   },
+   "post_window_s": 10.654992818832397,
+   "operator_issue": false,
+   "hold_confirming": true,
+   "role": "train"
+  },
+  {
+   "subject": "D3_P2_Session",
+   "segment_idx": 22,
+   "take_idx": 37,
+   "cell": "A",
+   "cue": "late",
+   "ee_advance_mm": 30.296955267571587,
+   "toward_gain_mm": {
+    "0.5s": 1.3898230694624552,
+    "1s": 1.3898230694624552,
+    "2s": 1.3898230694624552,
+    "3s": 1.3898230694624552,
+    "5s": 1.3898230694624552,
+    "full": 1.3898230694624552
+   },
+   "post_window_s": 73.01357674598694,
+   "operator_issue": false,
+   "hold_confirming": false,
+   "role": "eval_only"
+  },
+  {
+   "subject": "D3_P2_Session",
+   "segment_idx": 24,
+   "take_idx": 38,
+   "cell": "A",
+   "cue": "late",
+   "ee_advance_mm": 18.777678482398308,
+   "toward_gain_mm": {
+    "0.5s": 0.0,
+    "1s": 0.0,
+    "2s": 0.0,
+    "3s": 0.0,
+    "5s": 20.27568795487049,
+    "full": 23.10354738656534
+   },
+   "post_window_s": 11.000285148620605,
+   "operator_issue": false,
+   "hold_confirming": false,
+   "role": "eval_only"
+  },
+  {
+   "subject": "D3_P2_Session",
+   "segment_idx": 33,
+   "take_idx": 36,
+   "cell": "A",
+   "cue": "early",
+   "ee_advance_mm": 87.68399484488269,
+   "toward_gain_mm": {
+    "0.5s": 34.17631372212914,
+    "1s": 34.17631372212914,
+    "2s": 34.17631372212914,
+    "3s": 34.17631372212914,
+    "5s": 34.17631372212914,
+    "full": 34.17631372212914
+   },
+   "post_window_s": 43.35891389846802,
+   "operator_issue": true,
+   "hold_confirming": false,
+   "role": "drop"
+  },
+  {
+   "subject": "D3_P3_Session",
+   "segment_idx": 8,
+   "take_idx": 37,
+   "cell": "A",
+   "cue": "late",
+   "ee_advance_mm": 38.798945280095765,
+   "toward_gain_mm": {
+    "0.5s": 0.0,
+    "1s": 0.0,
+    "2s": 0.0,
+    "3s": 0.0,
+    "5s": 0.0,
+    "full": 0.0
+   },
+   "post_window_s": 9.382424354553223,
+   "operator_issue": false,
+   "hold_confirming": false,
+   "role": "eval_only"
+  },
+  {
+   "subject": "D3_P3_Session",
+   "segment_idx": 24,
+   "take_idx": 36,
+   "cell": "A",
+   "cue": "early",
+   "ee_advance_mm": 3.070964437772696,
+   "toward_gain_mm": {
+    "0.5s": 0.0006238790528702576,
+    "1s": 0.0006238790528702576,
+    "2s": 0.0009322142617166906,
+    "3s": 0.0009322142617166906,
+    "5s": 0.0009322142617166906,
+    "full": 0.0009322142617166906
+   },
+   "post_window_s": 9.703805446624756,
+   "operator_issue": false,
+   "hold_confirming": true,
+   "role": "train"
+  },
+  {
+   "subject": "D3_P3_Session",
+   "segment_idx": 32,
+   "take_idx": 38,
+   "cell": "A",
+   "cue": "late",
+   "ee_advance_mm": 14.306494687281576,
+   "toward_gain_mm": {
+    "0.5s": 0.0,
+    "1s": 0.0,
+    "2s": 0.0,
+    "3s": 0.0,
+    "5s": 0.0,
+    "full": 49.06315464119837
+   },
+   "post_window_s": 11.569069147109985,
+   "operator_issue": false,
+   "hold_confirming": false,
+   "role": "eval_only"
+  },
+  {
+   "subject": "D3_P3_Session",
+   "segment_idx": 42,
+   "take_idx": 35,
+   "cell": "A",
+   "cue": "early",
+   "ee_advance_mm": 1.645239345723903,
+   "toward_gain_mm": {
+    "0.5s": 5.931962308081129e-06,
+    "1s": 5.931962308081129e-06,
+    "2s": 5.931962308081129e-06,
+    "3s": 5.931962308081129e-06,
+    "5s": 74.70127052131251,
+    "full": 74.70127052131251
+   },
+   "post_window_s": 9.810926675796509,
+   "operator_issue": false,
+   "hold_confirming": true,
+   "role": "train"
+  },
+  {
+   "subject": "D3_P4_Session",
+   "segment_idx": 5,
+   "take_idx": 36,
+   "cell": "A",
+   "cue": "early",
+   "ee_advance_mm": 1.8774046799436397,
+   "toward_gain_mm": {
+    "0.5s": 0.001967245667391204,
+    "1s": 0.08013377111570227,
+    "2s": 0.6055890858985131,
+    "3s": 0.6055890858985131,
+    "5s": 34.280371354027615,
+    "full": 39.6097986822443
+   },
+   "post_window_s": 9.864706754684448,
+   "operator_issue": false,
+   "hold_confirming": true,
+   "role": "train"
+  },
+  {
+   "subject": "D3_P4_Session",
+   "segment_idx": 13,
+   "take_idx": 35,
+   "cell": "A",
+   "cue": "early",
+   "ee_advance_mm": 6.9445661550605395,
+   "toward_gain_mm": {
+    "0.5s": 0.0,
+    "1s": 0.0,
+    "2s": 0.09021236279177364,
+    "3s": 0.15085693695773023,
+    "5s": 0.15094145465242031,
+    "full": 0.15094145465242031
+   },
+   "post_window_s": 10.357922554016113,
+   "operator_issue": false,
+   "hold_confirming": true,
+   "role": "train"
+  },
+  {
+   "subject": "D3_P4_Session",
+   "segment_idx": 28,
+   "take_idx": 38,
+   "cell": "A",
+   "cue": "late",
+   "ee_advance_mm": 30.180912818879243,
+   "toward_gain_mm": {
+    "0.5s": 0.0,
+    "1s": 0.0,
+    "2s": 0.0,
+    "3s": 0.0,
+    "5s": 0.0,
+    "full": 0.0
+   },
+   "post_window_s": 10.564616680145264,
+   "operator_issue": false,
+   "hold_confirming": false,
+   "role": "eval_only"
+  },
+  {
+   "subject": "D3_P4_Session",
+   "segment_idx": 40,
+   "take_idx": 37,
+   "cell": "A",
+   "cue": "late",
+   "ee_advance_mm": 42.60423825650709,
+   "toward_gain_mm": {
+    "0.5s": 0.0,
+    "1s": 0.0,
+    "2s": 0.0,
+    "3s": 0.0,
+    "5s": 27.32877040087056,
+    "full": 27.32877040087056
+   },
+   "post_window_s": 10.38039255142212,
+   "operator_issue": false,
+   "hold_confirming": false,
+   "role": "eval_only"
+  },
+  {
+   "subject": "D3_P5_Session",
+   "segment_idx": 7,
+   "take_idx": 37,
+   "cell": "A",
+   "cue": "late",
+   "ee_advance_mm": 62.08937048301339,
+   "toward_gain_mm": {
+    "0.5s": 0.0,
+    "1s": 0.0,
+    "2s": 0.0,
+    "3s": 0.0,
+    "5s": 6.654105430888812,
+    "full": 6.654105430888812
+   },
+   "post_window_s": 10.056478023529053,
+   "operator_issue": false,
+   "hold_confirming": false,
+   "role": "eval_only"
+  },
+  {
+   "subject": "D3_P5_Session",
+   "segment_idx": 10,
+   "take_idx": 36,
+   "cell": "A",
+   "cue": "early",
+   "ee_advance_mm": 0.08980608716048119,
+   "toward_gain_mm": {
+    "0.5s": 0.0059354524165556736,
+    "1s": 0.006448906991168833,
+    "2s": 0.01125348400910232,
+    "3s": 0.01563531821877818,
+    "5s": 0.01563531821877818,
+    "full": 0.01563531821877818
+   },
+   "post_window_s": 11.873658418655396,
+   "operator_issue": false,
+   "hold_confirming": true,
+   "role": "train"
+  },
+  {
+   "subject": "D3_P5_Session",
+   "segment_idx": 24,
+   "take_idx": 38,
+   "cell": "A",
+   "cue": "late",
+   "ee_advance_mm": 37.607403160033044,
+   "toward_gain_mm": {
+    "0.5s": 0.0,
+    "1s": 0.0,
+    "2s": 0.0,
+    "3s": 0.0,
+    "5s": 0.0,
+    "full": 0.0
+   },
+   "post_window_s": 9.806570291519165,
+   "operator_issue": false,
+   "hold_confirming": false,
+   "role": "eval_only"
+  },
+  {
+   "subject": "D3_P5_Session",
+   "segment_idx": 37,
+   "take_idx": 35,
+   "cell": "A",
+   "cue": "early",
+   "ee_advance_mm": 78.91455133584256,
+   "toward_gain_mm": {
+    "0.5s": 53.923655779430234,
+    "1s": 53.923655779430234,
+    "2s": 53.923655779430234,
+    "3s": 53.923655779430234,
+    "5s": 53.923655779430234,
+    "full": 53.923655779430234
+   },
+   "post_window_s": 9.547543048858643,
+   "operator_issue": true,
+   "hold_confirming": false,
+   "role": "drop"
+  },
+  {
+   "subject": "D3_P6_Session",
+   "segment_idx": 1,
+   "take_idx": 38,
+   "cell": "A",
+   "cue": "late",
+   "ee_advance_mm": 16.423949961527587,
+   "toward_gain_mm": {
+    "0.5s": 3.598534713004195,
+    "1s": 3.598534713004195,
+    "2s": 3.598534713004195,
+    "3s": 3.598534713004195,
+    "5s": 3.598534713004195,
+    "full": 70.18041742958323
+   },
+   "post_window_s": 15.46180248260498,
+   "operator_issue": false,
+   "hold_confirming": false,
+   "role": "eval_only"
+  },
+  {
+   "subject": "D3_P6_Session",
+   "segment_idx": 14,
+   "take_idx": 37,
+   "cell": "A",
+   "cue": "late",
+   "ee_advance_mm": 17.123365169857685,
+   "toward_gain_mm": {
+    "0.5s": 0.0037849530379894247,
+    "1s": 0.0037849530379894247,
+    "2s": 0.0037849530379894247,
+    "3s": 0.0037849530379894247,
+    "5s": 0.0037849530379894247,
+    "full": 0.0037849530379894247
+   },
+   "post_window_s": 17.964489221572876,
+   "operator_issue": false,
+   "hold_confirming": false,
+   "role": "eval_only"
+  },
+  {
+   "subject": "D3_P6_Session",
+   "segment_idx": 15,
+   "take_idx": 35,
+   "cell": "A",
+   "cue": "early",
+   "ee_advance_mm": 4.21625023193093,
+   "toward_gain_mm": {
+    "0.5s": 0.0,
+    "1s": 0.0,
+    "2s": 0.0,
+    "3s": 0.0,
+    "5s": 6.9030366813058075,
+    "full": 6.9030366813058075
+   },
+   "post_window_s": 13.39480996131897,
+   "operator_issue": false,
+   "hold_confirming": true,
+   "role": "train"
+  },
+  {
+   "subject": "D3_P6_Session",
+   "segment_idx": 28,
+   "take_idx": 36,
+   "cell": "A",
+   "cue": "early",
+   "ee_advance_mm": 0.28893317796242857,
+   "toward_gain_mm": {
+    "0.5s": 8.582620006964553e-05,
+    "1s": 8.582620006964553e-05,
+    "2s": 8.582620006964553e-05,
+    "3s": 8.582620006964553e-05,
+    "5s": 0.6068085021019076,
+    "full": 0.6068085021019076
+   },
+   "post_window_s": 11.337879419326782,
+   "operator_issue": false,
+   "hold_confirming": true,
+   "role": "train"
+  },
+  {
+   "subject": "D3_P7_Session",
+   "segment_idx": 4,
+   "take_idx": 35,
+   "cell": "A",
+   "cue": "early",
+   "ee_advance_mm": 2.1490312480931286,
+   "toward_gain_mm": {
+    "0.5s": 0.016162626869587,
+    "1s": 0.016162626869587,
+    "2s": 0.6415157850319435,
+    "3s": 0.7160086708021742,
+    "5s": 0.7190953694308808,
+    "full": 0.7190953694308808
+   },
+   "post_window_s": 9.594944477081299,
+   "operator_issue": false,
+   "hold_confirming": true,
+   "role": "train"
+  },
+  {
+   "subject": "D3_P7_Session",
+   "segment_idx": 20,
+   "take_idx": 38,
+   "cell": "A",
+   "cue": "late",
+   "ee_advance_mm": 29.676000499987563,
+   "toward_gain_mm": {
+    "0.5s": 0.0013500294441257665,
+    "1s": 0.0013500294441257665,
+    "2s": 0.0013500294441257665,
+    "3s": 0.0013500294441257665,
+    "5s": 8.493290033468263,
+    "full": 12.925378967064525
+   },
+   "post_window_s": 9.786736488342285,
+   "operator_issue": false,
+   "hold_confirming": false,
+   "role": "eval_only"
+  },
+  {
+   "subject": "D3_P7_Session",
+   "segment_idx": 29,
+   "take_idx": 37,
+   "cell": "A",
+   "cue": "late",
+   "ee_advance_mm": 36.54055701446815,
+   "toward_gain_mm": {
+    "0.5s": 3.661804137808108,
+    "1s": 3.661804137808108,
+    "2s": 3.661804137808108,
+    "3s": 3.661804137808108,
+    "5s": 3.661804137808108,
+    "full": 3.661804137808108
+   },
+   "post_window_s": 10.05721116065979,
+   "operator_issue": false,
+   "hold_confirming": false,
+   "role": "eval_only"
+  },
+  {
+   "subject": "D3_P7_Session",
+   "segment_idx": 37,
+   "take_idx": 36,
+   "cell": "A",
+   "cue": "early",
+   "ee_advance_mm": 0.6878773753748285,
+   "toward_gain_mm": {
+    "0.5s": 0.00010611030651150322,
+    "1s": 0.0002400452388190144,
+    "2s": 0.0002400452388190144,
+    "3s": 0.0002400452388190144,
+    "5s": 0.0002400452388190144,
+    "full": 48.89209492793063
+   },
+   "post_window_s": 11.872656106948853,
+   "operator_issue": false,
+   "hold_confirming": true,
+   "role": "train"
+  },
+  {
+   "subject": "D3_P8_Session",
+   "segment_idx": 18,
+   "take_idx": 38,
+   "cell": "A",
+   "cue": "late",
+   "ee_advance_mm": 41.544234075662914,
+   "toward_gain_mm": {
+    "0.5s": 0.0,
+    "1s": 0.0,
+    "2s": 0.0,
+    "3s": 0.0,
+    "5s": 0.0,
+    "full": 0.0
+   },
+   "post_window_s": 15.28922724723816,
+   "operator_issue": false,
+   "hold_confirming": false,
+   "role": "eval_only"
+  },
+  {
+   "subject": "D3_P8_Session",
+   "segment_idx": 19,
+   "take_idx": 36,
+   "cell": "A",
+   "cue": "early",
+   "ee_advance_mm": 2.6216814890753364,
+   "toward_gain_mm": {
+    "0.5s": 0.0,
+    "1s": 0.0,
+    "2s": 0.0,
+    "3s": 0.0,
+    "5s": 0.06223979189208312,
+    "full": 0.06223979189208312
+   },
+   "post_window_s": 11.683855533599854,
+   "operator_issue": false,
+   "hold_confirming": true,
+   "role": "train"
+  },
+  {
+   "subject": "D3_P8_Session",
+   "segment_idx": 21,
+   "take_idx": 35,
+   "cell": "A",
+   "cue": "early",
+   "ee_advance_mm": 19.272088595503853,
+   "toward_gain_mm": {
+    "0.5s": 5.8328996212608786e-05,
+    "1s": 5.8328996212608786e-05,
+    "2s": 5.8328996212608786e-05,
+    "3s": 5.8328996212608786e-05,
+    "5s": 0.00010049752185992133,
+    "full": 0.024340485907456966
+   },
+   "post_window_s": 100.4386932849884,
+   "operator_issue": false,
+   "hold_confirming": false,
+   "role": "eval_only"
+  },
+  {
+   "subject": "D3_P8_Session",
+   "segment_idx": 31,
+   "take_idx": 37,
+   "cell": "A",
+   "cue": "late",
+   "ee_advance_mm": 18.324838542343436,
+   "toward_gain_mm": {
+    "0.5s": 0.0,
+    "1s": 0.0,
+    "2s": 0.0,
+    "3s": 0.0,
+    "5s": 3.3869787897758545,
+    "full": 5.41970612682792
+   },
+   "post_window_s": 9.494312763214111,
+   "operator_issue": false,
+   "hold_confirming": false,
+   "role": "eval_only"
+  }
+ ]
+}

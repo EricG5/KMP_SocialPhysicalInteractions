@@ -1,0 +1,316 @@
+{
+ "test": "D3 \u2014 training-ORDER floor for the CONJUNCTION `arr \u2227 face`",
+ "status": "the floor \u00a7117's PRIMARY metric was quoted without  |  RE-CUT at the frozen combined force+spatial contact instant",
+ "frozen": {
+  "manipulation": "same training demos, different ORDER; nothing else",
+  "must_be": "zero",
+  "n_shuffles": 5,
+  "seed": 20260823,
+  "arm": "kmp_gated",
+  "why": "\u00a7104 measured floors for RMSE / on-face / covariance; \u00a7111.1 for never_arrives (20.51 pts on P4). The CONJUNCTION contains never_arrives and had no floor at all",
+  "gate": "the \u00a7104 metrics must reproduce order_dependence_n8.json EXACTLY \u2014 this module changes no fit, it reads a quantity _fold previously aggregated away"
+ },
+ "folds": {
+  "D3_P1_Session": {
+   "loader_order": 7.1429,
+   "mean": 8.7302,
+   "spread": 2.381,
+   "sd": 1.2295,
+   "values": [
+    7.1429,
+    9.5238,
+    9.5238,
+    9.5238,
+    9.5238,
+    7.1429
+   ]
+  },
+  "D3_P2_Session": {
+   "loader_order": 65.8537,
+   "mean": 65.4472,
+   "spread": 4.878,
+   "sd": 1.836,
+   "values": [
+    68.2927,
+    63.4146,
+    65.8537,
+    65.8537,
+    63.4146,
+    65.8537
+   ]
+  },
+  "D3_P3_Session": {
+   "loader_order": 71.4286,
+   "mean": 75.7937,
+   "spread": 7.1429,
+   "sd": 3.5047,
+   "values": [
+    78.5714,
+    78.5714,
+    71.4286,
+    78.5714,
+    76.1905,
+    71.4286
+   ]
+  },
+  "D3_P4_Session": {
+   "loader_order": 30.9524,
+   "mean": 25.7937,
+   "spread": 9.5238,
+   "sd": 3.1647,
+   "values": [
+    26.1905,
+    26.1905,
+    23.8095,
+    26.1905,
+    21.4286,
+    30.9524
+   ]
+  },
+  "D3_P5_Session": {
+   "loader_order": 4.878,
+   "mean": 4.065,
+   "spread": 4.878,
+   "sd": 1.9915,
+   "values": [
+    2.439,
+    7.3171,
+    4.878,
+    2.439,
+    2.439,
+    4.878
+   ]
+  },
+  "D3_P6_Session": {
+   "loader_order": 50.0,
+   "mean": 42.0635,
+   "spread": 16.6667,
+   "sd": 7.0093,
+   "values": [
+    33.3333,
+    40.4762,
+    42.8571,
+    50.0,
+    35.7143,
+    50.0
+   ]
+  },
+  "D3_P7_Session": {
+   "loader_order": 38.0952,
+   "mean": 27.7778,
+   "spread": 16.6667,
+   "sd": 5.5669,
+   "values": [
+    26.1905,
+    28.5714,
+    21.4286,
+    26.1905,
+    26.1905,
+    38.0952
+   ]
+  },
+  "D3_P8_Session": {
+   "loader_order": 24.3902,
+   "mean": 20.3252,
+   "spread": 14.6341,
+   "sd": 5.7027,
+   "values": [
+    24.3902,
+    12.1951,
+    17.0732,
+    17.0732,
+    26.8293,
+    24.3902
+   ]
+  }
+ },
+ "reproduction_gate": {
+  "what": "\u00a7104 metrics vs order_dependence_n8.json, per fold",
+  "worst_abs_delta": 9.699999999999989,
+  "passes": false,
+  "rows": [
+   {
+    "subject": "D3_P1_Session",
+    "key": "rmse_approach_mm",
+    "got": 18.5149,
+    "want": 23.9577
+   },
+   {
+    "subject": "D3_P1_Session",
+    "key": "on_face_pct",
+    "got": 90.5,
+    "want": 92.9
+   },
+   {
+    "subject": "D3_P1_Session",
+    "key": "cov_median",
+    "got": 0.0606,
+    "want": 0.1049
+   },
+   {
+    "subject": "D3_P2_Session",
+    "key": "rmse_approach_mm",
+    "got": 18.6633,
+    "want": 21.0157
+   },
+   {
+    "subject": "D3_P2_Session",
+    "key": "on_face_pct",
+    "got": 97.6,
+    "want": 97.6
+   },
+   {
+    "subject": "D3_P2_Session",
+    "key": "cov_median",
+    "got": 0.2856,
+    "want": 0.4563
+   },
+   {
+    "subject": "D3_P3_Session",
+    "key": "rmse_approach_mm",
+    "got": 20.8742,
+    "want": 20.0266
+   },
+   {
+    "subject": "D3_P3_Session",
+    "key": "on_face_pct",
+    "got": 95.2,
+    "want": 95.2
+   },
+   {
+    "subject": "D3_P3_Session",
+    "key": "cov_median",
+    "got": 0.0962,
+    "want": 0.1294
+   },
+   {
+    "subject": "D3_P4_Session",
+    "key": "rmse_approach_mm",
+    "got": 23.725,
+    "want": 30.3339
+   },
+   {
+    "subject": "D3_P4_Session",
+    "key": "on_face_pct",
+    "got": 97.6,
+    "want": 100.0
+   },
+   {
+    "subject": "D3_P4_Session",
+    "key": "cov_median",
+    "got": 0.0196,
+    "want": 0.0746
+   },
+   {
+    "subject": "D3_P5_Session",
+    "key": "rmse_approach_mm",
+    "got": 26.5407,
+    "want": 35.2409
+   },
+   {
+    "subject": "D3_P5_Session",
+    "key": "on_face_pct",
+    "got": 85.4,
+    "want": 95.1
+   },
+   {
+    "subject": "D3_P5_Session",
+    "key": "cov_median",
+    "got": 0.039,
+    "want": 0.0672
+   },
+   {
+    "subject": "D3_P6_Session",
+    "key": "rmse_approach_mm",
+    "got": 19.706,
+    "want": 25.276
+   },
+   {
+    "subject": "D3_P6_Session",
+    "key": "on_face_pct",
+    "got": 85.7,
+    "want": 85.7
+   },
+   {
+    "subject": "D3_P6_Session",
+    "key": "cov_median",
+    "got": 0.0153,
+    "want": 0.0396
+   },
+   {
+    "subject": "D3_P7_Session",
+    "key": "rmse_approach_mm",
+    "got": 19.298,
+    "want": 21.6861
+   },
+   {
+    "subject": "D3_P7_Session",
+    "key": "on_face_pct",
+    "got": 88.1,
+    "want": 90.5
+   },
+   {
+    "subject": "D3_P7_Session",
+    "key": "cov_median",
+    "got": 0.0289,
+    "want": 0.0389
+   },
+   {
+    "subject": "D3_P8_Session",
+    "key": "rmse_approach_mm",
+    "got": 21.1121,
+    "want": 25.0842
+   },
+   {
+    "subject": "D3_P8_Session",
+    "key": "on_face_pct",
+    "got": 97.6,
+    "want": 97.6
+   },
+   {
+    "subject": "D3_P8_Session",
+    "key": "cov_median",
+    "got": 0.9007,
+    "want": 0.9749
+   }
+  ]
+ },
+ "resolution_floor": {
+  "arr_and_face_pct": {
+   "max_spread": 16.67,
+   "median_spread": 8.33,
+   "per_fold": {
+    "D3_P1_Session": 2.381,
+    "D3_P2_Session": 4.878,
+    "D3_P3_Session": 7.1429,
+    "D3_P4_Session": 9.5238,
+    "D3_P5_Session": 4.878,
+    "D3_P6_Session": 16.6667,
+    "D3_P7_Session": 16.6667,
+    "D3_P8_Session": 14.6341
+   }
+  },
+  "reading": "\u2691 Quote a per-fold `arr \u2227 face` delta ONLY where it exceeds THAT fold's spread. A pooled floor hides heterogeneity \u2014 \u00a789's within-fold-vs-pooled lesson, and \u00a7111.1's on the component metric."
+ },
+ "cut": {
+  "instrument": "experiments/d3_contact_cut.py",
+  "frozen": {
+   "rule": "t_contact = min(t_FT_rate_onset, t_fist_deepest), gated on an F/T impulse > 8 N",
+   "ft_threshold_n": 8.0,
+   "ft_source": "export README \u00a70 (280/280 non-A, 0/28 aborts)",
+   "axis": "demonstrated prop +z at the SHIPPED t*; the fist closes along -n",
+   "min_frames": 3,
+   "frozen_on": "2026-09-04",
+   "gates": {
+    "G2_fist_closing_pct": 100.0,
+    "G3_ee_backoff_pct": 0.0,
+    "G4_truncation_p90_mm": 5.0,
+    "G5_sep_band_mm": [
+     50.0,
+     90.0
+    ]
+   }
+  },
+  "shipped_comparator": "notes/d3/conj_floor.json"
+ }
+}

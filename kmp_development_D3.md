@@ -19,7 +19,7 @@
 > came from, banners intact. Only the index's *file* column changed. ⛔ **Numbering stays global
 > and permanent**; the `file` column below is the only place that says where a `§NN` lives.
 
-## §-INDEX — all 132 sections, their status, and which of FOUR files holds them
+## §-INDEX — all 128 sections, their status, and which of FOUR files holds them
 
 > **Read this before resolving any `§NN`.** Numbering is **global and permanent across all four
 > files** — a section keeps its number wherever it lives, and new work **appends to `kmp_development_D3.md`, from §126 onward**. Never renumber: `CLAUDE.md`, `notes/`, the commit history and the
@@ -155,6 +155,9 @@
 | **§123** | **D3** | **LIVE** | ⚑ **W-KNN-GAP — the gap channel given to the k-NN with its OWN `k`. k-NN input parity is now COMPLETE and nothing beats `P0 [sep, closing]` raw.** Best gap **+0.30 pts** against a 3.59 floor, **positive on 2 of 8 folds** with a 10.0 pt pairing spread — noise with a sign. ⚑ **§117.3 was right for a partly wrong reason:** tuning `k` lifts the **CONTROL** 1.3 pts and halves the gain (+0.6 → +0.3) — **a handicapped control biases, it does not merely add noise.** ⚑ **N3 falsified: §122's "weight is nothing" is a property of the VELOCITY CHANNEL, not of the k-NN** — gap scale spans **19.7 pts**, so §116.2 extends intact. ⚑ **N2 falsified informatively: `k*` RISES with gap scale** (21 → 89) because `gap` is a function of the arm's own output, so `k` becomes a **loop-gain damper**. ⛔ §118.3's abort failure is NOT re-tested; nothing adopted. §77 instance 27 |
 | **§124** | **D3** | **LIVE** | **W-GATE-AUDIT — a reflexive coverage audit of every reproduction gate in §99–§123. VERIFICATION ONLY; nothing moves.** **36 gates across 23 artifacts, all opened; every one reconciles and no conclusion changes.** ⚑ §120.1's G1 reconciles **exactly** to its pre-registered 440 = 40 takes × 11 metrics, complete on both sides — the defect was an unstated denominator, not the gate. ⚑ **G1 was RE-POINTED**: the order's Arm-B G1 never ran (Arm B was superseded by Arm C). ⚑ **`segment_idx` alone appears in three joins and is safe in all three** — each is subject-scoped; the key was never the defect, **the key's scope not matching the join's** is. ⚠ One AT RISK (§121.1's G9, a control nothing depends on). ⚑ **Only 4 of 36 gates make coverage part of `passes`** — build that in from the start on the next corpus |
 | **§125** | **D3** | **LIVE** | ⚑ **W-PERSON-ARRIVAL — the person curve on the PRIMARY metric.** §108.2's *"flat past k = 3"* **SURVIVES for the KMP** (−1.33 natural / +2.97 VM, floor 3.59) and **FAILS for the k-NN** (+5.70 k3→7, +12.26 k1→7) — the saturation is **ESTIMATOR-specific, not metric-specific**, so a recruitment call from §108.2 **under-recruits for the arm that wins**. ⚑ **Bodies buy ALIGNMENT, not REACH:** `on-face` +7.3 while `arrives` **−1.5**; the reach/alignment divergence SHRINKS to **0.0**. `place`/`v*` inside their floors. ⛔ **No crossing** — the k-NN leads wherever anything is resolvable. ⛔ Worst fold **P5 = 37.5**; KMP **10.3 pts BELOW the human** on `arr∧face`. ⚑ **The k=1 degenerate gate was mis-SCOPED** (budget 29 ≠ median 36) — re-scoped it passes **0.000e+00 over 336** |
+| **§126** | **D3** | **LIVE** | ⚑ **W-KNN-NODE — the deployable k-NN node, its export artifact and six gates. BUILD + GATE; nothing evaluated, nothing adopted.** Ships `exports/knn_runtime/`: **289/352 admitted takes, 8 bodies, 65 339 stored frames, 3.66 MB, 28 ms load**. ⚑ **DECISION 1 — `k = 100` ABSOLUTE, declared arbitrary:** the pool grows **1.1429×**, so the fraction falls 0.0017491 → 0.0015305 and the fraction-preserving **k = 114** is recorded as not taken; ⛔ re-sweeping `k` on the 8-body store is test-set tuning with no held-out data left. ⚑ **DECISION 2 — ship the full corpus:** §121.5's curation gain is **ESTIMATOR-SPECIFIC** (KMP +9.1, k-NN flat). ⚑ **The raw metric's channel shares REPRODUCE §122.1 on a pool it never saw** (49.24/45.82/1.12/3.82) — corpus-lucky, shipped as such. **Six gates, coverage inside `passes`:** G0 estimator equivalence **0.000e+00**, G1 streaming **2.22e-16 m over 48/48 takes and 23 650/23 650 rows, symmetric difference ∅**, G2 byte-identical, G3 p99 **0.093 ms = 2.2 % of cycle**, G4 **3 of 4 paths, the 4th DECLARED not exercisable**, G5 reported-not-pass/fail. ⚑ **G4 FOUND A LIVE CRASH IN BOTH ARMS** — a non-finite fist pose **raises** inside the k-NN control loop and propagated NaN on the KMP; guarded above the estimator, KMP gate unchanged at 1.849e-14. ⚑ **G5's two halves rank the arms OPPOSITELY:** the k-NN crosses the clamp more often (16.2 vs 12.8 %) with a worst command **less than half** (7.11 vs 15.75 m/s). ⚑ **Preflight rebuilt — the declaring rule picks DIFFERENT takes (2 of 6 overlap)**; jerk ratio **×19.85 median / ×52.99 worst at 240 Hz**, ⛔ **§115.1's ×11.4/×41.6 do NOT transfer** and the deployed arm is the rougher one. ⚑ **An exact agreement with §118.3 was a WRONG CAVEAT, now a PASSING reproduction gate** |
+| **§127** | **D3** | **LIVE** | ⚑ **W-FT-CUT — the contact cut was landing AFTER the bump.** The shipped cut is a 3-D closest approach on a marker ~64 mm behind the face (D2 §84), so it lands at the END of the contact dwell — **34 %** of admitted bumps carry > 200 ms of post-contact frames, violating D2-9 #11. New FROZEN instrument `d3_contact_cut.py`: `t = min(t_FT_onset, t_fist_deepest)` gated on an F/T impulse > 8 N, 5/5 gates. ⛔ **NEITHER channel alone works** — F/T alone leaves P4 receding, spatial alone cannot separate aborts. ⚑ **HEADLINE: the demonstration does NOT back off** — retreating **27.8 % → 0.3 %**, `v*` **0.145 → 0.234 m/s**, `v_peak` unchanged. ⛔ And the models are indicted: `v*` goes **NEGATIVE** (KMP −0.032, k-NN −0.051), retreating **61 %/59 %** — §92's phase fault WIDENS and `frac_of_demo_v_star` is no longer a fraction. ⚑ LOSO re-fit (harness gate 288 @ 2.1e-09): **nothing improved** — RMSE fell for `hold` too, margin over the null **−9.8 mm**, `frac_err` flat-to-worse, `never_arrives` **58 %** (new reference, NOT differenced, §82), on-face deltas INSIDE a control spread that doubled to 12.5 pts. ⛔ **§117's closing-axis distinction DIES** (KMP↔k-NN `along_mm` gap 6.96 → 0.44 mm; `reached_pct` an exact tie). ⚑ Pre-registration **FALSIFIED** — cleaning training did NOT help, so the retreat is intrinsic to the map. ⚑ Re-cut makes `correspondence_gmr_reference`'s order floor WORSE (cov −0.744); the covariance rise is real only on `invariant` (0.227 → **0.546**) — the one result the re-cut strengthens  ⚑ **DEFINITIVE RE-RUN DONE 2026-09-04 (§127.15): strict 4-gate pool 309/352, train 288, ALL 8 GATES PASS — and the pre-registered prediction FAILS A SECOND TIME.** Both models arrive with **NEGATIVE** `v*` (KMP −0.039, k-NN −0.045) retreating **~60 %** against the demonstration's **+0.234 / 0.3 %**, so **the retreat is INTRINSIC to the map, not taught by the excluded takes**. RMSE falls only because the window shortened (`hold` −13.3 mm vs KMP −3.9; `frac_err` **worse**). Both stop-and-look controls clean (`hold` and demo on-face unmoved). ⛔ The KMP's +0.6 pt gain is INSIDE its 2.5-pt order floor. ⚑ **§127.18–§127.20 audit the metric itself:** conditioning on ARRIVAL makes `v*` WORSE (the retreat is real, not lag); it is a **PHASE** fault (every model's `v_peak` EXCEEDS the human's while survival is NEGATIVE; the human contacts at **98 %** of its own peak); and the honest physical description is **"peaks ~60 ms early, eases back ~6 mm"**, not "arrives retreating" — so **`apex_lead_ms` + `backoff_mm` become PRIMARY and `v*` is DEMOTED to continuity** |
+| **§128** | **D3** | **LIVE** | ⚑ **THE CONTACT METRICS WERE MIS-REFERENCED — raised by Eric, and the metric set is REDEFINED.** The **demonstration** failed its own arrival bar on **21 %** of takes while gate G1 proves an F/T impulse on **280/280** — both cannot be true. Failures are a **THRESHOLD** (median 6.48 mm short, continuous −29→+24 mm, **no bimodality**), not a miss. ⛔ **`arr∧face` scores its two halves against two DIFFERENT references** — `on-face` on the per-subject LATCH, `arrival` on a corpus-mean DEMO-DERIVED one (D2 §82 forbids swapping; this uses **both at once**). ⚑ **The LATCH reference is ACCURATE and that is why it scores 50 %** (`min_gap` median **−0.22 mm** — an instrument validation); the shipped reference reads 79 % only by being **~13 mm biased generous**. ⛔ *"Make the demo read 100 %"* is reachable only by bias or by the circular oracle — **a positive control true by construction is not a control**. ⚑ **`on-face %` REWARDS CENTRAL TENDENCY:** the KMP has a larger median margin **and a smaller spread (7.34 vs 8.57)** than the demonstrations it was fitted to — arithmetic, not skill — so it **structurally cannot rank a model against its own ground truth**. ⛔ Hypothesis FALSIFIED: `eval_instant`'s two-branch rule is **not** asymmetric (demo −0.31 pts) — but the demonstration crosses the face plane on only **55.94 %** of takes, so 91.25 % is ~54 % landings + ~37 % argmin rescues. ✅ **THE FIX — a per-person contact ENVELOPE from force-verified contacts:** the static press **does not predict the dynamic bump** (centroid **−11.1 mm vertical, same sign on all 8 subjects**, eating **44 %** of a ±25 mm axis); **the stated bounds are CONSERVATIVE on 3 of 4** scorable subjects, so `accept %` 56.9 is the band's fault; scatter is **within-person** (9.8/8.5) not between (3.1/7.1). LOTO coverage 75.9/88.1/95.9/97.5 at k=1.5/2/2.5/3, and ⚑ **THE ORDERING IS RESTORED AT EVERY k** (k=2.5: **demo 95.6**, kmp 78.4, knn 74.7, `dist` 53.4, `hold` 23.8) with the KMP **17.2 pts BELOW the human**. ⚑ **ASYMMETRIC DECISION: the envelope REPLACES placement and RETIRES the arrival rate** — on the normal axis there is **no offset to remove** (median −1.13 mm) and the residual is **pure dispersion** (sd 13, tail +35), so no rate can work there. ⛔ **§127.12's constant sweep was ONE INSTANCE, NOT THE CLASS** — stale measured floors remain in `d3_person_arrival`, `d3_knn_gap`, `d3_lowdata_curve` and **`d3_phase_volume` itself**, so every "inside the floor" verdict is judged on the retired cut. ⚠ Bug: `crossing_time`'s **boundary-exact** `g <= 0.0` silently censors **44/320** takes. **Authorises a RE-EVALUATION (44 scripts, 63 artifacts, 54 citations) with `k = 2` frozen by convention, order floors RE-MEASURED first, and D2 comparability accepted as DEAD**. ⚑ **§128.8 fixes the REPORTED SET** — `place_mm` (signed pair, not the magnitude), `along_mm` (an UPPER BOUND on lag, with `short_pct` **70 %** attached), jerk (**60 AND 240 Hz**, and COMMANDED-not-executed), terminal velocity (`apex_lead_ms` + `backoff_mm` as a PAIR), and the envelope — kept because it is the **ONLY** one of them on which the **DEMONSTRATION can be scored**. ⚑ **§128.9 MEASURES THE ORDER FLOOR for that set** (8 folds × 6 fits): ⛔ *"models beat the human on on-face"* is **3.75 pts against a 5.00 max floor — never resolvable in EITHER direction**, so the floor retires it independently of §128.3's mechanism; ⚠ **`jerk240`'s floor is large** (1971/3077) — ⛔ **but §128.9's first reading, *"unusable"*, was WRONG and is corrected in place: it judged the floor without computing the effect (§77 inside the section that catalogues §77). Measured, the gap **4307.9 CLEARS the 3076.7 floor at 1.40×**; ⚠ **`apex_lead_ms`'s max floor 58.3 ms EQUALS §127.20's 58.3 ms effect** — pooled only, never per fold; ⚑ the stale `place_mm` floor 3.45 was **over-conservative** (true 1.69/3.60) so old nulls **move in both directions**. ✅ Robust: `survival`, `v_star`, `backoff_mm`, `along_mm`-vs-zero and the **envelope gap 18.1 pts at the frozen k=2**. ⛔ **No KMP-vs-k-NN placement or closing-axis claim clears any floor**. ⚑ **§128.10 — a MATCHED low-pass is REFUSED, and the demonstration's own column proves it:** filtered identically across every arm, the unfitted demonstration's `j60` goes **24.3 → 17.5 → 12.7 → 21.8 → 25.8** — it FALLS then **RISES**, so **below ~12 Hz the filter ADDS jerk** and the statistic measures the filter. Best gap/floor under any cutoff (1.52 @ 20 Hz) ≈ unfiltered (1.40/1.55), so filtering buys nothing. ✅ **Unfiltered, BOTH bands clear** (`j60` 1.55×, `j240` 1.40×) — pooled only. ⚑ Smoothing would have made the model look **worse** (ratio 5.49 → 6.29), and had §91 been broken by smoothing only the model, 8 Hz would have read as a dramatic win that is **pure artifact** |
 
 ---
 
@@ -4559,3 +4562,1362 @@ exactly the budget, i.e. P1 alone, 7 folds × 8 arms × 6 metrics — the gate *
   perfect on everything it reaches. **The 23 % never-arrives is a phase fault (§92/§96), and
   §125 is now direct evidence that more bodies is the wrong lever for it.**
 * ⛔ **Nothing is adopted and no shipped number moves.** `P0 [sep, closing]` still ships.
+
+---
+
+## §126 — W-KNN-NODE: the deployable k-NN node, its export artifact, and six gates. ⚑ Two declared decisions, and a crash the refusal gate found
+
+**Work order:** `KNN_ROS2_Development.md`, frozen before any code.
+**Artifacts:** `notes/d3/export_knn.json`, `notes/d3/knn_pipeline_gate.json`,
+`notes/d3/preflight_pack_knn.json`. **Shippable directory:** `exports/knn_runtime/`.
+**Scripts:** `experiments/d3_export_knn.py`, `d3_export_replay_knn.py`,
+`d3_knn_pipeline_gate.py`, `d3_preflight_pack_knn.py` — all **siblings**; no existing
+exporter, fixture builder or gate was modified.
+
+⛔ **BUILD + GATE. Nothing here evaluates, sweeps, tunes or adopts.** Every configuration
+choice was made by §118–§125 and is transcribed, not re-derived. ⛔ **COMMANDED, not executed
+(§78)** binds on every number below.
+
+### §126.0 — What ships, and the one property that is unique to this family
+
+`exports/knn_runtime/` — the store (`store_x` `(65339,4)`, `store_y` `(65339,3)`), a manifest
+carrying every constant and both decisions, a README, 8 LOSO fold stores, a 48-take replay
+fixture and the preflight pack. **The node loads that directory and nothing else**: no
+`robInfLib`, no fit module, no analysis stack.
+
+The deployment case is three findings, and only the third is unique to the estimator family:
+§118.1 (the k-NN dominates on `arr∧face` across `k = 10…400`), §125 (the person curve saturates
+for the KMP and **does not** for the k-NN), and ⚑ **§119.1 — its commands are a convex
+combination of demonstrated targets and provably cannot leave their envelope.**
+⛔ **Bounded by the demonstrations is NOT bounded by a safety envelope**; §118.3's independent
+bar is unchanged and nothing here substitutes for it.
+
+⛔ **Safety checks are deliberately absent.** Velocity/accel/jerk limits, workspace cages, force
+limits and E-stop logic belong to the robot workspace. The node **reports** commanded speed and
+mean neighbour distance so that envelope can read them, and **clamps nothing** — silently
+clipping is how COMMANDED and EXECUTED drift apart.
+
+### §126.1 ⚑ DECISION 1 — `k` on an 8-body store. Declared arbitrary, not fitted
+
+`k = 100` was selected on 7-body LOSO folds. Measured here, those pools are **53 921–59 143
+frames (mean 57 171.6)** from 247–260 takes — confirming §118.1's *"~5.9 × 10⁴ frames from ~250
+takes"*. The deployed store is **65 339 frames**, a pool **1.1429×** larger, so `k = 100` falls
+from a fraction of **0.0017491** to **0.0015305**. The fraction-preserving alternative is
+**k = 114.29 → 114**.
+
+**Adopted: `k = 100`, ABSOLUTE. Recorded as considered and not taken: `k = 114`.**
+
+§121.7 established that **neither** the absolute `k` **nor** `k/pool` is invariant across volume,
+so there is no free answer and no principled interpolation. The absolute value is the one that
+was actually selected and scored; the fraction-preserving one was **never scored at any volume**.
+⛔ **Re-sweeping `k` on the 8-body store to choose between them is test-set tuning with no
+held-out data left, and was NOT done.** ⚑ **A declared arbitrary choice between two defensible
+values is admissible; a fitted one is not.**
+
+⚠ **The residual risk, stated rather than argued away.** The 14 % growth is small against the
+band the selection rule ranged over — `k = 21…100`, a 4.8× span, arrival flat throughout at
+**1.6 pts** against the **3.59** pooled floor (§117.1) — so both candidates sit inside the flat
+region *as measured at 7 bodies*. That is an argument the choice does not matter much. ⛔ **It is
+not evidence that it does not matter**, which would require the sweep this decision declines to
+run.
+
+⚑ **Transcription note for anyone citing the selection rule.** The band `k = 21 → 100` spans two
+tables: **k = 21** is §122.1's best-of-grid `k*` for this exact raw-metric arm (`arr∧face` 88.8,
+jerk@60 924), while **89.1 / 87.5** are §118.1's `k = 50` / `k = 100` (jerk 717 / 575). The rule
+holds — arrival cannot separate the band, smoothness can, and it selects the top — but it is
+**two sources, not one continuous sweep**, and should be cited as such.
+
+### §126.2 ⚑ DECISION 2 — the full corpus ships, uncurated, and the reason is ESTIMATOR-SPECIFIC
+
+§121.5 found the KMP scores **9.1 pts higher** on 14 bounds-selected takes than on all 253, while
+**the k-NN is flat** (87.5 → 89.1). The mechanism is §86's: a KMP fits a **global** map, so one
+poor demonstration corrupts its hold region everywhere; a k-NN averages **locally** and outvotes
+outliers — the same asymmetry §86 measured as training hygiene worth **+1.1** to the KMP and
+**0.0** to the k-NN. ⚑ **The curation case does not transfer to the arm being deployed.**
+
+⛔ **This is a reason not to curate BEYOND the standing admission gate — not a reason to bypass
+it.** The §102 gate **is** applied, to TRAINING only, per §86: **289 of 352 takes**, 8 bodies.
+⚠ And §121.5 is a **hypothesis, not a finding** (one deterministic cell, no draw spread,
+neighbouring volumes unsupportive); it is cited only for the direction it rules out, which is the
+direction this decision declines to take anyway.
+
+### §126.3 ⚑ The raw metric reproduces §122.1's channel shares on a pool it never saw
+
+Measured on the deployed 8-body store: **`sep_x` 49.24 / `sep_z` 45.82 / `sep_y` 1.12 /
+`τ·closing` 3.82 %** — against §122.1's **49.2 / 45.8 / 1.1 / 3.8**, measured independently on
+the 7-body fold pools. **The corpus-lucky down-weighting of the sparse lateral channel survives
+the move to 8 bodies**, which was not guaranteed and is now measured rather than assumed.
+
+⛔ **Shipped as luck, and documented as luck.** Do not standardise (−7.2 pts, §122.2), do not
+distance-weight (−6.2, §122.1), and do not "clean up" the shares. ⛔ And the velocity channel's
+3.8 % is **not** inertness: removing it costs **8.1 pts**, doubles jerk and drives `v*`
+**negative** (§122.3). **Presence matters; weight above zero does not.** Both halves of
+"load-bearing *and* lucky" have to survive into the next corpus, where the luck may not.
+
+### §126.4 — The six gates, each with its own coverage
+
+⚑ **Written the way §124 asked for and only 4 of 36 prior gates were:** coverage is part of
+`passes`, not a sentence beside it.
+
+| gate | what | coverage | result |
+|---|---|---|---|
+| **G0** | estimator equivalence vs the **offline scorer's own arithmetic** | 2 000 perturbed queries, fold P1 (58 695 frames) | **0.000e+00** batch and single |
+| **G1** | **streaming** (frame-at-a-time, stateful) vs batch | key `(subject, segment_idx)`; **48 / 48 takes, symmetric difference ∅; 23 650 / 23 650 rows** | **2.220e-16 m** EE, **0.000e+00** correction, 0 state mismatches |
+| **G2** | determinism | 23 650 frames, 567 600 bytes | **byte-identical** |
+| **G3** | latency, single query, never batched | 5 000 queries, k=100, 65 339 frames | p50 **0.057** / p99 **0.093** / worst **0.151 ms** vs 4.167 budget — **2.2 % of cycle** |
+| **G4** | refusal paths | **3 of 4 exercised; the 4th DECLARED not exercisable** | PASS on 3, IK deferred |
+| **G5** | CLIK clamp exposure | 48 takes, 23 504 speed samples | **reported, not pass/fail** |
+
+⚑ **G0 exists because G1 structurally cannot catch a wrong estimator** — G1's expectation is
+computed by the same runtime, so it tests streaming-vs-batch and nothing else. G0's reference is
+`d3_knn_k_sweep.knn_all`'s own path, which queries at `kmax = 12800` chunked 256 and slices to
+`k`, where the node queries `k = 100` directly one frame at a time. **Those agree only if
+neighbour order is stable under a change of `k` and the chunking, and if the mean reassociates
+identically.** Assuming it would have been §87's void-gate pattern; checking it is one function.
+**Both gates are needed and neither substitutes for the other.**
+
+**Resident set and load time, as the order required:** **3.66 MB** in memory (3.46 MB on disk),
+**28.1 ms** to load. ⛔ **A scope correction to §119.2 while confirming it:** its **3.26 MB /
+58 167 frames** is a 7-body **FOLD** pool, not the deployed one. The conclusion is unchanged and
+the resident-set concern stays withdrawn — but the figure the deployment machine must be checked
+against is **3.66 MB**, 12 % larger than the one on record. ⛔ Both are **this workstation, not
+the robot's controller** (§119.2's own caveat); re-run G3 there before the first participant.
+
+### §126.5 ⚑ G4 FOUND A LIVE CRASH, AND IT WAS PRESENT IN BOTH ARMS
+
+**A non-finite fist pose — a dropped or unlabelled mocap body — did not degrade gracefully.**
+`cKDTree.query` **raises** on a NaN query, so the k-NN arm died with a `ValueError` **inside the
+control loop**. ⛔ **A crash at 240 Hz is strictly worse than a refusal.**
+
+⚑ **And the KMP arm was no better: it propagated NaN into a published pose** — the silent version
+of the same fault, which no existing gate would have caught because every fixture is
+well-formed. The guard was added in `kmp_runtime/pipeline.py` **above the estimator**, so both
+arms inherit it and neither re-implements it; the node now refuses and holds the commit pose.
+The KMP's own streaming gate reproduces **1.849e-14** unchanged afterwards.
+
+⚑ **The method point: this was found by a gate written to assert its paths were EXERCISED, not
+merely that they passed.** A refusal test that never reaches its branch is a void gate (§87,
+§122.5), and the branch here did not merely fail to refuse — it did not exist.
+
+⛔ **The fourth path is DECLARED, not claimed.** IK feasibility is the robot workspace's CLIK
+controller; this package commands an EE pose and has no IK to refuse from, so asserting a pass
+would gate an empty branch. **It must be exercised on the arm before the first participant.**
+
+### §126.6 ⚑ G5 — the clamp exposure moves OPPOSITE to the worst speed between arms
+
+| | KMP | **k-NN k=100 (deployed)** |
+|---|---|---|
+| takes over the 0.30 m/s clamp | 48/48 | **48/48** |
+| median % of frames over | 12.8 | **16.2** |
+| p90 / worst % of frames | — | 24.0 / 27.1 |
+| **worst commanded speed** | **15.75 m/s** | **7.11 m/s** |
+
+The order warned that the KMP's figures do not transfer, and they do not — **but not only in
+magnitude.** ⚑ **The deployed arm crosses the clamp MORE often (16.2 vs 12.8 % of frames) while
+its worst command is LESS THAN HALF (7.11 vs 15.75 m/s).** Both follow from §119.1: bounded by
+the convex hull of the demonstrations, it has no route to the KMP's extreme excursions, while
+being rougher frame-to-frame (jerk 575 vs 329, §118.1) it crosses a fixed threshold more often.
+⛔ **The pooled "48/48" hides both, and a single "clamp exposure" number is not a scalar** — it
+is a frequency and a peak, and they order the arms in opposite directions.
+
+⛔ **G5 carries no `passes` field, deliberately.** Positional task tolerance is unmeasured, so a
+threshold here would be invented rather than earned.
+
+### §126.7 — The preflight pack, rebuilt on the deployed arm
+
+⚠ **`exports/kmp_runtime/preflight/check1.npz` declares its 6 takes on the KMP's distribution**,
+so *"both jerk extremes / worst clamp exposure / median"* are the KMP's extremes. **Hardware
+check 1 as previously specced would have certified an arm that is not being deployed.** Rebuilt
+with the **same builder and the same imported declaring rule** on the k-NN stream; the KMP pack
+is unmodified and ships as a second arm.
+
+⚑ **The rule picks DIFFERENT takes — only 2 of 6 overlap** (k-NN: P2/5, P4/4, P5/11, P6/31,
+P7/7, P8/0; KMP: P2/5, P5/0, P6/0, P6/7, P6/31, P8/35). That divergence is the deliverable.
+
+**Commanded jerk ratio vs the demonstration, k-NN arm, n = 48 at every rate:**
+
+| rate | median | p90 | worst | *KMP median* |
+|---|---|---|---|---|
+| **240 Hz** | **19.85×** | 30.91× | **52.99×** | *11.37×* |
+| 120 Hz | 12.17× | 19.42× | 38.66× | *7.82×* |
+| 60 Hz | 15.38× | 27.92× | 51.45× | *9.82×* |
+| 30 Hz | 9.41× | 17.22× | 33.51× | *6.37×* |
+
+⛔ **§115.1's ×11.4 / ×41.6 are the KMP's and do not transfer.** The deployed arm commands
+**~1.7× the KMP's ratio**, which is the expected direction given §118.1's 575-vs-329 jerk at
+60 Hz — **the arm that ships is the rougher one, and that is a disclosed cost of the choice, not
+a surprise.** ⚑ **A jerk ratio carries its sampling rate or it means nothing:** both arms are
+non-monotone in rate (120 Hz reads *lower* than 60 Hz), confirming §115.1's finding that the
+ratio is a property of the sampling grid as much as of the stream.
+
+⚑ **AN UNPLANNED REPRODUCTION GATE, AND A CORRECTION TO THIS SECTION'S OWN FIRST DRAFT.** Check 2
+returned **5.17 mm median / 58.45 worst** (commit +X: 13.92 / 61.02), which matched §118.3's
+`knn [p0]` row exactly. The draft had carried a caveat saying the two were different quantities —
+*"§118.3 is ungated and centred, this is gated and causal"*. **Two statistics agreeing to two
+decimal places is not coincidence**, so the claim was checked rather than shipped: §118.3's own
+gate records its stream function as **bit-identical to `d3_preflight_pack.commanded_stream`**, so
+that row was **already** the gated causal 240 Hz command. ⛔ **The caveat was wrong and is
+withdrawn**; the agreement is now an explicit reproduction gate, **PASS on all four statistics
+over all 32 aborts**, confirming this pack replays the arm §118.3 scored.
+
+**The substantive reading is stronger than the caveat implied:** against the KMP's **10.99 mm
+median / 45.78 worst** on the same axis and window, **the deployed arm advances less than half as
+far toward a withdrawing human at the median.** ⛔ Still not a safety verdict — commanded, not
+executed, and bounded by demonstrations is not bounded by an envelope.
+
+### §126.8 — What is NOT in the artifact, and one forward obligation
+
+* ⛔ **The DH table.** It is robot-side (`kuka_control`) and authoritative there; a second copy is
+  a second thing that can drift, and this project has paid once already for exactly that class of
+  error (D2-9 #12's 191 mm `h_tool` crossing). The artifact carries `h_tool = 0.378`,
+  `h_base = 0.340`, the control rate, a pointer and the invalidation rule: **`h_base`, `h_tool`
+  and the DH are one set, and a change to any of them invalidates the Vicon→base registration and
+  therefore this artifact.**
+  ⚑ **FORWARD OBLIGATION, at ROS2 integration:** port the DH values in as a **verbatim copy
+  carrying the `kuka_control` source commit**, so the artifact becomes self-describing and a
+  later mismatch is detectable rather than silent. ⛔ Copy from the source, never transcribe.
+* ⛔ **Variant B**, the gap channel, the progress channel, and any input beyond `P0`. All were
+  evaluated (§116, §117, §122, §123) and none was adopted. **Ship what was evaluated.**
+* ⛔ **Any safety limit**, per the work order's scope.
+* ⛔ **A tolerability bar.** Still unmeasured; every figure here is a margin against a commanded
+  stream.
+
+### §126.9 — Method notes earned here
+
+* ⚑ **A gate that asserts its paths were EXERCISED finds bugs a gate that asserts they PASSED
+  cannot.** G4's crash lived in a branch that did not exist, in both arms, behind fixtures that
+  are all well-formed. **Assert the branch was reached, then assert what it did.**
+* ⚑ **When two independently-computed numbers agree suspiciously well, find out why before
+  writing the caveat.** §126.7's draft explained an exact agreement as a coincidence between two
+  different quantities. Checking took one lookup and converted a wrong caveat into a reproduction
+  gate. **An unexplained agreement is as much a finding as an unexplained disagreement.**
+* ⚑ **A "measured on the fold pool" number is not a "measured on the deployment pool" number.**
+  §119.2's resident set was confirmed and simultaneously scope-corrected by 12 %. **State which
+  pool a resource figure came from**, the same way §117.1 had to separate a per-fold floor from a
+  pooled one.
+* ⚑ **An exposure metric with a frequency and a peak is two metrics.** G5's two halves rank the
+  arms in opposite directions; either alone would have supported a wrong sentence.
+* ⚑ **Import the declaring rule, do not re-implement it.** The k-NN fixture imports
+  `pick_takes` from the KMP fixture builder, so both arms replay the same takes and "which takes"
+  has exactly one definition. Re-writing it would have let the two drift and quietly made the
+  selection a choice taken twice.
+
+---
+
+## §127 — W-FT-CUT: the contact cut was landing AFTER the bump. A combined force+spatial instrument, and what moved when the corpus was re-cut and re-fitted
+
+**Run 2026-09-04.** Instrument `experiments/d3_contact_cut.py` (FROZEN). Re-runs
+`d3_loso_recut.py`, `d3_recut_rerun.py`. Artifacts `notes/d3/ft_contact.json`,
+`ft_cut_sensitivity.json`, `ft_cut_oa_check.json`, `contact_cut.json`,
+`loso_n8_recut.json`, `endpoint_decomp_n8_recut.json`, `contact_velocity_d3_recut.json`.
+
+### §127.0 — How it was found, and why no gate could have caught it
+
+Not by a gate. **By looking at the data.** An interactive 3-D plot of every admitted take's
+EE trajectory in the commit frame showed a visible *curl* — the arm extending along the closing
+axis and then coming back — on a large minority of takes, plus two takes ending **behind** the
+commit pose. Every one of those takes had passed `d3_admission`.
+
+⚑ **Every reproduction gate in §99–§126 was passing, and all of them still pass.** They verify
+that a computation reproduces a reference; **none of them can ask whether the reference is the
+right event.** §124's reflexive gate audit could not have found this either — it audits gate
+*coverage*, not gate *referents*. The catalogue in §77 grows by one of a new kind: *a number that
+is correctly computed against the wrong instant.*
+
+### §127.1 — What the shipped cut actually is
+
+`take := [commit_event, argmin ‖p_EE − p_Observed_Hand‖)`. That argmin is a **3-D closest
+approach on a marker that sits ~64 mm behind the contact face**, and D2 §84 established that the
+marker→contact-point vector is a **behavioural** variable, not a fixture constant. So the shipped
+cut is not a contact test, and it lands at the **end of the contact dwell**.
+
+⚑ **The export README §0 measured this and reported it — and asked the wrong question of it.**
+It compared F/T onset against the kinematic minimum, found `−118 ms` median with `37 %` differing
+by `> 200 ms`, and concluded the two "pick different instants inside the same contact dwell"
+(separation spans 16.7 mm median across the interval). **That is correct, and it is a conclusion
+about contact GEOMETRY.** Nobody asked what the cut leaves inside the **fitted segment**.
+⛔ `CLAUDE.md` D2-9 #11 — *never train on post-contact* — was being violated on a third of takes
+by a corpus whose own documentation contained the measurement that proved it.
+
+Measured at the shipped cut, on 312 admitted bumps, **both parties are past the bump**:
+
+| at the shipped cut | arm (EE) | fist |
+|---|---|---|
+| backed off > 2 mm | **28.5 %** | **62.5 %** |
+| median closing speed | — | **−0.001 m/s** (stationary) |
+| actively receding | — | **49.0 %** |
+| median retreat | — | **12.6 mm** (p90 58.4) |
+
+### §127.2 — The instrument, and why NEITHER channel alone is sufficient
+
+```
+admit    an F/T impulse > 8 N must occur          (export README §0's own detector)
+instant  t_contact = min( t_FT_rate_onset , t_fist_deepest )
+segment  [commit, t_contact)   contact-EXCLUSIVE, unchanged in kind
+```
+
+⚑ **F/T alone fails P4** — its force onset trails the fist's deepest point by a median **8.9 mm**,
+leaving P4 still receding at an F/T-only cut (`v_fist` −0.048 m/s, 44 % closing). ⚑ **Spatial
+alone cannot tell a bump from an abort** — the wrench separates them perfectly (280/280 non-A,
+0/28 aborts) where kinematic separation overlaps. The combination takes **every** subject to
+**100 % still closing**, P4 included (+0.283 m/s), at **zero** extra truncation cost.
+
+Five frozen gates, all PASS: detection 100 % / 0 % · fist still closing **100.00 %** · arm backed
+off > 2 mm **0.00 %** · approach truncated p90 **4.64 mm** · separation **65.96 mm**, inside the
+README's 50–90 mm fixture band. It drops a median **56 ms** (p90 412 ms) per segment and it
+*improves* fixture-band conformity, **71/312 takes outside the band → 29/312**.
+
+⚠ **PROVENANCE, because it bears on trust.** The 8 N threshold and the rate-of-rise form are
+inherited from the export README. **The combination was chosen after seeing the F/T-only result
+on this corpus.** It is frozen before any downstream scoring so it cannot be tuned against an
+outcome — but it is a rule selected on D3 and **must be re-validated, not assumed, on the next
+corpus**.
+
+⚑ The dwell is **bimodal by subject, not a corpus constant**: P2 324 / P4 307 / P5 363 ms against
+P1 64 / P3 22 / P7 42 / P8 9 ms. **34 %** of admitted bumps carry > 200 ms of post-contact frames.
+
+### §127.3 — THE HEADLINE: the demonstration does not back off. It never did.
+
+`d3_contact_velocity` re-run on the frozen cut, fit-independent gate **0.000e+00**, `hold` exactly
+zero on every column (null control intact):
+
+| demonstration | shipped cut | re-cut |
+|---|---|---|
+| `v_star` | 0.145 m/s | **0.234 m/s** |
+| retreating at `t*` | **27.8 %** | **0.3 %** |
+| back-off > 2 mm | **29.7 %** | **1.6 %** |
+| `v_peak` | 0.2416 | 0.2418 |
+
+`v_peak` and net travel barely move: **this is where the metric was read, not what the arm did.**
+
+⛔ **The D3 demonstration's apparent back-off was ENTIRELY an artifact of the cut.** Anywhere the
+record says the demonstration decelerates, stalls or retreats into contact, it is wrong.
+
+### §127.4 — And the models are indicted by the same correction
+
+The excuse the old table quietly supplied — *"the demonstration backs off too"* — is gone, and the
+arms are **moving in the opposite direction to the human at the moment of contact** (invariant
+builder; the shipped builder agrees in sign):
+
+| arm | `v_star` shipped | `v_star` re-cut | retreating shipped → re-cut |
+|---|---|---|---|
+| demonstration | 0.145 | **0.234** | 27.8 % → **0.3 %** |
+| kmp gated | +0.0204 | **−0.0304** | 39.1 % → **60.0 %** |
+| knn k=100 | +0.0617 | **−0.0513** | 36.2 % → **59.1 %** |
+| dist | +0.0003 | **−0.0508** | 40.9 % → **80.6 %** |
+
+⛔ **`frac_of_demo_v_star` is no longer a fraction — it is NEGATIVE** (KMP −0.130, k-NN −0.219).
+**Never quote "the arm reaches N % of the demonstrated closing speed" from D3 again.** §92's phase
+fault is not narrowed by the correction; it is **substantially widened**, and it is now measured
+against a human who is closing cleanly at 0.234 m/s.
+
+### §127.4b — The ADMISSION SET moves too, and it is a no-op for some scripts and not others
+
+`d3_take_qc` computes `demo_on_face` from `contact_state`, so **the admitted pool itself depends
+on the cut**: **310 → 314** admitted (**+4, none newly rejected**), training pool **289 → 293**,
+scoring pool unchanged at 333. All four flips are takes whose demonstration *is* on the face at the
+true contact instant and had slid off it by the late cut — directional, not noise.
+
+⛔ Every downstream script reaches its take set through `d3_admission.sets`, which opens
+`take_qc.json` by a hard-coded path, so a re-cut run without that redirect is **fitted on the old
+cut's pool**. `d3_recut_rerun.py` redirects it. `abort_screen.json` deliberately is **not**
+redirected — cell-A aborts carry no F/T impulse (0/28), so `recut` returns them unchanged.
+
+Measured effect of the correction: **exactly zero** on `d3_endpoint_decomp` — which trains on all
+bump takes, not the admission pool, so the four takes cannot reach it (worst movement 0.005) — and
+small but non-zero on `d3_contact_velocity`, which does use the pool: KMP `v_star` −0.0318 →
+**−0.0304**, retreating 61.3 → **60.0 %**, back-off > 2 mm 75.0 → 72.5 %. **No conclusion moves.**
+⚑ The demonstration row is identical to four decimal places, as it must be — it is not fitted.
+
+### §127.5 — The LOSO re-fit: nothing improved, and the apparent gains are bar movement
+
+`d3_loso_n8` re-fitted through a harness that patches **only** `load_d3` and `OUT`, so the shipped
+pipeline runs unchanged. **Harness reproduction gate: 288 values, 0 disagree, worst |Δ| 2.137e-09.**
+
+⚑ RMSE falls for **every** arm **including `hold`** (−13.3 mm) — and `hold` cannot learn anything.
+Read as margin over the null, which is what the model actually buys:
+
+| margin over `hold` (approach RMSE, mm) | shipped | re-cut | Δ |
+|---|---|---|---|
+| kmp_gated | 40.36 | 30.52 | **−9.84** |
+| knn_k100 | 39.92 | 29.11 | −10.80 |
+| dist | 30.77 | 23.43 | −7.34 |
+
+`frac_err`, immune to that dilution by construction, is **flat to slightly worse** (KMP +0.015,
+k-NN +0.028). ⛔ **The 25.1 → 21.6 mm "improvement" is the window getting easier. Do not quote it.**
+
+⚑ **`never_arrives` under the correct cut is 58 %** (KMP 0.583, k-NN 0.586, `dist` 0.802,
+`hold` 0.969). ⛔ **It is NOT differenced against the shipped 0.163** — §82's rule binds:
+`never_arrives` is a paired, SINGLE-REFERENCE statistic and moving the contact instant moves the
+reference. State the reference; never subtract across two.
+
+⚑ **The on-face deltas are NOT READABLE.** KMP 96.9 → 95.0 against a demonstration bar moving
+90.0 → 91.2, but the §97 volume-matched control spread **doubled, 5.0 → 12.5 points**. The −3.1 pt
+relative loss sits inside the floor. The honest statement is that **on-face was never as separated
+as the shipped table implied**, not that it degraded.
+
+### §127.6 — Placement survives; the KMP↔k-NN lag distinction does not
+
+`d3_endpoint_decomp` re-cut. §87 built `place_mm` EE-vs-EE in the prop frame *specifically* so no
+reference choice could move it, and it has now survived a reference change it was never tested
+against — learned arms improve slightly (KMP 16.85 → 15.65) while the `hold` null gets **worse**
+(41.19 → 43.85), so the direction is real even though the magnitudes sit inside the order floor of
+§127.8.
+
+⛔ **§117's *"the KMP's deficit against the k-NN is entirely on the closing axis"* DOES NOT SURVIVE:**
+
+| `along_mm` | shipped | re-cut |
+|---|---|---|
+| kmp gated | −14.34 | −21.28 |
+| knn k=100 | −7.38 | −20.84 |
+| **gap** | **6.96** | **0.44** |
+
+The same convergence appears everywhere in the arrival family: `reached_pct` 25.0 / 38.4 →
+**15.3 / 15.3**, an exact tie, matching LOSO's 0.583 / 0.586. **Under the true contact instant the
+KMP and the k-NN are indistinguishable on accuracy, placement AND lag.** §89.5 and §91 already
+said the accuracy half is matched by a simpler estimator; this removes the lag distinction §117
+had added. `path_match_ratio` falls for all learned arms with `hold` still exactly 0.00 — §87's
+positive control intact, and its *"`along_ms` is an UPPER BOUND"* caveat slightly strengthened.
+
+### §127.7 — A pre-registered expectation, FALSIFIED
+
+Frozen in `d3_loso_recut.py` before the run: *"training loses the post-contact dwell — the frames
+that teach the arm to retreat while the fist is close. **Expected to HELP.**"*
+
+**It did not.** Every model arm got *worse* on terminal velocity after being retrained without the
+dwell. ⚑ **So the retreat is not learned from the post-contact frames — it is intrinsic to the
+map.** Recorded as a failed prediction, not retro-fitted. It also kills the cheapest available fix:
+cleaning the training data does not recover terminal velocity.
+
+### §127.8 — The re-cut makes `correspondence_gmr_reference`'s order-dependence WORSE
+
+The degenerate cell — same training set, shuffled order, refitted; must be 0:
+
+| | RMSE | cov |
+|---|---|---|
+| shipped cut, `shipped` builder | −0.187 | −0.027 |
+| **re-cut, `shipped` builder** | **+0.517** | **−0.744** |
+| either cut, `invariant` builder | **0.000** | **0.000** |
+
+⛔ **The covariance rise on the `shipped` arm (0.231 → 0.454) is UNREADABLE — its order floor,
+0.744, is three times the effect.** On `invariant`, whose floor is exactly zero, the rise is real:
+**0.227 → 0.546**. That is §70's calibrated-uncertainty behaving correctly — training now excludes
+the dwell, so there is less support near contact and the model says so. **It is the one D3 result
+the re-cut strengthens.**
+
+⚑ **Builder exposure audit, 38 fitting scripts:** 24 use `input_sorted_gmr_reference` exclusively
+(safe), 7 run both arms (quote `invariant`), and **7 still take the default
+`correspondence_gmr_reference`** — `d3_kmp`, `d3_loso`, `d3_gap_input`, `d3_conj_floor`,
+`d3_cross_corpus`, `d3_endpoint_decomp`, `d3_order_dependence` (the last deliberately, it measures
+the effect). ⛔ **The default lives in `d2_kmp.KMP_KW` and MUST NOT be changed** — that is a D2
+module and every D2 number's reproducibility hangs on it. Promotion is per-D3-script, each with
+its own gate. **OPEN.**
+
+### §127.9 — Method rules earned
+
+* ⚑ **A reproduction gate proves a computation, never its referent.** Every gate in §99–§126 passed
+  throughout. Ask separately, and out loud, *what event is this measured against.*
+* ⚑ **A cut must be validated on BOTH agents.** The CA evidence alone would have adopted an
+  F/T-only cut that leaves P4 receding. The OA check is what forced the combination.
+* ⚑ **When a detector's own documentation reports a discrepancy, check which question it answered.**
+  README §0's `−118 ms` was published, correct, and about geometry; the segment question was never
+  put to it.
+* ⚑ **Gate against the artifact that matches the corpus.** The first LOSO gate failed 38/54 because
+  it compared the 8-subject pipeline against `loso.json`, the **interim 3-subject** table. The gate
+  caught it; a raw delta would not have.
+* ⚑ **A metric that improves for the `hold` null improved because the question got easier.** RMSE
+  fell for every arm here, including one that cannot learn.
+* ⛔ **Do not run two unpinned BLAS jobs in parallel on this box.** Two concurrent LOSO runs hard-froze
+  the machine (journal stops mid-line, no OOM record, nothing flushed); `d2_ntrain_curve.py:65-71`
+  already recorded that a fold is ~40 s single-threaded and ~36 s on 16 threads — *"sys time ≈ user
+  time, the runtime is thrashing, not computing."* All long jobs now run through
+  `experiments/run_guarded.sh`: BLAS pinned to 1 thread, a cgroup memory ceiling with swap off, an
+  exclusive lock that refuses a second job, and `nice`/`ionice`. Peak RSS measured 573–616 MB.
+
+### §127.10 — What is NOT claimed
+
+* ⛔ **The kinematic annotation is not "wrong".** Both instants sit inside one contact dwell and
+  contact *geometry* barely moves. The claim is about the **cut**, not the annotation.
+* ⛔ **No model arm has been re-scored on anything outside `loso_n8`, `endpoint_decomp_n8` and
+  `contact_velocity_d3`.** Every other D3 section still carries the shipped cut. **The exposure map
+  is open**: 16 D3 scripts read the contact instant or the segment end.
+* ⚠ F/T is grip-contaminated under kinesthetic capture (export C5). What is trusted here is the
+  **timing structure** and the 100 %/0 % detection split, not the newton values.
+* ⚠ The C11 floor stands: ~25 ms of any cross-stream offset is clock. Every quantity above is
+  100–400 ms.
+* ⛔ **The `take_idx 44` family is separately broken** — session-final cell Z, 6 of 8 subjects,
+  20–66 s long, `final_z_long_hold=True` in the corpus's own defect list, and **admitted anyway**
+  because that flag is not in `TRAIN_DISQUALIFYING_DEFECTS`. Excluded from every number above.
+  **OPEN.**
+
+### §127.11 — THE FULL RE-CUT BATCH IS RUN (2026-09-04): 29 artifacts, and what moved
+
+All D3 artifacts re-derived under the frozen combined cut (`experiments/d3_contact_cut.py`),
+serial then 10-way parallel via `experiments/run_guarded.sh --slots 10`. 29 scripts + the
+`loso_n8` re-fit; every `*_recut.json` sits beside its shipped comparator, nothing overwritten.
+
+**⚑ THE HEADLINE: NOTHING IMPROVED, AND THE RMSE GAIN IS THE WINDOW, NOT THE MODEL.**
+LOSO, shipped → re-cut: KMP approach RMSE **25.09 → 21.78 mm**, but `hold` **65.45 → 52.11 mm**
+— the null improved **4×** more, so the margin over doing nothing SHRANK by ~10 mm. `frac_err`,
+which is immune to that dilution, moved the wrong way (**0.402 → 0.424**). The demonstration
+control rose (90.0 → 91.2 on-face) while both models fell (KMP 96.9 → 94.4, k-NN 95.9 → 93.1),
+so against the §86 bar the models lose ~4 pts. ⚠ `never_arrives` 0.163 → 0.621 is a NEW
+REFERENCE — quote it alone, never as a delta (§82).
+
+**⚑ THE DEGENERATE CELL NOW FAILS ON THE PROJECT-DEFAULT BUILDER — this is a correctness
+failure, not a preference.** The cell where two arms MUST agree exactly:
+`correspondence_gmr_reference` → rmse_delta **0.5569 mm**, on_face_delta **5.0 pts**, cov_delta
+**−0.1718**; `input_sorted_gmr_reference` → **−0.0 / 0.0 / −0.0**. The re-cut turned a latent
+order-dependence into a 5-point error on a headline metric. ⛔ `d2_kmp.KMP_KW` MUST NOT change
+— D2 reproducibility depends on it; the fix belongs in the seven exposed D3 scripts. **OPEN.**
+
+**⚑ THE GAP / PHASE-INPUT ADVANTAGE LARGELY EVAPORATES.** Paired, same-cut, vs P0 on
+arrives∧on-face: gap closed-loop **+8.4 → +2.2 pts**, teacher-forced **+14.0 → +1.6**. Terminal
+velocity, where the gap arms were the whole case: `v*` closed-loop **0.104 → −0.045**,
+teacher-forced **0.135 → −0.007**, against a demonstration that went **0.145 → 0.234**.
+Mechanism: post-contact the CA↔OA gap is ~0 and the arm is retreating, so a closed-loop gap
+input predicted the dwell trivially — it was being rewarded for modelling frames D2-9 #11
+forbids training on. ⚠ Both surviving deltas are INSIDE the conjunction's own order floor
+(§127.x: 4.88 median / 21.43 max pts), which also means the shipped +14.0 was never solid.
+
+**⚑ `d3_phase_volume`'s VERDICT IS VOID, NOT REVERSED.** `d3_phase_volume.py:215` hardcodes
+`reference_full_volume_delta_pts=6.56` — measured under the OLD cut. The shipped verdict's
+force came from being "3.68 SE from +6.56"; the re-cut full-volume gain is ~+2 pts, so that
+argument collapses into an ordinary underpowered null. The re-cut artifact emitted
+`verdict: null`, correctly declining. **This is a SCRIPT EDIT, not a re-run** — the constant
+must read from the re-cut `phase_input` artifact. **OPEN.**
+
+**⚑ OVERSHOOT WAS LARGELY POST-CONTACT ARTIFACT.** `overshoot_p90_mm` collapses on every model
+arm (gap×1 **24.5 → 5.3**, k-NN **21.9 → 5.5**, P0 **11.6 → 5.4**) while `short_over_10mm_pct`
+rises (P0 **55.0 → 70.6**). The old window scored the arm's retreat PAST the human as overshoot;
+removed, the models are revealed as falling SHORT. Independent confirmation of the negative `v*`.
+`jerk_rms` also falls ~3× on every arm (330 → ~100–130): that jerk was impact ringing.
+
+**⚑ THE PERSON CURVE FLATTENS FURTHER.** on-face by training bodies, shipped → re-cut:
+88.75→**92.97** (k=1), 95.47→94.61, 96.72→94.77, 96.25→95.16, 97.19→**95.00** (k=7). The rise
+from one body to seven goes **8.4 → 2.0 pts**, against a within-fold spread of 4.06 — entirely
+inside its own noise. Most of the change is k=1 coming UP, and its within-fold spread halves
+(25.9 → 13.4): post-contact junk hurt single-body fits most, where a global map has least data
+to outvote it. ⛔ **§89.5 binds verbatim — flatness is NOT a generalization result while the
+hard folds fail.** At k=1, P6 **78.1** and P7 **80.0** against P2/P4 at 97–98.
+
+**⚑ ONE RESULT MOVES IN THE MODELS' FAVOUR: abort intrusion.** S2 (signed, closing axis)
+worst-case: k-NN **55.4 → 33.8 mm**, KMP **58.5 → 49.6 mm**; medians 9.3 → 5.2 and 15.1 → 11.8.
+Removing post-contact frames removes what taught the map to push through. Attribution is clean
+(`abort_battery` is 8-subject: written 2026-08-26, folds 253 → 256). ⚠ n = 17 abort episodes and
+the demonstration is explicitly NOT ground truth (§102.4) — a direction with a mechanism, not a
+measured safety improvement. ⚠ `ablation.delta.on_face` flips +1.25 → −0.31: NOT a finding, both
+values are inside the 2.4/7.2-pt on-face floor. The delta was never resolvable.
+
+**⚑ TWO GATE FAILURES OF THE INSTRUMENTS THEMSELVES, and they generalise.**
+1. **A reproduction gate is not a correctness check during a data-definition change.** Every
+   script gates against a SHIPPED artifact, so under a re-cut a FAIL is uninformative
+   (`conj_floor` failed at 7.30 against the stale comparator; re-checked against the RE-CUT
+   comparator it passes at **0.000e+00, 24/24 rows**).
+2. **Worse — it can FALSELY PASS.** `d3_loso_recut.py` lacked the `take_qc.json` redirect that
+   `d3_recut_rerun.py` carries, so it silently fitted the OLD 289-take pool. The 288-value gate
+   would have BLESSED it, because the shipped artifact is on the old pool too. What caught it
+   was a shipped-artifact-independent invariant: **fold size must equal admitted pool minus the
+   held-out subject** (P7 read 247 where every other re-cut artifact read 251). Killed, shimmed,
+   re-run; fold sizes now agree exactly (P1 262 / P2 258 / P3 260).
+   **RULE: during a migration, gate on invariants, never on the artifact you are migrating from.**
+
+⚠ **ATTRIBUTION LIMIT, unchanged:** for the 30 sub-8-subject artifacts a shipped-vs-recut diff
+conflates the cut with corpus growth. Cut-attribution is claimed ONLY for 8-subject artifacts
+(`loso_n8`, `endpoint_decomp_n8`, `contact_velocity_d3`, `abort_battery`, `phase_*`, `knn_*`,
+`gap_*`, `person_arrival`, `miss_direction`, `ntrain_curve_n8`).
+
+### §127.12 — THE TWO CODE DECISIONS (2026-09-04): builder promoted, stale constant removed
+
+**(a) `input_sorted_gmr_reference` promoted — FIVE scripts, not the seven first proposed.**
+Promoted at the fit site: `d3_kmp`, `d3_gap_input`, `d3_endpoint_decomp`. Promoted at `main()`:
+`d3_loso`, `d3_cross_corpus`. ⛔ **`d3_conj_floor` and `d3_order_dependence` are NOT promoted, and
+that is the point** — they exist to quantify the RETIRED default's order floor, and promoting them
+drives that floor to **zero by construction**, destroying the instrument that detected the problem.
+Both now carry a live assertion so a future change to `_fold` fails loudly instead of silently
+mismeasuring. ⛔ **`d2_kmp.KMP_KW` is untouched** — D2 reproducibility depends on it.
+
+⚑ **The promotion is at ENTRY POINTS, never inside `d3_loso._fold`, and this was caught BEFORE
+running rather than after.** 17 modules call `_fold`, and `d3_loso_n8` selects **both** of its
+builder arms by mutating `KMP_KW`. A promotion inside `_fold` overrides those callers and
+silently collapses a two-arm comparison to a single arm — the failure would have presented as
+"both arms agree", which reads like a *success*. **A shared fit path must stay neutral; only
+entry points may choose.** Circular-import note: `d3_ref_construction` imports `d3_loso`, so the
+builder resolves **lazily** through `d3_loso._ref_builder()`.
+
+**(b) `d3_phase_volume.py`'s hardcoded `reference_full_volume_delta_pts=6.56` removed.** It was
+measured under the OLD cut, and the shipped verdict's entire force was *"−2.42 is 3.68 SE from
++6.56, therefore a REAL negative rather than an underpowered null"*. Under the re-cut that
+reference is ~+2 pts, so the argument collapsed **while the constant went on asserting it**. Now
+read from whichever `phase_input` artifact matches the cut in force, with the source file recorded
+in the output. ⚑ **General form: a frozen constant that encodes a MEASUREMENT is a stale
+comparator waiting to happen — freeze thresholds, never measurements.**
+
+⚠ **Consequence: the five promoted scripts' `_recut.json` are STALE AGAIN** — they were produced
+on the old builder and must be re-run.
+
+**GATES (2026-09-04, both PASS).** `shipped` degenerate cell rmse +0.5569 mm / on-face
+**+5.00 pts** / cov −0.1718; `invariant` **−0.0000 / +0.00 / −0.000000**. ⚑ The shipped arm
+RETAINING its floor is half the pass — both arms at zero would mean the promotion leaked into
+`_fold` and collapsed the comparison, a failure that presents as success. `d3_phase_volume` now
+reports **+2.2 pts** sourced from `phase_input_recut.json`; matched-volume Δ +1.41 against a
+7.85 draw spread is indistinguishable from it, so that verdict is **VOID, not reversed**.
+
+### §127.13 — A FOURTH ADMISSION GATE: post-arrival retreat (2026-09-04)
+
+⚑ **Found by eye, in the commit-frame figure, on data that had passed every existing
+gate.** Five takes arrive at contact and then **withdraw 29–77 mm**, teaching the map
+*"arrive, then reverse"* — the exact behaviour §127.11 indicts the models for. All five
+are cell **Z**, all are `take_idx 44`, none fails any other gate, and **all five were in
+the TRAINING pool**.
+
+```
+no_post_arrival_retreat :  ee_retreat_mm < 25
+ee_retreat_mm = max_t ||p_ctrl(t) - p_ctrl(0)|| - ||p_ctrl(end) - p_ctrl(0)||
+```
+
+**Threshold anchored on the FIXTURE, not the distribution (§86):** the prop face is
+50 mm tall, i.e. **±25 mm** about its centre, and every miss in this corpus is vertical
+(§81) — so a commanded withdrawal exceeding the face's own half-height means the EE has
+left the contact region by more than the task's tolerance. That it lands inside a
+29.2 → 0.0 mm gap is a **check** on the anchor, never its derivation; anything from ~3 to
+~29 mm selects the identical five takes.
+
+**The distribution is the argument.** Across all 320 bump takes: median **0.0**, p90
+**0.0**, and the top nine values are `77.3, 76.7, 74.8, 32.1, 29.2, 0, 0, 0, 0`. There is
+no tail — five takes, then nothing. A 13× cliff, so this is a **defect class**, not a
+trimmed distribution.
+
+⚑ **TWO MEASUREMENT LESSONS, both earned by getting it wrong first.**
+1. **The eye is keyed on the ENDPOINT, not the path.** Visual inspection flagged the two
+   takes that end *behind the commit plane* (P3, P6) and **missed the three with the
+   LARGEST retreats** (P1 77.3, P4 76.7, P5 74.8 mm) because those end somewhere
+   plausible. **Inspection finds implausible endpoints; it does not find implausible
+   paths.**
+2. **A single-axis test is blind by construction.** The first pass measured
+   `max_x − end_x`, which would have missed a purely vertical retreat. The gate is 3-D
+   deliberately. §77's pattern again: the formula was fine, the *projection* was wrong.
+
+**Consequence:** pool 309/352 admitted, **train 288**, and `thresholds_unchanged_from_d2`
+is now **False**. ⚑ **That is not a problem for the write-up — D2 is the pilot; D3 is the
+ethics-approved corpus and the only one that can be referenced.** D2 keeps its role as the
+source of method rules and frozen thresholds; a D2↔D3 admission-set comparison is not a
+deliverable.
+
+### §127.14 — Two scope decisions taken before the definitive re-run (2026-09-04, Eric)
+
+**(a) `take_idx 44` is gated on BEHAVIOUR, not on the label — 6 of 8 cut, 2 kept.**
+The five retreats of §127.13 are all `take_idx 44`, and so it is tempting to drop the
+condition wholesale. ⛔ **It was not dropped, deliberately.** All eight subjects carry a
+take 44 (cell Z, `realized_order_idx 43` — the **session-final** take), and the eight split
+cleanly in two:
+
+| | duration | `ee_retreat_mm` | admitted |
+|---|---|---|---|
+| P1 / P3 / P4 / P5 / P6 | **17.5 – 53.1 s** | 29.2 – 77.3 | ✗ `no_post_arrival_retreat` |
+| P2 | 1.38 s | 0.0 | ✗ `demo_on_face` (−3.6 mm — a pre-existing gate, unrelated) |
+| **P7 / P8** | **1.27 / 1.40 s** | **0.0** | **✓ passes every gate** |
+
+⚑ **Take 44 is not a defective CONDITION; it is the last take of the session, and on five
+subjects it caught a trailing operator artifact.** P7's and P8's are ordinary Z takes on
+every measured axis — normal duration, zero retreat, `frac_hold_ca` 0.68 / 0.78, in family
+with P2's 0.763. Excluding them would remove clean data on the strength of a *label*, which
+is the §86 error in the opposite direction (anchor on the fixture and the measurement, never
+on the realized grouping). This also supersedes the earlier `final_z_long_hold` → defects
+route for the same reason.
+
+⚑ **`duration_s` independently corroborates the retreat gate, and finds nothing further.**
+Over the 278 admitted non-abort takes: median **1.58 s**, p99 **3.96**, **max 5.57**. The
+five long rejects run **17.5 – 53.1 s**. There is a **3× gap** between the longest admitted
+take and the shortest rejected one — so a second, unrelated statistic partitions the corpus
+at the same place the gate does, and **no duration outlier survives admission.** `duration_s`
+stays flagged-not-gated; it did not need to become a fifth gate.
+
+**(b) The MIDDLE LEG is NOT run — an attribution limit is accepted instead.**
+The proposal was a third batch — **8 subjects at the OLD cut** — sitting between the shipped
+artifacts and the re-cut ones, so that a shipped→re-cut delta could be attributed to the
+**cut** rather than to the subjects added since. ⛔ **Declined: it is a run on the retired
+cut and buys nothing for the evaluation itself.** Scope of what is given up, measured rather
+than assumed — of 31 shipped comparators, **23 are already 8-subject** (their delta *is*
+cut-attributable with no middle leg), **6 are on a smaller corpus** (`kmp_w5` 1 body,
+`ref_construction` 2, `contact_annotation` / `cross_corpus` / `instrument_check` 3,
+`overshoot_closing` 6), and 2 name no subjects.
+
+⚑ **The limitation, in the form it must be written:** for those six, a shipped→re-cut delta
+confounds the cut with corpus growth and **this corpus cannot separate them** — so no
+sentence may say *"the cut caused X"* about them. ⛔ **This costs the evaluation nothing.**
+The re-run is a complete 8-subject evaluation at the strict pool and stands on its own terms;
+the middle leg only ever bought a cleaner account of what the **retired** cut had been doing.
+
+**Every existing `*_recut.json` is now stale.** The full re-run is specified in
+`notes/d3/RERUN_PLAN.md` and driven by `experiments/d3_rerun_all.sh` (resumable), gated by
+`experiments/d3_rerun_gates.py` — whose gates check **invariants that reference no shipped
+artifact**, because §127.11 established that a reproduction gate can FALSELY PASS during a
+data-definition change.
+
+### §127.15 — THE DEFINITIVE RE-RUN IS DONE (2026-09-04, 20:37): all 8 gates pass, and the pre-registered prediction is FALSIFIED A SECOND TIME
+
+**The run.** `experiments/d3_rerun_all.sh --slots 14`, 19:27 → 20:37 (**1 h 10 m**), on the
+strict four-gate pool. Stage 0 pool **309/352 admitted (12.2 %), train 288**; 29 stage-1
+artifacts; LOSO re-fit 692 s; **ALL 8 GATES PASS**. Peak worker RSS 738 MB against a 4 GB
+per-job ceiling — nothing was OOM-killed and the box never approached the 2026-09-04 freeze.
+
+**⚑ THE PRE-REGISTERED PREDICTION FAILED AGAIN, AND THAT IS THE RESULT.** §127.7 predicted
+that removing "arrive-then-reverse" takes from *training* would lift the models' terminal
+velocity, because a global map has no local majority to outvote five bad takes (D2 §86). The
+fourth gate removed exactly those five. **It did not work.**
+
+| | demo | KMP gated | k-NN k=100 |
+|---|---|---|---|
+| `v_star` shipped | 0.145 | +0.0086 | +0.0617 |
+| **`v_star` strict re-cut** | **0.234** | **−0.0394** | **−0.0450** |
+| retreating % shipped | 27.8 | 43.4 | 36.2 |
+| **retreating % strict** | **0.3** | **62.2** | **57.5** |
+
+⚑ **The demonstration is exonerated and the models are indicted, harder.** The human arrives
+at **0.234 m/s** and retreats on **0.3 %** of takes; both models arrive **NEGATIVE** and
+retreat on **~60 %**. `frac_of_demo_v_star` is **−0.17 / −0.19** — no longer a fraction.
+⛔ **The retreat is INTRINSIC to the map, not taught by those five takes.** Against the
+previous (three-gate) re-cut the numbers barely move — KMP −0.030 → −0.039, k-NN −0.051 →
+−0.045. **Two independent cleanings have now failed to remove it**, which is the strongest
+offline evidence yet that §96's structural reading is right and that the remaining question
+is the **COMMANDED-vs-EXECUTED** hardware check, not another exclusion.
+
+**The accuracy table, shipped → strict re-cut (pooled, n=8 LOSO):**
+
+| arm | approach RMSE | `frac_err` | on-face % | `never_arrives` |
+|---|---|---|---|---|
+| demonstration | — | — | 90.0 → **91.2** | — |
+| kmp gated | 25.09 → **21.20** | 0.402 → **0.420** | 96.9 → **95.0** | 0.163 → **0.550** |
+| knn k=100 | 25.53 → **22.22** | 0.410 → **0.423** | 95.9 → **93.1** | 0.083 → **0.553** |
+| `dist` | 34.68 → **28.76** | 0.574 → 0.570 | 80.3 → 83.1 | 0.609 → 0.704 |
+| **`hold` (null)** | 65.45 → **52.11** | 1.000 | 58.1 → 58.4 | 0.937 → 0.969 |
+
+⚑ **The RMSE fall is the WINDOW getting shorter, not the model getting better.** The null
+improved **13.3 mm** against the KMP's 3.9 — the margin over doing nothing *shrank by 9.4 mm*
+— and `frac_err`, which is immune to hold dilution, moved the **wrong way** (0.402 → 0.420).
+⛔ `never_arrives` 0.163 → 0.550 is a **NEW REFERENCE, never a delta** (§82).
+
+**⚑ BOTH "STOP AND LOOK" CHECKS CAME BACK CLEAN — the exclusion did what it claimed and
+nothing more.** `RERUN_PLAN.md` named two outcomes that would mean the gate was doing
+something other than advertised, and neither fired: **`hold` RMSE 52.11 → 52.11** (a null,
+model-side takes removed — it must not move, and it did not) and **the demonstration's
+on-face 91.2 → 91.2** (§86's control — if the bar moves, the exclusion is changing the
+question). Against the three-gate re-cut the KMP gains **+0.6 pts on-face and −0.58 mm**, the
+k-NN **exactly 0.0** — the D2 §86 asymmetry in the predicted direction. ⛔ **But +0.6 is
+INSIDE the shipped arm's own 2.5-pt order floor (G3b) and must not be quoted as an
+improvement.** Direction consistent, magnitude unresolvable.
+
+**Gate note, recorded so it is not read as drift.** G3b passed at **on-face 2.5**, where
+§127.12 measured **5.0**. The gate asserts *non-zero* (both arms at zero = the promotion
+leaked into `_fold`), not a specific value; the floor is a property of the **pool**, and the
+pool changed. The discriminating structure held: `invariant` exactly 0.0, `shipped` non-zero.
+
+### §127.16 — Two defects the definitive re-run surfaced
+
+⚑ **`d3_cross_corpus` had never run since the §127.12 promotion.** It failed in 1 s with
+`NameError: KMP_KW`. Two of the five promoted scripts promote by **mutating the shared
+`KMP_KW` dict** in `main()` rather than at the fit site; only `d3_loso` imported that dict.
+Fixed by importing it (the `d3_loso` pattern); re-ran clean in 605 s.
+⚑ **METHOD RULE: a code change verified on one call site is not verified on the others.**
+§127.12 was validated through `d3_loso`'s two-arm degenerate cell — a real check, which is
+exactly why the *unvalidated* sibling went unnoticed. An AST sweep of all 31 batch scripts
+for unbound `KMP_KW` / `_ref_builder` / `_rb` found **this one and no other**; that sweep is
+the cheap check to run after any cross-module promotion. §77's pattern in a new place: the
+promotion was right, its **coverage** was not.
+
+⚠ **`admission_recut.json` is STALE and was deliberately not regenerated.** `d3_admission`
+has no module-level `load_d3`, so `d3_recut_rerun.py` **refused to patch it** rather than
+re-cut it unsafely (same limitation as `d3_lowdata_cell`). ⛔ **Nothing reads that artifact** —
+every consumer reaches admission through `d3_admission.sets()`, which opens the pool live and
+was redirected to `take_qc_recut.json`, so **no fit or score in this batch used a stale
+split**. It is a descriptive report only, and it needs its own harness.
+
+### §127.17 — A cross-cut contamination the k question exposed: `phase_eval.json` was not redirected
+
+⚑ **A re-cut artifact was importing an OLD-cut reference.** `d3_knn_k_sweep.py:632` reads the
+demonstration reference **and its reproduction gate** from `notes/d3/phase_eval.json`, which
+`d3_recut_rerun.py`'s `REDIRECT` map did not cover. The symptom was visible in the artifact
+itself: `demonstration_v_star` **0.145** (old cut) sitting beside a correctly re-derived
+**0.234** in the same file, and a reproduction gate reporting `passes: false` at 82 mm — a
+§127.11 cross-cut comparison, uninformative rather than wrong.
+
+**Scope, checked rather than assumed.** Three batch scripts *mention* `phase_eval.json`, but
+`d3_phase_within` and `d3_knn_gap` only name it in docstrings; **`d3_knn_k_sweep` is the sole
+real reader**, and `d3_phase_eval` only ever *writes* it. So the fix is one redirect entry and
+one re-run, not three. ⚑ **Grep the string, then confirm it is an actual `open()`** — three
+"consumers" were one.
+⛔ **Bounded impact: the sweep's own table was computed live from re-cut data and is sound.**
+Only the imported reference field and the gate were contaminated.
+⚠ **A latent ordering hazard remains:** the dependent ran *concurrently* with `d3_phase_eval`
+in stage 1, so even with the redirect it could race the file it depends on. The batch needs a
+dependency stage, not just a redirect.
+
+### §127.18 — TEST A: `v_star` conditioned on ARRIVAL. The conflation caveat is FALSIFIED, and the result is WORSE
+
+**The worry, stated before running.** `v_star` is sampled at the **demonstration's** `t*` on
+every take regardless of whether the arm arrived, and `never_arrives` rose **0.163 → 0.550**
+under the re-cut — so most samples were being taken from an arm still mid-approach. That is
+§79's conflation (charging lag as a deficit) in a new place, and if true it would mean
+§127.15's headline was inflated.
+
+`experiments/d3_terminal_conditioned.py` → `notes/d3/terminal_conditioned.json`. Cached
+re-read of `phase_input_recut.json`'s per-take rows, **no refit**. Reproduction gate:
+unconditioned pooled `v_star` reproduces the shipped summary for all 5 arms at **0.000e+00**.
+
+| arm | arrived % | `v*` all | **`v*` ARRIVED** | `v*` not arrived | retreating % (arrived) |
+|---|---|---|---|---|---|
+| P0 `[sep, closing]` | 40.0 | −0.0171 | **−0.0325** | −0.0132 | 60.2 |
+| P1 progress | 38.1 | −0.0301 | −0.0338 | −0.0193 | 59.0 |
+| **P2 gap (closed loop)** | 44.4 | −0.0353 | **−0.0851** | +0.0068 | **73.2** |
+| P3 gap (teacher-forced) | 43.8 | +0.0022 | +0.0188 | −0.0098 | 41.4 |
+| P4 elapsed | 39.7 | +0.0297 | +0.0143 | +0.0377 | 41.7 |
+| *demonstration* | — | **+0.234** | — | — | **0.3** |
+
+⚑ **Conditioning makes `v_star` WORSE on every arm.** The pre-registered alternative — *"if it
+goes clearly positive, this is substantially a LAG statement and §127.15 must be amended"* —
+is **falsified**. **The retreat is real and it is CONCENTRATED IN THE TAKES THAT ARRIVE**,
+which is mechanically the only way it could be: an arm can only back away from something it
+reached. §127.15 stands **unweakened**.
+⚑ **And it re-reads P2.** The gap input is the arm that most improves *arrival* (§127.15) and
+is **by far the worst on terminal velocity among takes that arrive** (−0.085, retreating
+73 %). *Closed-loop gap drives the arm into the region of input space where the training
+targets are terminal poses; the averaged terminal pose sits behind the true contact point, so
+the arm arrives and then settles backwards.* **Arrival and terminal velocity are traded, not
+co-purchased** — which is why "the gap helps" and "the gap hurts" are both true and must never
+be quoted without saying which metric.
+⛔ **The two subsets answer different questions and must not be differenced (§82):** `arrived`
+is conditional on success, i.e. each arm's **best case**, not its average. Quote the arrived
+fraction beside every conditioned number.
+
+### §127.19 — TEST B: it is a PHASE fault, and the discriminator is decisive
+
+**Pre-registered discriminator:** *PHASE* ⇒ survival ≪ demo's **while `v_peak` ≥ demo's;*
+*MAGNITUDE* ⇒ `v_peak` < demo's with survival comparable. **Survival = `v_star` / `v_peak`**,
+self-normalised, so an arm cannot move it merely by being faster or slower overall — the thing
+`v_star` alone structurally cannot separate.
+
+`experiments/d3_terminal_phase.py` → `notes/d3/terminal_phase.json`. Cached re-read, no refit,
+100 ms window quoted (50/150 also carried — §115.1).
+
+| arm | `v_peak` | `v*` | **survival** | local slope | decel % | survival (arrived) |
+|---|---|---|---|---|---|---|
+| **demonstration** | 0.2418 | 0.2340 | **0.979** | **+0.0039** | 69.4 | **0.989** |
+| kmp gated | **0.3111** | −0.0394 | **−0.115** | +0.0681 | 89.4 | −0.126 |
+| knn k=100 | **0.3903** | −0.0450 | −0.110 | +0.0811 | 70.9 | −0.138 |
+| `dist` | 0.3034 | −0.0418 | −0.132 | +0.0056 | 59.4 | −0.129 |
+| `hold` | — | — | — | — | — | — |
+
+⚑ **PHASE, unambiguously — every model's `v_peak` EXCEEDS the demonstration's** (0.31 / 0.39 /
+0.30 against 0.242) **while survival is NEGATIVE.** The arms are not short of speed; they carry
+**more** than the human and spend it before contact.
+⚑ **The demonstration contacts at 98 % of its own peak** — for a person, the bump *is* the
+velocity maximum. That is the number to quote as the target, and it is far more legible than
+an absolute m/s.
+⚑ **The local slope separates two DIFFERENT failures that `v_star` lumps together.** The KMP
+and k-NN are **actively decelerating into `t*`** at 17–21× the demonstration's slope (+0.068 /
++0.081 vs +0.004), on 89 % / 71 % of takes. `dist` has a near-demonstration slope (+0.006) and
+an equally negative survival — **it is not braking, it is already stopped**, as a scalar-keyed
+lookup must be. *Same `v_star`, opposite mechanism.*
+⛔ `hold` is legitimately unreadable (a stationary arm has no peak); reported as `--`, never
+as zero. ⚠ Survival is signed and unstable as `v_peak` → 0; takes below 0.02 m/s are excluded
+and counted, not clipped.
+
+**What this closes and what it opens.** ⛔ Any remaining "the model is too slow" reading is
+dead — **it is a timing defect, not a gain defect**, so nothing that scales the output can fix
+it (consistent with §95's α family failing, §96's bandwidth result, and tonight's k sweep
+moving `v*` by less than its own floor). ⚑ **The live hypothesis is phase-misaligned
+averaging** (§97's mechanism): both estimators average over neighbours whose contact instants
+differ, and averaging misaligned edges attenuates — or reverses — the endpoint slope. The
+untested fix that attacks it at source is a **phase-aligned reference construction** (warp to a
+common contact instant before fitting), with a **terminal-region-only local-linear** arm as its
+cheap control — §96 tested local-linear globally and lost 47 takes, but boundary bias is a
+boundary problem and was never tested only at the boundary.
+
+### §127.20 — TEST E: is `v_star` the right primary? A metric audit, and the answer is "genuine but overstated"
+
+⚑ **RAISED BY ERIC, and it is the correct challenge.** `v_star` is a *speed sampled at the
+demonstration's `t*`*. Even conditioned on arrival (§127.18) it cannot distinguish
+
+* an arm that reaches full extension **30 ms early and eases 1 mm** — fine, from
+* an arm that **parks 500 ms early and withdraws 40 mm** — bad,
+
+and both can score the same `v_star`. **A phase fault should be measured in TIME.**
+
+`experiments/d3_terminal_apex.py` → `notes/d3/terminal_apex_recut.json`, 8-fold LOSO refit on
+the re-cut pool. `apex_lead_ms` = `t*` − argmax of EE displacement along the demonstrated face
+normal; `park_lead_ms` = how long the EE has been within 5 mm of its final position.
+**Reproduction gate: per-take `v_star_w100` and `backoff_mm` against
+`contact_velocity_d3_recut.json`, PASS at 0.000e+00 over 3200 values** — so the trajectories
+are identical to the shipped measurement and only the new timing fields are new.
+
+| arm | apex lead (median) | p90 | park lead | `backoff_mm` | % > 250 ms | % backoff > 5 mm |
+|---|---|---|---|---|---|---|
+| **demonstration** | **0.0** | **0.0** | 33.3 | **0.00** | 1.6 | 1.6 |
+| kmp gated | **58.3** | 120.8 | 54.2 | **5.91** | **1.9** | 55.9 |
+| knn k=100 | 66.7 | 162.5 | 37.5 | 10.58 | 2.5 | 68.1 |
+| `dist` | 129.2 | 216.7 | 104.2 | 7.88 | 4.1 | 67.2 |
+| `hold` | 1604.2 | 2231.0 | 1604.2 | 0.00 | 100.0 | 0.0 |
+
+**PRE-REGISTERED READING (frozen in the script before it ran):** apex lead **< ~50 ms** ⇒
+`v_star` measures a genuine terminal deceleration and stays primary; **> ~250 ms** ⇒ "negative
+`v_star`" is largely "the arm finished long ago" and `apex_lead_ms` replaces it.
+
+⚑ **VERDICT: the small branch. `v_star` is measuring something real.** The models are **not**
+parking early — median apex lead **58–67 ms**, p90 **121–163 ms**, and only **~2 %** of takes
+are done more than 250 ms out, statistically indistinguishable from the demonstration's own
+**1.6 %**.
+
+⚑ **BUT THE FRAMING WAS OVERSTATED, AND THAT IS THE FINDING.** *"Arrives retreating at
+−0.04 m/s on 60 % of takes"* and *"peaks ~60 ms early, then eases back ~6 mm"* are **the same
+fact**, and the second is the honest physical description. The first invites a reader to
+picture a lunge-and-withdraw; the measurement is a **6 mm ease-off inside the final 60 ms**.
+⛔ **Whether 6 mm matters is a question for the ACCEPTANCE BAND, not for `v_star`** — and that
+band is measured (§ `d3_accept_band`) and is much tighter than the plate. **Do not settle it by
+rhetoric in either direction.**
+
+⚑ **INDEPENDENT VALIDATION OF THE CONTACT CUT, from a channel the cut does not use.** The
+demonstration's apex lead is **0.0 ms at the p90** — the human is at maximum extension at
+contact on at least 90 % of takes. Under the OLD cut that p90 was **258.7 ms**. The cut is
+`min(t_FT_onset, t_fist_deepest)`, set by the **F/T channel and the FIST**; this statistic is
+computed on the **EE**. So apex-at-contact is an **empirical fact about the human, not a
+definition** — and the old cut was demonstrably landing after the bump. §127.0 confirmed a
+second way.
+
+⚑ **AND IT SEPARATES `dist` AGAIN, consistently with §127.19.** `dist` is the genuinely early
+arm (129 ms, p90 217) — it is not braking into contact, it arrived and stopped, as a
+scalar-keyed lookup must. Three statistics now agree on that reading (survival, local slope,
+apex lead), which is what makes it a mechanism rather than a coincidence.
+⚠ `hold` is degenerate by construction (constant `z`, so argmax is arbitrary) and **must never
+be read as "parks earliest"**. Reported, not hidden.
+
+**METRIC RECOMMENDATION, for the write-up:**
+1. **PRIMARY: `apex_lead_ms` WITH `backoff_mm`, as a pair.** Physical units a reader can judge,
+   referenced to the arm's **own** trajectory rather than the demonstration's clock, and it
+   separates "eased 1 mm" from "withdrew 40 mm" — which `v_star` structurally cannot.
+   ⛔ **Never quote either half alone:** a large lead with a sub-millimetre back-off is a
+   plateau, not a retreat.
+2. **MECHANISM: `survival` = `v_star`/`v_peak` (§127.19).** Self-normalised, so it cannot be
+   moved by an arm merely being faster overall. The demonstration's **0.979** is the bar and is
+   far more legible than an absolute m/s.
+3. **DEMOTED: `v_star`.** Retained for continuity with §92 and the D2 comparison, always with
+   `v_peak` (§92's own rule) and now also with the apex pair. It is not wrong; it is
+   **unreadable alone**, which is the same status `pos@contact` earned in §79/§87.
+4. ⚠ **`apex_lead_ms` HAS NO MEASURED ORDER FLOOR.** §1b of `W_TERMINAL_PHASE_WORK_ORDER.md`
+   makes the training-order permutation mandatory before C or D is read; **that requirement now
+   extends to this metric before it is quoted at all.**
+
+⚑ **METHOD RULE, earned the hard way in this same session.** The first run of this script was
+launched **directly** rather than through `d3_recut_rerun.py`, so it silently used the
+**un-recut loader and the old three-gate pool** and was scored against a re-cut comparator —
+§127.11's trap, entered one hour after it was written down. It produced plausible numbers
+(apex 50.0 / 33.3 / 195.8 ms) that were wrong. **The reproduction gate caught it at 8.7e+01,
+and nothing else would have.** ⚑ *A gate is worth most against the mistake its author has
+already been warned about.* Corollary found repairing it: **compare each field at the precision
+it is STORED at** — a `round(x, 3)` field fails an exact gate by 5e-4, and a blanket tolerance
+would have let a real trajectory difference hide behind it, so the gate is now **per-field**.
+
+---
+
+## §128 — THE CONTACT METRICS WERE MIS-REFERENCED: the demonstration failed its own arrival bar, the models outscored the humans they were fitted to, and a per-person contact ENVELOPE fixes placement while RETIRING the arrival rate
+
+> **Written 2026-09-05, and deliberately BEFORE the re-evaluation it authorises**, so the metric
+> definition is on the record ahead of the numbers it will produce. ⚑ **Raised by Eric**, pushed
+> twice, and both pushes were correct.
+
+### §128.0 — The contradiction that opened it
+
+Under the §127 re-cut the **demonstration** scores `arrives` **79.06 %** and `arr∧face` **74.06 %**
+— the metric says the human's own fist bump never happened on **one take in five**. But
+`d3_contact_cut`'s gate **G1 proves a real F/T impulse > 8 N on 280/280 non-abort takes**.
+⛔ **Both cannot be true.** ⚑ Eric's framing is the one to keep: *a metric that does not capture the
+ground truth is being accepted because it fits the models, and a reviewer will say so.*
+
+### §128.1 — The failures are a THRESHOLD, not a miss
+
+`experiments/d3_demo_arrival_audit.py` → `notes/d3/demo_arrival_audit_recut.json`. **No fit** — the
+"prediction" is the demonstrated EE, so `never_arrives` reduces to *"the demonstration's own gap
+never reaches zero"*. Reproduces `person_arrival_recut.json`'s 79.06 exactly.
+
+Of **67** failing takes, `min_g_true` is **min 0.016 mm, median 6.48, p90 18.4, max 23.9** — **30
+under 5 mm, 46 under 10, 62 under 20** — and the pooled distribution runs **continuously** from
+−29.2 to +23.9 mm with **no bimodality**. There is no population of genuine misses; the bar sits in
+the middle of a continuous distribution.
+
+### §128.2 — Two references inside one metric, and the accurate one scores WORST
+
+⛔ **`arr∧face` is a conjunction of two predicates scored against two DIFFERENT contact
+references.** `on-face` uses the **per-subject LATCH** reference (`d3_contact_offset.run()`);
+`arrival` uses `calibrate_contact_surface()['_r_bar']` — the **DEMO-DERIVED** reference, built from
+the scored takes' own `contact_state` and then averaged in `d3_person_arrival` to **one corpus
+constant**. D2 §82 forbids swapping them; here they are **used simultaneously**.
+
+`experiments/d3_demo_arrival_probe.py` → `notes/d3/demo_arrival_probe_recut.json`; same gap
+function, same takes, only `s₀`'s reference changing:
+
+| reference for `s₀` | demo `arrives` % | `min_gap` median | p90 |
+|---|---|---|---|
+| corpus-mean, demo-derived (**ships**) | 79.06 | **−12.07 mm** | +6.86 |
+| per-subject, demo-derived | 87.50 | −13.81 | +2.87 |
+| **per-subject LATCH** | **50.62** | **−0.22** | **+19.84** |
+| per-take oracle (**circular**) | 100.00 | 0.00 | 0.00 |
+
+⚑ **THE LATCH REFERENCE IS THE ACCURATE ONE, AND THAT IS WHY IT SCORES 50 %.** Measured
+independently from deliberate calibration presses, it predicts bump contact geometry to a median
+**−0.22 mm** — a **validation of the latch instrument**. Being unbiased, a zero-crossing test on it
+is a **coin flip**: the per-take spread is p90 **±20 mm**. ⛔ **The shipped reference reads 79 %
+only because it is ~13 mm BIASED GENEROUS** — it declares arrival early.
+
+⛔ **THEREFORE "make the demonstration read 100 %" IS THE WRONG TARGET.** It is reachable only by
+biasing the bar or by the per-take oracle, which passes **by construction**. ⚑ **A positive control
+that is true by construction is not a control** — §23's fists-touch tautology and D1 block E's
+passed negative control, a third time.
+
+⚠ **A real bug, worth fixing regardless:** `crossing_time` tests `g <= 0.0` **exactly**, and
+**44/320** takes sit at `g[-1] == 0` to 9 dp. The oracle read 86.25 % until a 1e-9 tolerance was
+applied. **A boundary-exact float comparison is a silent censor.**
+
+### §128.3 — Why the models outscore the humans: `on-face %` rewards CENTRAL TENDENCY
+
+⚑ **One hypothesis tested and FALSIFIED, and the audit was worth more than the hypothesis.**
+`d2_prop_face.eval_instant` is a **two-branch** rule — first plane crossing, **else the argmin of
+the arm's own gap** — so it was suspected of scoring a never-arriving model at its most flattering
+instant while scoring the demonstration at a real crossing. ⛔ **Falsified**
+(`d3_eval_instant_audit.py`): scoring the demonstration under the generous branch *always* moves it
+**−0.31 pts**.
+
+⚑ **But the audit found something larger: the DEMONSTRATION crosses the face plane on only
+55.94 % of takes**, and strict on-face (crossed **and** inside) is **53.75 %**. The shipped
+**91.25 %** is **~54 % real landings + ~37 % argmin rescues.** ⛔ **On nearly half of all takes
+`on-face %` measures "how close did the projection get", not "did it land" — including for the
+ground truth.**
+
+⚑ **THE ACTUAL MECHANISM.** Face margin, pooled over 8 LOSO folds:
+
+| arm | on-face % | margin median | **margin sd** | p10 |
+|---|---|---|---|---|
+| **demonstration** | 91.25 | 13.84 | **8.57** | 1.06 |
+| **kmp gated** | **95.00** | **17.74** | **7.34** | 5.65 |
+| knn k=100 | 93.12 | 16.66 | 8.44 | 2.92 |
+| `dist` | 83.12 | 14.38 | 12.25 | −5.95 |
+| `hold` | 58.44 | 4.82 | 18.71 | −23.13 |
+
+The KMP has a **larger median margin AND a smaller spread** than the demonstrations it was fitted
+to. ⚑ **That is arithmetic, not skill: a fitted map is an average of the demonstrations, averages
+sit nearer the centre of the distribution they came from, and any "is it inside the region" test
+rewards sitting nearer the centre.** The human's 8.57 mm margin sd is **the task's own variation**
+— people bump off-centre deliberately and it still works — **not error**.
+⛔ **`on-face %` structurally cannot rank a model against its own ground truth.**
+
+### §128.4 — THE FIX: a per-person contact ENVELOPE, calibrated on the ground truth and cross-validated on it
+
+`experiments/d3_contact_envelope.py` → `notes/d3/contact_envelope_recut.json`. No fit. Frozen
+before running: face coordinates (the latch reference sits at **(0,0)** by construction of
+`landing`), the instant is the demonstration's **own F/T-verified contact frame** (⛔ *not* the
+`eval_instant` rule under suspicion), admitted non-abort takes.
+
+⚑ **THE STATIC PRESS DOES NOT PREDICT THE DYNAMIC BUMP.** Pooled centroid **(−11.12, −6.24) mm**
+from the latch reference, **negative vertically on all 8 subjects** (−8.4 → −17.2), between-subject
+sd only **3.14 mm**. **People bump ~11 mm BELOW where they statically press**, on a **±25 mm**
+axis — the offset consumes **44 % of the tolerance on the axis where every miss lives** (D2 §81).
+
+⚑ **THE STATED BOUNDS ARE CONSERVATIVE — Eric's hypothesis, supported on 3 of the 4 scorable
+subjects.** P1/P3/P7 have `/contact_bounds` bands **narrower than their own realized bumps**; only
+P2 does not. ⛔ So `accept %` **56.9** is largely **the band's** fault, not the interaction's:
+people fine-tuned the bounds *statically* and understated what they accept dynamically. ⚠ 4 of 8
+subjects, and the band extents still inherit the 65–82 mm marker lever (`d3_contact_point.py`).
+
+⚑ **The scatter is WITHIN-person, not between-person** — within-subject sd **9.82 / 8.54 mm**
+against a between-subject centroid sd of **3.14 / 7.06**. The envelope is a **task** property with
+a modest per-person lateral offset: §89's *no identity cliff*, appearing in the contact channel.
+
+**Leave-one-take-out coverage** of `centroid ± k·sd` (the take judged never contributes to the
+envelope judging it): **75.9 / 88.1 / 95.9 / 97.5 %** at k = **1.5 / 2.0 / 2.5 / 3.0**.
+
+⚑ **AND THE ORDERING IS RESTORED AT EVERY k:**
+
+| k | **demo** | kmp gated | knn k=100 | `dist` | `hold` |
+|---|---|---|---|---|---|
+| 1.5 | **75.31** | 49.69 | 50.00 | 24.69 | 12.19 |
+| 2.0 | **86.88** | 68.75 | 64.38 | 38.75 | 17.50 |
+| 2.5 | **95.62** | 78.44 | 74.69 | 53.44 | 23.75 |
+| 3.0 | **97.19** | 86.56 | 82.81 | 62.81 | 30.31 |
+
+*(against `on-face %`: demo 91.25, **kmp 95.00** — inverted)*
+
+**The demonstration is above every model at every `k`, the model ordering is preserved, and the
+ground truth passes at ~96 % cross-validated rather than by construction.** The KMP sits **17.2 pts
+below the human** at k = 2.5 — a gap the old metric was hiding.
+
+⛔ **THREE DECLARATIONS THAT MUST TRAVEL WITH THIS TABLE.**
+1. The envelope is a **SCORING COVARIATE** derived from the test subject's own demonstrations —
+   **never a model input, never in training** — the rule `CALIBRATION.md` §6 places on the band.
+2. The demonstration is scored **leave-one-take-out** while models get the full envelope, so the
+   demonstration is **handicapped**: a demonstration lead is a **LOWER BOUND**, not a rule artifact.
+3. **Report the CURVE over `k`.** ⚑ `k` is fixed **by prior convention at k = 2 (2σ)**, *not* by
+   the coverage it yields — choosing `k = 2.5` because it returns 96 % is the bar-tuning this
+   section exists to stop.
+
+⛔ **What it still cannot do:** it shows a divergence **occurred in a real, force-verified bump**,
+not that the person found it **ACCEPTABLE**. Acceptability remains the live trial's question (§78).
+
+### §128.5 — Does the envelope strengthen ARRIVAL? PARTIALLY, and much less than placement
+
+Arrival lives on the along-**normal** axis. The same calibration is available, because at the
+F/T-verified contact the demonstration's own gap has a distribution (`arrival_axis`; ⛔ this is
+`landing()`'s prop-frame normal component, **not** `d1_arrival.gap`'s closing-axis projection —
+different quantities, not conflated):
+
+**pooled median −1.13 mm, sd 13.14, p5–p95 [−13.75, +35.16], fraction ≤ 0 = 54.37 %**; per subject
+medians −7.56 → +2.48 and sds **6.87 → 24.01**.
+
+⚑ **THE TWO AXES FAIL FOR DIFFERENT REASONS AND ONLY ONE IS FIXABLE BY RECENTRING.**
+* **In-plane** — a **systematic** offset (−11.1 mm, same sign on all 8 subjects) **plus** spread.
+  The envelope removes the offset and calibrates the spread ⇒ **decisive fix**.
+* **Along-normal** — **no systematic offset to remove**; the reference is already centred (−1.13 mm,
+  agreeing with the closing-axis probe's −0.22). What remains is **pure dispersion**, sd 13 mm with
+  a tail to **+35 mm** — the behavioural lever (the fist contacts with a part that is not the
+  marker).
+
+⛔ **So the envelope does NOT rescue an arrival RATE; it explains why no rate can work on that
+axis.** ⚑ **The decision is therefore ASYMMETRIC — the envelope REPLACES the placement metrics and
+RETIRES the arrival rate**, in favour of the residual-gap **distribution** read against the
+demonstration's own spread. Two independent routes (§128.2's reference probe and §128.4's envelope)
+reach the same conclusion; the second supplies the mechanism.
+
+### §128.6 — A LIVE DEFECT: §127.12's constant-sweep was one instance, not the class
+
+§127.12 removed `d3_phase_volume`'s hard-coded `reference_full_volume_delta_pts=6.56` on the rule
+*freeze thresholds, never measurements*. ⛔ **The sweep after it was incomplete.** Still hard-coded,
+all measured under the **retired cut** and all carried unchanged into `*_recut.json`:
+`d3_person_arrival.py:97` (`arr_face 3.59/19.05, place_mm 3.45, v_star 0.0517`),
+`d3_knn_gap.py:120`, `d3_lowdata_curve.py:58`, and
+**`d3_phase_volume.py:245` (`reference_within_subject_delta_pts=0.62`) — in the very script
+§127.12 repaired.**
+
+⚑ **CORRECTION, made while fixing them: the count is TEN, not eleven.**
+`d3_abort_frontier.py:102` `DEMO_CEILING_MM = 3.5` was classed cut-dependent because it is *the
+demonstration's own worst on-axis advance*. It is measured on **cell-A ABORT takes**, and aborts
+**carry no F/T impulse (0/28)**, so `d3_contact_cut.recut` returns them **unchanged** — which is
+the same reason `d3_recut_rerun` deliberately does not redirect `abort_screen.json`. It is a
+measurement of a population **this cut does not touch**, so it belongs with the cut-independent
+calibration constants. ⚠ It is still a frozen measurement and remains fragile to the *next*
+data-definition change; flagged, not fixed.
+⚑ *The general point the correction makes: "is it a measurement?" is not the whole test — **"does
+the change in force move the population it was measured on?"** is.*
+⚑ `d3_knn_k_sweep.py:511-513` does it **correctly**, reading its floors live from
+`out["controls"]["spread"]`; that is the pattern to propagate.
+⛔ **Every "inside the floor" verdict in the re-cut artifacts is judged against a floor measured on
+the retired cut.** ⚑ §127.16's lesson recurring — *a fix verified on one call site is not verified
+on the others* — for the second time on the same sweep. **Run it as a pass over all 44 scripts.**
+
+### §128.7 — What this authorises, and the preconditions on it
+
+**Eric's decision (2026-09-05): the envelope REPLACES the old definitions**; `on-face`, `accept`,
+`arrives` and `arr∧face` are superseded. **Scope: 44 scripts, 63 artifacts, 54 citations of
+`arr∧face` in this record.** ⚑ **This is a RE-EVALUATION, not a re-scoring** — the new metric is
+harder (a 17.2-pt human-model gap where `on-face` had −3.8), so verdicts of *"no separation"* and
+*"inside the floor"* will move **in both directions**.
+
+**PRECONDITIONS, all of them rules already earned here:**
+1. **Freeze the envelope definition and `k = 2` before re-running.** (§128.4 declaration 3.)
+2. ⚑ **Measure the training-ORDER floor for the new metric set FIRST** — the rule that currently
+   blocks `apex_lead_ms` (§127.20). Existing floors are stale (§128.6) and must be **re-measured,
+   not inherited**.
+3. **A reproduction gate on the demonstration's LOTO coverage curve**, so the re-run cannot move
+   the envelope while it moves everything else.
+4. **Keep `on-face` COMPUTED but demoted, not deleted** — a reviewer will ask what the old metric
+   said, and deleting it means re-running to answer.
+
+⛔ **ACCEPTED DELIBERATELY: D2 comparability DIES.** D2 has no F/T channel, so the envelope cannot
+be built there. D3 is the only reportable corpus, so this is a declared cost, not a discovery.
+
+### §128.8 — THE REPORTED METRIC SET (Eric, 2026-09-05), and the issue attached to each
+
+**Decision: the paper reports `place_mm`, `along_mm`, jerk, terminal velocity, and the contact
+envelope.** ⚑ **The strength Eric identifies is real and it is the reason to prefer this set:**
+`place_mm` and `along_mm` are **EE-vs-EE in the demonstrated prop frame**, so the fixture offset
+appears in **both** terms and **cancels exactly** (D2 §82) — **no reference choice can move them**,
+which is precisely what went wrong with `on-face` and `arrival`.
+
+| metric | status | the issue that must be investigated / carried |
+|---|---|---|
+| **`place_mm`** | **PRIMARY** | ⚠ **Quote the SIGNED PAIR, not the magnitude.** `place_mm` is `hypot(d_x,d_y)`; the face tolerance is **asymmetric** (±25 vert vs ±43 lat) and **every real miss is vertical**, so the scalar hides the binding axis. `place_vert_mm` / `place_lat_mm` are already in the artifact — quote those. ⚠ Scale: a millimetre figure is uninterpretable alone; read it against the **human's own within-subject scatter (9.8 / 8.5 mm, §128.4)**. ⚠ Its 3.45 mm floor is **stale** (§128.6) |
+| **`along_mm`** | **PRIMARY** | ⛔ **An UPPER BOUND on the temporal component, never "the lag"** (§87): the path-match test puts the learned arms on a **different path** (0.72 re-cut), so it does not convert to time. ⚠ **`short_pct` is 70.0 %** under the re-cut (D2: 48.3) — on **seven takes in ten** the EE is stalled at `t*`, so the shortfall is **IRRECOVERABLE, not delayed**; it must travel with the number. ⚠ Signed, never magnitude. ⚠ **No order floor exists at all** |
+| **jerk** | **PRIMARY** | ⛔ **COMMANDED, NOT EXECUTED — the largest issue in the set.** *A heavily filtered controller passes a jerk plot by DISCARDING the command* (§71): **read jerk and tracking error together**, which only the hardware check can do. ⚠ **Meaningless without its rate** — report **60 AND 240 Hz** (§115.1). ⚠ §126's preflight rebuild gives **×19.85 median / ×52.99 worst at 240 Hz** and ⛔ §115.1's ×11.4/×41.6 **do not transfer** — the declaring rule picks different takes. ⚠ ⚑ **The demonstration's jerk is BACKDRIVEN** — an operator dragging a compliant arm, hence artificially smooth — so a ratio-to-demo flatters the reference; state it. ⚠ Cut-dependent: jerk is largest in the terminal region and the re-cut shortened it |
+| **terminal velocity** | **PRIMARY as a PAIR** | Settled in §127.20: **`apex_lead_ms` + `backoff_mm` quoted ONLY together** (a large lead with a sub-mm back-off is a plateau, not a retreat); **`survival` = `v*`/`v_peak`** is the mechanism statistic (demo **0.979**); **`v_star` DEMOTED** to continuity, never without `v_peak`. ⚠ **No order floor for `apex_lead_ms` or `survival`**; `v_star`'s 0.0517 is **stale**. ⛔ COMMANDED, not executed |
+| **contact envelope** | **PRIMARY (replaces `on-face`/`accept`/`arr∧face`)** | §128.4. ⚑ **Keep it for a reason the others cannot supply: it is the ONLY metric in the set on which the DEMONSTRATION can be scored.** `place_mm` and `along_mm` are EE-vs-EE against the demonstration, so the demonstration is **identically zero by construction** and there is **no ground-truth row** — the very safeguard that caught §128.3 would be **unavailable** on a set of place/along/jerk alone |
+| ~~`arr∧face`~~ | ⛔ **RETIRED** | §128.2, §128.5. Eric's reading is right that `place_mm` + `along_mm` capture it with a cleaner reference — ⚠ **but they are not the same question**: place/along ask *"where were you when the human arrived"* (EE-vs-EE, endpoint-to-endpoint), the envelope asks *"did you land where this person's contacts actually happen"* (fist-referenced). Both are wanted; only the second scores the human |
+
+⚑ **THREE CROSS-CUTTING ISSUES, all of which bind on the set as a whole.**
+1. ⛔ **`place_mm`, `along_mm` and terminal velocity are THREE VIEWS OF ONE DEFECT** — the phase
+   fault (§127.19). `along_mm` **−20.6 mm**, `short_pct` **70 %** and a negative `survival` are the
+   same arm arriving short and stopped, measured three ways. **Reporting them as independent
+   evidence triple-counts a single finding**, which is §77's shape in a new place.
+2. ⛔ **Every metric here is evaluated at the DEMONSTRATION's contact frame against a FROZEN
+   partner** (§78). They answer *"where were you when the human arrived"*, not *"where did you make
+   contact"*. That is the right offline question; it is **not** a claim about the live interaction.
+3. ⚑ **ALL ORDER FLOORS MUST BE RE-MEASURED BEFORE ANY OF THIS IS QUOTED** (§128.6). `along_mm`,
+   `apex_lead_ms`, `survival`, jerk and the envelope have **no floor at all**; `place_mm` and
+   `v_star` have **stale** ones. This is the precondition on the whole re-evaluation.
+
+### §128.9 — THE ORDER FLOOR FOR THE REPORTED SET IS MEASURED, and it re-reads four standing claims
+
+`experiments/d3_order_floor_v2.py` → `notes/d3/order_floor_v2_recut.json`. 8 folds × 6 fits
+(loader order + **5 shuffles**), 18 min. Manipulation = **the same training demonstrations in a
+different ORDER, nothing else**; the result **must be zero** and is not, because
+`correspondence_gmr_reference` draws its reference inputs from `np.linspace` over the concatenated
+sample index (§97). ⚑ The default builder is **asserted, not assumed** — running this on the
+`invariant` builder would drive the floor to zero **by construction** and destroy the instrument.
+⚑ `k = 2` frozen by **2σ convention**, never by coverage. ⚠ **Scope: training order ONLY** — not
+the contact reference, not the frozen partner, not COMMANDED-vs-EXECUTED (§78), all of which are
+separate and larger.
+
+| metric | median spread | max spread |
+|---|---|---|
+| `rmse_approach_mm` | 1.603 | 8.287 |
+| `place_vert_mm` | 1.548 | 4.359 |
+| `place_lat_mm` | 1.472 | 4.235 |
+| `place_mm` | 1.687 | 3.599 |
+| **`along_mm`** | **5.033** | **13.822** |
+| **`jerk60`** | **36.742** | **70.281** |
+| ⛔ **`jerk240`** | **1970.647** | **3076.700** |
+| **`apex_lead_ms`** | **14.573** | **58.333** |
+| `backoff_mm` | 2.654 | 3.836 |
+| `survival` | 0.147 | 0.267 |
+| `v_star` | 0.039 | 0.097 |
+| `on_face_pct` | 2.500 | 5.000 |
+| **`envelope_pct`** | **7.500** | **17.500** |
+
+**Scored against the standing claims** (`RESOLVED` = effect exceeds the **max** fold spread;
+`pooled only` = exceeds the median but not the max, so it may be quoted pooled and **never per
+fold**):
+
+| claim | effect | verdict |
+|---|---|---|
+| `on-face`: **KMP above the human** | 3.75 pts | ⛔ **pooled only** — *inside its own 5.00 max floor* |
+| **envelope k=2: human above KMP** | **18.13 pts** | ✅ **RESOLVED** |
+| envelope k=2.5: human above KMP | 17.18 pts | pooled only |
+| `place_mm`: KMP vs k-NN | 1.38 mm | ⛔ **INSIDE FLOOR** |
+| `along_mm`: KMP vs k-NN (§127) | 0.44 mm | ⛔ **INSIDE FLOOR** |
+| `along_mm`: KMP vs zero | 20.56 mm | ✅ RESOLVED |
+| `apex_lead_ms`: KMP vs demonstration | 58.3 ms | ⚠ **pooled only** |
+| `backoff_mm`: KMP vs demonstration | 5.91 mm | ✅ RESOLVED |
+| `survival`: demo 0.979 vs KMP ≈ −0.12 | 1.10 | ✅ RESOLVED |
+| `v_star`: demo +0.234 vs KMP −0.039 | 0.273 | ✅ RESOLVED |
+
+⚑ **FOUR CONSEQUENCES, and the first is the sharpest.**
+
+**1. ⛔ THE CLAIM THAT STARTED THIS WHOLE THREAD WAS NEVER RESOLVABLE IN EITHER DIRECTION.**
+*"The models beat the human on `on-face`"* is **3.75 pts against a 5.00-pt max order floor**. So
+`on-face` could not have supported "the model is better" **or** "the model is worse" — it was
+noise on the worst fold before any of §128.3's mechanism argument was needed. ⚑ **The
+central-tendency mechanism explains WHY the number leans the way it does; the floor shows the
+number could not have carried a claim at all.** Two independent reasons to retire it.
+
+**2. ⚠ `jerk240`'s floor is LARGE — median 1971, max 3077.** A third derivative on the finest grid
+is maximally sensitive to any change in the fit, and re-ordering the training set alone moves it by
+~2000. `jerk60`'s floor is 36.7 median / 70.3 max.
+
+> ⛔ **CORRECTION, 2026-09-05, same session — this subsection first said `jerk240` IS UNUSABLE, and
+> that was WRONG.** The claim was made from the **size of the floor alone, without ever computing
+> the effect it had to bound** — §77's shape exactly, committed inside the section that catalogues
+> it. Measured (§128.10): the demonstration-to-KMP `jerk240` gap is **4307.9 against a 3076.7 max
+> floor — it CLEARS, at 1.40×.** `jerk60` clears at **1.55×** (109.0 vs 70.3). ⚑ **Both bands are
+> usable, both thinly, both pooled-only.** ⚑ *A floor is not a verdict. A floor is one side of a
+> comparison, and quoting it without the other side is the error this record exists to prevent.*
+
+**3. ⚠ `apex_lead_ms`'s max floor is 58.3 ms — EXACTLY the size of the effect** (§127.20's 58.3 ms
+KMP lead), and it comes from **P7**, the same fold whose `along_mm` spread is 13.8. So §127.20's
+headline **survives pooled and must never be read per fold**. ⚑ *This is the risk that made the
+floor a precondition, and it fired.* `backoff_mm` at 5.91 vs a 3.84 max floor is comfortable, so
+the **pair** — the form §127.20 already mandates — is safer than either half.
+
+**4. ⚑ THE STALE FLOORS WERE OVER-CONSERVATIVE, SO VERDICTS MOVE IN BOTH DIRECTIONS.** The retired
+`place_mm` floor was **3.45**; measured on the re-cut it is **1.687 median / 3.599 max**. Anything
+previously dismissed as "inside 3.45 mm" between 1.7 and 3.4 mm **must be re-read, not assumed
+still null** — §128.7's warning, now a measurement. ⚑ Conversely `along_mm`'s floor (**5.03**) is
+far larger than anyone was treating it as, and it **confirms §127's finding that §117's
+closing-axis distinction is dead**: the KMP↔k-NN gap of 0.44 mm is not merely small, it is **an
+order of magnitude inside the floor**.
+
+✅ **What is robust and may be written as such:** `survival`, `v_star`, `backoff_mm`,
+`along_mm`-against-zero, and **the envelope's human-over-model gap at the frozen k = 2** — the
+five that clear their **max** fold spread. ⛔ **No KMP-vs-k-NN placement or closing-axis claim
+clears any floor**, which is §78 and §128.3 agreeing from opposite directions.
+
+⚑ **AMENDED IMMEDIATELY (Eric, same session) — "no KMP-vs-k-NN claim clears the floor" MUST NOT be
+read as "`place_mm` and `along_mm` are unusable".** They are usable, and for exactly the purpose
+they were chosen: **model against the demonstrated EE**, EE-vs-EE, where the fixture offset cancels
+(D2 §82). Only the **between-model** contrast fails. Scored against the **max** fold floor:
+
+| arm | `place_mm` | `place_vert` | `place_lat` | `along_mm` | `short_pct` |
+|---|---|---|---|---|---|
+| **kmp gated** | **15.74** | −5.43 | −6.52 | **−20.56** | 70.0 |
+| knn k=100 | 16.20 | −5.81 | −6.00 | −20.84 | 63.7 |
+| `dist` | 24.41 | −13.47 | −14.96 | −31.81 | 82.5 |
+| `hold` | 43.85 | −20.83 | −34.17 | −78.74 | 99.4 |
+| *max fold floor* | *3.60* | *4.36* | *4.24* | *13.82* | |
+
+* ✅ **Every arm's error against ground truth is RESOLVED** — the KMP's `place_mm` is **4.4×** its
+  max floor and its `along_mm` **1.5×**. ⚠ The 1.5× on `along_mm` is thin: quote it pooled.
+* ✅ **KMP vs the non-learned baselines is RESOLVED** — `dist` − KMP is **+8.67 mm** placement
+  (**2.4×** the floor) and **−11.25 mm** along; `hold` is far outside. **The margin over not
+  learning is measurable; the margin over a k-NN is not** (0.46 mm placement, 0.28 mm along) — the
+  §78 position, now with a floor behind it rather than a p-value.
+* ⚑ **Eric's pairing is the right construction and it is now well-posed:** `place_mm` + `along_mm`
+  are the error **against the demonstrated EE** (unambiguous, no reference choice), and the
+  residual-gap distribution (§128.5) is the distance **to the observed fist**. ⛔ They answer
+  different questions and neither replaces the other — the first is fidelity to the demonstration,
+  the second is what the human's own loop must close (§78).
+
+### §128.10 — IS A MATCHED LOW-PASS AN ACCEPTABLE TREATMENT FOR JERK? NO — and the demonstration's own jerk proves it
+
+**Eric's question:** the CA is backdriven, so is its signal noisy enough to justify smoothing?
+⛔ **The premise needed correcting first: BACKDRIVEN IS NOT NOISY.** The CA is the robot and its EE
+is **analytic FK** (sub-mm step noise; the standing rule is *smooth the HAND, never the EE*). The
+demonstration's jerk is **real motion** — the operator's tremor physically moved the arm — not
+sensor noise. ⚑ **And the bias runs opposite to intuition:** smoothing the reference LOWERS its
+jerk, so the model/demo ratio RISES and the model looks **worse**. Smoothing is *conservative*, not
+flattering.
+
+`experiments/d3_jerk_filter.py` → `notes/d3/jerk_filter_recut.json`. 4th-order Butterworth,
+**zero-phase** (`filtfilt` — a causal filter adds lag, and lag is what `along_mm` measures),
+applied **identically to every arm including the demonstration** (§91). Cutoffs **pre-registered to
+bracket physiological tremor (8–12 Hz) from both sides**, never chosen from the answer. ⚑ The fit
+is unchanged by the filter, so all five cutoffs come from **one pass of the same 48 fits**.
+
+| cutoff | demo `j60` | kmp `j60` | gap ÷ floor | demo `j240` | kmp `j240` | gap ÷ floor | kmp/demo `j60` |
+|---|---|---|---|---|---|---|---|
+| **none** | **24.3** | 133.2 | **1.55** | **821.5** | 5129.4 | **1.40** | **5.49** |
+| 20 Hz | 17.5 | 110.3 | 1.51 | 83.5 | 384.2 | 1.52 | 6.29 |
+| 12 Hz | 12.7 | 79.5 | 1.03 | 36.6 | 132.7 | 1.08 | 6.28 |
+| 8 Hz | **21.8** | 52.7 | 0.57 | 62.9 | 74.5 | 0.16 | 2.42 |
+| 5 Hz | **25.8** | 39.0 | 0.57 | 40.7 | 46.6 | 0.23 | 1.52 |
+
+⚑ **THE DECISIVE RESULT IS IN THE DEMONSTRATION'S OWN COLUMN, AND IT IS A SELF-DIAGNOSING
+CONTROL.** The demonstration is **not fitted**, so under a genuine low-pass its jerk must fall
+**monotonically** as the cutoff tightens. It does not: **24.3 → 17.5 → 12.7 → 21.8 → 25.8.** It
+falls to 12 Hz and then **RISES**, ending *above* where it started.
+⛔ **Below ~12 Hz the filter is ADDING jerk, not removing it** — a 4th-order Butterworth well below
+the signal's own content rings, and `filtfilt` on a short segment produces edge transients that a
+third derivative amplifies. **At 8 and 5 Hz the statistic is measuring the FILTER.**
+⚑ *This is why the demonstration had to be filtered too. Had §91's rule been broken and only the
+model smoothed, the 8 Hz row would read as a dramatic improvement (ratio 5.49 → 2.42) that is
+entirely filter artifact.*
+
+**VERDICT — three parts.**
+1. ⛔ **Do not filter. Report jerk unfiltered, at both rates, pooled.** The best gap-to-floor ratio
+   under any cutoff (**1.52 at 20 Hz**) is indistinguishable from unfiltered (**1.40 / 1.55**), so
+   filtering buys **nothing** while adding a parameter and, below 12 Hz, an artifact.
+2. ✅ **Unfiltered, BOTH bands clear their floor** — `j60` at **1.55×**, `j240` at **1.40×**. Thin,
+   so **pooled only, never per fold**; §115.1's *report both rates* **stands unqualified**, and
+   §128.9's "unusable" reading is withdrawn above.
+3. ⚑ **Smoothing would not have flattered the model anyway** — at every valid cutoff the ratio
+   **rises** (5.49 → 6.29 / 6.28), i.e. the model looks *worse*. The 8/5 Hz rows where it appears
+   to improve are the artifact regime. **The honest reading is the unfiltered one, and it is also
+   the one least favourable to nobody in particular** — which is what makes it reportable.
+
+⛔ **SCOPE, unchanged and larger than any of this:** every number here is **COMMANDED**, and the
+demonstration's is **EXECUTED**. A filter cannot close that gap — only the hardware check can, and
+it still outranks every jerk number in the record (§71, §78).

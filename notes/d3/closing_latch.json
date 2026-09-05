@@ -1,0 +1,95 @@
+{
+ "test": "does the closing latch explain the vertical contact offset?",
+ "status": "n = 5 sessions carry a closing latch (P4-P8); P1-P3 have none",
+ "fork_preregistered": "closing ~ opening -> behavioural, response is face geometry or commit placement (\u00a798 route 3); closing ~ demo contacts -> the reference drifted",
+ "axis": "prop-frame vertical (+x), the +/-25 mm half-extent every miss lives on",
+ "per_subject": {
+  "D3_P1_Session": {
+   "n_opening": 3,
+   "n_closing": 0,
+   "opening_vert_mm": 69.49573029448719,
+   "closing_vert_mm": NaN,
+   "closing_minus_opening_mm": NaN,
+   "demo_minus_opening_vert_mm": -19.191342416377978,
+   "drift_share_of_offset": NaN
+  },
+  "D3_P2_Session": {
+   "n_opening": 3,
+   "n_closing": 0,
+   "opening_vert_mm": 69.48485944422895,
+   "closing_vert_mm": NaN,
+   "closing_minus_opening_mm": NaN,
+   "demo_minus_opening_vert_mm": -14.60608037104707,
+   "drift_share_of_offset": NaN
+  },
+  "D3_P3_Session": {
+   "n_opening": 3,
+   "n_closing": 0,
+   "opening_vert_mm": 66.26269972961332,
+   "closing_vert_mm": NaN,
+   "closing_minus_opening_mm": NaN,
+   "demo_minus_opening_vert_mm": -16.95225027045997,
+   "drift_share_of_offset": NaN
+  },
+  "D3_P4_Session": {
+   "n_opening": 2,
+   "n_closing": 1,
+   "opening_vert_mm": 67.77491018815101,
+   "closing_vert_mm": 63.168087269185776,
+   "closing_minus_opening_mm": -4.606822918965236,
+   "demo_minus_opening_vert_mm": -18.51290388674777,
+   "drift_share_of_offset": 0.24884388463027518
+  },
+  "D3_P5_Session": {
+   "n_opening": 1,
+   "n_closing": 1,
+   "opening_vert_mm": 68.34365462113816,
+   "closing_vert_mm": 65.99780236213002,
+   "closing_minus_opening_mm": -2.34585225900814,
+   "demo_minus_opening_vert_mm": -31.11166156916424,
+   "drift_share_of_offset": 0.07540105994638323
+  },
+  "D3_P6_Session": {
+   "n_opening": 2,
+   "n_closing": 1,
+   "opening_vert_mm": 59.24467499052436,
+   "closing_vert_mm": 62.03915912856648,
+   "closing_minus_opening_mm": 2.7944841380421224,
+   "demo_minus_opening_vert_mm": -24.10104496604152,
+   "drift_share_of_offset": -0.11594867118747602
+  },
+  "D3_P7_Session": {
+   "n_opening": 2,
+   "n_closing": 1,
+   "opening_vert_mm": 70.70428979435547,
+   "closing_vert_mm": 63.30298130634675,
+   "closing_minus_opening_mm": -7.401308488008723,
+   "demo_minus_opening_vert_mm": -14.297749546841189,
+   "drift_share_of_offset": 0.5176554858344052
+  },
+  "D3_P8_Session": {
+   "n_opening": 2,
+   "n_closing": 1,
+   "opening_vert_mm": 62.40183593568913,
+   "closing_vert_mm": 59.7657248116725,
+   "closing_minus_opening_mm": -2.6361111240166295,
+   "demo_minus_opening_vert_mm": -11.380701316199342,
+   "drift_share_of_offset": 0.23162993657204384
+  }
+ },
+ "summary": {
+  "n_with_closing": 5,
+  "drift_mm": {
+   "median": -2.6361111240166295,
+   "min": -7.401308488008723,
+   "max": 2.7944841380421224
+  },
+  "offset_mm": {
+   "median": -17.73257707860387,
+   "min": -31.11166156916424,
+   "max": -11.380701316199342
+  },
+  "drift_share_median": 0.23162993657204384,
+  "verdict": "the reference drifts by a median -2.6 mm across the session \u2014 same direction as the offset on 4 of 5 subjects but REVERSED on one \u2014 and accounts for a median 23 % of it (range -12-52 %). So a MINORITY of the offset is reference drift and the majority is BEHAVIOURAL \u2014 where on the fist contact lands in a bump differs from a deliberate square press (\u00a784). Response: face geometry or commit placement (\u00a798 route 3), not a better reference."
+ }
+}

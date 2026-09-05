@@ -1,0 +1,25 @@
+[guard] slot 12 of 14
+[guard] mem ceiling 4G, swap off, BLAS=1 thread, nice 10
+[guard] free before: 5145 MB available
+[recut] gate redirected: notes/d3/take_qc.json -> notes/d3/take_qc_recut.json
+P1 (tr 258 te 42)  rmse_approach_mm: spread 2.102  on_face_pct: spread 7.200  cov_median: spread 0.079  never_arrives_rate: spread 4.000
+P2 (tr 253 te 41)  rmse_approach_mm: spread 1.092  on_face_pct: spread 2.500  cov_median: spread 0.688  never_arrives_rate: spread 5.263
+P3 (tr 256 te 42)  rmse_approach_mm: spread 0.889  on_face_pct: spread 2.300  cov_median: spread 0.532  never_arrives_rate: spread 8.571
+P4 (tr 249 te 42)  rmse_approach_mm: spread 2.994  on_face_pct: spread 2.400  cov_median: spread 0.093  never_arrives_rate: spread 10.526
+P5 (tr 250 te 41)  rmse_approach_mm: spread 3.377  on_face_pct: spread 4.800  cov_median: spread 0.022  never_arrives_rate: spread 5.556
+P6 (tr 254 te 42)  rmse_approach_mm: spread 7.752  on_face_pct: spread 2.400  cov_median: spread 0.030  never_arrives_rate: spread 22.222
+P7 (tr 246 te 42)  rmse_approach_mm: spread 0.865  on_face_pct: spread 4.800  cov_median: spread 0.032  never_arrives_rate: spread 23.333
+P8 (tr 250 te 41)  rmse_approach_mm: spread 2.621  on_face_pct: spread 2.400  cov_median: spread 1.283  never_arrives_rate: spread 20.833
+
+resolution floor (max spread across folds):
+  rmse_approach_mm     7.752
+  on_face_pct          7.2
+  cov_median           1.283
+  never_arrives_rate   23.333
+wrote notes/d3/order_dependence_n8_recut.json
+
+[recut] wrote notes/d3/order_dependence_n8_recut.json  (shipped comparator: notes/d3/order_dependence_n8.json)
+[guard] Elapsed (wall clock) time (h:mm:ss or m:ss): 17:39.65
+[guard] Maximum resident set size (kbytes): 599256
+[guard] free after: 9790 MB available
+[guard] exit 0 after 1060s

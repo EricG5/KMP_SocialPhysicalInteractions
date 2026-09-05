@@ -1,0 +1,131 @@
+{
+ "index_convention": "1-based session order (segment_idx = operator_index - 1)",
+ "convention_evidence": "four of six notes resolve ONLY under this convention; see module docstring",
+ "role": "VERIFICATION on the automatic gates, not an exclusion list \u2014 a note alone never removes a take (Eric, 2026-08-25)",
+ "n_notes": 6,
+ "n_excluded_by_automatic": 2,
+ "n_kept": 4,
+ "n_excluded_by_note_alone": 0,
+ "takes": [
+  {
+   "subject": "D3_P1_Session",
+   "operator_index": 25,
+   "segment_idx": 24,
+   "take_idx": 20,
+   "cell": "X-obl",
+   "reason": "bad contact",
+   "confidence": "none",
+   "corroboration": "no corroboration in any frozen artifact: seg 24 margin 21.4 mm is ABOVE the corpus median 13.4, it passes both gates, no DEFECTS.md entry, F/T peak at the 33rd percentile. A glancing contact the tracked-point margin cannot see (\u00a784) is consistent but is not shown",
+   "margin_mm": 21.4,
+   "ca_wait_ms": 795.8,
+   "auto_admit": true,
+   "auto_fail": [],
+   "abort_role": null,
+   "export_defect": null,
+   "excluded_by_automatic": false,
+   "excluded_by_note_alone": false
+  },
+  {
+   "subject": "D3_P2_Session",
+   "operator_index": 3,
+   "segment_idx": 2,
+   "take_idx": 8,
+   "cell": "X-lat",
+   "reason": "early movement",
+   "confidence": "strong",
+   "corroboration": "seg 2 carries DEFECTS.md `oa_launched_early` \u2014 the export's own register, same words",
+   "margin_mm": 21.3,
+   "ca_wait_ms": 616.7,
+   "auto_admit": true,
+   "auto_fail": [],
+   "abort_role": null,
+   "export_defect": "oa_launched_early",
+   "excluded_by_automatic": false,
+   "excluded_by_note_alone": false
+  },
+  {
+   "subject": "D3_P2_Session",
+   "operator_index": 24,
+   "segment_idx": 23,
+   "take_idx": 31,
+   "cell": "P",
+   "reason": "stood at nominal instead of near \u2014 does not count as a near demo",
+   "confidence": "strong",
+   "corroboration": "seg 23 carries DEFECTS.md `standoff_not_realized`: commanded near, realized -30 mm. Already excluded from the standoff comparison by that item's own logic",
+   "margin_mm": 13.7,
+   "ca_wait_ms": 883.3,
+   "auto_admit": true,
+   "auto_fail": [],
+   "abort_role": null,
+   "export_defect": "standoff_not_realized",
+   "excluded_by_automatic": false,
+   "excluded_by_note_alone": false
+  },
+  {
+   "subject": "D3_P2_Session",
+   "operator_index": 34,
+   "segment_idx": 33,
+   "take_idx": 36,
+   "cell": "A",
+   "reason": "CA moved too much on abort",
+   "confidence": "strong",
+   "corroboration": "seg 33 carries DEFECTS.md `abort_ran_as_full_approach`; EE advance 87.7 mm, 3 s toward-gain 34.2 \u2014 independently role=drop in abort_screen.json",
+   "margin_mm": 8.1,
+   "ca_wait_ms": 479.2,
+   "auto_admit": true,
+   "auto_fail": [],
+   "abort_role": "drop",
+   "export_defect": "abort_ran_as_full_approach",
+   "excluded_by_automatic": true,
+   "excluded_by_note_alone": false
+  },
+  {
+   "subject": "D3_P6_Session",
+   "operator_index": 32,
+   "segment_idx": 31,
+   "take_idx": 15,
+   "cell": "X-vert",
+   "reason": "bad/misaligned contact",
+   "confidence": "strong",
+   "corroboration": "seg 31 margin -14.0 mm \u2014 the only admit=False row among all candidates",
+   "margin_mm": -14.0,
+   "ca_wait_ms": 266.7,
+   "auto_admit": false,
+   "auto_fail": [
+    "demo_on_face"
+   ],
+   "abort_role": null,
+   "export_defect": null,
+   "excluded_by_automatic": true,
+   "excluded_by_note_alone": false
+  },
+  {
+   "subject": "D3_P8_Session",
+   "operator_index": 25,
+   "segment_idx": 24,
+   "take_idx": 10,
+   "cell": "X-lat",
+   "reason": "OA went early but then reset and completed a good interaction",
+   "confidence": "strong",
+   "corroboration": "seg 24 ca_wait_ms 3037.5 \u2014 rank 1 of 352",
+   "margin_mm": 10.6,
+   "ca_wait_ms": 3037.5,
+   "auto_admit": true,
+   "auto_fail": [],
+   "abort_role": null,
+   "export_defect": null,
+   "excluded_by_automatic": false,
+   "excluded_by_note_alone": false
+  }
+ ],
+ "latch_notes": [
+  [
+   "P4",
+   "first latch of the re-don: OA pulled away, use the others"
+  ],
+  [
+   "P7",
+   "last latch bound for the right: OA moved, another regular latch was used"
+  ]
+ ]
+}

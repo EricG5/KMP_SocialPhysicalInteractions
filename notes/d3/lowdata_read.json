@@ -1,0 +1,1202 @@
+{
+ "test": "W-LOWDATA \u2014 pre-registered verdicts for Arm C",
+ "reading_rules": {
+  "paired": "every gap is KMP \u2212 k-NN WITHIN a fit; its null is the spread OF THE GAP, never of either arm (\u00a7120.3)",
+  "oracle": "the k-NN is BEST-OF-GRID per fit \u2014 an oracle k in the baseline's favour (\u00a769), so every gap is a LOWER bound on the k-NN's advantage",
+  "sign": "POSITIVE always means the KMP is ahead, on every metric",
+  "floors": {
+   "arr_face_pts": 3.59,
+   "place_mm": 3.45
+  },
+  "levels": "\u26d4 Arm C1 LEVELS are not comparable to \u00a7120's \u2014 its test set is drawn from train-admissible takes only and is easier (demo 95.6 vs 86.9). GAPS are comparable."
+ },
+ "cells": {
+  "m3_bounds": {
+   "m": 3,
+   "rule": "bounds",
+   "n_fits": 8,
+   "n_train_frames": 529,
+   "design_spread": 1.6635,
+   "af": {
+    "kmp": 76.54,
+    "knn": 82.0,
+    "gap": -5.46,
+    "paired_within_fold_spread": null,
+    "folds_kmp_ahead": "1/8",
+    "frac_kmp_ahead": 0.125,
+    "beyond_floor": true,
+    "floor": 3.59,
+    "winning_k": [
+     "knn k=1 [absolute]",
+     "knn k=2 [absolute]",
+     "knn k=34 [absolute]",
+     "knn k=5 [absolute]",
+     "knn k=8 [absolute]"
+    ]
+   },
+   "pl": {
+    "kmp": 17.87,
+    "knn": 18.1,
+    "gap": 0.23,
+    "paired_within_fold_spread": null,
+    "folds_kmp_ahead": "4/8",
+    "frac_kmp_ahead": 0.5,
+    "beyond_floor": false,
+    "floor": 3.45,
+    "winning_k": [
+     "knn k=13 [absolute]",
+     "knn k=2 [absolute]",
+     "knn k=21 [absolute]",
+     "knn k=5 [absolute]",
+     "knn k=55 [absolute]"
+    ]
+   },
+   "demo_af": 95.62
+  },
+  "m3_clustered": {
+   "m": 3,
+   "rule": "clustered",
+   "n_fits": 32,
+   "n_train_frames": 584,
+   "design_spread": 0.735,
+   "af": {
+    "kmp": 71.33,
+    "knn": 72.01,
+    "gap": -0.68,
+    "paired_within_fold_spread": 23.8,
+    "folds_kmp_ahead": "10/32",
+    "frac_kmp_ahead": 0.312,
+    "beyond_floor": false,
+    "floor": 3.59,
+    "winning_k": [
+     "knn k=1 [absolute]",
+     "knn k=13 [absolute]",
+     "knn k=2 [absolute]",
+     "knn k=3 [absolute]",
+     "knn k=34 [absolute]",
+     "knn k=5 [absolute]",
+     "knn k=55 [absolute]",
+     "knn k=8 [absolute]",
+     "knn k=89 [absolute]"
+    ]
+   },
+   "pl": {
+    "kmp": 22.53,
+    "knn": 19.36,
+    "gap": -3.18,
+    "paired_within_fold_spread": 8.75,
+    "folds_kmp_ahead": "5/32",
+    "frac_kmp_ahead": 0.156,
+    "beyond_floor": false,
+    "floor": 3.45,
+    "winning_k": [
+     "knn k=1 [absolute]",
+     "knn k=13 [absolute]",
+     "knn k=144 [absolute]",
+     "knn k=2 [absolute]",
+     "knn k=21 [absolute]",
+     "knn k=3 [absolute]",
+     "knn k=34 [absolute]",
+     "knn k=5 [absolute]",
+     "knn k=55 [absolute]",
+     "knn k=8 [absolute]",
+     "knn k=89 [absolute]"
+    ]
+   },
+   "demo_af": 95.62
+  },
+  "m3_random": {
+   "m": 3,
+   "rule": "random",
+   "n_fits": 32,
+   "n_train_frames": 534,
+   "design_spread": 1.4245,
+   "af": {
+    "kmp": 69.88,
+    "knn": 74.53,
+    "gap": -4.65,
+    "paired_within_fold_spread": 27.24,
+    "folds_kmp_ahead": "9/32",
+    "frac_kmp_ahead": 0.281,
+    "beyond_floor": true,
+    "floor": 3.59,
+    "winning_k": [
+     "knn k=1 [absolute]",
+     "knn k=13 [absolute]",
+     "knn k=2 [absolute]",
+     "knn k=3 [absolute]",
+     "knn k=34 [absolute]",
+     "knn k=5 [absolute]",
+     "knn k=8 [absolute]",
+     "knn k=89 [absolute]"
+    ]
+   },
+   "pl": {
+    "kmp": 20.82,
+    "knn": 18.41,
+    "gap": -2.41,
+    "paired_within_fold_spread": 7.59,
+    "folds_kmp_ahead": "9/32",
+    "frac_kmp_ahead": 0.281,
+    "beyond_floor": false,
+    "floor": 3.45,
+    "winning_k": [
+     "knn k=1 [absolute]",
+     "knn k=13 [absolute]",
+     "knn k=144 [absolute]",
+     "knn k=2 [absolute]",
+     "knn k=21 [absolute]",
+     "knn k=3 [absolute]",
+     "knn k=34 [absolute]",
+     "knn k=5 [absolute]",
+     "knn k=55 [absolute]",
+     "knn k=8 [absolute]"
+    ]
+   },
+   "demo_af": 95.62
+  },
+  "m3_stratified": {
+   "m": 3,
+   "rule": "stratified",
+   "n_fits": 32,
+   "n_train_frames": 548,
+   "design_spread": 1.5285,
+   "af": {
+    "kmp": 70.46,
+    "knn": 76.91,
+    "gap": -6.45,
+    "paired_within_fold_spread": 22.51,
+    "folds_kmp_ahead": "2/32",
+    "frac_kmp_ahead": 0.062,
+    "beyond_floor": true,
+    "floor": 3.59,
+    "winning_k": [
+     "knn k=1 [absolute]",
+     "knn k=13 [absolute]",
+     "knn k=2 [absolute]",
+     "knn k=21 [absolute]",
+     "knn k=3 [absolute]",
+     "knn k=34 [absolute]",
+     "knn k=5 [absolute]",
+     "knn k=55 [absolute]",
+     "knn k=8 [absolute]"
+    ]
+   },
+   "pl": {
+    "kmp": 20.13,
+    "knn": 18.46,
+    "gap": -1.67,
+    "paired_within_fold_spread": 6.36,
+    "folds_kmp_ahead": "11/32",
+    "frac_kmp_ahead": 0.344,
+    "beyond_floor": false,
+    "floor": 3.45,
+    "winning_k": [
+     "knn k=1 [absolute]",
+     "knn k=13 [absolute]",
+     "knn k=144 [absolute]",
+     "knn k=2 [absolute]",
+     "knn k=21 [absolute]",
+     "knn k=3 [absolute]",
+     "knn k=34 [absolute]",
+     "knn k=5 [absolute]",
+     "knn k=55 [absolute]",
+     "knn k=8 [absolute]",
+     "knn k=89 [absolute]"
+    ]
+   },
+   "demo_af": 95.62
+  },
+  "m5_bounds": {
+   "m": 5,
+   "rule": "bounds",
+   "n_fits": 8,
+   "n_train_frames": 877,
+   "design_spread": 1.463,
+   "af": {
+    "kmp": 82.96,
+    "knn": 88.22,
+    "gap": -5.26,
+    "paired_within_fold_spread": null,
+    "folds_kmp_ahead": "0/8",
+    "frac_kmp_ahead": 0.0,
+    "beyond_floor": true,
+    "floor": 3.59,
+    "winning_k": [
+     "knn k=1 [absolute]",
+     "knn k=2 [absolute]",
+     "knn k=34 [absolute]",
+     "knn k=5 [absolute]"
+    ]
+   },
+   "pl": {
+    "kmp": 20.51,
+    "knn": 16.85,
+    "gap": -3.66,
+    "paired_within_fold_spread": null,
+    "folds_kmp_ahead": "1/8",
+    "frac_kmp_ahead": 0.125,
+    "beyond_floor": true,
+    "floor": 3.45,
+    "winning_k": [
+     "knn k=13 [absolute]",
+     "knn k=144 [absolute]",
+     "knn k=2 [absolute]",
+     "knn k=21 [absolute]",
+     "knn k=3 [absolute]",
+     "knn k=34 [absolute]",
+     "knn k=55 [absolute]"
+    ]
+   },
+   "demo_af": 95.62
+  },
+  "m5_clustered": {
+   "m": 5,
+   "rule": "clustered",
+   "n_fits": 32,
+   "n_train_frames": 940,
+   "design_spread": 0.8211,
+   "af": {
+    "kmp": 75.66,
+    "knn": 81.1,
+    "gap": -5.44,
+    "paired_within_fold_spread": 17.14,
+    "folds_kmp_ahead": "4/32",
+    "frac_kmp_ahead": 0.125,
+    "beyond_floor": true,
+    "floor": 3.59,
+    "winning_k": [
+     "knn k=1 [absolute]",
+     "knn k=13 [absolute]",
+     "knn k=2 [absolute]",
+     "knn k=21 [absolute]",
+     "knn k=3 [absolute]",
+     "knn k=8 [absolute]"
+    ]
+   },
+   "pl": {
+    "kmp": 21.22,
+    "knn": 17.73,
+    "gap": -3.49,
+    "paired_within_fold_spread": 4.78,
+    "folds_kmp_ahead": "3/32",
+    "frac_kmp_ahead": 0.094,
+    "beyond_floor": true,
+    "floor": 3.45,
+    "winning_k": [
+     "knn k=1 [absolute]",
+     "knn k=13 [absolute]",
+     "knn k=2 [absolute]",
+     "knn k=21 [absolute]",
+     "knn k=3 [absolute]",
+     "knn k=34 [absolute]",
+     "knn k=5 [absolute]",
+     "knn k=8 [absolute]",
+     "knn k=89 [absolute]"
+    ]
+   },
+   "demo_af": 95.62
+  },
+  "m5_random": {
+   "m": 5,
+   "rule": "random",
+   "n_fits": 32,
+   "n_train_frames": 917,
+   "design_spread": 1.2198,
+   "af": {
+    "kmp": 74.21,
+    "knn": 77.72,
+    "gap": -3.51,
+    "paired_within_fold_spread": 17.58,
+    "folds_kmp_ahead": "5/32",
+    "frac_kmp_ahead": 0.156,
+    "beyond_floor": false,
+    "floor": 3.59,
+    "winning_k": [
+     "knn k=1 [absolute]",
+     "knn k=13 [absolute]",
+     "knn k=2 [absolute]",
+     "knn k=21 [absolute]",
+     "knn k=3 [absolute]",
+     "knn k=5 [absolute]",
+     "knn k=55 [absolute]",
+     "knn k=8 [absolute]",
+     "knn k=89 [absolute]"
+    ]
+   },
+   "pl": {
+    "kmp": 21.18,
+    "knn": 18.59,
+    "gap": -2.59,
+    "paired_within_fold_spread": 10.0,
+    "folds_kmp_ahead": "9/32",
+    "frac_kmp_ahead": 0.281,
+    "beyond_floor": false,
+    "floor": 3.45,
+    "winning_k": [
+     "knn k=1 [absolute]",
+     "knn k=13 [absolute]",
+     "knn k=144 [absolute]",
+     "knn k=2 [absolute]",
+     "knn k=21 [absolute]",
+     "knn k=3 [absolute]",
+     "knn k=34 [absolute]",
+     "knn k=5 [absolute]",
+     "knn k=55 [absolute]",
+     "knn k=8 [absolute]",
+     "knn k=89 [absolute]"
+    ]
+   },
+   "demo_af": 95.62
+  },
+  "m5_stratified": {
+   "m": 5,
+   "rule": "stratified",
+   "n_fits": 32,
+   "n_train_frames": 899,
+   "design_spread": 1.5169,
+   "af": {
+    "kmp": 74.48,
+    "knn": 82.76,
+    "gap": -8.28,
+    "paired_within_fold_spread": 23.3,
+    "folds_kmp_ahead": "4/32",
+    "frac_kmp_ahead": 0.125,
+    "beyond_floor": true,
+    "floor": 3.59,
+    "winning_k": [
+     "knn k=1 [absolute]",
+     "knn k=13 [absolute]",
+     "knn k=2 [absolute]",
+     "knn k=21 [absolute]",
+     "knn k=3 [absolute]",
+     "knn k=34 [absolute]",
+     "knn k=5 [absolute]",
+     "knn k=8 [absolute]"
+    ]
+   },
+   "pl": {
+    "kmp": 19.53,
+    "knn": 17.55,
+    "gap": -1.98,
+    "paired_within_fold_spread": 6.04,
+    "folds_kmp_ahead": "11/32",
+    "frac_kmp_ahead": 0.344,
+    "beyond_floor": false,
+    "floor": 3.45,
+    "winning_k": [
+     "knn k=1 [absolute]",
+     "knn k=13 [absolute]",
+     "knn k=144 [absolute]",
+     "knn k=2 [absolute]",
+     "knn k=21 [absolute]",
+     "knn k=3 [absolute]",
+     "knn k=34 [absolute]",
+     "knn k=5 [absolute]",
+     "knn k=55 [absolute]",
+     "knn k=8 [absolute]"
+    ]
+   },
+   "demo_af": 95.62
+  },
+  "m8_bounds": {
+   "m": 8,
+   "rule": "bounds",
+   "n_fits": 8,
+   "n_train_frames": 1428,
+   "design_spread": 1.2512,
+   "af": {
+    "kmp": 75.88,
+    "knn": 89.26,
+    "gap": -13.39,
+    "paired_within_fold_spread": null,
+    "folds_kmp_ahead": "0/8",
+    "frac_kmp_ahead": 0.0,
+    "beyond_floor": true,
+    "floor": 3.59,
+    "winning_k": [
+     "knn k=1 [absolute]",
+     "knn k=13 [absolute]",
+     "knn k=2 [absolute]",
+     "knn k=21 [absolute]",
+     "knn k=8 [absolute]"
+    ]
+   },
+   "pl": {
+    "kmp": 17.18,
+    "knn": 14.63,
+    "gap": -2.55,
+    "paired_within_fold_spread": null,
+    "folds_kmp_ahead": "1/8",
+    "frac_kmp_ahead": 0.125,
+    "beyond_floor": false,
+    "floor": 3.45,
+    "winning_k": [
+     "knn k=1 [absolute]",
+     "knn k=144 [absolute]",
+     "knn k=2 [absolute]",
+     "knn k=21 [absolute]",
+     "knn k=3 [absolute]",
+     "knn k=5 [absolute]",
+     "knn k=55 [absolute]",
+     "knn k=8 [absolute]"
+    ]
+   },
+   "demo_af": 95.62
+  },
+  "m8_clustered": {
+   "m": 8,
+   "rule": "clustered",
+   "n_fits": 32,
+   "n_train_frames": 1926,
+   "design_spread": 0.7822,
+   "af": {
+    "kmp": 71.11,
+    "knn": 76.86,
+    "gap": -5.75,
+    "paired_within_fold_spread": 11.09,
+    "folds_kmp_ahead": "5/32",
+    "frac_kmp_ahead": 0.156,
+    "beyond_floor": true,
+    "floor": 3.59,
+    "winning_k": [
+     "knn k=1 [absolute]",
+     "knn k=2 [absolute]",
+     "knn k=21 [absolute]",
+     "knn k=3 [absolute]",
+     "knn k=5 [absolute]",
+     "knn k=8 [absolute]"
+    ]
+   },
+   "pl": {
+    "kmp": 19.88,
+    "knn": 15.94,
+    "gap": -3.94,
+    "paired_within_fold_spread": 8.7,
+    "folds_kmp_ahead": "6/32",
+    "frac_kmp_ahead": 0.188,
+    "beyond_floor": true,
+    "floor": 3.45,
+    "winning_k": [
+     "knn k=1 [absolute]",
+     "knn k=13 [absolute]",
+     "knn k=2 [absolute]",
+     "knn k=21 [absolute]",
+     "knn k=3 [absolute]",
+     "knn k=34 [absolute]",
+     "knn k=5 [absolute]",
+     "knn k=8 [absolute]"
+    ]
+   },
+   "demo_af": 95.62
+  },
+  "m8_random": {
+   "m": 8,
+   "rule": "random",
+   "n_fits": 32,
+   "n_train_frames": 1479,
+   "design_spread": 1.1229,
+   "af": {
+    "kmp": 75.22,
+    "knn": 85.52,
+    "gap": -10.3,
+    "paired_within_fold_spread": 24.36,
+    "folds_kmp_ahead": "2/32",
+    "frac_kmp_ahead": 0.062,
+    "beyond_floor": true,
+    "floor": 3.59,
+    "winning_k": [
+     "knn k=1 [absolute]",
+     "knn k=13 [absolute]",
+     "knn k=2 [absolute]",
+     "knn k=21 [absolute]",
+     "knn k=3 [absolute]",
+     "knn k=5 [absolute]"
+    ]
+   },
+   "pl": {
+    "kmp": 19.23,
+    "knn": 15.4,
+    "gap": -3.83,
+    "paired_within_fold_spread": 9.1,
+    "folds_kmp_ahead": "5/32",
+    "frac_kmp_ahead": 0.156,
+    "beyond_floor": true,
+    "floor": 3.45,
+    "winning_k": [
+     "knn k=1 [absolute]",
+     "knn k=13 [absolute]",
+     "knn k=2 [absolute]",
+     "knn k=21 [absolute]",
+     "knn k=3 [absolute]",
+     "knn k=5 [absolute]",
+     "knn k=8 [absolute]",
+     "knn k=89 [absolute]"
+    ]
+   },
+   "demo_af": 95.62
+  },
+  "m8_stratified": {
+   "m": 8,
+   "rule": "stratified",
+   "n_fits": 32,
+   "n_train_frames": 1512,
+   "design_spread": 1.2745,
+   "af": {
+    "kmp": 76.59,
+    "knn": 88.07,
+    "gap": -11.49,
+    "paired_within_fold_spread": 17.91,
+    "folds_kmp_ahead": "1/32",
+    "frac_kmp_ahead": 0.031,
+    "beyond_floor": true,
+    "floor": 3.59,
+    "winning_k": [
+     "knn k=1 [absolute]",
+     "knn k=2 [absolute]",
+     "knn k=21 [absolute]",
+     "knn k=3 [absolute]",
+     "knn k=34 [absolute]",
+     "knn k=5 [absolute]",
+     "knn k=55 [absolute]",
+     "knn k=8 [absolute]"
+    ]
+   },
+   "pl": {
+    "kmp": 18.93,
+    "knn": 15.94,
+    "gap": -2.99,
+    "paired_within_fold_spread": 7.15,
+    "folds_kmp_ahead": "6/32",
+    "frac_kmp_ahead": 0.188,
+    "beyond_floor": false,
+    "floor": 3.45,
+    "winning_k": [
+     "knn k=1 [absolute]",
+     "knn k=13 [absolute]",
+     "knn k=144 [absolute]",
+     "knn k=2 [absolute]",
+     "knn k=21 [absolute]",
+     "knn k=3 [absolute]",
+     "knn k=34 [absolute]",
+     "knn k=5 [absolute]",
+     "knn k=55 [absolute]",
+     "knn k=8 [absolute]",
+     "knn k=89 [absolute]"
+    ]
+   },
+   "demo_af": 95.62
+  },
+  "m12_bounds": {
+   "m": 12,
+   "rule": "bounds",
+   "n_fits": 8,
+   "n_train_frames": 2127,
+   "design_spread": 1.0563,
+   "af": {
+    "kmp": 80.57,
+    "knn": 87.26,
+    "gap": -6.69,
+    "paired_within_fold_spread": null,
+    "folds_kmp_ahead": "0/8",
+    "frac_kmp_ahead": 0.0,
+    "beyond_floor": true,
+    "floor": 3.59,
+    "winning_k": [
+     "knn k=1 [absolute]",
+     "knn k=13 [absolute]",
+     "knn k=2 [absolute]",
+     "knn k=5 [absolute]"
+    ]
+   },
+   "pl": {
+    "kmp": 16.23,
+    "knn": 13.78,
+    "gap": -2.45,
+    "paired_within_fold_spread": null,
+    "folds_kmp_ahead": "1/8",
+    "frac_kmp_ahead": 0.125,
+    "beyond_floor": false,
+    "floor": 3.45,
+    "winning_k": [
+     "knn k=1 [absolute]",
+     "knn k=13 [absolute]",
+     "knn k=144 [absolute]",
+     "knn k=34 [absolute]",
+     "knn k=5 [absolute]",
+     "knn k=8 [absolute]"
+    ]
+   },
+   "demo_af": 95.62
+  },
+  "m12_clustered": {
+   "m": 12,
+   "rule": "clustered",
+   "n_fits": 32,
+   "n_train_frames": 2828,
+   "design_spread": 0.8332,
+   "af": {
+    "kmp": 75.65,
+    "knn": 84.64,
+    "gap": -8.99,
+    "paired_within_fold_spread": 7.26,
+    "folds_kmp_ahead": "1/32",
+    "frac_kmp_ahead": 0.031,
+    "beyond_floor": true,
+    "floor": 3.59,
+    "winning_k": [
+     "knn k=1 [absolute]",
+     "knn k=2 [absolute]",
+     "knn k=3 [absolute]",
+     "knn k=5 [absolute]",
+     "knn k=8 [absolute]"
+    ]
+   },
+   "pl": {
+    "kmp": 18.59,
+    "knn": 15.55,
+    "gap": -3.03,
+    "paired_within_fold_spread": 3.79,
+    "folds_kmp_ahead": "6/32",
+    "frac_kmp_ahead": 0.188,
+    "beyond_floor": false,
+    "floor": 3.45,
+    "winning_k": [
+     "knn k=1 [absolute]",
+     "knn k=13 [absolute]",
+     "knn k=144 [absolute]",
+     "knn k=2 [absolute]",
+     "knn k=21 [absolute]",
+     "knn k=3 [absolute]",
+     "knn k=34 [absolute]",
+     "knn k=5 [absolute]",
+     "knn k=8 [absolute]"
+    ]
+   },
+   "demo_af": 95.62
+  },
+  "m12_random": {
+   "m": 12,
+   "rule": "random",
+   "n_fits": 32,
+   "n_train_frames": 2297,
+   "design_spread": 1.0135,
+   "af": {
+    "kmp": 79.24,
+    "knn": 87.45,
+    "gap": -8.21,
+    "paired_within_fold_spread": 18.68,
+    "folds_kmp_ahead": "0/32",
+    "frac_kmp_ahead": 0.0,
+    "beyond_floor": true,
+    "floor": 3.59,
+    "winning_k": [
+     "knn k=1 [absolute]",
+     "knn k=2 [absolute]",
+     "knn k=21 [absolute]",
+     "knn k=3 [absolute]",
+     "knn k=34 [absolute]",
+     "knn k=8 [absolute]"
+    ]
+   },
+   "pl": {
+    "kmp": 19.03,
+    "knn": 15.48,
+    "gap": -3.55,
+    "paired_within_fold_spread": 6.78,
+    "folds_kmp_ahead": "7/32",
+    "frac_kmp_ahead": 0.219,
+    "beyond_floor": true,
+    "floor": 3.45,
+    "winning_k": [
+     "knn k=1 [absolute]",
+     "knn k=13 [absolute]",
+     "knn k=144 [absolute]",
+     "knn k=2 [absolute]",
+     "knn k=3 [absolute]",
+     "knn k=34 [absolute]",
+     "knn k=5 [absolute]",
+     "knn k=55 [absolute]",
+     "knn k=8 [absolute]",
+     "knn k=89 [absolute]"
+    ]
+   },
+   "demo_af": 95.62
+  },
+  "m12_stratified": {
+   "m": 12,
+   "rule": "stratified",
+   "n_fits": 32,
+   "n_train_frames": 2284,
+   "design_spread": 1.0857,
+   "af": {
+    "kmp": 78.59,
+    "knn": 88.01,
+    "gap": -9.42,
+    "paired_within_fold_spread": 15.24,
+    "folds_kmp_ahead": "1/32",
+    "frac_kmp_ahead": 0.031,
+    "beyond_floor": true,
+    "floor": 3.59,
+    "winning_k": [
+     "knn k=1 [absolute]",
+     "knn k=13 [absolute]",
+     "knn k=2 [absolute]",
+     "knn k=21 [absolute]",
+     "knn k=3 [absolute]",
+     "knn k=34 [absolute]",
+     "knn k=5 [absolute]",
+     "knn k=55 [absolute]"
+    ]
+   },
+   "pl": {
+    "kmp": 17.73,
+    "knn": 14.72,
+    "gap": -3.01,
+    "paired_within_fold_spread": 5.15,
+    "folds_kmp_ahead": "5/32",
+    "frac_kmp_ahead": 0.156,
+    "beyond_floor": false,
+    "floor": 3.45,
+    "winning_k": [
+     "knn k=1 [absolute]",
+     "knn k=13 [absolute]",
+     "knn k=144 [absolute]",
+     "knn k=2 [absolute]",
+     "knn k=21 [absolute]",
+     "knn k=3 [absolute]",
+     "knn k=34 [absolute]",
+     "knn k=5 [absolute]",
+     "knn k=55 [absolute]",
+     "knn k=8 [absolute]",
+     "knn k=89 [absolute]"
+    ]
+   },
+   "demo_af": 95.62
+  },
+  "m18_bounds": {
+   "m": 18,
+   "rule": "bounds",
+   "n_fits": 8,
+   "n_train_frames": 3416,
+   "design_spread": 0.945,
+   "af": {
+    "kmp": 81.7,
+    "knn": 89.36,
+    "gap": -7.66,
+    "paired_within_fold_spread": null,
+    "folds_kmp_ahead": "0/8",
+    "frac_kmp_ahead": 0.0,
+    "beyond_floor": true,
+    "floor": 3.59,
+    "winning_k": [
+     "knn k=1 [absolute]",
+     "knn k=3 [absolute]",
+     "knn k=55 [absolute]",
+     "knn k=8 [absolute]"
+    ]
+   },
+   "pl": {
+    "kmp": 15.65,
+    "knn": 14.65,
+    "gap": -1.0,
+    "paired_within_fold_spread": null,
+    "folds_kmp_ahead": "3/8",
+    "frac_kmp_ahead": 0.375,
+    "beyond_floor": false,
+    "floor": 3.45,
+    "winning_k": [
+     "knn k=1 [absolute]",
+     "knn k=13 [absolute]",
+     "knn k=144 [absolute]",
+     "knn k=21 [absolute]",
+     "knn k=3 [absolute]",
+     "knn k=34 [absolute]",
+     "knn k=5 [absolute]",
+     "knn k=8 [absolute]"
+    ]
+   },
+   "demo_af": 95.62
+  },
+  "m18_clustered": {
+   "m": 18,
+   "rule": "clustered",
+   "n_fits": 32,
+   "n_train_frames": 4760,
+   "design_spread": 0.8669,
+   "af": {
+    "kmp": 79.3,
+    "knn": 88.82,
+    "gap": -9.53,
+    "paired_within_fold_spread": 8.05,
+    "folds_kmp_ahead": "2/32",
+    "frac_kmp_ahead": 0.062,
+    "beyond_floor": true,
+    "floor": 3.59,
+    "winning_k": [
+     "knn k=1 [absolute]",
+     "knn k=2 [absolute]",
+     "knn k=8 [absolute]"
+    ]
+   },
+   "pl": {
+    "kmp": 16.27,
+    "knn": 14.66,
+    "gap": -1.61,
+    "paired_within_fold_spread": 3.62,
+    "folds_kmp_ahead": "10/32",
+    "frac_kmp_ahead": 0.312,
+    "beyond_floor": false,
+    "floor": 3.45,
+    "winning_k": [
+     "knn k=1 [absolute]",
+     "knn k=13 [absolute]",
+     "knn k=144 [absolute]",
+     "knn k=2 [absolute]",
+     "knn k=21 [absolute]",
+     "knn k=3 [absolute]",
+     "knn k=34 [absolute]",
+     "knn k=55 [absolute]",
+     "knn k=8 [absolute]"
+    ]
+   },
+   "demo_af": 95.62
+  },
+  "m18_random": {
+   "m": 18,
+   "rule": "random",
+   "n_fits": 32,
+   "n_train_frames": 4645,
+   "design_spread": 0.9423,
+   "af": {
+    "kmp": 80.54,
+    "knn": 89.81,
+    "gap": -9.27,
+    "paired_within_fold_spread": 14.06,
+    "folds_kmp_ahead": "2/32",
+    "frac_kmp_ahead": 0.062,
+    "beyond_floor": true,
+    "floor": 3.59,
+    "winning_k": [
+     "knn k=1 [absolute]",
+     "knn k=2 [absolute]",
+     "knn k=21 [absolute]",
+     "knn k=8 [absolute]"
+    ]
+   },
+   "pl": {
+    "kmp": 18.25,
+    "knn": 14.82,
+    "gap": -3.43,
+    "paired_within_fold_spread": 4.27,
+    "folds_kmp_ahead": "6/32",
+    "frac_kmp_ahead": 0.188,
+    "beyond_floor": false,
+    "floor": 3.45,
+    "winning_k": [
+     "knn k=13 [absolute]",
+     "knn k=144 [absolute]",
+     "knn k=2 [absolute]",
+     "knn k=21 [absolute]",
+     "knn k=3 [absolute]",
+     "knn k=34 [absolute]",
+     "knn k=5 [absolute]",
+     "knn k=55 [absolute]",
+     "knn k=8 [absolute]"
+    ]
+   },
+   "demo_af": 95.62
+  },
+  "m18_stratified": {
+   "m": 18,
+   "rule": "stratified",
+   "n_fits": 32,
+   "n_train_frames": 3949,
+   "design_spread": 0.9456,
+   "af": {
+    "kmp": 81.59,
+    "knn": 90.06,
+    "gap": -8.48,
+    "paired_within_fold_spread": 11.29,
+    "folds_kmp_ahead": "1/32",
+    "frac_kmp_ahead": 0.031,
+    "beyond_floor": true,
+    "floor": 3.59,
+    "winning_k": [
+     "knn k=1 [absolute]",
+     "knn k=2 [absolute]",
+     "knn k=34 [absolute]",
+     "knn k=5 [absolute]",
+     "knn k=8 [absolute]"
+    ]
+   },
+   "pl": {
+    "kmp": 17.26,
+    "knn": 14.46,
+    "gap": -2.8,
+    "paired_within_fold_spread": 3.81,
+    "folds_kmp_ahead": "5/32",
+    "frac_kmp_ahead": 0.156,
+    "beyond_floor": false,
+    "floor": 3.45,
+    "winning_k": [
+     "knn k=13 [absolute]",
+     "knn k=2 [absolute]",
+     "knn k=21 [absolute]",
+     "knn k=3 [absolute]",
+     "knn k=34 [absolute]",
+     "knn k=5 [absolute]",
+     "knn k=55 [absolute]",
+     "knn k=8 [absolute]"
+    ]
+   },
+   "demo_af": 95.62
+  }
+ },
+ "verdicts": {
+  "C1": {
+   "prediction": "the paired KMP\u2212kNN gap on arr\u2227face turns POSITIVE at some m <= 12, beyond its paired within-fold spread",
+   "cells_firing": [],
+   "gaps_by_m": {
+    "3": {
+     "bounds": -5.46,
+     "clustered": -0.68,
+     "random": -4.65,
+     "stratified": -6.45
+    },
+    "5": {
+     "bounds": -5.26,
+     "clustered": -5.44,
+     "random": -3.51,
+     "stratified": -8.28
+    },
+    "8": {
+     "bounds": -13.39,
+     "clustered": -5.75,
+     "random": -10.3,
+     "stratified": -11.49
+    },
+    "12": {
+     "bounds": -6.69,
+     "clustered": -8.99,
+     "random": -8.21,
+     "stratified": -9.42
+    },
+    "18": {
+     "bounds": -7.66,
+     "clustered": -9.53,
+     "random": -9.27,
+     "stratified": -8.48
+    }
+   },
+   "max_gap": -0.68,
+   "max_frac_kmp_ahead": 0.312,
+   "FIRES": false
+  },
+  "C2": {
+   "prediction": "bounds >= stratified > random > clustered at every m, widening as m falls",
+   "per_m": {
+    "3": {
+     "kmp": {
+      "bounds": 76.54,
+      "stratified": 70.46,
+      "random": 69.88,
+      "clustered": 71.33
+     },
+     "knn": {
+      "bounds": 82.0,
+      "stratified": 76.91,
+      "random": 74.53,
+      "clustered": 72.01
+     },
+     "bounds_minus_random_kmp": 6.66,
+     "bounds_minus_random_knn": 7.47,
+     "bounds_best_kmp": true,
+     "bounds_best_knn": true
+    },
+    "5": {
+     "kmp": {
+      "bounds": 82.96,
+      "stratified": 74.48,
+      "random": 74.21,
+      "clustered": 75.66
+     },
+     "knn": {
+      "bounds": 88.22,
+      "stratified": 82.76,
+      "random": 77.72,
+      "clustered": 81.1
+     },
+     "bounds_minus_random_kmp": 8.75,
+     "bounds_minus_random_knn": 10.5,
+     "bounds_best_kmp": true,
+     "bounds_best_knn": true
+    },
+    "8": {
+     "kmp": {
+      "bounds": 75.88,
+      "stratified": 76.59,
+      "random": 75.22,
+      "clustered": 71.11
+     },
+     "knn": {
+      "bounds": 89.26,
+      "stratified": 88.07,
+      "random": 85.52,
+      "clustered": 76.86
+     },
+     "bounds_minus_random_kmp": 0.66,
+     "bounds_minus_random_knn": 3.74,
+     "bounds_best_kmp": false,
+     "bounds_best_knn": true
+    },
+    "12": {
+     "kmp": {
+      "bounds": 80.57,
+      "stratified": 78.59,
+      "random": 79.24,
+      "clustered": 75.65
+     },
+     "knn": {
+      "bounds": 87.26,
+      "stratified": 88.01,
+      "random": 87.45,
+      "clustered": 84.64
+     },
+     "bounds_minus_random_kmp": 1.33,
+     "bounds_minus_random_knn": -0.19,
+     "bounds_best_kmp": true,
+     "bounds_best_knn": false
+    },
+    "18": {
+     "kmp": {
+      "bounds": 81.7,
+      "stratified": 81.59,
+      "random": 80.54,
+      "clustered": 79.3
+     },
+     "knn": {
+      "bounds": 89.36,
+      "stratified": 90.06,
+      "random": 89.81,
+      "clustered": 88.82
+     },
+     "bounds_minus_random_kmp": 1.16,
+     "bounds_minus_random_knn": -0.45,
+     "bounds_best_kmp": true,
+     "bounds_best_knn": false
+    }
+   },
+   "bounds_is_best_kmp": "4/5",
+   "bounds_is_best_knn": "3/5",
+   "mean_bounds_minus_random": {
+    "kmp": 3.71,
+    "knn": 4.21
+   },
+   "beyond_floor": true
+  },
+  "C3": {
+   "prediction": "any KMP advantage is LARGER on place_mm than arr\u2227face",
+   "mean_gap_af": -7.45,
+   "mean_gap_place": -2.65,
+   "place_gaps_beyond_floor": [
+    "m5_bounds",
+    "m5_clustered",
+    "m8_clustered",
+    "m8_random",
+    "m12_random"
+   ]
+  },
+  "C4": {
+   "prediction": "the n_ref spread at m in {3,5} is SMALLER than the KMP\u2212kNN gap; otherwise the headline is an n_ref finding",
+   "per_m": {
+    "nref_m3": {
+     "m": 3,
+     "gap_by_n_ref": {
+      "40": -11.1,
+      "80": -5.237,
+      "120": -5.463
+     },
+     "spread": 5.863,
+     "elapsed_s": 132.4
+    },
+    "nref_m5": {
+     "m": 5,
+     "gap_by_n_ref": {
+      "40": -11.4,
+      "80": -10.85,
+      "120": -5.263
+     },
+     "spread": 6.137,
+     "elapsed_s": 133.3
+    }
+   },
+   "worst_spread": 6.137,
+   "gap_at_those_m": -4.97,
+   "headline_is_an_nref_finding": true
+  },
+  "coverage_hypothesis": {
+   "claim": "the k-NN's advantage scales with training-set design spread",
+   "status": "ADOPTED AND RETRACTED MID-RUN \u2014 held at m=3 and m=8, failed at m=5 and m=12. Tested here ONCE, on the complete grid.",
+   "pooled_r": -0.028,
+   "per_m_r": {
+    "3": -0.956,
+    "5": -0.412,
+    "8": -0.96,
+    "12": 0.271,
+    "18": 0.649
+   },
+   "note": "\u26d4 the POOLED r confounds coverage with VOLUME (spread falls as m rises, mechanically \u2014 a larger sample of the same pool has a lower mean pairwise distance). The per-m rows are the admissible read; each has only 4 points."
+  },
+  "optimal_k": {
+   "question": "does the best-of-grid k, as a FRACTION of the pool, stay constant across training volume? (Arm A saw it MOVE: 0.0009 at 7 bodies vs 0.0017 at 1 body)",
+   "by_m": {
+    "3": {
+     "median_k": 2,
+     "median_k_over_pool": 0.00365,
+     "iqr_k": [
+      1,
+      8
+     ],
+     "n": 104
+    },
+    "5": {
+     "median_k": 2,
+     "median_k_over_pool": 0.00213,
+     "iqr_k": [
+      1,
+      5
+     ],
+     "n": 104
+    },
+    "8": {
+     "median_k": 2,
+     "median_k_over_pool": 0.00104,
+     "iqr_k": [
+      1,
+      3
+     ],
+     "n": 104
+    },
+    "12": {
+     "median_k": 1,
+     "median_k_over_pool": 0.00047,
+     "iqr_k": [
+      1,
+      2
+     ],
+     "n": 104
+    },
+    "18": {
+     "median_k": 1,
+     "median_k_over_pool": 0.00025,
+     "iqr_k": [
+      1,
+      1
+     ],
+     "n": 104
+    }
+   }
+  }
+ }
+}

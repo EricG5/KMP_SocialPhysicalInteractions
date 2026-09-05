@@ -1,0 +1,242 @@
+{
+ "test": "D3 Phase 5.2 \u2014 miss-direction decomposition (\u00a798.3, pre-registered)",
+ "status": "FULL CORPUS \u2014 8 folds, confirmatory (pre-registered on D2 in \u00a798.3)",
+ "frozen": {
+  "face_mm": {
+   "vertical": [
+    -50.0,
+    0.0
+   ],
+   "lateral": [
+    -58.0,
+    28.0
+   ],
+   "half_vertical": 25.0,
+   "half_lateral": 43.0
+  },
+  "half_heights": [
+   25.0,
+   30.0,
+   35.0,
+   40.0,
+   45.0
+  ],
+  "commit_shifts": [
+   -20.0,
+   -15.0,
+   -10.0,
+   -5.0,
+   0.0,
+   5.0,
+   10.0
+  ],
+  "reference_builder": "input_sorted_gmr_reference (\u00a7104)",
+  "score_population": "BUMP takes only",
+  "scope": "offline: partner FROZEN and the fist's landing point held fixed \u2014 an UPPER BOUND on what geometry buys (\u00a798.2). NOT a recommendation to change the prop (D2-9 #12)."
+ },
+ "reproduction_gate": {
+  "worst_abs_delta_pts": 0.0,
+  "passes": true,
+  "per_fold": {
+   "D3_P1_Session": {
+    "demo": 0.0,
+    "kmp_gated": 0.0,
+    "knn_k100": 0.0,
+    "dist": 0.0,
+    "hold": 0.0
+   },
+   "D3_P2_Session": {
+    "demo": 0.0,
+    "kmp_gated": 0.0,
+    "knn_k100": 0.0,
+    "dist": 0.0,
+    "hold": 0.0
+   },
+   "D3_P3_Session": {
+    "demo": 0.0,
+    "kmp_gated": 0.0,
+    "knn_k100": 0.0,
+    "dist": 0.0,
+    "hold": 0.0
+   },
+   "D3_P4_Session": {
+    "demo": 0.0,
+    "kmp_gated": 0.0,
+    "knn_k100": 0.0,
+    "dist": 0.0,
+    "hold": 0.0
+   },
+   "D3_P5_Session": {
+    "demo": 0.0,
+    "kmp_gated": 0.0,
+    "knn_k100": 0.0,
+    "dist": 0.0,
+    "hold": 0.0
+   },
+   "D3_P6_Session": {
+    "demo": 0.0,
+    "kmp_gated": 0.0,
+    "knn_k100": 0.0,
+    "dist": 0.0,
+    "hold": 0.0
+   },
+   "D3_P7_Session": {
+    "demo": 0.0,
+    "kmp_gated": 0.0,
+    "knn_k100": 0.0,
+    "dist": 0.0,
+    "hold": 0.0
+   },
+   "D3_P8_Session": {
+    "demo": 0.0,
+    "kmp_gated": 0.0,
+    "knn_k100": 0.0,
+    "dist": 0.0,
+    "hold": 0.0
+   }
+  }
+ },
+ "n_takes": 320,
+ "arms": {
+  "demo": {
+   "on_face_pct": 90.0,
+   "vertical_median_mm": -11.16,
+   "vertical_sd_mm": 10.87,
+   "lateral_median_mm": -5.87,
+   "n_miss": 32,
+   "miss_vertical_only": 31,
+   "miss_lateral_only": 0,
+   "miss_both": 1,
+   "miss_low": 31,
+   "miss_high": 1,
+   "taller_face": {
+    "25mm": 90.0,
+    "30mm": 95.0,
+    "35mm": 98.12,
+    "40mm": 99.69,
+    "45mm": 99.69
+   },
+   "commit_shift": {
+    "-20mm": 27.5,
+    "-15mm": 46.88,
+    "-10mm": 64.38,
+    "-5mm": 80.31,
+    "+0mm": 90.0,
+    "+5mm": 94.69,
+    "+10mm": 97.19
+   }
+  },
+  "kmp_gated": {
+   "on_face_pct": 97.19,
+   "vertical_median_mm": -4.75,
+   "vertical_sd_mm": 8.84,
+   "lateral_median_mm": 3.46,
+   "n_miss": 9,
+   "miss_vertical_only": 7,
+   "miss_lateral_only": 1,
+   "miss_both": 1,
+   "miss_low": 8,
+   "miss_high": 0,
+   "taller_face": {
+    "25mm": 97.19,
+    "30mm": 98.44,
+    "35mm": 98.75,
+    "40mm": 99.38,
+    "45mm": 99.38
+   },
+   "commit_shift": {
+    "-20mm": 50.31,
+    "-15mm": 73.75,
+    "-10mm": 88.75,
+    "-5mm": 94.06,
+    "+0mm": 97.19,
+    "+5mm": 97.19,
+    "+10mm": 97.19
+   }
+  },
+  "knn_k100": {
+   "on_face_pct": 95.94,
+   "vertical_median_mm": -5.36,
+   "vertical_sd_mm": 10.22,
+   "lateral_median_mm": 2.16,
+   "n_miss": 13,
+   "miss_vertical_only": 6,
+   "miss_lateral_only": 5,
+   "miss_both": 2,
+   "miss_low": 7,
+   "miss_high": 1,
+   "taller_face": {
+    "25mm": 95.94,
+    "30mm": 96.25,
+    "35mm": 96.88,
+    "40mm": 97.19,
+    "45mm": 97.5
+   },
+   "commit_shift": {
+    "-20mm": 47.81,
+    "-15mm": 73.75,
+    "-10mm": 85.62,
+    "-5mm": 92.5,
+    "+0mm": 95.94,
+    "+5mm": 95.62,
+    "+10mm": 94.38
+   }
+  },
+  "dist": {
+   "on_face_pct": 80.31,
+   "vertical_median_mm": 2.31,
+   "vertical_sd_mm": 17.69,
+   "lateral_median_mm": 10.53,
+   "n_miss": 63,
+   "miss_vertical_only": 34,
+   "miss_lateral_only": 22,
+   "miss_both": 7,
+   "miss_low": 17,
+   "miss_high": 24,
+   "taller_face": {
+    "25mm": 80.31,
+    "30mm": 85.0,
+    "35mm": 86.25,
+    "40mm": 87.81,
+    "45mm": 88.44
+   },
+   "commit_shift": {
+    "-20mm": 65.62,
+    "-15mm": 73.44,
+    "-10mm": 77.5,
+    "-5mm": 81.56,
+    "+0mm": 80.31,
+    "+5mm": 77.5,
+    "+10mm": 70.94
+   }
+  },
+  "hold": {
+   "on_face_pct": 58.13,
+   "vertical_median_mm": 8.49,
+   "vertical_sd_mm": 18.31,
+   "lateral_median_mm": 28.09,
+   "n_miss": 134,
+   "miss_vertical_only": 39,
+   "miss_lateral_only": 64,
+   "miss_both": 31,
+   "miss_low": 13,
+   "miss_high": 57,
+   "taller_face": {
+    "25mm": 58.13,
+    "30mm": 63.44,
+    "35mm": 66.25,
+    "40mm": 67.81,
+    "45mm": 69.06
+   },
+   "commit_shift": {
+    "-20mm": 53.44,
+    "-15mm": 58.44,
+    "-10mm": 61.56,
+    "-5mm": 61.88,
+    "+0mm": 58.13,
+    "+5mm": 56.25,
+    "+10mm": 48.75
+   }
+  }
+ }
+}

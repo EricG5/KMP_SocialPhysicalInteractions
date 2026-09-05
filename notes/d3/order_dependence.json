@@ -1,0 +1,245 @@
+{
+ "test": "D3 training-ORDER dependence \u2014 the degenerate cell, with a variance",
+ "status": "INTERIM \u2014 3 of 8 subjects",
+ "frozen": {
+  "manipulation": "the SAME training demonstrations in a different ORDER; nothing else changes",
+  "must_be": "zero",
+  "mechanism": "correspondence_gmr_reference draws its reference inputs from np.linspace over the CONCATENATED sample index (\u00a797), so re-ordering moves where they land",
+  "n_shuffles": 5,
+  "read": "against the SPREAD across shuffles, never a single draw (\u00a797)",
+  "do_not_fix_by_sorting": "a canonical order would hide the sensitivity, not remove it"
+ },
+ "folds": {
+  "D3_P1_Session": {
+   "rmse_approach_mm": {
+    "loader_order": 32.3587,
+    "mean": 31.7315,
+    "spread": 4.6678,
+    "sd": 1.7315,
+    "values": [
+     34.3475,
+     29.6798,
+     32.3361,
+     31.718,
+     29.9488,
+     32.3587
+    ]
+   },
+   "frac_err_approach": {
+    "loader_order": 0.5624,
+    "mean": 0.5215,
+    "spread": 0.0838,
+    "sd": 0.0323,
+    "values": [
+     0.5476,
+     0.4786,
+     0.5275,
+     0.5226,
+     0.4902,
+     0.5624
+    ]
+   },
+   "on_face_pct": {
+    "loader_order": 86.4,
+    "mean": 85.9833,
+    "spread": 6.8,
+    "sd": 2.6491,
+    "values": [
+     88.6,
+     81.8,
+     88.6,
+     86.4,
+     84.1,
+     86.4
+    ]
+   },
+   "never_arrives_rate": {
+    "loader_order": 71.7949,
+    "mean": 70.0855,
+    "spread": 17.9487,
+    "sd": 6.4188,
+    "values": [
+     71.7949,
+     66.6667,
+     74.359,
+     76.9231,
+     58.9744,
+     71.7949
+    ]
+   },
+   "cov_median": {
+    "loader_order": 1.0606,
+    "mean": 1.0962,
+    "spread": 0.385,
+    "sd": 0.1422,
+    "values": [
+     1.157,
+     0.824,
+     1.1498,
+     1.209,
+     1.1769,
+     1.0606
+    ]
+   }
+  },
+  "D3_P2_Session": {
+   "rmse_approach_mm": {
+    "loader_order": 21.442,
+    "mean": 21.0357,
+    "spread": 2.4611,
+    "sd": 0.9166,
+    "values": [
+     21.2999,
+     20.1117,
+     22.4523,
+     20.9173,
+     19.9912,
+     21.442
+    ]
+   },
+   "frac_err_approach": {
+    "loader_order": 0.3215,
+    "mean": 0.3198,
+    "spread": 0.0199,
+    "sd": 0.0069,
+    "values": [
+     0.3265,
+     0.3208,
+     0.3193,
+     0.3066,
+     0.3241,
+     0.3215
+    ]
+   },
+   "on_face_pct": {
+    "loader_order": 95.5,
+    "mean": 95.85,
+    "spread": 4.5,
+    "sd": 1.6873,
+    "values": [
+     97.7,
+     97.7,
+     95.5,
+     95.5,
+     93.2,
+     95.5
+    ]
+   },
+   "never_arrives_rate": {
+    "loader_order": 20.0,
+    "mean": 19.1667,
+    "spread": 10.0,
+    "sd": 3.7639,
+    "values": [
+     17.5,
+     20.0,
+     22.5,
+     22.5,
+     12.5,
+     20.0
+    ]
+   },
+   "cov_median": {
+    "loader_order": 0.2895,
+    "mean": 0.2251,
+    "spread": 0.1596,
+    "sd": 0.0612,
+    "values": [
+     0.2663,
+     0.2244,
+     0.2637,
+     0.1299,
+     0.177,
+     0.2895
+    ]
+   }
+  },
+  "D3_P3_Session": {
+   "rmse_approach_mm": {
+    "loader_order": 17.7035,
+    "mean": 17.9097,
+    "spread": 1.4757,
+    "sd": 0.5232,
+    "values": [
+     18.2407,
+     18.1092,
+     16.9696,
+     17.9899,
+     18.4453,
+     17.7035
+    ]
+   },
+   "frac_err_approach": {
+    "loader_order": 0.3696,
+    "mean": 0.3591,
+    "spread": 0.0327,
+    "sd": 0.0121,
+    "values": [
+     0.3369,
+     0.3609,
+     0.3683,
+     0.3547,
+     0.3641,
+     0.3696
+    ]
+   },
+   "on_face_pct": {
+    "loader_order": 90.9,
+    "mean": 92.05,
+    "spread": 2.3,
+    "sd": 1.2598,
+    "values": [
+     90.9,
+     93.2,
+     90.9,
+     93.2,
+     93.2,
+     90.9
+    ]
+   },
+   "never_arrives_rate": {
+    "loader_order": 5.0,
+    "mean": 5.0,
+    "spread": 0.0,
+    "sd": 0.0,
+    "values": [
+     5.0,
+     5.0,
+     5.0,
+     5.0,
+     5.0,
+     5.0
+    ]
+   },
+   "cov_median": {
+    "loader_order": 0.0352,
+    "mean": 0.0519,
+    "spread": 0.0386,
+    "sd": 0.0151,
+    "values": [
+     0.0379,
+     0.062,
+     0.0447,
+     0.0738,
+     0.058,
+     0.0352
+    ]
+   }
+  }
+ },
+ "resolution_floor": {
+  "rmse_approach_mm": {
+   "max_spread": 4.668,
+   "median_spread": 2.461
+  },
+  "on_face_pct": {
+   "max_spread": 6.8,
+   "median_spread": 4.5
+  },
+  "cov_median": {
+   "max_spread": 0.385,
+   "median_spread": 0.16
+  }
+ },
+ "reading": "any D3 difference smaller than the spread above is training-order noise, not signal \u2014 including fold-to-fold differences and any arm-vs-arm margin"
+}

@@ -1,0 +1,263 @@
+{
+ "test": "D3 Phase 5.2 \u2014 miss-direction decomposition (\u00a798.3, pre-registered)",
+ "status": "FULL CORPUS \u2014 8 folds, confirmatory (pre-registered on D2 in \u00a798.3)  |  RE-CUT at the frozen combined force+spatial contact instant",
+ "frozen": {
+  "face_mm": {
+   "vertical": [
+    -50.0,
+    0.0
+   ],
+   "lateral": [
+    -58.0,
+    28.0
+   ],
+   "half_vertical": 25.0,
+   "half_lateral": 43.0
+  },
+  "half_heights": [
+   25.0,
+   30.0,
+   35.0,
+   40.0,
+   45.0
+  ],
+  "commit_shifts": [
+   -20.0,
+   -15.0,
+   -10.0,
+   -5.0,
+   0.0,
+   5.0,
+   10.0
+  ],
+  "reference_builder": "input_sorted_gmr_reference (\u00a7104)",
+  "score_population": "BUMP takes only",
+  "scope": "offline: partner FROZEN and the fist's landing point held fixed \u2014 an UPPER BOUND on what geometry buys (\u00a798.2). NOT a recommendation to change the prop (D2-9 #12)."
+ },
+ "reproduction_gate": {
+  "worst_abs_delta_pts": 17.5,
+  "passes": false,
+  "per_fold": {
+   "D3_P1_Session": {
+    "demo": 5.0,
+    "kmp_gated": 2.5,
+    "knn_k100": -5.0,
+    "dist": 0.0,
+    "hold": 0.0
+   },
+   "D3_P2_Session": {
+    "demo": 0.0,
+    "kmp_gated": 0.0,
+    "knn_k100": 0.0,
+    "dist": 2.5,
+    "hold": 2.5
+   },
+   "D3_P3_Session": {
+    "demo": 2.5,
+    "kmp_gated": -2.5,
+    "knn_k100": -2.5,
+    "dist": 0.0,
+    "hold": 0.0
+   },
+   "D3_P4_Session": {
+    "demo": 0.0,
+    "kmp_gated": 0.0,
+    "knn_k100": 0.0,
+    "dist": 0.0,
+    "hold": 0.0
+   },
+   "D3_P5_Session": {
+    "demo": 0.0,
+    "kmp_gated": -5.0,
+    "knn_k100": -7.5,
+    "dist": 2.5,
+    "hold": 2.5
+   },
+   "D3_P6_Session": {
+    "demo": 0.0,
+    "kmp_gated": 0.0,
+    "knn_k100": -2.5,
+    "dist": 17.5,
+    "hold": 0.0
+   },
+   "D3_P7_Session": {
+    "demo": 0.0,
+    "kmp_gated": -7.5,
+    "knn_k100": -2.5,
+    "dist": 0.0,
+    "hold": -2.5
+   },
+   "D3_P8_Session": {
+    "demo": 2.5,
+    "kmp_gated": -2.5,
+    "knn_k100": -2.5,
+    "dist": 0.0,
+    "hold": 0.0
+   }
+  }
+ },
+ "n_takes": 320,
+ "arms": {
+  "demo": {
+   "on_face_pct": 91.25,
+   "vertical_median_mm": -10.5,
+   "vertical_sd_mm": 10.63,
+   "lateral_median_mm": -6.47,
+   "n_miss": 28,
+   "miss_vertical_only": 27,
+   "miss_lateral_only": 1,
+   "miss_both": 0,
+   "miss_low": 26,
+   "miss_high": 1,
+   "taller_face": {
+    "25mm": 91.25,
+    "30mm": 95.94,
+    "35mm": 98.12,
+    "40mm": 99.69,
+    "45mm": 99.69
+   },
+   "commit_shift": {
+    "-20mm": 28.12,
+    "-15mm": 48.75,
+    "-10mm": 66.56,
+    "-5mm": 81.25,
+    "+0mm": 91.25,
+    "+5mm": 95.31,
+    "+10mm": 97.19
+   }
+  },
+  "kmp_gated": {
+   "on_face_pct": 95.31,
+   "vertical_median_mm": -5.54,
+   "vertical_sd_mm": 9.47,
+   "lateral_median_mm": -2.45,
+   "n_miss": 15,
+   "miss_vertical_only": 9,
+   "miss_lateral_only": 5,
+   "miss_both": 1,
+   "miss_low": 9,
+   "miss_high": 1,
+   "taller_face": {
+    "25mm": 95.31,
+    "30mm": 96.88,
+    "35mm": 97.19,
+    "40mm": 98.12,
+    "45mm": 98.12
+   },
+   "commit_shift": {
+    "-20mm": 46.88,
+    "-15mm": 72.81,
+    "-10mm": 87.5,
+    "-5mm": 92.19,
+    "+0mm": 95.31,
+    "+5mm": 95.94,
+    "+10mm": 95.31
+   }
+  },
+  "knn_k100": {
+   "on_face_pct": 93.12,
+   "vertical_median_mm": -4.77,
+   "vertical_sd_mm": 10.86,
+   "lateral_median_mm": -1.76,
+   "n_miss": 22,
+   "miss_vertical_only": 10,
+   "miss_lateral_only": 10,
+   "miss_both": 2,
+   "miss_low": 9,
+   "miss_high": 3,
+   "taller_face": {
+    "25mm": 93.12,
+    "30mm": 94.38,
+    "35mm": 95.0,
+    "40mm": 95.31,
+    "45mm": 95.62
+   },
+   "commit_shift": {
+    "-20mm": 50.31,
+    "-15mm": 71.25,
+    "-10mm": 83.44,
+    "-5mm": 89.38,
+    "+0mm": 93.12,
+    "+5mm": 93.44,
+    "+10mm": 92.19
+   }
+  },
+  "dist": {
+   "on_face_pct": 83.12,
+   "vertical_median_mm": 2.03,
+   "vertical_sd_mm": 15.79,
+   "lateral_median_mm": 5.53,
+   "n_miss": 54,
+   "miss_vertical_only": 29,
+   "miss_lateral_only": 20,
+   "miss_both": 5,
+   "miss_low": 13,
+   "miss_high": 21,
+   "taller_face": {
+    "25mm": 83.12,
+    "30mm": 86.56,
+    "35mm": 88.44,
+    "40mm": 90.31,
+    "45mm": 91.25
+   },
+   "commit_shift": {
+    "-20mm": 68.12,
+    "-15mm": 75.62,
+    "-10mm": 78.44,
+    "-5mm": 82.81,
+    "+0mm": 83.12,
+    "+5mm": 80.31,
+    "+10mm": 74.38
+   }
+  },
+  "hold": {
+   "on_face_pct": 58.44,
+   "vertical_median_mm": 9.03,
+   "vertical_sd_mm": 18.31,
+   "lateral_median_mm": 28.09,
+   "n_miss": 133,
+   "miss_vertical_only": 38,
+   "miss_lateral_only": 64,
+   "miss_both": 31,
+   "miss_low": 13,
+   "miss_high": 56,
+   "taller_face": {
+    "25mm": 58.44,
+    "30mm": 63.12,
+    "35mm": 66.25,
+    "40mm": 67.5,
+    "45mm": 69.06
+   },
+   "commit_shift": {
+    "-20mm": 54.37,
+    "-15mm": 59.06,
+    "-10mm": 61.56,
+    "-5mm": 61.56,
+    "+0mm": 58.44,
+    "+5mm": 55.62,
+    "+10mm": 47.19
+   }
+  }
+ },
+ "cut": {
+  "instrument": "experiments/d3_contact_cut.py",
+  "frozen": {
+   "rule": "t_contact = min(t_FT_rate_onset, t_fist_deepest), gated on an F/T impulse > 8 N",
+   "ft_threshold_n": 8.0,
+   "ft_source": "export README \u00a70 (280/280 non-A, 0/28 aborts)",
+   "axis": "demonstrated prop +z at the SHIPPED t*; the fist closes along -n",
+   "min_frames": 3,
+   "frozen_on": "2026-09-04",
+   "gates": {
+    "G2_fist_closing_pct": 100.0,
+    "G3_ee_backoff_pct": 0.0,
+    "G4_truncation_p90_mm": 5.0,
+    "G5_sep_band_mm": [
+     50.0,
+     90.0
+    ]
+   }
+  },
+  "shipped_comparator": "notes/d3/miss_direction.json"
+ }
+}

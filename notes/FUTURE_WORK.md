@@ -146,3 +146,30 @@ unit effort.
 > - **New: LOSO framing stance settled** (§26.4) — coverage diagnostic + deployment
 >   condition; for off-support folds the gate is covariance honesty and smooth
 >   degradation, not raw error magnitude.
+
+---
+
+## ⚑ CAPTURE — put a marker body on the prop (added 2026-08-25, §107)
+
+**The contact face's pose is inherited from EE FK and has only ever been inferred through a
+human fist on a ~90 mm lever.** The fist reorients 7.7–13.0° between calibration presses, which
+converts to **12–17 mm** of apparent motion along the face normal. Consequence: **whether the
+face is square to the EE frame is UNDETERMINED** (§107 withdraws §106.3's "square"), and no D3
+contact number can imply better than ~12–17 mm — against an acceptance band only 20–51 mm wide.
+
+**Fixes, cheapest first:** (1) press a *marked rigid object* at 3+ spread points on the face —
+~10 s, no hardware change, settles it; (2) take the acceptance bounds with a **fixed fist
+attitude** so the participant translates rather than reorients; (3) **mount a marker body on the
+prop**, which makes the face pose measured rather than inferred and closes the question for good.
+
+⚠ Scope: affects `on-face %`, the acceptance band, `never_arrives`, §79. **Does not** affect
+§87's `place_mm`/`along_mm` (EE-vs-EE, any fixed fixture transform cancels, §82).
+⛔ **Not fixable offline** — the reconstruction's own noise is the size of the effect.
+
+## ⚑ CAPTURE — the acceptance band becomes the grounded pass/fail (added 2026-08-25, §106)
+
+D3 recorded a **per-subject positional task tolerance** (`/contact_bounds`) — the project's
+standing top blocker since D1. It is currently a **covariate only**: 4 of 8 subjects have a
+complete admitted band and 3 of those had pass 2 recorded with a **slack arm**. Fix the slack-arm
+defect and the fixed-fist-attitude protocol above, and this retires *"D2/D3 gates are margins
+over baselines, not millimetre bars"* as the honest form.
