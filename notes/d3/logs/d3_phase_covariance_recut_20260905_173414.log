@@ -1,0 +1,87 @@
+[guard] slot 3 of 8
+[guard] mem ceiling 6G, swap off, BLAS=1 thread, nice 10
+[guard] free before: 10707 MB available
+[recut] 34 shipped->recut read redirects armed (2 exempt: abort_screen.json, accept_band.json)
+[recut] read redirected: notes/d3/take_qc.json -> notes/d3/take_qc_recut.json
+
+=== arm: P0 [sep,closing] ===
+  P1 err  18.06  eq26 0.07874
+  P2 err  18.84  eq26 0.5795
+  P3 err  19.03  eq26 0.03765
+  P4 err  23.73  eq26 0.03868
+  P5 err  30.28  eq26 0.05036
+  P6 err  19.17  eq26 0.03205
+  P7 err  19.11  eq26 0.03205
+  P8 err  21.14  eq26 1.551
+  control 0 err  19.03
+  control 1 err  20.05
+  control 2 err  20.48
+  control 3 err  18.72
+  control 4 err  17.86
+  control 5 err  19.18
+  control 6 err  18.83
+  control 7 err  17.99
+  degenerate cell (P1): max |Δ| 0
+
+=== arm: gap x0.5 (closed loop) ===
+  P1 err  19.32  eq26 0.07237
+  P2 err  20.06  eq26 0.5473
+  P3 err  20.12  eq26 0.03577
+  P4 err  23.07  eq26 0.03677
+  P5 err  31.01  eq26 0.0478
+  P6 err  18.14  eq26 0.0298
+  P7 err  18.87  eq26 0.03089
+  P8 err  19.63  eq26 1.253
+  control 0 err  18.03
+  control 1 err  20.90
+  control 2 err  17.29
+  control 3 err  15.72
+  control 4 err  20.96
+  control 5 err  16.00
+  control 6 err  19.49
+  control 7 err  20.16
+  degenerate cell (P1): max |Δ| 0
+
+=== arm: gap x1 (closed loop) ===
+  P1 err  20.48  eq26 0.0529
+  P2 err  20.61  eq26 0.4349
+  P3 err  23.49  eq26 0.0294
+  P4 err  21.53  eq26 0.03018
+  P5 err  31.27  eq26 0.03831
+  P6 err  18.80  eq26 0.02587
+  P7 err  19.95  eq26 0.02711
+  P8 err  20.35  eq26 0.8109
+  control 0 err  18.41
+  control 1 err  19.06
+  control 2 err  18.32
+  control 3 err  18.71
+  control 4 err  15.21
+  control 5 err  16.87
+  control 6 err  17.34
+  control 7 err  19.50
+  degenerate cell (P1): max |Δ| 0
+
+reproduction gate (P0 vs amplification.json invariant): worst |Δ| = 9.626e+00 at P6.appr_knn_mm  FAIL
+
+fold            P0          gap          gap     (eq.26 amplification)
+P1           1.424        1.817        1.224
+P2          10.049       13.243        9.999
+P3           0.646        0.862        0.593
+P4           0.533        0.773        0.664
+P5           0.543        0.748        0.580
+P6           0.546        0.797        0.652
+P7           0.548        0.794        0.644
+P8          23.968       30.984       18.884
+
+P0 [sep,closing]           eq26 min 0.533  median 0.597  below 1: 5/8
+gap x0.5 (closed loop)     eq26 min 0.748  median 0.830  below 1: 5/8
+gap x1 (closed loop)       eq26 min 0.580  median 0.658  below 1: 5/8
+
+wrote notes/d3/phase_covariance_recut.json.partial
+[recut] reachability OK: 8 re-cut loader calls
+
+[recut] wrote notes/d3/phase_covariance_recut.json  (shipped comparator: notes/d3/phase_covariance.json)
+[guard] Elapsed (wall clock) time (h:mm:ss or m:ss): 5:43.68
+[guard] Maximum resident set size (kbytes): 502860
+[guard] free after: 9840 MB available
+[guard] exit 0 after 344s

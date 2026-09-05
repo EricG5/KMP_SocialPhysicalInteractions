@@ -1,0 +1,12 @@
+[guard] slot 6 of 8
+[guard] mem ceiling 6G, swap off, BLAS=1 thread, nice 10
+[guard] free before: 9782 MB available
+[recut] 36 shipped->recut read redirects armed (2 exempt: abort_screen.json, accept_band.json)
+PREFLIGHT PACK, k-NN ARM — offline half of hardware checks 1 and 2
+
+  reproduction gate vs §118.3 knn [p0]: FAIL  {'advance_median_mm': 2.72, 'advance_worst_mm': 25.65, 'advance_x_median_mm': 3.87, 'advance_x_worst_mm': 45.34, 'n': 32}
+§118.3 reproduction FAILED: {'advance_median_mm': 2.72, 'advance_worst_mm': 25.65, 'advance_x_median_mm': 3.87, 'advance_x_worst_mm': 45.34, 'n': 32} != {'advance_median_mm': 5.17, 'advance_worst_mm': 58.45, 'advance_x_median_mm': 13.92, 'advance_x_worst_mm': 61.02, 'n': 32}
+[guard] Elapsed (wall clock) time (h:mm:ss or m:ss): 0:28.47
+[guard] Maximum resident set size (kbytes): 501708
+[guard] free after: 10227 MB available
+[guard] exit 1 after 28s

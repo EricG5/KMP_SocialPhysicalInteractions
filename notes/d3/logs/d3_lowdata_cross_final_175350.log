@@ -1,0 +1,15 @@
+[guard] slot 4 of 8
+[guard] mem ceiling 6G, swap off, BLAS=1 thread, nice 10
+[guard] free before: 10780 MB available
+[recut] d3_lowdata_cross: loader declared in experiments/d3_lowdata_cell.py
+[recut] 43 shipped->recut read redirects armed (2 exempt: abort_screen.json, accept_band.json)
+[recut] read redirected: notes/d3/take_qc.json -> notes/d3/take_qc_recut.json
+corpus loaded in 18.5 s
+resuming — have ['m1_bounds', 'm1_clustered', 'm1_random', 'm1_stratified', 'm2_bounds', 'm2_stratified']
+m1_bounds            (done, skipping)
+m1_stratified        (done, skipping)
+m1_random            (done, skipping)
+m1_clustered         (done, skipping)
+m2_bounds            (done, skipping)
+m2_stratified        (done, skipping)
+Terminated

@@ -1,0 +1,13 @@
+[guard] slot 1 of 4
+[guard] mem ceiling 6G, swap off, BLAS=1 thread, nice 10
+[guard] free before: 11807 MB available
+[recut] d3_lowdata_cross: loader declared in experiments/d3_lowdata_cell.py
+[recut] 33 shipped->recut read redirects armed (2 exempt: abort_screen.json, accept_band.json)
+[recut] read redirected: notes/d3/take_qc.json -> notes/d3/take_qc_recut.json
+corpus loaded in 19.9 s
+m1_bounds             7 takes   1255 frames  spread 1.335 cells 3.1  | KMP−kNN  -13.8 (paired wf None, KMP ahead 1/8) [250 s]
+m1_stratified         7 takes   1254 frames  spread 0.804 cells 1.0  | KMP−kNN  -12.8 (paired wf 41.88, KMP ahead 5/32) [990 s]
+m1_random             7 takes   1266 frames  spread 1.181 cells 4.2  | KMP−kNN  -13.3 (paired wf 34.06, KMP ahead 5/32) [980 s]
+m1_clustered          7 takes   1282 frames  spread 0.509 cells 1.8  | KMP−kNN  -13.4 (paired wf 29.38, KMP ahead 4/32) [959 s]
+m2_bounds            14 takes   2551 frames  spread 1.107 cells 5.5  | KMP−kNN  -13.8 (paired wf None, KMP ahead 1/8) [237 s]
+m2_stratified        14 takes   2565 frames  spread 0.894 cells 2.0  | KMP−kNN  -16.1 (paired wf 33.12, KMP ahead 5/32) [1034 s]

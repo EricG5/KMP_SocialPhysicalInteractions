@@ -1,0 +1,30 @@
+[guard] slot 4 of 8
+[guard] mem ceiling 6G, swap off, BLAS=1 thread, nice 10
+[guard] free before: 9782 MB available
+[recut] 36 shipped->recut read redirects armed (2 exempt: abort_screen.json, accept_band.json)
+PREFLIGHT PACK — offline half of hardware checks 1 and 2
+
+  check 1 — commanded jerk ratio vs the demonstration, 48 takes
+      median 11.37x   p90 16.77x   max 41.55x
+      rate sweep (the ratio is NOT stable across rates):
+         240 Hz  median  11.37x  max  41.55x
+         120 Hz  median   7.82x  max  18.20x
+          60 Hz  median   9.82x  max  20.30x
+          30 Hz  median   6.37x  max  21.18x
+      ⚑ the outbound docs carried ×4.3 — a D2 number, at 60 Hz, quoted with no rate
+      6 takes emitted -> exports/kmp_runtime/preflight/check1.npz
+
+  check 2 — 32 aborts, commit -> abort+4s
+      commanded advance at the withdrawing human: median 11.0 mm, worst 45.8 mm
+      same, on §109's commit-frame +X axis:            median 18.2 mm, worst 63.4 mm
+      ⚑ §109's 15.1/58 mm is the UNGATED CENTRED prediction at 30 Hz on a subset — not this
+      -> exports/kmp_runtime/preflight/check2_abort.npz
+
+-> notes/d3/preflight_pack_recut.json.partial
+[recut] reachability OK: 8 re-cut loader calls
+
+[recut] wrote notes/d3/preflight_pack_recut.json  (shipped comparator: notes/d3/preflight_pack.json)
+[guard] Elapsed (wall clock) time (h:mm:ss or m:ss): 0:26.00
+[guard] Maximum resident set size (kbytes): 498760
+[guard] free after: 9797 MB available
+[guard] exit 0 after 26s

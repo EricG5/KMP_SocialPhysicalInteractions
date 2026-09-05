@@ -1,0 +1,49 @@
+[guard] slot 2 of 4
+[guard] mem ceiling 6G, swap off, BLAS=1 thread, nice 10
+[guard] free before: 11807 MB available
+[recut] d3_lowdata_thin: loader declared in experiments/d3_lowdata_cell.py
+[recut] 33 shipped->recut read redirects armed (2 exempt: abort_screen.json, accept_band.json)
+[recut] read redirected: notes/d3/take_qc.json -> notes/d3/take_qc_recut.json
+corpus loaded in 19.8 s
+  P1: test  9  pool 19
+  P2: test 11  pool 23
+  P3: test 10  pool 20
+  P4: test 12  pool 25
+  P5: test 12  pool 25
+  P6: test 11  pool 21
+  P7: test 13  pool 27
+  P8: test 12  pool 25
+m3_bounds              8 fits     515 frames  spread 1.693  | KMP−kNN   -0.9 (paired wf spread nan, KMP ahead 1/8) [57 s]
+m3_stratified         32 fits     540 frames  spread 1.528  | KMP−kNN   -8.1 (paired wf spread 18.0, KMP ahead 2/32) [230 s]
+m3_random             32 fits     511 frames  spread 1.421  | KMP−kNN   -3.4 (paired wf spread 28.4, KMP ahead 7/32) [227 s]
+m3_clustered          32 fits     552 frames  spread 0.706  | KMP−kNN   -7.5 (paired wf spread 17.5, KMP ahead 2/32) [232 s]
+m5_bounds              8 fits     845 frames  spread 1.430  | KMP−kNN   -2.6 (paired wf spread nan, KMP ahead 2/8) [57 s]
+m5_stratified         32 fits     873 frames  spread 1.507  | KMP−kNN   -7.0 (paired wf spread 25.9, KMP ahead 5/32) [228 s]
+m5_random             32 fits     864 frames  spread 1.280  | KMP−kNN   -6.3 (paired wf spread 23.8, KMP ahead 8/32) [225 s]
+m5_clustered          32 fits     837 frames  spread 0.770  | KMP−kNN   -4.8 (paired wf spread 19.9, KMP ahead 7/32) [226 s]
+m8_bounds              8 fits    1396 frames  spread 1.254  | KMP−kNN   -4.1 (paired wf spread nan, KMP ahead 0/8) [56 s]
+m8_stratified         32 fits    1379 frames  spread 1.284  | KMP−kNN  -13.9 (paired wf spread 17.6, KMP ahead 1/32) [226 s]
+m8_random             32 fits    1404 frames  spread 1.119  | KMP−kNN   -7.2 (paired wf spread 22.1, KMP ahead 5/32) [231 s]
+m8_clustered          32 fits    1333 frames  spread 0.791  | KMP−kNN   -6.4 (paired wf spread 18.7, KMP ahead 5/32) [227 s]
+m12_bounds             8 fits    2057 frames  spread 1.063  | KMP−kNN   -8.7 (paired wf spread nan, KMP ahead 0/8) [57 s]
+m12_stratified        32 fits    2029 frames  spread 1.097  | KMP−kNN  -10.4 (paired wf spread 19.8, KMP ahead 2/32) [230 s]
+m12_random            32 fits    2096 frames  spread 1.025  | KMP−kNN  -12.0 (paired wf spread 24.0, KMP ahead 2/32) [224 s]
+m12_clustered         32 fits    2024 frames  spread 0.842  | KMP−kNN   -4.4 (paired wf spread 17.0, KMP ahead 4/32) [220 s]
+m18_bounds             8 fits    3099 frames  spread 0.956  | KMP−kNN   -6.8 (paired wf spread nan, KMP ahead 0/8) [55 s]
+m18_stratified        32 fits    3087 frames  spread 0.965  | KMP−kNN  -12.6 (paired wf spread 20.9, KMP ahead 1/32) [222 s]
+m18_random            32 fits    3115 frames  spread 0.960  | KMP−kNN  -14.4 (paired wf spread 17.6, KMP ahead 0/32) [222 s]
+m18_clustered         32 fits    3109 frames  spread 0.901  | KMP−kNN   -5.9 (paired wf spread 13.7, KMP ahead 4/32) [262 s]
+G9 degenerate cell: same_set=True worst=0.000e+00 PASS
+G8 fixed test set: PASS
+nref_m3              gap by n_ref {'40': -0.862, '80': 2.125, '120': -0.912}  spread 3.037
+nref_m5              gap by n_ref {'40': -6.162, '80': -6.912, '120': -2.625}  spread 4.287
+
+wrote notes/d3/lowdata_thin_recut.json.partial
+⛔ COMMANDED, not executed (§78, §115.2).
+[recut] reachability OK: 8 re-cut loader calls
+
+[recut] wrote notes/d3/lowdata_thin_recut.json  (shipped comparator: notes/d3/lowdata_thin.json)
+[guard] Elapsed (wall clock) time (h:mm:ss or m:ss): 1:06:40
+[guard] Maximum resident set size (kbytes): 608400
+[guard] free after: 9904 MB available
+[guard] exit 0 after 4000s

@@ -235,8 +235,25 @@ def main() -> int:
     # pack is not replaying the arm §118.3 scored.
     # ⛔ Discovered by noticing the numbers matched, then checking WHY rather
     # than assuming coincidence. Two statistics agreeing to 2 dp is not luck.
-    REF_118_3 = dict(advance_median_mm=5.17, advance_worst_mm=58.45,
-                     advance_x_median_mm=13.92, advance_x_worst_mm=61.02, n=32)
+    # ⛔ STALE FROZEN MEASUREMENT, FIXED 2026-09-05.  These four numbers were
+    # hard-coded from `abort_frontier.json` -- an OBSERVATION, not a threshold,
+    # and therefore exactly what §127.12's rule forbids: *freeze a THRESHOLD (a
+    # decision), never a MEASUREMENT*.  Under the §127 re-cut the abort advance
+    # legitimately moves (median 5.17 -> 2.72 mm, worst 58.45 -> 25.65), so the
+    # gate compared ACROSS CUTS and failed by construction -- a green-gate-on-
+    # the-wrong-data in reverse.
+    # ⚑ WHY THE SWEEP MISSED IT.  §128.6's stale-constant sweep ran twice and
+    # asserted its own coverage, but scanned module-level assignments and
+    # keyword arguments; this is an IN-FUNCTION dict literal used as a gate
+    # reference.  ⚑ A third shape, in the arm that is actually being deployed.
+    # ✅ Now read LIVE from the artifact the comment always said it came from,
+    # so a re-cut run gates against the re-cut abort row.  ⛔ A missing file or
+    # key RAISES -- it never falls back to a literal.
+    _af = json.loads(Path("notes/d3/abort_frontier.json").read_text())
+    _row = _af["summary"]["knn [p0]"]
+    REF_118_3 = {k: _row[k] for k in ("advance_median_mm", "advance_worst_mm",
+                                      "advance_x_median_mm",
+                                      "advance_x_worst_mm", "n")}
     got = dict(advance_median_mm=round(float(np.median(adv)), 2),
                advance_worst_mm=round(float(adv.max()), 2),
                advance_x_median_mm=round(float(np.median(advx_all)), 2),

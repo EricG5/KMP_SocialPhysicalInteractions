@@ -1,0 +1,614 @@
+{
+ "test": "W-LOWDATA stage 0 \u2014 gates on a single fold",
+ "status": "GATES ONLY. Adopts nothing, reads no result cell.  |  RE-CUT at the frozen combined force+spatial contact instant",
+ "frozen": {
+  "fold": "D3_P1_Session",
+  "fracs": [
+   0.0002,
+   0.0009,
+   0.0017,
+   0.0069,
+   0.0553
+  ],
+  "abs_ks": [
+   100
+  ],
+  "lowvol_takes_per_body": 4,
+  "seed": 20260825,
+  "builder": "input_sorted_gmr_reference (\u00a7104)",
+  "a1_note": "TR is A-ELIGIBLE as shipped: hold-confirming aborts stay in training (work order A1)"
+ },
+ "gates": {
+  "G4_full": {
+   "what": "realized k reproduces frac*pool to <= 1 frame (full volume)",
+   "pool": 47510,
+   "detail": {
+    "knn k/pool=0.0002": {
+     "requested": 9.5,
+     "realized": 10
+    },
+    "knn k/pool=0.0009": {
+     "requested": 42.76,
+     "realized": 43
+    },
+    "knn k/pool=0.0017": {
+     "requested": 80.77,
+     "realized": 81
+    },
+    "knn k/pool=0.0069": {
+     "requested": 327.82,
+     "realized": 328
+    },
+    "knn k/pool=0.0553": {
+     "requested": 2627.3,
+     "realized": 2627
+    }
+   },
+   "violations": [],
+   "passes": true
+  },
+  "G6": {
+   "what": "k/pool=0.0017 vs k=100 absolute",
+   "identity_held": false,
+   "k_fraction": 81,
+   "k_absolute": 100,
+   "k_gap": 19,
+   "note": "CONDITIONAL: this fold's pool does not realize the fraction at exactly 100, so the arms are genuinely different k. The gap IS the \u00a71 bandwidth confound in its smallest form and is reported, not suppressed.",
+   "passes": null
+  },
+  "G1": {
+   "what": "full-volume rows reproduce knn_k_sweep.json per take per metric to 0.000e+00 (this module is a verbatim fork)",
+   "arms": {
+    "P0 [sep,closing]": {
+     "what": "P0 [sep,closing] vs knn_k_sweep 'P0 [sep,closing]', fold D3_P1_Session",
+     "n_takes": 40,
+     "n_values": 440,
+     "worst_abs_delta": 0.0,
+     "worst_at": null,
+     "tolerance": 0.0,
+     "passes": true
+    },
+    "knn k=100 [absolute]": {
+     "what": "knn k=100 [absolute] vs knn_k_sweep 'knn k=100', fold D3_P1_Session",
+     "n_takes": 40,
+     "n_values": 440,
+     "worst_abs_delta": 0.0,
+     "worst_at": null,
+     "tolerance": 0.0,
+     "passes": true
+    },
+    "demonstration": {
+     "what": "demonstration vs knn_k_sweep 'demonstration', fold D3_P1_Session",
+     "n_takes": 40,
+     "n_values": 440,
+     "worst_abs_delta": 0.0,
+     "worst_at": null,
+     "tolerance": 0.0,
+     "passes": true
+    },
+    "knn k=N_train (global mean)": {
+     "what": "knn k=N_train (global mean) vs knn_k_sweep 'knn k=N_train (global mean)', fold D3_P1_Session",
+     "n_takes": 40,
+     "n_values": 440,
+     "worst_abs_delta": 0.0,
+     "worst_at": null,
+     "tolerance": 0.0,
+     "passes": true
+    }
+   },
+   "passes": true
+  },
+  "G4_low": {
+   "what": "realized k arithmetic at m=4/body",
+   "pool": 4890,
+   "detail": {
+    "knn k/pool=0.0002": {
+     "requested": 0.98,
+     "realized": 1
+    },
+    "knn k/pool=0.0009": {
+     "requested": 4.4,
+     "realized": 4
+    },
+    "knn k/pool=0.0017": {
+     "requested": 8.31,
+     "realized": 8
+    },
+    "knn k/pool=0.0069": {
+     "requested": 33.74,
+     "realized": 34
+    },
+    "knn k/pool=0.0553": {
+     "requested": 270.42,
+     "realized": 270
+    }
+   },
+   "collisions": [],
+   "violations": [],
+   "passes": true
+  },
+  "G3": {
+   "what": "demonstration rows, low volume vs full volume",
+   "n_takes": 40,
+   "n_values": 440,
+   "worst_abs_delta": 0.0,
+   "worst_at": null,
+   "tolerance": 0.0,
+   "passes": true,
+   "why": "the demonstration is not fitted; it cannot depend on training volume"
+  },
+  "G7": {
+   "what": "reference builder pinned + realized training order recorded",
+   "builder": "input_sorted_gmr_reference (\u00a7104, G7)",
+   "full_volume_order_n": 258,
+   "low_volume_order": [
+    "D3_P2_Session:12",
+    "D3_P2_Session:21",
+    "D3_P2_Session:30",
+    "D3_P2_Session:39",
+    "D3_P3_Session:4",
+    "D3_P3_Session:16",
+    "D3_P3_Session:20",
+    "D3_P3_Session:22",
+    "D3_P4_Session:30",
+    "D3_P4_Session:36",
+    "D3_P4_Session:37",
+    "D3_P4_Session:41",
+    "D3_P5_Session:5",
+    "D3_P5_Session:22",
+    "D3_P5_Session:38",
+    "D3_P5_Session:41",
+    "D3_P6_Session:12",
+    "D3_P6_Session:25",
+    "D3_P6_Session:33",
+    "D3_P6_Session:36",
+    "D3_P7_Session:17",
+    "D3_P7_Session:23",
+    "D3_P7_Session:31",
+    "D3_P7_Session:33",
+    "D3_P8_Session:8",
+    "D3_P8_Session:12",
+    "D3_P8_Session:13",
+    "D3_P8_Session:40"
+   ],
+   "passes": true
+  }
+ },
+ "timing": {
+  "full_volume_fold_s": 47.2,
+  "low_volume_fold_s": 35.9,
+  "stage3_projection_h": 5.75,
+  "note": "measured: full-volume fold 47.2 s, m=4 fold 35.9 s. Stage-3 projection is the LOW-volume rate x (6 m x 3 rules x 4 draws x 8 folds) and is therefore a LOWER bound \u2014 larger m costs more per fold."
+ },
+ "full_volume_info": {
+  "fold": "D3_P1_Session",
+  "n_train_takes": 258,
+  "n_train_frames": 47510,
+  "n_test": 40,
+  "test_keys": [
+   "D3_P1_Session:0",
+   "D3_P1_Session:1",
+   "D3_P1_Session:2",
+   "D3_P1_Session:3",
+   "D3_P1_Session:5",
+   "D3_P1_Session:6",
+   "D3_P1_Session:7",
+   "D3_P1_Session:8",
+   "D3_P1_Session:9",
+   "D3_P1_Session:10",
+   "D3_P1_Session:11",
+   "D3_P1_Session:12",
+   "D3_P1_Session:13",
+   "D3_P1_Session:14",
+   "D3_P1_Session:15",
+   "D3_P1_Session:16",
+   "D3_P1_Session:17",
+   "D3_P1_Session:18",
+   "D3_P1_Session:19",
+   "D3_P1_Session:21",
+   "D3_P1_Session:22",
+   "D3_P1_Session:23",
+   "D3_P1_Session:24",
+   "D3_P1_Session:25",
+   "D3_P1_Session:26",
+   "D3_P1_Session:27",
+   "D3_P1_Session:28",
+   "D3_P1_Session:30",
+   "D3_P1_Session:31",
+   "D3_P1_Session:32",
+   "D3_P1_Session:33",
+   "D3_P1_Session:34",
+   "D3_P1_Session:35",
+   "D3_P1_Session:36",
+   "D3_P1_Session:37",
+   "D3_P1_Session:38",
+   "D3_P1_Session:40",
+   "D3_P1_Session:41",
+   "D3_P1_Session:42",
+   "D3_P1_Session:43"
+  ],
+  "n_ref": 120,
+  "k_realized": {
+   "knn k/pool=0.0002": 10,
+   "knn k/pool=0.0009": 43,
+   "knn k/pool=0.0017": 81,
+   "knn k/pool=0.0069": 328,
+   "knn k/pool=0.0553": 2627,
+   "knn k=100 [absolute]": 100
+  },
+  "k_requested": {
+   "knn k/pool=0.0002": 0.0002,
+   "knn k/pool=0.0009": 0.0009,
+   "knn k/pool=0.0017": 0.0017,
+   "knn k/pool=0.0069": 0.0069,
+   "knn k/pool=0.0553": 0.0553
+  },
+  "k_collisions": [],
+  "cov_median": 0.07873661740307902,
+  "support_dist_median": 0.013337392051207597,
+  "reference_builder": "input_sorted_gmr_reference (\u00a7104, G7)"
+ },
+ "low_volume_info": {
+  "fold": "D3_P1_Session",
+  "n_train_takes": 28,
+  "n_train_frames": 4890,
+  "n_test": 40,
+  "test_keys": [
+   "D3_P1_Session:0",
+   "D3_P1_Session:1",
+   "D3_P1_Session:2",
+   "D3_P1_Session:3",
+   "D3_P1_Session:5",
+   "D3_P1_Session:6",
+   "D3_P1_Session:7",
+   "D3_P1_Session:8",
+   "D3_P1_Session:9",
+   "D3_P1_Session:10",
+   "D3_P1_Session:11",
+   "D3_P1_Session:12",
+   "D3_P1_Session:13",
+   "D3_P1_Session:14",
+   "D3_P1_Session:15",
+   "D3_P1_Session:16",
+   "D3_P1_Session:17",
+   "D3_P1_Session:18",
+   "D3_P1_Session:19",
+   "D3_P1_Session:21",
+   "D3_P1_Session:22",
+   "D3_P1_Session:23",
+   "D3_P1_Session:24",
+   "D3_P1_Session:25",
+   "D3_P1_Session:26",
+   "D3_P1_Session:27",
+   "D3_P1_Session:28",
+   "D3_P1_Session:30",
+   "D3_P1_Session:31",
+   "D3_P1_Session:32",
+   "D3_P1_Session:33",
+   "D3_P1_Session:34",
+   "D3_P1_Session:35",
+   "D3_P1_Session:36",
+   "D3_P1_Session:37",
+   "D3_P1_Session:38",
+   "D3_P1_Session:40",
+   "D3_P1_Session:41",
+   "D3_P1_Session:42",
+   "D3_P1_Session:43"
+  ],
+  "n_ref": 120,
+  "k_realized": {
+   "knn k/pool=0.0002": 1,
+   "knn k/pool=0.0009": 4,
+   "knn k/pool=0.0017": 8,
+   "knn k/pool=0.0069": 34,
+   "knn k/pool=0.0553": 270,
+   "knn k=100 [absolute]": 100
+  },
+  "k_requested": {
+   "knn k/pool=0.0002": 0.0002,
+   "knn k/pool=0.0009": 0.0009,
+   "knn k/pool=0.0017": 0.0017,
+   "knn k/pool=0.0069": 0.0069,
+   "knn k/pool=0.0553": 0.0553
+  },
+  "k_collisions": [],
+  "cov_median": 0.13989420317278567,
+  "support_dist_median": 0.03503286029965392,
+  "reference_builder": "input_sorted_gmr_reference (\u00a7104, G7)"
+ },
+ "summary_full": {
+  "P0 [sep,closing]": {
+   "n": 40,
+   "rmse_approach_mm": 18.06,
+   "frac_err": 0.35,
+   "on_face_pct": 95.0,
+   "accept_pct": 72.5,
+   "never_arrives_rate": 0.9,
+   "arrives_and_on_face_pct": 10.0,
+   "place_mm": 22.16,
+   "along_mm": -22.3,
+   "v_star_mps": -0.0136,
+   "stalled_pct": 15.0,
+   "jerk_rms_60hz": 106.0,
+   "jerk_rms_240hz": 5451.5
+  },
+  "knn k/pool=0.0002": {
+   "n": 40,
+   "rmse_approach_mm": 24.73,
+   "frac_err": 0.46,
+   "on_face_pct": 85.0,
+   "accept_pct": 45.0,
+   "never_arrives_rate": 0.75,
+   "arrives_and_on_face_pct": 22.5,
+   "place_mm": 28.13,
+   "along_mm": -22.57,
+   "v_star_mps": 0.0011,
+   "stalled_pct": 5.0,
+   "jerk_rms_60hz": 861.6,
+   "jerk_rms_240hz": 29973.7
+  },
+  "knn k/pool=0.0009": {
+   "n": 40,
+   "rmse_approach_mm": 21.67,
+   "frac_err": 0.413,
+   "on_face_pct": 90.0,
+   "accept_pct": 72.5,
+   "never_arrives_rate": 0.925,
+   "arrives_and_on_face_pct": 7.5,
+   "place_mm": 24.0,
+   "along_mm": -29.39,
+   "v_star_mps": -0.0399,
+   "stalled_pct": 2.5,
+   "jerk_rms_60hz": 516.9,
+   "jerk_rms_240hz": 15183.9
+  },
+  "knn k/pool=0.0017": {
+   "n": 40,
+   "rmse_approach_mm": 20.85,
+   "frac_err": 0.401,
+   "on_face_pct": 92.5,
+   "accept_pct": 67.5,
+   "never_arrives_rate": 0.9,
+   "arrives_and_on_face_pct": 10.0,
+   "place_mm": 22.36,
+   "along_mm": -28.96,
+   "v_star_mps": -0.0379,
+   "stalled_pct": 0.0,
+   "jerk_rms_60hz": 340.1,
+   "jerk_rms_240hz": 11530.9
+  },
+  "knn k/pool=0.0069": {
+   "n": 40,
+   "rmse_approach_mm": 20.02,
+   "frac_err": 0.362,
+   "on_face_pct": 92.5,
+   "accept_pct": 67.5,
+   "never_arrives_rate": 0.875,
+   "arrives_and_on_face_pct": 12.5,
+   "place_mm": 23.41,
+   "along_mm": -21.89,
+   "v_star_mps": -0.0181,
+   "stalled_pct": 0.0,
+   "jerk_rms_60hz": 163.2,
+   "jerk_rms_240hz": 5740.0
+  },
+  "knn k/pool=0.0553": {
+   "n": 40,
+   "rmse_approach_mm": 19.0,
+   "frac_err": 0.361,
+   "on_face_pct": 87.5,
+   "accept_pct": 60.0,
+   "never_arrives_rate": 0.85,
+   "arrives_and_on_face_pct": 12.5,
+   "place_mm": 22.78,
+   "along_mm": -24.1,
+   "v_star_mps": -0.0013,
+   "stalled_pct": 32.5,
+   "jerk_rms_60hz": 72.3,
+   "jerk_rms_240hz": 3018.9
+  },
+  "knn k=100 [absolute]": {
+   "n": 40,
+   "rmse_approach_mm": 21.42,
+   "frac_err": 0.392,
+   "on_face_pct": 92.5,
+   "accept_pct": 65.0,
+   "never_arrives_rate": 0.925,
+   "arrives_and_on_face_pct": 7.5,
+   "place_mm": 22.11,
+   "along_mm": -30.36,
+   "v_star_mps": -0.0453,
+   "stalled_pct": 5.0,
+   "jerk_rms_60hz": 311.5,
+   "jerk_rms_240hz": 9703.0
+  },
+  "knn k=N_train (global mean)": {
+   "n": 40,
+   "rmse_approach_mm": 35.82,
+   "frac_err": 0.702,
+   "on_face_pct": 70.0,
+   "accept_pct": 42.5,
+   "never_arrives_rate": 0.975,
+   "arrives_and_on_face_pct": 0.0,
+   "place_mm": 36.53,
+   "along_mm": -59.52,
+   "v_star_mps": -0.0,
+   "stalled_pct": 100.0,
+   "jerk_rms_60hz": 0.0,
+   "jerk_rms_240hz": 0.0
+  },
+  "demonstration": {
+   "n": 40,
+   "rmse_approach_mm": 0.0,
+   "frac_err": 0.0,
+   "on_face_pct": 80.0,
+   "accept_pct": 40.0,
+   "never_arrives_rate": 0.375,
+   "arrives_and_on_face_pct": 47.5,
+   "place_mm": 0.0,
+   "along_mm": 0.0,
+   "v_star_mps": 0.2348,
+   "stalled_pct": 2.5,
+   "jerk_rms_60hz": 24.0,
+   "jerk_rms_240hz": 806.8
+  }
+ },
+ "summary_low": {
+  "P0 [sep,closing]": {
+   "n": 40,
+   "rmse_approach_mm": 22.74,
+   "frac_err": 0.429,
+   "on_face_pct": 95.0,
+   "accept_pct": 67.5,
+   "never_arrives_rate": 0.95,
+   "arrives_and_on_face_pct": 5.0,
+   "place_mm": 28.52,
+   "along_mm": -32.21,
+   "v_star_mps": -0.0045,
+   "stalled_pct": 20.0,
+   "jerk_rms_60hz": 98.5,
+   "jerk_rms_240hz": 5198.5
+  },
+  "knn k/pool=0.0002": {
+   "n": 40,
+   "rmse_approach_mm": 32.33,
+   "frac_err": 0.595,
+   "on_face_pct": 75.0,
+   "accept_pct": 55.0,
+   "never_arrives_rate": 0.4,
+   "arrives_and_on_face_pct": 47.5,
+   "place_mm": 26.86,
+   "along_mm": -21.03,
+   "v_star_mps": 0.01,
+   "stalled_pct": 12.5,
+   "jerk_rms_60hz": 1768.5,
+   "jerk_rms_240hz": 70987.3
+  },
+  "knn k/pool=0.0009": {
+   "n": 40,
+   "rmse_approach_mm": 30.6,
+   "frac_err": 0.546,
+   "on_face_pct": 87.5,
+   "accept_pct": 65.0,
+   "never_arrives_rate": 0.425,
+   "arrives_and_on_face_pct": 55.0,
+   "place_mm": 25.66,
+   "along_mm": -22.56,
+   "v_star_mps": 0.0116,
+   "stalled_pct": 2.5,
+   "jerk_rms_60hz": 1421.4,
+   "jerk_rms_240hz": 45600.8
+  },
+  "knn k/pool=0.0017": {
+   "n": 40,
+   "rmse_approach_mm": 29.27,
+   "frac_err": 0.538,
+   "on_face_pct": 92.5,
+   "accept_pct": 72.5,
+   "never_arrives_rate": 0.65,
+   "arrives_and_on_face_pct": 35.0,
+   "place_mm": 26.29,
+   "along_mm": -23.94,
+   "v_star_mps": -0.0677,
+   "stalled_pct": 7.5,
+   "jerk_rms_60hz": 1039.9,
+   "jerk_rms_240hz": 37001.0
+  },
+  "knn k/pool=0.0069": {
+   "n": 40,
+   "rmse_approach_mm": 23.84,
+   "frac_err": 0.433,
+   "on_face_pct": 92.5,
+   "accept_pct": 75.0,
+   "never_arrives_rate": 0.925,
+   "arrives_and_on_face_pct": 7.5,
+   "place_mm": 26.05,
+   "along_mm": -20.66,
+   "v_star_mps": -0.0747,
+   "stalled_pct": 2.5,
+   "jerk_rms_60hz": 457.8,
+   "jerk_rms_240hz": 17110.8
+  },
+  "knn k/pool=0.0553": {
+   "n": 40,
+   "rmse_approach_mm": 21.01,
+   "frac_err": 0.388,
+   "on_face_pct": 92.5,
+   "accept_pct": 55.0,
+   "never_arrives_rate": 0.875,
+   "arrives_and_on_face_pct": 12.5,
+   "place_mm": 28.71,
+   "along_mm": -26.73,
+   "v_star_mps": -0.0071,
+   "stalled_pct": 37.5,
+   "jerk_rms_60hz": 92.0,
+   "jerk_rms_240hz": 3674.0
+  },
+  "knn k=100 [absolute]": {
+   "n": 40,
+   "rmse_approach_mm": 21.26,
+   "frac_err": 0.412,
+   "on_face_pct": 95.0,
+   "accept_pct": 70.0,
+   "never_arrives_rate": 0.9,
+   "arrives_and_on_face_pct": 10.0,
+   "place_mm": 28.44,
+   "along_mm": -24.09,
+   "v_star_mps": -0.034,
+   "stalled_pct": 12.5,
+   "jerk_rms_60hz": 216.6,
+   "jerk_rms_240hz": 7499.4
+  },
+  "knn k=N_train (global mean)": {
+   "n": 40,
+   "rmse_approach_mm": 36.04,
+   "frac_err": 0.704,
+   "on_face_pct": 70.0,
+   "accept_pct": 40.0,
+   "never_arrives_rate": 0.975,
+   "arrives_and_on_face_pct": 0.0,
+   "place_mm": 37.88,
+   "along_mm": -59.42,
+   "v_star_mps": -0.0,
+   "stalled_pct": 100.0,
+   "jerk_rms_60hz": 0.0,
+   "jerk_rms_240hz": 0.0
+  },
+  "demonstration": {
+   "n": 40,
+   "rmse_approach_mm": 0.0,
+   "frac_err": 0.0,
+   "on_face_pct": 80.0,
+   "accept_pct": 40.0,
+   "never_arrives_rate": 0.375,
+   "arrives_and_on_face_pct": 47.5,
+   "place_mm": 0.0,
+   "along_mm": 0.0,
+   "v_star_mps": 0.2348,
+   "stalled_pct": 2.5,
+   "jerk_rms_60hz": 24.0,
+   "jerk_rms_240hz": 806.8
+  }
+ },
+ "cut": {
+  "instrument": "experiments/d3_contact_cut.py",
+  "frozen": {
+   "rule": "t_contact = min(t_FT_rate_onset, t_fist_deepest), gated on an F/T impulse > 8 N",
+   "ft_threshold_n": 8.0,
+   "ft_source": "export README \u00a70 (280/280 non-A, 0/28 aborts)",
+   "axis": "demonstrated prop +z at the SHIPPED t*; the fist closes along -n",
+   "min_frames": 3,
+   "frozen_on": "2026-09-04",
+   "gates": {
+    "G2_fist_closing_pct": 100.0,
+    "G3_ee_backoff_pct": 0.0,
+    "G4_truncation_p90_mm": 5.0,
+    "G5_sep_band_mm": [
+     50.0,
+     90.0
+    ]
+   }
+  },
+  "shipped_comparator": "notes/d3/lowdata_stage0.json"
+ }
+}

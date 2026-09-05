@@ -1,12 +1,26 @@
 # W-LOWDATA — does the KMP earn its place when demonstrations are SCARCE?
 
-> ⛔ **UNQUOTABLE AS IT STANDS (added 2026-09-05, §129.5).** `d3_lowdata_curve` and
-> `d3_lowdata_cell` are **absent from `experiments/d3_rerun_all.sh`'s `SCRIPTS` list** and were
-> **never re-run**. Their artifacts are dated **1 September** — before the contact re-cut
-> (§127) and before the re-measured order floors (§128.9). ⚑ The re-cut moves the
-> demonstration's `v*` from **+0.145 to +0.234** and drives both models **negative**, so every
-> conclusion below rests on a **retired cut AND stale floors**. **This family needs its own
-> re-run before anything in it is cited.**
+> ✅ **RE-CUT AND RE-READ 2026-09-05 (§132.7). The unquotable banner is LIFTED for Arm A,
+> and Arm A's answer is a NULL.** The family was re-run on the frozen contact cut through
+> `d3_recut_rerun.py`'s new `LOAD_IN` table (§132.2), which closes the harness gap that had
+> kept it on the retired cut. ⚑ **`d3_lowdata_curve` endpoints `k = 1 → 7` on `arr∧face`:
+> 41.5 → 39.4 (natural), 44.2 → 37.2 (volume-matched)** — both move DOWN, and both are
+> **8–20× INSIDE the script's own within-fold draw spread at k=1 (58.4 pts natural, 41.6
+> volume-matched)**. ⛔ **The frozen STOP RULE (§7) fires: write the null, do not fill in
+> k = 2,3,4.**
+> ⚑ **Read against the script's OWN spread, not the imported floor.** `d3_lowdata_cell` uses
+> the **order-invariant** builder, so an order floor is the wrong instrument here (§130.4);
+> the within-fold draw spread is a volume-matched composition control at the cell's own volume,
+> which is what §130.7 established the reading needs.
+> ⚠ At `k = 7` the within-fold spread is correctly **`None`** — C(7,7)=1, only one draw exists
+> — and is recorded as absent rather than fabricated.
+> ✅ Models sit far BELOW the demonstration at every cell (`arr∧face` ~40 vs **74.1**),
+> consistent with §128's envelope finding.
+> ⚑ One DIRECTION worth logging and not claiming: at these volumes the KMP is markedly
+> smoother than `knn k=100` (`jerk60` ~149 vs 222–381).
+> ⛔ **Arms C1/C2 (`lowdata_thin`, `lowdata_cross`) are re-cut but NOT yet re-read here** —
+> §120/§121's conclusions still rest on the retired-cut artifacts until someone reads the
+> `_recut` siblings. **Do not quote them from this file.**
 
 > **STATUS: RUN AND CLOSED 2026-09-01. Results in `kmp_development.md` §120 (Arm A) and §121
 > (Arms C1/C2).** Arm B as specified in §2.2 was **superseded by Arm C**, which asks the same

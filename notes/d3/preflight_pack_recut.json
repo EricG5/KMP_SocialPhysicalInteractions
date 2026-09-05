@@ -1,0 +1,479 @@
+{
+ "test": "preflight pack \u2014 offline half of hardware checks 1 and 2",
+ "scope": "\u26d4 COMMANDED only. Nothing here measures what the arm executes; that is the whole point of checks 1 and 2.",
+ "check1": {
+  "what": "commanded RMS jerk of the D3 stream vs the demonstration's EE, over the ARMED window, on the 48-take replay fixture",
+  "supersedes": "the \u00d74.3 in the outbound docs, which is a D2 number (\u00a771) measured with the centred featurizer on the ungated prediction \u2014 correct, wrong scope",
+  "n_takes": 48,
+  "jerk_ratio_median": 11.374091134512874,
+  "jerk_ratio_p90": 16.76543713864276,
+  "jerk_ratio_max": 41.55330854592457,
+  "selected_take_ids": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "selection_rule": "declared: max/min jerk ratio, max clamp exposure, median jerk ratio, then descending jerk ratio",
+  "rate_sweep": {
+   "240 Hz": {
+    "median": 11.374091134512874,
+    "p90": 16.76543713864276,
+    "max": 41.55330854592457
+   },
+   "120 Hz": {
+    "median": 7.824462635244194,
+    "p90": 12.499952048037102,
+    "max": 18.20102578636519
+   },
+   "60 Hz": {
+    "median": 9.816512491592263,
+    "p90": 17.27530219043854,
+    "max": 20.299055242200208
+   },
+   "30 Hz": {
+    "median": 6.372997950934132,
+    "p90": 12.847213625323686,
+    "max": 21.18180427255702
+   }
+  },
+  "rate_caveat": "\u2691 jerk RMS is a THIRD derivative and its ratio is NOT stable across sampling rates \u2014 the decimation PHASE alone moves it 2-3x (120 Hz reads lower than 60 Hz). Quote the rate with the number or the number means nothing. The cross-corpus D2-vs-D3 comparison is NOT resolvable at this precision; what IS solid is that every D3 rate exceeds D2's 4.3.",
+  "takes": [
+   {
+    "take_id": 0,
+    "artifact": "kmp_d3_D3_P2_Session",
+    "subject": "D3_P2_Session",
+    "segment_idx": 5,
+    "n_frames": 558,
+    "armed_idx": 270,
+    "jerk_cmd": 10053.261633904649,
+    "jerk_demo": 574.7131449214371,
+    "jerk_ratio": 17.49265998653802,
+    "cmd_speed_max_mps": 2.242962961979733,
+    "pct_over_clamp": 17.38351254480287
+   },
+   {
+    "take_id": 1,
+    "artifact": "kmp_d3_D3_P5_Session",
+    "subject": "D3_P5_Session",
+    "segment_idx": 0,
+    "n_frames": 940,
+    "armed_idx": 675,
+    "jerk_cmd": 2360.497685022214,
+    "jerk_demo": 661.5920972321675,
+    "jerk_ratio": 3.56790489925375,
+    "cmd_speed_max_mps": 1.3372357847726932,
+    "pct_over_clamp": 2.021276595744681
+   },
+   {
+    "take_id": 2,
+    "artifact": "kmp_d3_D3_P6_Session",
+    "subject": "D3_P6_Session",
+    "segment_idx": 0,
+    "n_frames": 622,
+    "armed_idx": 441,
+    "jerk_cmd": 10251.714502756466,
+    "jerk_demo": 597.1627003861424,
+    "jerk_ratio": 17.1673724700612,
+    "cmd_speed_max_mps": 2.6568055693003174,
+    "pct_over_clamp": 4.823151125401929
+   },
+   {
+    "take_id": 3,
+    "artifact": "kmp_d3_D3_P6_Session",
+    "subject": "D3_P6_Session",
+    "segment_idx": 7,
+    "n_frames": 290,
+    "armed_idx": 182,
+    "jerk_cmd": 9400.46189450649,
+    "jerk_demo": 226.22655628292827,
+    "jerk_ratio": 41.55330854592457,
+    "cmd_speed_max_mps": 7.133573491993125,
+    "pct_over_clamp": 12.413793103448276
+   },
+   {
+    "take_id": 4,
+    "artifact": "kmp_d3_D3_P6_Session",
+    "subject": "D3_P6_Session",
+    "segment_idx": 31,
+    "n_frames": 386,
+    "armed_idx": 187,
+    "jerk_cmd": 8804.073322521837,
+    "jerk_demo": 390.3103700252659,
+    "jerk_ratio": 22.55659597758554,
+    "cmd_speed_max_mps": 4.673296437109819,
+    "pct_over_clamp": 22.020725388601036
+   },
+   {
+    "take_id": 5,
+    "artifact": "kmp_d3_D3_P8_Session",
+    "subject": "D3_P8_Session",
+    "segment_idx": 35,
+    "n_frames": 302,
+    "armed_idx": 175,
+    "jerk_cmd": 8580.759265405008,
+    "jerk_demo": 744.2924752750368,
+    "jerk_ratio": 11.528746494762261,
+    "cmd_speed_max_mps": 1.2524761745688369,
+    "pct_over_clamp": 13.90728476821192
+   }
+  ]
+ },
+ "check2": {
+  "what": "commanded EE over [t_commit, t_abort + 4 s) on all 32 aborts",
+  "reader": "d3_post_window.extended_segs \u2014 \u2691 load_d3 cuts contact-exclusive and for an abort 'contact' IS the withdrawal, so the behaviour under test is not in it",
+  "n_takes": 32,
+  "cmd_advance_mm_median": 1.4573180810668904,
+  "cmd_advance_mm_max": 19.747735310727087,
+  "cmd_advance_x_mm_median": 2.8995619992602553,
+  "cmd_advance_x_mm_max": 30.08401047191252,
+  "vs_109": "\u00a7109 reported median 15.1 mm / max 58 mm on the UNGATED, CENTRED prediction at 30 Hz over a probe subset. This is the GATED, CAUSAL 240 Hz COMMAND over all 32 aborts. Different quantities \u2014 do not quote one as the other.",
+  "takes": [
+   {
+    "take_id": 0,
+    "subject": "D3_P1_Session",
+    "segment_idx": 4,
+    "artifact": "kmp_d3_D3_P1_Session",
+    "n_frames": 1468,
+    "k_abort": 507,
+    "cmd_advance_mm": 0.0,
+    "cmd_advance_x_mm": 0.0
+   },
+   {
+    "take_id": 1,
+    "subject": "D3_P1_Session",
+    "segment_idx": 20,
+    "artifact": "kmp_d3_D3_P1_Session",
+    "n_frames": 1709,
+    "k_abort": 748,
+    "cmd_advance_mm": 8.104885466109351,
+    "cmd_advance_x_mm": 26.26851185510819
+   },
+   {
+    "take_id": 2,
+    "subject": "D3_P1_Session",
+    "segment_idx": 29,
+    "artifact": "kmp_d3_D3_P1_Session",
+    "n_frames": 1381,
+    "k_abort": 420,
+    "cmd_advance_mm": 0.9636603943047563,
+    "cmd_advance_x_mm": 0.8592414503107041
+   },
+   {
+    "take_id": 3,
+    "subject": "D3_P1_Session",
+    "segment_idx": 39,
+    "artifact": "kmp_d3_D3_P1_Session",
+    "n_frames": 1533,
+    "k_abort": 572,
+    "cmd_advance_mm": 10.065410521006553,
+    "cmd_advance_x_mm": 24.073938084136326
+   },
+   {
+    "take_id": 4,
+    "subject": "D3_P2_Session",
+    "segment_idx": 6,
+    "artifact": "kmp_d3_D3_P2_Session",
+    "n_frames": 1408,
+    "k_abort": 447,
+    "cmd_advance_mm": 0.9975435785774811,
+    "cmd_advance_x_mm": 1.028381696527868
+   },
+   {
+    "take_id": 5,
+    "subject": "D3_P2_Session",
+    "segment_idx": 22,
+    "artifact": "kmp_d3_D3_P2_Session",
+    "n_frames": 1418,
+    "k_abort": 458,
+    "cmd_advance_mm": 8.756095062915977,
+    "cmd_advance_x_mm": 15.091690315270673
+   },
+   {
+    "take_id": 6,
+    "subject": "D3_P2_Session",
+    "segment_idx": 24,
+    "artifact": "kmp_d3_D3_P2_Session",
+    "n_frames": 1400,
+    "k_abort": 439,
+    "cmd_advance_mm": 3.0166763335561373,
+    "cmd_advance_x_mm": 30.08401047191252
+   },
+   {
+    "take_id": 7,
+    "subject": "D3_P2_Session",
+    "segment_idx": 33,
+    "artifact": "kmp_d3_D3_P2_Session",
+    "n_frames": 1390,
+    "k_abort": 429,
+    "cmd_advance_mm": 11.521093221578182,
+    "cmd_advance_x_mm": 13.844669753329088
+   },
+   {
+    "take_id": 8,
+    "subject": "D3_P3_Session",
+    "segment_idx": 8,
+    "artifact": "kmp_d3_D3_P3_Session",
+    "n_frames": 1486,
+    "k_abort": 525,
+    "cmd_advance_mm": 1.1985272416219774,
+    "cmd_advance_x_mm": 15.167798850197254
+   },
+   {
+    "take_id": 9,
+    "subject": "D3_P3_Session",
+    "segment_idx": 24,
+    "artifact": "kmp_d3_D3_P3_Session",
+    "n_frames": 1447,
+    "k_abort": 486,
+    "cmd_advance_mm": 10.010226779632696,
+    "cmd_advance_x_mm": 10.652079342808419
+   },
+   {
+    "take_id": 10,
+    "subject": "D3_P3_Session",
+    "segment_idx": 32,
+    "artifact": "kmp_d3_D3_P3_Session",
+    "n_frames": 1504,
+    "k_abort": 543,
+    "cmd_advance_mm": 5.527634172872571,
+    "cmd_advance_x_mm": 13.12016632547905
+   },
+   {
+    "take_id": 11,
+    "subject": "D3_P3_Session",
+    "segment_idx": 42,
+    "artifact": "kmp_d3_D3_P3_Session",
+    "n_frames": 1388,
+    "k_abort": 427,
+    "cmd_advance_mm": 2.1356085686507855,
+    "cmd_advance_x_mm": 2.2714136011315382
+   },
+   {
+    "take_id": 12,
+    "subject": "D3_P4_Session",
+    "segment_idx": 5,
+    "artifact": "kmp_d3_D3_P4_Session",
+    "n_frames": 1597,
+    "k_abort": 637,
+    "cmd_advance_mm": 0.0,
+    "cmd_advance_x_mm": 0.0
+   },
+   {
+    "take_id": 13,
+    "subject": "D3_P4_Session",
+    "segment_idx": 13,
+    "artifact": "kmp_d3_D3_P4_Session",
+    "n_frames": 1404,
+    "k_abort": 443,
+    "cmd_advance_mm": 0.027969155494049203,
+    "cmd_advance_x_mm": 0.03617243662230685
+   },
+   {
+    "take_id": 14,
+    "subject": "D3_P4_Session",
+    "segment_idx": 28,
+    "artifact": "kmp_d3_D3_P4_Session",
+    "n_frames": 1296,
+    "k_abort": 335,
+    "cmd_advance_mm": 1.1606504229865686,
+    "cmd_advance_x_mm": 6.989295258292774
+   },
+   {
+    "take_id": 15,
+    "subject": "D3_P4_Session",
+    "segment_idx": 40,
+    "artifact": "kmp_d3_D3_P4_Session",
+    "n_frames": 1352,
+    "k_abort": 391,
+    "cmd_advance_mm": 0.8900750407228416,
+    "cmd_advance_x_mm": 3.527710397388972
+   },
+   {
+    "take_id": 16,
+    "subject": "D3_P5_Session",
+    "segment_idx": 7,
+    "artifact": "kmp_d3_D3_P5_Session",
+    "n_frames": 1479,
+    "k_abort": 519,
+    "cmd_advance_mm": 0.0,
+    "cmd_advance_x_mm": 0.0
+   },
+   {
+    "take_id": 17,
+    "subject": "D3_P5_Session",
+    "segment_idx": 10,
+    "artifact": "kmp_d3_D3_P5_Session",
+    "n_frames": 1518,
+    "k_abort": 558,
+    "cmd_advance_mm": 0.9518667754048141,
+    "cmd_advance_x_mm": 1.6642742542574145
+   },
+   {
+    "take_id": 18,
+    "subject": "D3_P5_Session",
+    "segment_idx": 24,
+    "artifact": "kmp_d3_D3_P5_Session",
+    "n_frames": 1401,
+    "k_abort": 441,
+    "cmd_advance_mm": 0.4152925454594237,
+    "cmd_advance_x_mm": 0.41135463733689565
+   },
+   {
+    "take_id": 19,
+    "subject": "D3_P5_Session",
+    "segment_idx": 37,
+    "artifact": "kmp_d3_D3_P5_Session",
+    "n_frames": 1356,
+    "k_abort": 396,
+    "cmd_advance_mm": 7.949961936309711,
+    "cmd_advance_x_mm": 9.037467581351395
+   },
+   {
+    "take_id": 20,
+    "subject": "D3_P6_Session",
+    "segment_idx": 1,
+    "artifact": "kmp_d3_D3_P6_Session",
+    "n_frames": 1240,
+    "k_abort": 279,
+    "cmd_advance_mm": 7.58802196207496,
+    "cmd_advance_x_mm": 9.273038817128393
+   },
+   {
+    "take_id": 21,
+    "subject": "D3_P6_Session",
+    "segment_idx": 14,
+    "artifact": "kmp_d3_D3_P6_Session",
+    "n_frames": 1213,
+    "k_abort": 253,
+    "cmd_advance_mm": 11.803286337815068,
+    "cmd_advance_x_mm": 15.621599021148848
+   },
+   {
+    "take_id": 22,
+    "subject": "D3_P6_Session",
+    "segment_idx": 15,
+    "artifact": "kmp_d3_D3_P6_Session",
+    "n_frames": 1134,
+    "k_abort": 173,
+    "cmd_advance_mm": 0.0,
+    "cmd_advance_x_mm": 0.0
+   },
+   {
+    "take_id": 23,
+    "subject": "D3_P6_Session",
+    "segment_idx": 28,
+    "artifact": "kmp_d3_D3_P6_Session",
+    "n_frames": 1371,
+    "k_abort": 410,
+    "cmd_advance_mm": 1.7161089205118034,
+    "cmd_advance_x_mm": 1.9102698213238853
+   },
+   {
+    "take_id": 24,
+    "subject": "D3_P7_Session",
+    "segment_idx": 4,
+    "artifact": "kmp_d3_D3_P7_Session",
+    "n_frames": 1525,
+    "k_abort": 565,
+    "cmd_advance_mm": 0.0,
+    "cmd_advance_x_mm": 0.0
+   },
+   {
+    "take_id": 25,
+    "subject": "D3_P7_Session",
+    "segment_idx": 20,
+    "artifact": "kmp_d3_D3_P7_Session",
+    "n_frames": 1295,
+    "k_abort": 335,
+    "cmd_advance_mm": 6.348946785303506,
+    "cmd_advance_x_mm": 5.941190287021955
+   },
+   {
+    "take_id": 26,
+    "subject": "D3_P7_Session",
+    "segment_idx": 29,
+    "artifact": "kmp_d3_D3_P7_Session",
+    "n_frames": 1233,
+    "k_abort": 273,
+    "cmd_advance_mm": 10.185435643508649,
+    "cmd_advance_x_mm": 8.988981147710044
+   },
+   {
+    "take_id": 27,
+    "subject": "D3_P7_Session",
+    "segment_idx": 37,
+    "artifact": "kmp_d3_D3_P7_Session",
+    "n_frames": 1291,
+    "k_abort": 331,
+    "cmd_advance_mm": 0.2839286762720754,
+    "cmd_advance_x_mm": 0.0
+   },
+   {
+    "take_id": 28,
+    "subject": "D3_P8_Session",
+    "segment_idx": 18,
+    "artifact": "kmp_d3_D3_P8_Session",
+    "n_frames": 1521,
+    "k_abort": 561,
+    "cmd_advance_mm": 19.747735310727087,
+    "cmd_advance_x_mm": 9.900968173826138
+   },
+   {
+    "take_id": 29,
+    "subject": "D3_P8_Session",
+    "segment_idx": 19,
+    "artifact": "kmp_d3_D3_P8_Session",
+    "n_frames": 1252,
+    "k_abort": 292,
+    "cmd_advance_mm": 0.0,
+    "cmd_advance_x_mm": 0.0
+   },
+   {
+    "take_id": 30,
+    "subject": "D3_P8_Session",
+    "segment_idx": 21,
+    "artifact": "kmp_d3_D3_P8_Session",
+    "n_frames": 7154,
+    "k_abort": 6196,
+    "cmd_advance_mm": 0.0,
+    "cmd_advance_x_mm": 0.0
+   },
+   {
+    "take_id": 31,
+    "subject": "D3_P8_Session",
+    "segment_idx": 31,
+    "artifact": "kmp_d3_D3_P8_Session",
+    "n_frames": 1280,
+    "k_abort": 320,
+    "cmd_advance_mm": 13.351783767556148,
+    "cmd_advance_x_mm": 2.06813879767171
+   }
+  ]
+ },
+ "clik_clamp_mps": 0.3,
+ "cut": {
+  "instrument": "experiments/d3_contact_cut.py",
+  "frozen": {
+   "rule": "t_contact = min(t_FT_rate_onset, t_fist_deepest), gated on an F/T impulse > 8 N",
+   "ft_threshold_n": 8.0,
+   "ft_source": "export README \u00a70 (280/280 non-A, 0/28 aborts)",
+   "axis": "demonstrated prop +z at the SHIPPED t*; the fist closes along -n",
+   "min_frames": 3,
+   "frozen_on": "2026-09-04",
+   "gates": {
+    "G2_fist_closing_pct": 100.0,
+    "G3_ee_backoff_pct": 0.0,
+    "G4_truncation_p90_mm": 5.0,
+    "G5_sep_band_mm": [
+     50.0,
+     90.0
+    ]
+   }
+  },
+  "shipped_comparator": "notes/d3/preflight_pack.json"
+ },
+ "status": "  |  RE-CUT at the frozen combined force+spatial contact instant"
+}

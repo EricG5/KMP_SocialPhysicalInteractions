@@ -1,0 +1,29 @@
+[guard] slot 4 of 8
+[guard] mem ceiling 6G, swap off, BLAS=1 thread, nice 10
+[guard] free before: 10822 MB available
+[recut] 42 shipped->recut read redirects armed (2 exempt: abort_screen.json, accept_band.json)
+PREFLIGHT PACK, k-NN ARM — offline half of hardware checks 1 and 2
+
+[recut] read redirected (pathlib): notes/d3/abort_frontier.json -> notes/d3/abort_frontier_recut.json
+  reproduction gate vs §118.3 knn [p0]: PASS  {'advance_median_mm': 2.72, 'advance_worst_mm': 25.65, 'advance_x_median_mm': 3.87, 'advance_x_worst_mm': 45.34, 'n': 32}
+  check 1 — commanded jerk ratio vs the demonstration, 48 takes
+      median 19.85x   p90 30.91x   max 52.99x
+      ⚑ rate sweep — a ratio carries its rate or it means nothing:
+         240 Hz  n= 48  median   19.85x  p90   30.91x  max   52.99x
+         120 Hz  n= 48  median   12.17x  p90   19.42x  max   38.66x
+          60 Hz  n= 48  median   15.38x  p90   27.92x  max   51.45x
+          30 Hz  n= 48  median    9.41x  p90   17.22x  max   33.51x
+      declared takes: [0, 1, 2, 3, 4, 5] -> exports/knn_runtime/preflight/check1.npz
+
+  check 2 — commanded abort advance, 32 aborts
+      robot->fist axis : median 2.72 mm   worst 25.65 mm
+      commit +X axis   : median 3.87 mm   worst 45.34 mm
+
+-> notes/d3/preflight_pack_knn_recut.json.partial
+[recut] reachability OK: 8 re-cut loader calls
+
+[recut] wrote notes/d3/preflight_pack_knn_recut.json  (shipped comparator: notes/d3/preflight_pack_knn.json)
+[guard] Elapsed (wall clock) time (h:mm:ss or m:ss): 0:26.91
+[guard] Maximum resident set size (kbytes): 502292
+[guard] free after: 11202 MB available
+[guard] exit 0 after 27s

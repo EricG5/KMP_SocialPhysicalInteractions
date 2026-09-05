@@ -19,3 +19,7 @@ notes/d3/_runs/
 # Model bundles exported TO the ROS2 workspace (d3_export_model.py / d3_export_knn.py)
 # — 62 MB of regenerable artifacts; the scripts that build them ARE tracked.
 exports/
+
+# in-flight re-cut artifacts (temp-then-rename, §131.5/§132.1) — a leftover
+# .partial means a run died; it is never a result.
+notes/d3/*.partial

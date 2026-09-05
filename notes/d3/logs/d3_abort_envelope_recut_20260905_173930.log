@@ -1,0 +1,37 @@
+[guard] slot 5 of 8
+[guard] mem ceiling 6G, swap off, BLAS=1 thread, nice 10
+[guard] free before: 10219 MB available
+[recut] 38 shipped->recut read redirects armed (2 exempt: abort_screen.json, accept_band.json)
+[recut] read redirected: notes/d3/take_qc.json -> notes/d3/take_qc_recut.json
+  P1 done
+  P2 done
+  P3 done
+  P4 done
+  P5 done
+  P6 done
+  P7 done
+  P8 done
+
+positive control (k-NN excursion must be 0): worst 0.000e+00 mm  PASS
+
+window     arm           takes out  samples out  median exc  worst exc  supp dist
+approach   kmp               0.078       0.0026        0.00      58.63     0.0119
+approach   knn k=10          0.000       0.0000        0.00       0.00     0.0119
+approach   knn k=100         0.000       0.0000        0.00       0.00     0.0119
+approach   knn k=800         0.000       0.0000        0.00       0.00     0.0119
+abort      kmp               0.750       0.0300        9.44      33.02     0.0209
+abort      knn k=10          0.000       0.0000        0.00       0.00     0.0209
+abort      knn k=100         0.000       0.0000        0.00       0.00     0.0209
+abort      knn k=800         0.000       0.0000        0.00       0.00     0.0209
+
+⚑ MECHANISM CONFIRMED — the KMP leaves the demonstrated envelope on the abort window and not (or far less) on the approach, while the k-NN cannot leave it at all. The k-NN's abort safety is a STRUCTURAL property of the estimator family, not a tuning outcome.
+
+wrote notes/d3/abort_envelope_recut.json.partial
+⛔ COMMANDED, not executed (§78, §115.2).
+[recut] reachability OK: 8 re-cut loader calls
+
+[recut] wrote notes/d3/abort_envelope_recut.json  (shipped comparator: notes/d3/abort_envelope.json)
+[guard] Elapsed (wall clock) time (h:mm:ss or m:ss): 6:55.13
+[guard] Maximum resident set size (kbytes): 578660
+[guard] free after: 10835 MB available
+[guard] exit 0 after 415s

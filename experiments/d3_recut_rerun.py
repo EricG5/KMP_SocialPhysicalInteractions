@@ -6,7 +6,12 @@ the target module and lets everything else run unchanged:
 
   * ``load_d3``  -> the re-cutting wrapper (``d3_contact_cut.recut``)
   * ``OUT``      -> a ``*_recut.json`` sibling, so the shipped artifact is never
-                    overwritten
+                    overwritten.  ⚑ The module actually writes to
+                    ``*_recut.json.partial`` and the driver PROMOTES it with an
+                    atomic rename only after the run and the reachability gate
+                    both pass (§131.5) -- so an artifact under its real name is
+                    always a complete run, and a leftover ``.partial`` is
+                    evidence that a run died.
   * for ``d3_contact_velocity`` only, the ONE hard-coded read of
     ``notes/d3/endpoint_decomp_n8.json`` is redirected to its re-cut sibling.
     ⚑ That read is the script's fit-independent GATE (the demonstration's own
@@ -97,6 +102,49 @@ def _auto_redirects() -> dict[str, str]:
     return out
 
 
+# ⛑ SPLIT-MODULE LOADERS (added 2026-09-05, §129.5's lowdata gap).
+# ⛔ THE PROBLEM.  This driver patches ``<module>.load_d3`` and ``<module>.OUT``.
+# The lowdata family splits them across TWO modules: the five front-ends
+# (``curve``/``cross``/``stage0``/``thin``/``read``) own ``OUT``, while the
+# single shared ``d3_lowdata_cell`` owns ``load_d3`` and does all the loading in
+# ``load_corpus()``.  The pre-flight ``hasattr(mod, "load_d3")`` check therefore
+# refused the whole family -- correctly, but it left them permanently on the
+# RETIRED cut, which is why ``W_LOWDATA_WORK_ORDER.md`` is bannered unquotable.
+# ⚑ WHY THIS AND NOT A STANDALONE ``d3_lowdata_recut.py``.  The obvious
+# precedent is ``d3_loso_recut.py``, but that script PREDATES the three
+# safeguards this driver has since grown: the redirect map built FROM DISK
+# (§131.1), the reachability counter (§130), and temp-then-rename (§131.5).  A
+# new standalone harness would reintroduce exactly the hand-maintained-redirect
+# weakness §131.1 was written to remove.  Declaring where the loader lives is a
+# one-line fact per module; re-implementing the harness is not.
+# ⛔ An entry here is a claim that the named module is where the target's data
+# ACTUALLY enters.  It is not taken on trust -- the reachability gate below
+# still counts real loader calls and REFUSES at zero, so a wrong entry fails
+# loudly rather than producing a shipped-cut artifact.
+LOAD_IN: dict[str, str] = {
+    "d3_lowdata_curve":  "d3_lowdata_cell",
+    "d3_lowdata_cross":  "d3_lowdata_cell",
+    "d3_lowdata_stage0": "d3_lowdata_cell",
+    "d3_lowdata_thin":   "d3_lowdata_cell",
+}
+
+
+# ⛑ MODULES WITH NO `notes/d3` ARTIFACT (added 2026-09-05).
+# ⛔ `d3_export_model` writes the KMP runtime store to `exports/kmp_runtime/`
+# and has no module-level `OUT`, so the pre-flight check refused it -- which
+# left the DEPLOYED KMP artifact (dated Aug 26) permanently on the RETIRED cut
+# while every notes/d3 analysis was re-cut around it.
+# ⚑ AND IT IS INVISIBLE TO THE COVERAGE GATE, which scans only modules writing
+# `notes/d3/*`: an artifact under `exports/` is not checked at all.  A second
+# coverage blind spot, of the same shape as §129.5's missing SCRIPTS entry.
+# ⛔ DECLARING A MODULE HERE FORFEITS TEMP-THEN-RENAME for its artifact -- it
+# writes its export directly.  Back the export directory up before re-running
+# one, because a killed run CAN leave that tree half-written.
+NO_OUT: dict[str, str] = {
+    "d3_export_model": "writes exports/kmp_runtime/ (no notes/d3 artifact)",
+}
+
+
 # ⛑ REACHABILITY COUNTER (added 2026-09-05).  See the REACHABILITY GATE below:
 # presence of a ``load_d3`` attribute does NOT mean the module reads it.
 _LOAD_CALLS = [0]
@@ -127,14 +175,68 @@ def main() -> int:
     sys.argv = [f"experiments/{name}.py"] + sys.argv[2:]
     mod = importlib.import_module(f"experiments.{name}")
 
-    if not hasattr(mod, "load_d3") or not hasattr(mod, "OUT"):
-        print(f"{name}: no module-level load_d3/OUT to patch — "
+    # Where does this module's data actually enter?  Usually itself; for the
+    # lowdata family, a declared sibling (see LOAD_IN).
+    loader_mod = mod
+    if name in LOAD_IN:
+        loader_mod = importlib.import_module(f"experiments.{LOAD_IN[name]}")
+        print(f"[recut] {name}: loader declared in "
+              f"experiments/{LOAD_IN[name]}.py", flush=True)
+
+    if not hasattr(loader_mod, "load_d3"):
+        print(f"{name}: no module-level load_d3 to patch — "
               f"this driver cannot re-cut it safely")
         return 2
+    if not hasattr(mod, "OUT") and name not in NO_OUT:
+        print(f"{name}: no module-level OUT to patch — this driver cannot "
+              f"re-cut it safely (declare it in NO_OUT if its artifact lives "
+              f"outside notes/d3)")
+        return 2
 
-    shipped_out = Path(mod.OUT)
-    mod.OUT = shipped_out.with_name(shipped_out.stem + "_recut.json")
-    mod.load_d3 = _patched_load
+    no_out = name in NO_OUT
+    if no_out:
+        print(f"[recut] {name}: NO notes/d3 artifact — {NO_OUT[name]}.\n"
+              f"        ⛔ temp-then-rename does NOT apply; it writes its "
+              f"export in place.", flush=True)
+        shipped_out = final_out = temp_out = None
+    else:
+        shipped_out = Path(mod.OUT)
+        final_out = shipped_out.with_name(shipped_out.stem + "_recut.json")
+
+    # ---------------------------------------------- TEMP-THEN-RENAME (§131.5) --
+    # ⛑ WHY.  A killed run left a PLAUSIBLE PARTIAL artifact: fresh mtime, the
+    # correct new floor constant, no `verdict` key, and a log ending in
+    # `Terminated`.  It reads as a completed run to anything that checks the
+    # file's existence or date.  ⛔ That is not hypothetical -- 21 of the D3
+    # modules CHECKPOINT `OUT` mid-run (a second `write_text` part-way through a
+    # sweep), so being killed at any point leaves a well-formed but partial JSON
+    # under the artifact's real name.
+    # ⚑ THE FIX: the module writes to `<artifact>.partial` throughout, and the
+    # driver renames it onto the real name ONLY after the run returns AND the
+    # reachability gate passes.  `os.replace` is atomic on the same filesystem,
+    # so an artifact under its real name is always a complete run.
+    # ⚑ The temp name is DETERMINISTIC, not pid-stamped, so that
+    # `d3_gap_scale_nested --resume` (the one module that reads its own OUT)
+    # still finds the checkpoint of the run that was killed.  It also means a
+    # stale `.partial` is VISIBLE on disk rather than being cleaned away: a
+    # leftover is evidence a run died, which is the signal §131.5 wanted.
+    # ⛔ A previous COMPLETE artifact is deliberately left in place if this run
+    # dies -- it keeps its OLD mtime, which is the honest state, instead of
+    # being overwritten by a partial that looks newer.
+    if not no_out:
+        temp_out = final_out.with_name(final_out.name + ".partial")
+        mod.OUT = temp_out
+    loader_mod.load_d3 = _patched_load
+
+    # ⚑ RESUME PRESERVATION.  Three modules (`gap_scale_nested`,
+    # `lowdata_curve`, `lowdata_cross`) support `--resume` by reading their own
+    # OUT.  Now that OUT is the temp name, a resume after a COMPLETED run would
+    # find nothing and silently recompute from scratch -- expensive, and a
+    # silent behaviour change.  Seeding the temp from a finished artifact keeps
+    # resume semantics exactly as before; a `.partial` left by a KILLED run is
+    # never clobbered, because that is the checkpoint resume actually wants.
+    if not no_out and final_out.exists() and not temp_out.exists():
+        temp_out.write_bytes(final_out.read_bytes())
 
     real_open = builtins.open
     redirects = _auto_redirects()
@@ -143,21 +245,94 @@ def main() -> int:
           f"{', '.join(Path(k).name for k in EXEMPT_READS)})", flush=True)
     _fired: set[str] = set()
 
-    def shim(file, *a, **k):
-        f = str(file)
+    # ⛑ LAZY RESOLUTION (2026-09-05).  ⛔ The map above is a STARTUP SNAPSHOT of
+    # the disk, and that is a race: running two modules in parallel where one
+    # reads the other's re-cut output silently falls back to the SHIPPED file,
+    # because the sibling did not exist when this process globbed.
+    # ⚑ THAT HAPPENED, tonight: `d3_phase_covariance` gates against
+    # `amplification.json`, was launched alongside `d3_amplification`, and armed
+    # 34 redirects at 17:33 while `amplification_recut.json` appeared at
+    # 17:38:15 -- so its gate compared ACROSS CUTS and FAILED by construction.
+    # ✅ Resolving at READ time instead of at startup closes it: a sibling that
+    # appears mid-run is picked up on the next read.  The startup map is kept
+    # for the explicit REDIRECT/EXEMPT entries and for the printed count.
+    def _resolve(f: str) -> str | None:
         for src, dst in redirects.items():
             if f.endswith(src) and Path(dst).exists():
-                if src not in _fired:
-                    _fired.add(src)
-                    print(f"[recut] read redirected: {src} -> {dst}", flush=True)
-                return real_open(dst, *a, **k)
+                return dst
+        # not in the snapshot -- derive the sibling and check it NOW
+        if "notes/d3/" in f and f.endswith(".json") \
+                and not f.endswith("_recut.json"):
+            base = "notes/d3/" + f.split("notes/d3/")[-1]
+            if base in EXEMPT_READS:
+                return None
+            cand = base.replace(".json", "_recut.json")
+            if Path(cand).exists():
+                return cand
+        return None
+
+    def shim(file, *a, **k):
+        f = str(file)
+        dst = _resolve(f)
+        if dst is not None:
+            if dst not in _fired:
+                _fired.add(dst)
+                print(f"[recut] read redirected: {f} -> {dst}", flush=True)
+            return real_open(dst, *a, **k)
         return real_open(file, *a, **k)
 
+    # ⛔ `builtins.open` IS NOT ENOUGH -- and this was found the hard way.
+    # `pathlib.Path.read_text()` / `.read_bytes()` / `.open()` call `io.open`
+    # directly and NEVER consult `builtins.open`, so every redirect armed above
+    # was invisible to any call site written in the pathlib style.  ⚑ It
+    # surfaced when `d3_lowdata_stage0`'s G1 gate -- `SWEEP.read_text()` on
+    # `knn_k_sweep.json` -- failed with the DEMONSTRATION among the failing
+    # rows.  The demonstration is unfitted, so it can only differ across a CUT:
+    # the gate was silently comparing a re-cut run against a shipped-cut
+    # artifact, which is precisely what the 32 armed redirects exist to prevent.
+    # ⚑ Blast radius, checked rather than assumed: of the 9 scripts that read a
+    # redirectable artifact through `Path.*`, 6 are self-reads of their own
+    # (already patched) `OUT`, 1 is `d3_loso_recut`'s deliberate shipped
+    # comparator, and the two genuine leaks -- `d3_lowdata_stage0` and
+    # `d3_export_replay` -- have never been run under this driver.  ✅ So NO
+    # published §129/§131 verdict is affected.  Fixed at the mechanism anyway:
+    # a redirect that depends on which SPELLING of "read a file" a script used
+    # is the hand-maintained weakness of §131.1 wearing a new costume.
+    real_read_text, real_read_bytes = Path.read_text, Path.read_bytes
+    real_path_open = Path.open
+
+    def _redirected(self):
+        dst = _resolve(str(self))
+        if dst is not None:
+            if dst not in _fired:
+                _fired.add(dst)
+                print(f"[recut] read redirected (pathlib): {self} -> {dst}",
+                      flush=True)
+            return Path(dst)
+        return self
+
+    def p_read_text(self, *a, **k):
+        return real_read_text(_redirected(self), *a, **k)
+
+    def p_read_bytes(self, *a, **k):
+        return real_read_bytes(_redirected(self), *a, **k)
+
+    def p_open(self, mode="r", *a, **k):
+        # ⛔ WRITES ARE NEVER REDIRECTED -- only reads.  Redirecting a write
+        # would have a module overwrite the artifact it is being compared to.
+        if any(c in mode for c in "wax+"):
+            return real_path_open(self, mode, *a, **k)
+        return real_path_open(_redirected(self), mode, *a, **k)
+
     builtins.open = shim
+    Path.read_text, Path.read_bytes, Path.open = (p_read_text, p_read_bytes,
+                                                  p_open)
     try:
         rc = mod.main()
     finally:
         builtins.open = real_open
+        Path.read_text, Path.read_bytes = real_read_text, real_read_bytes
+        Path.open = real_path_open
 
     # ------------------------------------------------- REACHABILITY GATE --
     # ⛑ WHY (2026-09-05).  The pre-flight check above tests only that the module
@@ -179,9 +354,12 @@ def main() -> int:
               f"the artifact would be on the SHIPPED cut.\n"
               f"         Fix the module to read a module-level `load_d3`, or "
               f"declare it in CACHE_ONLY with a reason.")
-        if Path(mod.OUT).exists():
-            Path(mod.OUT).unlink()
-            print(f"         removed {mod.OUT} so it cannot be quoted.")
+        if temp_out is not None and temp_out.exists():
+            temp_out.unlink()
+            print(f"         removed {temp_out} so it cannot be quoted.")
+        # ⚑ The real artifact is NOT touched: it was never written, because the
+        # module wrote only to the temp name.  A previous good run's artifact
+        # survives with its own (older) mtime, which is the honest state.
         return 3
     if name in CACHE_ONLY and _LOAD_CALLS[0] == 0:
         print(f"[recut] {name}: 0 loader calls, DECLARED cache-only "
@@ -189,15 +367,40 @@ def main() -> int:
     else:
         print(f"[recut] reachability OK: {_LOAD_CALLS[0]} re-cut loader calls")
 
-    if Path(mod.OUT).exists():
-        doc = json.loads(Path(mod.OUT).read_text())
-        doc["cut"] = dict(instrument="experiments/d3_contact_cut.py",
-                          frozen=FROZEN,
-                          shipped_comparator=str(shipped_out))
-        doc["status"] = (str(doc.get("status", "")) + "  |  RE-CUT at the frozen "
-                         "combined force+spatial contact instant")
-        Path(mod.OUT).write_text(json.dumps(doc, indent=1, default=str))
-    print(f"\n[recut] wrote {mod.OUT}  (shipped comparator: {shipped_out})")
+    if no_out:
+        print(f"\n[recut] {name} completed on the re-cut; its export was "
+              f"written in place (no *_recut.json sibling by design).")
+        return rc or 0
+
+    # ⛔ If the module re-assigned its own `OUT` during the run, the temp-name
+    # contract is broken and we do NOT know which file is the artifact.  Refuse
+    # to promote anything rather than rename a file we cannot identify.
+    if Path(mod.OUT) != temp_out:
+        print(f"\n[recut] ⛔ REFUSED: {name} re-assigned OUT during the run "
+              f"({mod.OUT!s} != {temp_out!s}).\n"
+              f"         The temp-then-rename contract cannot be honoured; no "
+              f"artifact promoted.")
+        return 4
+
+    if not temp_out.exists():
+        print(f"\n[recut] ⛔ REFUSED: {name} returned rc={rc} but wrote no "
+              f"artifact at {temp_out}.")
+        return 5
+
+    doc = json.loads(temp_out.read_text())
+    doc["cut"] = dict(instrument="experiments/d3_contact_cut.py",
+                      frozen=FROZEN,
+                      shipped_comparator=str(shipped_out))
+    doc["status"] = (str(doc.get("status", "")) + "  |  RE-CUT at the frozen "
+                     "combined force+spatial contact instant")
+    temp_out.write_text(json.dumps(doc, indent=1, default=str))
+
+    # ⚑ ATOMIC PROMOTION (§131.5).  Only now does the artifact acquire its real
+    # name.  Everything before this point -- the run, the reachability gate, the
+    # stamp -- has succeeded, so a file under the real name always means a
+    # complete run.  `os.replace` is atomic within a filesystem.
+    os.replace(temp_out, final_out)
+    print(f"\n[recut] wrote {final_out}  (shipped comparator: {shipped_out})")
     return rc or 0
 
 
