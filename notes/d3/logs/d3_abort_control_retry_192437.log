@@ -1,0 +1,8 @@
+[guard] slot 2 of 2
+[guard] mem ceiling 10G, swap off, BLAS=1 thread, nice 10
+[guard] free before: 11275 MB available
+[recut] 45 shipped->recut read redirects armed (2 exempt: abort_screen.json, accept_band.json)
+[recut] read redirected: notes/d3/take_qc.json -> notes/d3/take_qc_recut.json
+[control] 32 aborts, 8 draws, frac=0.9
+  draw 0: KMP   2.17/ 26.67  kNN   2.26/ 21.34  Δmed  -0.09
+Terminated

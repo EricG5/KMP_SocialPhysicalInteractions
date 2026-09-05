@@ -1322,3 +1322,140 @@ regime in which the KMP overtakes the k-NN.** Arm A is a null on its own floor, 
 pre-registered prediction does not fire and trends the wrong way, and C2 is uniformly negative
 but inside its floor. **No cell in any arm clears its own floor in the KMP's favour.** The
 work order's motivating hypothesis is not supported on the corrected cut.
+
+## 2026-09-05 (cont.) — THE MISSING FLOORS, MEASURED. §132.6 IS CORRECTED IN PLACE
+
+Both headline movements of §132 were flagged **DIRECTION, not measurement** because neither had
+a control spread. Eric asked for the floors; both are now measured.
+
+### ⛔ §132.6 CORRECTED — the amplification flip is INSIDE ITS FLOOR and is NOT claimable
+
+`experiments/d3_amp_floor.py` → `notes/d3/amp_floor_recut.json`. ⚑ **No fit, and no new run —
+the measurement already existed.** `d3_amplification` fits **8 volume-matched control draws**
+and stores every draw's raw quantities; what was missing is that the amplification STATISTIC
+was never computed ON those controls, only on the folds. **Leave-one-control-out** over the
+existing draws gives the null distribution of the statistic.
+⚑ **This is §130.7's situation again: the control already existed; the fix was a READING, not
+a missing measurement.**
+
+✅ **POSITIVE CONTROL PASSES: the null mean is 1.022 / 1.024** — a control draw, which holds
+out no body, amplifies at ~1 exactly as it must. The construction is sound.
+
+| arm | channel | null mean | **null spread** | observed median | folds < 1 |
+|---|---|---|---|---|---|
+| shipped | `kmp_eq26` | 1.022 | **0.666** | 0.959 | 4 |
+| shipped | `knn_distk` | 1.007 | 0.397 | 1.140 | 3 |
+| invariant | `kmp_eq26` | 1.024 | **1.223** | 0.597 | 5 |
+| invariant | `knn_distk` | 1.005 | 0.285 | 1.104 | 3 |
+
+⛔ **KMP − k-NN median gap: −0.181 against a 0.666 floor = 0.27× (shipped); −0.507 against
+1.223 = 0.41× (invariant). INSIDE THE FLOOR ON BOTH ARMS.**
+⛔ **And "the KMP's amplification is below 1" is ALSO not resolvable**: 0.959 sits 0.063 from a
+null mean of 1.022 whose spread is 0.666.
+⚑ **So §132.6's reading — "the simpler estimator is better calibrated on D3 re-cut" — is
+WITHDRAWN as a claim.** What survives is much weaker and must be stated as such: *the KMP's
+eq.26 amplification does not demonstrably exceed 1 on D3, and does not demonstrably differ from
+the k-NN's proxy.* ⚑ **That is still a real loss for §70's case** — the D2 claim was that eq.26
+stays above 1 on **every** fold while both k-NN proxies drop below — but it is a **failure to
+replicate, not a reversal**, and the two must not be confused.
+⚠ `knn_var`'s controls are ~1e-6, so its ratio is unstable and its null is wide (0.434–0.606);
+reported, not hidden.
+
+⚑ **METHOD NOTE, and it is the session's cleanest example.** §132.6 was written from a
+**difference between two medians with no null attached** — 0.959 vs 1.140 read as a reversal of
+§70. The floor was one derivation away from data already on disk. **§77's shape, committed in
+the same session that re-derived three other floors.** ⛔ *A metric with an existing control is
+not thereby a metric with a measured floor — the control has to be pushed through the statistic
+the claim is made in.*
+
+### ⛔ §132.5 CORRECTED — the abort "reversal" is INSIDE ITS FLOOR and the ORDERING FLIPS
+
+`experiments/d3_abort_control.py` → `notes/d3/abort_control_recut.json`. 8 volume-matched
+draws; each re-fits **both** arms on a different training sample and re-scores the **same 32
+aborts**, so test-draw noise is absent by construction (§130.7) and the nuisance measured is
+training composition alone. ⚠ **Declared compromise:** a LOSO fold has only ONE composition at
+full volume, so each draw takes a 0.9 subsample of that fold's eligible pool — LOSO preserved,
+and **conservative**, since a smaller training set is noisier.
+
+| quantity | control mean | **spread** |
+|---|---|---|
+| KMP advance median | 2.370 | 1.349 |
+| KMP advance worst | 24.901 | **19.286** |
+| k-NN advance median | 2.518 | 0.809 |
+| k-NN advance worst | 24.126 | 4.999 |
+| **KMP − k-NN, median** | −0.148 | **1.369** |
+| **KMP − k-NN, worst** | +0.776 | **15.313** |
+
+⛔ **NOT RESOLVABLE, on either statistic.** Observed **Δmedian −1.26 against a 1.369 spread =
+0.92×**; observed **Δworst −5.90 against 15.313 = 0.39×**. Both inside.
+⚑ **AND THE DECISIVE STATISTIC IS THE ORDERING, WHICH A SPREAD ALONE CANNOT SHOW: the KMP comes
+out safer on only 6/8 draws by median and 5/8 by worst.** On draws 2 and 6 the k-NN is safer;
+on three draws it is safer on the worst case. **A "reversal" that flips on a quarter to a third
+of training draws is not a reversal.**
+⛔ **§132.5's claim is WITHDRAWN.** §118.3 / §119.1 are **not** overturned — but neither are
+they confirmed on the re-cut: the honest statement is that **the abort ordering between the two
+estimators is not resolvable on this corpus in either direction**, and §119.1's
+convex-combination mechanism now has **no measured observation to explain**.
+✅ **What DOES survive, and it is the safety-relevant part:** both arms' advance falls
+substantially under the re-cut (KMP 11.0 → 1.46 mm median, k-NN 5.17 → 2.72), and that is a
+*within-arm, across-cut* comparison, not a between-arm one. The retired cut trained both
+estimators on post-contact frames in which the arm advances into a fist that is no longer there.
+
+### ⚑ BOTH §132 HEADLINES ARE NOW WITHDRAWN — and that is the floors doing their job
+
+Both movements were flagged **DIRECTION, not measurement** when first reported, precisely
+because neither had a control. Measured, **neither survives**:
+
+| claim | effect | floor | ratio | verdict |
+|---|---|---|---|---|
+| KMP safer on aborts (median) | −1.26 mm | 1.369 | **0.92×** | ⛔ inside; flips 2/8 draws |
+| KMP safer on aborts (worst) | −5.90 mm | 15.313 | **0.39×** | ⛔ inside; flips 3/8 draws |
+| k-NN better calibrated (shipped) | −0.181 | 0.666 | **0.27×** | ⛔ inside |
+| k-NN better calibrated (invariant) | −0.507 | 1.223 | **0.41×** | ⛔ inside |
+
+⛔ **Neither may be cited, and neither re-opens §126's deployment choice** — which is the
+outcome the DIRECTION labelling was protecting against. ⚑ **The floors were the binding
+constraint, exactly as §132.6 predicted they would be**, and in both cases the effect was
+comfortably inside a null that took one derivation (amplification) or one 40-minute run (abort)
+to obtain.
+
+### ⛔ A THIRD INSTANCE OF THE FROZEN-EXPORT BLIND SPOT — AND IT WAS ON TOMORROW'S CRITICAL PATH
+
+Found while writing the hand-off, from a number that **did not move when it should have**: the
+k-NN pack's `check1` jerk ratios came back **identical to §126.7's retired-cut figures**
+(×19.85 / ×52.99) even after the store was rebuilt.
+⛔ **`check1` never rolls out the model.** It reads `cmd = a["expect_ee"][k]` — a **pre-computed
+column in the frozen replay fixture** (`exports/*/replay_d3/`, dated **2026-09-04 09:41**, i.e.
+before the 13:52 cut freeze). ⚑ **So hardware check 1 — the ×N jerk target the lab session is
+specced against — described a command stream from the RETIRED cut**, for BOTH arms.
+✅ Diagnosed by the `check2`/`check1` split: `check2` moved (5.17 → 2.72 mm) while `check1` did
+not. **A partial move is the tell; a fully stale artifact would have looked like "nothing
+changed under the re-cut", which is exactly what §132.3(d) looked like.**
+
+✅ **FIXED:** `d3_export_replay` and `d3_export_replay_knn` declared in `NO_OUT` and re-run on
+the frozen cut, then both packs rebuilt.
+
+| arm | jerk ratio @240 Hz, median | p90 | max |
+|---|---|---|---|
+| KMP — retired cut | 11.37 | — | 41.55 |
+| **KMP — re-cut** | **7.60** | 12.83 | **16.23** |
+| k-NN (DEPLOYED) — retired cut | 19.85 | 30.91 | 52.99 |
+| **k-NN (DEPLOYED) — re-cut** | **12.76** | 21.13 | **34.29** |
+
+⚑ **The re-cut roughly HALVES the commanded jerk ratio on both arms** — the post-contact frames
+were driving a large part of the commanded roughness. ⛔ **§115.1's ×11.4 and §126.7's ×19.85 /
+×52.99 are superseded for check 1**; the deployed target is now **×12.76 median / ×34.29 max at
+240 Hz**. ⚠ Still **COMMANDED, not executed** — the check exists precisely to measure whether
+the arm can execute it.
+⚑ The deployed arm remains the **rougher** of the two (12.76 vs 7.60), which is §126.7's
+finding unchanged in direction.
+
+⚠ **A MISTAKE I MADE AND CAUGHT, recorded because the recovery is the point.** I first
+regenerated only `d3_export_replay` and **copied its output over `exports/knn_runtime/replay_d3/`**
+— but the k-NN arm has its **own** fixture builder (`d3_export_replay_knn.py`) and its own
+`expect_ee`; the two trees are **not interchangeable** (different file sets). The tell was both
+packs suddenly reporting **identical** jerk (7.60/16.23), which cannot be true of two different
+estimators. ✅ Restored from `exports/_backup_retired_cut/`, regenerated with the correct
+builder, and both builders are now declared in `NO_OUT` with a warning not to copy one over the
+other. ⚑ **The backup taken before touching `exports/` is what made this a five-minute
+recovery.**

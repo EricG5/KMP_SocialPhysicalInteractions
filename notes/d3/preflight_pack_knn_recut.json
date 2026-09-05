@@ -6,9 +6,9 @@
  "check1": {
   "what": "commanded RMS jerk of the k-NN k=100 stream vs the demonstration's EE, over the ARMED window, on the 48-take k-NN replay fixture",
   "n_takes": 48,
-  "jerk_ratio_median": 19.850266083737637,
-  "jerk_ratio_p90": 30.90764000125676,
-  "jerk_ratio_max": 52.985912685749916,
+  "jerk_ratio_median": 12.761338202205998,
+  "jerk_ratio_p90": 21.134871682623817,
+  "jerk_ratio_max": 34.29070559055882,
   "selected_take_ids": [
    0,
    1,
@@ -21,27 +21,27 @@
   "rate_sweep": {
    "240 Hz": {
     "n": 48,
-    "median": 19.850266083737637,
-    "p90": 30.90764000125676,
-    "max": 52.985912685749916
+    "median": 12.761338202205998,
+    "p90": 21.134871682623817,
+    "max": 34.29070559055882
    },
    "120 Hz": {
     "n": 48,
-    "median": 12.170103629809237,
-    "p90": 19.42110770815174,
-    "max": 38.66310163322355
+    "median": 7.963892164766486,
+    "p90": 14.14291613188622,
+    "max": 27.335778799935657
    },
    "60 Hz": {
     "n": 48,
-    "median": 15.375265734383003,
-    "p90": 27.92318255337034,
-    "max": 51.448744285854005
+    "median": 13.740435891599304,
+    "p90": 26.091000448929833,
+    "max": 33.19944245452153
    },
    "30 Hz": {
     "n": 48,
-    "median": 9.410513861141585,
-    "p90": 17.217397647860157,
-    "max": 33.50517038517183
+    "median": 9.983500017186223,
+    "p90": 15.24790954931165,
+    "max": 26.811134270583324
    }
   },
   "rate_caveat": "\u2691 jerk RMS is a THIRD derivative and its ratio is NOT stable across sampling rates \u2014 the decimation PHASE alone moves it 2-3x. Quote the rate with the number.",
@@ -49,81 +49,81 @@
   "takes": [
    {
     "take_id": 0,
-    "artifact": "knn_d3_D3_P2_Session",
-    "subject": "D3_P2_Session",
-    "segment_idx": 5,
-    "n_frames": 558,
-    "armed_idx": 270,
-    "jerk_cmd": 11446.657256410766,
-    "jerk_demo": 574.7131449214371,
-    "jerk_ratio": 19.917166255133274,
-    "cmd_speed_max_mps": 3.388280215869078,
-    "pct_over_clamp": 16.48745519713262
+    "artifact": "knn_d3_D3_P1_Session",
+    "subject": "D3_P1_Session",
+    "segment_idx": 1,
+    "n_frames": 515,
+    "armed_idx": 321,
+    "jerk_cmd": 7410.3618253270615,
+    "jerk_demo": 573.2678191678388,
+    "jerk_ratio": 12.926526795249062,
+    "cmd_speed_max_mps": 1.5505412438352555,
+    "pct_over_clamp": 10.87378640776699
    },
    {
     "take_id": 1,
     "artifact": "knn_d3_D3_P4_Session",
     "subject": "D3_P4_Session",
     "segment_idx": 4,
-    "n_frames": 387,
+    "n_frames": 309,
     "armed_idx": 183,
-    "jerk_cmd": 10717.023227531648,
-    "jerk_demo": 839.0095980572733,
-    "jerk_ratio": 12.77342148688992,
-    "cmd_speed_max_mps": 2.259194787135727,
-    "pct_over_clamp": 26.873385012919897
+    "jerk_cmd": 6552.545647191039,
+    "jerk_demo": 857.437188268849,
+    "jerk_ratio": 7.642012425913689,
+    "cmd_speed_max_mps": 1.565535875875505,
+    "pct_over_clamp": 13.268608414239482
    },
    {
     "take_id": 2,
-    "artifact": "knn_d3_D3_P5_Session",
-    "subject": "D3_P5_Session",
-    "segment_idx": 11,
-    "n_frames": 705,
-    "armed_idx": 292,
-    "jerk_cmd": 20561.880571212176,
-    "jerk_demo": 388.0631573369521,
-    "jerk_ratio": 52.985912685749916,
-    "cmd_speed_max_mps": 4.981016848045431,
-    "pct_over_clamp": 17.30496453900709
+    "artifact": "knn_d3_D3_P7_Session",
+    "subject": "D3_P7_Session",
+    "segment_idx": 0,
+    "n_frames": 371,
+    "armed_idx": 110,
+    "jerk_cmd": 11837.871785020321,
+    "jerk_demo": 682.5637405251612,
+    "jerk_ratio": 17.343247351393618,
+    "cmd_speed_max_mps": 2.692865507731598,
+    "pct_over_clamp": 20.485175202156334
    },
    {
     "take_id": 3,
-    "artifact": "knn_d3_D3_P6_Session",
-    "subject": "D3_P6_Session",
-    "segment_idx": 31,
-    "n_frames": 386,
-    "armed_idx": 187,
-    "jerk_cmd": 18406.959488144235,
-    "jerk_demo": 390.3103700252659,
-    "jerk_ratio": 47.15980128058781,
-    "cmd_speed_max_mps": 4.155499047408775,
-    "pct_over_clamp": 25.647668393782386
+    "artifact": "knn_d3_D3_P7_Session",
+    "subject": "D3_P7_Session",
+    "segment_idx": 2,
+    "n_frames": 397,
+    "armed_idx": 50,
+    "jerk_cmd": 10814.886517353416,
+    "jerk_demo": 374.97185051748255,
+    "jerk_ratio": 28.84186240227968,
+    "cmd_speed_max_mps": 3.3286573579704544,
+    "pct_over_clamp": 13.85390428211587
    },
    {
     "take_id": 4,
-    "artifact": "knn_d3_D3_P7_Session",
-    "subject": "D3_P7_Session",
-    "segment_idx": 7,
-    "n_frames": 504,
-    "armed_idx": 270,
-    "jerk_cmd": 6526.9091508522215,
-    "jerk_demo": 728.5434212567282,
-    "jerk_ratio": 8.958847146808884,
-    "cmd_speed_max_mps": 2.137966076490726,
-    "pct_over_clamp": 10.515873015873016
+    "artifact": "knn_d3_D3_P8_Session",
+    "subject": "D3_P8_Session",
+    "segment_idx": 0,
+    "n_frames": 445,
+    "armed_idx": 274,
+    "jerk_cmd": 20638.85601285317,
+    "jerk_demo": 651.1105833727602,
+    "jerk_ratio": 31.697927418018097,
+    "cmd_speed_max_mps": 4.801016937037967,
+    "pct_over_clamp": 15.280898876404494
    },
    {
     "take_id": 5,
     "artifact": "knn_d3_D3_P8_Session",
     "subject": "D3_P8_Session",
-    "segment_idx": 0,
-    "n_frames": 447,
-    "armed_idx": 274,
-    "jerk_cmd": 22802.834418536455,
-    "jerk_demo": 659.6647316801565,
-    "jerk_ratio": 34.567308700069454,
-    "cmd_speed_max_mps": 4.801016937037967,
-    "pct_over_clamp": 16.55480984340045
+    "segment_idx": 6,
+    "n_frames": 457,
+    "armed_idx": 259,
+    "jerk_cmd": 19450.91915424019,
+    "jerk_demo": 567.235897286277,
+    "jerk_ratio": 34.29070559055882,
+    "cmd_speed_max_mps": 3.0580000784875794,
+    "pct_over_clamp": 20.13129102844639
    }
   ]
  },

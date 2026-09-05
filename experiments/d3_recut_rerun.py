@@ -142,6 +142,15 @@ LOAD_IN: dict[str, str] = {
 # one, because a killed run CAN leave that tree half-written.
 NO_OUT: dict[str, str] = {
     "d3_export_model": "writes exports/kmp_runtime/ (no notes/d3 artifact)",
+    # ⛔ Builds the REPLAY FIXTURE whose `expect_ee` column IS the command stream
+    # that `check1` of BOTH preflight packs replays -- so a stale fixture makes
+    # hardware check 1 certify a model that is not deployed (§132.3d, third
+    # instance).  Dated Sep 4 09:41, i.e. before the 13:52 cut freeze.
+    "d3_export_replay": "writes exports/kmp_runtime/replay_d3/ (no notes/d3 artifact)",
+    # ⚑ The k-NN arm has its OWN fixture builder and its OWN expect_ee -- the
+    # two replay trees are NOT interchangeable (different file sets).  Do not
+    # copy one over the other.
+    "d3_export_replay_knn": "writes exports/knn_runtime/replay_d3/ (no notes/d3 artifact)",
 }
 
 
@@ -161,6 +170,9 @@ CACHE_ONLY = {
     # module must not run until `lowdata_cross_recut.json` exists, or it will mix
     # a re-cut thin arm with a shipped-cut cross arm.
     "d3_lowdata_read": "reader over lowdata_thin (redirected), no fit",
+    # ⚑ Derives the amplification NULL from d3_amplification's own control
+    # draws (§132.6). No fit — the measurement already existed; this reads it.
+    "d3_amp_floor": "derives the amplification null from amplification.json (redirected), no fit",
 }
 
 

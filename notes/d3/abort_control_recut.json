@@ -1,0 +1,170 @@
+{
+ "test": "D3 \u2014 volume-matched CONTROL floor for the abort advance (\u00a7132.5)",
+ "status": "MEASUREMENT \u2014 a floor, not a result  |  RE-CUT at the frozen combined force+spatial contact instant",
+ "frozen": {
+  "n_draws": 8,
+  "frac": 0.9,
+  "seed": 20260905,
+  "knn_k": 100,
+  "arms": [
+   "P0 [sep,closing]",
+   "knn [p0]"
+  ],
+  "n_aborts": 32,
+  "builder": "input_sorted_gmr_reference (ASSERTED in code)",
+  "varies": "WHICH takes are in the training set, at fixed volume; LOSO preserved (each draw samples only the other seven bodies)",
+  "read": "PEAK-TO-PEAK spread across draws, never a single draw (\u00a797)",
+  "compromise": "a LOSO fold has ONE composition at full volume, so each draw uses a 0.9 subsample. A smaller training set is noisier, so this floor is CONSERVATIVE \u2014 it can only make a claim harder to call resolvable.",
+  "scoring_only": "D2-2 unchanged \u2014 nothing post-abort trains",
+  "commanded_not_executed": "\u00a778, \u00a7115.2"
+ },
+ "floor": {
+  "P0 [sep,closing]|median": {
+   "mean": 2.3702,
+   "spread": 1.3489,
+   "sd": 0.5278
+  },
+  "P0 [sep,closing]|worst": {
+   "mean": 24.9014,
+   "spread": 19.2859,
+   "sd": 6.4538
+  },
+  "knn [p0]|median": {
+   "mean": 2.5185,
+   "spread": 0.8087,
+   "sd": 0.2865
+  },
+  "knn [p0]|worst": {
+   "mean": 24.1258,
+   "spread": 4.9989,
+   "sd": 1.6703
+  },
+  "kmp_minus_knn_median": {
+   "mean": -0.1482,
+   "spread": 1.3692,
+   "sd": 0.4783
+  },
+  "kmp_minus_knn_worst": {
+   "mean": 0.7756,
+   "spread": 15.3135,
+   "sd": 5.7248
+  }
+ },
+ "ordering": {
+  "draws_kmp_safer_median": 6,
+  "draws_kmp_safer_worst": 5,
+  "n_draws": 8,
+  "note": "\u2691 the decisive statistic: on how many draws does the KMP come out safer? a spread alone cannot say whether the ORDERING ever flips"
+ },
+ "runs": [
+  {
+   "draw": 0,
+   "seed": 20260905,
+   "n_train_median": 226,
+   "P0 [sep,closing]|median": 2.166863954325346,
+   "P0 [sep,closing]|worst": 26.67434093768268,
+   "knn [p0]|median": 2.2586520134237063,
+   "knn [p0]|worst": 21.341904859994738,
+   "kmp_minus_knn_median": -0.09178805909836019,
+   "kmp_minus_knn_worst": 5.332436077687941
+  },
+  {
+   "draw": 1,
+   "seed": 20260906,
+   "n_train_median": 226,
+   "P0 [sep,closing]|median": 1.992416869131219,
+   "P0 [sep,closing]|worst": 16.555369007033793,
+   "knn [p0]|median": 2.672720266616188,
+   "knn [p0]|worst": 22.36837174233589,
+   "kmp_minus_knn_median": -0.6803033974849688,
+   "kmp_minus_knn_worst": -5.813002735302096
+  },
+  {
+   "draw": 2,
+   "seed": 20260907,
+   "n_train_median": 226,
+   "P0 [sep,closing]|median": 3.1453777661107165,
+   "P0 [sep,closing]|worst": 35.84129748565055,
+   "knn [p0]|median": 2.7003797661441604,
+   "knn [p0]|worst": 26.340769221785063,
+   "kmp_minus_knn_median": 0.4449979999665561,
+   "kmp_minus_knn_worst": 9.500528263865487
+  },
+  {
+   "draw": 3,
+   "seed": 20260908,
+   "n_train_median": 226,
+   "P0 [sep,closing]|median": 2.213056211318986,
+   "P0 [sep,closing]|worst": 25.071061804418907,
+   "knn [p0]|median": 2.35715032991414,
+   "knn [p0]|worst": 25.652462617605593,
+   "kmp_minus_knn_median": -0.14409411859515364,
+   "kmp_minus_knn_worst": -0.5814008131866863
+  },
+  {
+   "draw": 4,
+   "seed": 20260909,
+   "n_train_median": 226,
+   "P0 [sep,closing]|median": 1.8854855414405287,
+   "P0 [sep,closing]|worst": 31.07497107410717,
+   "knn [p0]|median": 2.8023948903185403,
+   "knn [p0]|worst": 24.614841344470655,
+   "kmp_minus_knn_median": -0.9169093488780116,
+   "kmp_minus_knn_worst": 6.460129729636517
+  },
+  {
+   "draw": 5,
+   "seed": 20260910,
+   "n_train_median": 226,
+   "P0 [sep,closing]|median": 2.715774326607315,
+   "P0 [sep,closing]|worst": 24.638789972095264,
+   "knn [p0]|median": 2.768751237567992,
+   "knn [p0]|worst": 24.72024337935046,
+   "kmp_minus_knn_median": -0.052976910960676804,
+   "kmp_minus_knn_worst": -0.08145340725519645
+  },
+  {
+   "draw": 6,
+   "seed": 20260911,
+   "n_train_median": 226,
+   "P0 [sep,closing]|median": 3.0461940801580627,
+   "P0 [sep,closing]|worst": 17.90291534810104,
+   "knn [p0]|median": 2.5939220760378325,
+   "knn [p0]|worst": 23.343479749153936,
+   "kmp_minus_knn_median": 0.45227200412023016,
+   "kmp_minus_knn_worst": -5.440564401052896
+  },
+  {
+   "draw": 7,
+   "seed": 20260912,
+   "n_train_median": 226,
+   "P0 [sep,closing]|median": 1.7965268343908218,
+   "P0 [sep,closing]|worst": 21.45262042591431,
+   "knn [p0]|median": 1.9936879350376726,
+   "knn [p0]|worst": 24.62446820800329,
+   "kmp_minus_knn_median": -0.19716110064685077,
+   "kmp_minus_knn_worst": -3.171847782088978
+  }
+ ],
+ "cut": {
+  "instrument": "experiments/d3_contact_cut.py",
+  "frozen": {
+   "rule": "t_contact = min(t_FT_rate_onset, t_fist_deepest), gated on an F/T impulse > 8 N",
+   "ft_threshold_n": 8.0,
+   "ft_source": "export README \u00a70 (280/280 non-A, 0/28 aborts)",
+   "axis": "demonstrated prop +z at the SHIPPED t*; the fist closes along -n",
+   "min_frames": 3,
+   "frozen_on": "2026-09-04",
+   "gates": {
+    "G2_fist_closing_pct": 100.0,
+    "G3_ee_backoff_pct": 0.0,
+    "G4_truncation_p90_mm": 5.0,
+    "G5_sep_band_mm": [
+     50.0,
+     90.0
+    ]
+   }
+  },
+  "shipped_comparator": "notes/d3/abort_control.json"
+ }
+}

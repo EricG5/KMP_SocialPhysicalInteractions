@@ -5,9 +5,9 @@
   "what": "commanded RMS jerk of the D3 stream vs the demonstration's EE, over the ARMED window, on the 48-take replay fixture",
   "supersedes": "the \u00d74.3 in the outbound docs, which is a D2 number (\u00a771) measured with the centred featurizer on the ungated prediction \u2014 correct, wrong scope",
   "n_takes": 48,
-  "jerk_ratio_median": 11.374091134512874,
-  "jerk_ratio_p90": 16.76543713864276,
-  "jerk_ratio_max": 41.55330854592457,
+  "jerk_ratio_median": 7.602855096362373,
+  "jerk_ratio_p90": 12.831198136490482,
+  "jerk_ratio_max": 16.234214552265573,
   "selected_take_ids": [
    0,
    1,
@@ -19,105 +19,105 @@
   "selection_rule": "declared: max/min jerk ratio, max clamp exposure, median jerk ratio, then descending jerk ratio",
   "rate_sweep": {
    "240 Hz": {
-    "median": 11.374091134512874,
-    "p90": 16.76543713864276,
-    "max": 41.55330854592457
+    "median": 7.602855096362373,
+    "p90": 12.831198136490482,
+    "max": 16.234214552265573
    },
    "120 Hz": {
-    "median": 7.824462635244194,
-    "p90": 12.499952048037102,
-    "max": 18.20102578636519
+    "median": 3.160960056643251,
+    "p90": 6.668979941513249,
+    "max": 8.72635906282354
    },
    "60 Hz": {
-    "median": 9.816512491592263,
-    "p90": 17.27530219043854,
-    "max": 20.299055242200208
+    "median": 6.008375896060464,
+    "p90": 11.929498487617979,
+    "max": 16.35744627509286
    },
    "30 Hz": {
-    "median": 6.372997950934132,
-    "p90": 12.847213625323686,
-    "max": 21.18180427255702
+    "median": 5.030774651063409,
+    "p90": 9.496474525240016,
+    "max": 19.20628617084198
    }
   },
   "rate_caveat": "\u2691 jerk RMS is a THIRD derivative and its ratio is NOT stable across sampling rates \u2014 the decimation PHASE alone moves it 2-3x (120 Hz reads lower than 60 Hz). Quote the rate with the number or the number means nothing. The cross-corpus D2-vs-D3 comparison is NOT resolvable at this precision; what IS solid is that every D3 rate exceeds D2's 4.3.",
   "takes": [
    {
     "take_id": 0,
-    "artifact": "kmp_d3_D3_P2_Session",
-    "subject": "D3_P2_Session",
-    "segment_idx": 5,
-    "n_frames": 558,
-    "armed_idx": 270,
-    "jerk_cmd": 10053.261633904649,
-    "jerk_demo": 574.7131449214371,
-    "jerk_ratio": 17.49265998653802,
-    "cmd_speed_max_mps": 2.242962961979733,
-    "pct_over_clamp": 17.38351254480287
+    "artifact": "kmp_d3_D3_P1_Session",
+    "subject": "D3_P1_Session",
+    "segment_idx": 21,
+    "n_frames": 372,
+    "armed_idx": 221,
+    "jerk_cmd": 4546.025969294108,
+    "jerk_demo": 596.098727895532,
+    "jerk_ratio": 7.626297048717762,
+    "cmd_speed_max_mps": 0.8209839645812296,
+    "pct_over_clamp": 5.10752688172043
    },
    {
     "take_id": 1,
     "artifact": "kmp_d3_D3_P5_Session",
     "subject": "D3_P5_Session",
-    "segment_idx": 0,
-    "n_frames": 940,
-    "armed_idx": 675,
-    "jerk_cmd": 2360.497685022214,
-    "jerk_demo": 661.5920972321675,
-    "jerk_ratio": 3.56790489925375,
-    "cmd_speed_max_mps": 1.3372357847726932,
-    "pct_over_clamp": 2.021276595744681
+    "segment_idx": 13,
+    "n_frames": 494,
+    "armed_idx": 253,
+    "jerk_cmd": 1025.1612698256524,
+    "jerk_demo": 472.37185272422323,
+    "jerk_ratio": 2.1702420749954268,
+    "cmd_speed_max_mps": 0.3376005783429583,
+    "pct_over_clamp": 0.8097165991902834
    },
    {
     "take_id": 2,
     "artifact": "kmp_d3_D3_P6_Session",
     "subject": "D3_P6_Session",
-    "segment_idx": 0,
-    "n_frames": 622,
-    "armed_idx": 441,
-    "jerk_cmd": 10251.714502756466,
-    "jerk_demo": 597.1627003861424,
-    "jerk_ratio": 17.1673724700612,
-    "cmd_speed_max_mps": 2.6568055693003174,
-    "pct_over_clamp": 4.823151125401929
-   },
-   {
-    "take_id": 3,
-    "artifact": "kmp_d3_D3_P6_Session",
-    "subject": "D3_P6_Session",
     "segment_idx": 7,
     "n_frames": 290,
     "armed_idx": 182,
-    "jerk_cmd": 9400.46189450649,
+    "jerk_cmd": 3122.1108529808525,
     "jerk_demo": 226.22655628292827,
-    "jerk_ratio": 41.55330854592457,
-    "cmd_speed_max_mps": 7.133573491993125,
-    "pct_over_clamp": 12.413793103448276
+    "jerk_ratio": 13.800815007218745,
+    "cmd_speed_max_mps": 0.793308499302348,
+    "pct_over_clamp": 5.517241379310345
+   },
+   {
+    "take_id": 3,
+    "artifact": "kmp_d3_D3_P8_Session",
+    "subject": "D3_P8_Session",
+    "segment_idx": 0,
+    "n_frames": 445,
+    "armed_idx": 274,
+    "jerk_cmd": 9968.470657714352,
+    "jerk_demo": 651.1105833727602,
+    "jerk_ratio": 15.30995027922532,
+    "cmd_speed_max_mps": 1.5190691769395845,
+    "pct_over_clamp": 12.584269662921349
    },
    {
     "take_id": 4,
-    "artifact": "kmp_d3_D3_P6_Session",
-    "subject": "D3_P6_Session",
-    "segment_idx": 31,
-    "n_frames": 386,
-    "armed_idx": 187,
-    "jerk_cmd": 8804.073322521837,
-    "jerk_demo": 390.3103700252659,
-    "jerk_ratio": 22.55659597758554,
-    "cmd_speed_max_mps": 4.673296437109819,
-    "pct_over_clamp": 22.020725388601036
+    "artifact": "kmp_d3_D3_P8_Session",
+    "subject": "D3_P8_Session",
+    "segment_idx": 4,
+    "n_frames": 340,
+    "armed_idx": 186,
+    "jerk_cmd": 9358.989250823171,
+    "jerk_demo": 1057.6734772120635,
+    "jerk_ratio": 8.848656463895326,
+    "cmd_speed_max_mps": 1.4380739942480845,
+    "pct_over_clamp": 14.411764705882351
    },
    {
     "take_id": 5,
     "artifact": "kmp_d3_D3_P8_Session",
     "subject": "D3_P8_Session",
-    "segment_idx": 35,
-    "n_frames": 302,
-    "armed_idx": 175,
-    "jerk_cmd": 8580.759265405008,
-    "jerk_demo": 744.2924752750368,
-    "jerk_ratio": 11.528746494762261,
-    "cmd_speed_max_mps": 1.2524761745688369,
-    "pct_over_clamp": 13.90728476821192
+    "segment_idx": 33,
+    "n_frames": 305,
+    "armed_idx": 160,
+    "jerk_cmd": 9203.44804412626,
+    "jerk_demo": 566.9167433075393,
+    "jerk_ratio": 16.234214552265573,
+    "cmd_speed_max_mps": 1.4051829232797124,
+    "pct_over_clamp": 13.442622950819672
    }
   ]
  },

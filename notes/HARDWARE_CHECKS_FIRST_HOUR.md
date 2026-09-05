@@ -4,6 +4,25 @@
 (offline: no robot, no live mocap, no live ROS2 node). **This is a ROS2-workspace / lab task.**
 Written 2026-08-19 after W12.
 
+> ⛔ **SUPERSEDED FOR CHECK 1 — 2026-09-05 (§132). RE-READ BEFORE THE LAB SESSION.**
+> The ×N jerk targets below were computed from a **replay fixture built on the RETIRED contact
+> cut** (`exports/*/replay_d3/`, 2026-09-04 09:41; the cut was frozen at 13:52 the same day).
+> ⚑ `check1` does **not** roll out the model — it replays `expect_ee` straight from that
+> fixture — so the target described a command stream that is **not the deployed one**.
+> ✅ Fixture and both packs rebuilt on the frozen cut. **The re-cut roughly HALVES the
+> commanded jerk ratio on both arms:**
+>
+> | arm | @240 Hz median | p90 | max |
+> |---|---|---|---|
+> | KMP | 11.37 → **7.60** | 12.83 | 41.55 → **16.23** |
+> | **k-NN (DEPLOYED)** | 19.85 → **12.76** | 21.13 | 52.99 → **34.29** |
+>
+> ⛔ **Check 1's target is now ×12.76 median / ×34.29 max at 240 Hz on the DEPLOYED k-NN arm.**
+> §115.1's ×11.4 and §126.7's ×19.85/×52.99 are superseded. ⚑ The ratio is **rate-dependent**,
+> so it carries its rate or it means nothing — the amendment below still binds on that point.
+> ⚑ The deployed arm is still the **rougher** of the two, so certifying the KMP would certify
+> the easier arm. ⚠ **COMMANDED, not executed** — which is the entire point of the check.
+
 > ⚑ **AMENDED 2026-08-26 (§115). Three changes, all load-bearing.**
 > 1. **The numbers below were D2's; the system now ships a D3 model.** Check 1's target is
 >    **×11.4 at 240 Hz**, not ×4.3 — see §115.1. ⚑ **The ratio is rate-dependent**, so it carries

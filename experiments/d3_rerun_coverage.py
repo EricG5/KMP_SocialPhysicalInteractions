@@ -50,6 +50,12 @@ EXCLUDED: dict[str, str] = {
     "d3_jerk_filter":         "§128.10 one-off: matched low-pass, verdict was DO NOT FILTER",
     # -- preconditions: run BEFORE the batch, by design, never inside it
     "d3_order_floor_v2":      "§128.9 precondition: measures the floors the batch READS",
+    # -- FLOORS (§132). Measurements, not results: they bound effects the batch
+    #    reports, so like d3_order_floor_v2 they sit OUTSIDE the batch that reads
+    #    them.  ⚑ Both were built because §132.5/§132.6 were reported without a
+    #    null; both then WITHDREW the claim that prompted them.
+    "d3_abort_control":       "§132.5 floor: volume-matched control for the abort advance; a precondition, not a batch member",
+    "d3_amp_floor":           "§132.6 floor: derives the amplification null from d3_amplification's OWN control draws; no fit",
     # -- ✅ UNBLOCKED 2026-09-05.  The harness gap is CLOSED: `d3_recut_rerun`
     #    now carries a declared LOAD_IN table, so a module whose loader lives in
     #    a sibling (here: all five front-ends load through `d3_lowdata_cell`) is

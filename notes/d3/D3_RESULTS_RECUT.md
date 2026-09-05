@@ -78,16 +78,53 @@ Pooled centroid **(-11.12, -6.24) mm**; within-subject sd 9.82/8.54, between-sub
 ⚑ **The terminal-phase result CLEARS and as a PAIR** — `v*`, `apex_lead_ms` and `backoff_mm` all ≥ 6.5×. ⛔ **The contact-rate gains do NOT** — `on-face` is inside the floor. So *"LOTO arrives with velocity"* is claimable; *"LOTO lands better"* is not.
 ⛔ **LOTO is the CEILING a per-person model could reach, never a deployment number** — deployment is a stranger, so LOSO is the operating condition. Not licence for per-user enrollment (D2-9 #7).
 
+## Calibrated uncertainty — §70's LAST surviving estimator claim
+
+| channel | amplification median | folds < 1 | **control null spread** |
+|---|---|---|---|
+| `kmp_eq26` | 0.959 | 4/8 | 0.6657 |
+| `knn_distk` | 1.14 | 3/8 | 0.3968 |
+| `knn_var` | 0.953 | 5/8 | 0.606 |
+
+⛔ **NOT RESOLVABLE.** KMP − k-NN median gap **-0.181** against a **0.666** floor = **0.27×** — inside it. ⛔ *"The k-NN is better calibrated"* is **withdrawn as a claim**; so is *"the KMP's amplification is below 1"* (0.959 against a null mean of 1.0218 ± 0.6657).
+✅ The floor's own positive control passes: a control draw holds out no body and amplifies at ~1.02, as it must.
+⚑ **What survives is weaker and is the honest form:** the KMP's eq.26 amplification **does not demonstrably exceed 1 on D3, and does not demonstrably differ from the k-NN's proxy.** Against D2 §70 — where eq.26 stayed above 1 on *every* fold while both k-NN proxies dropped below — that is a **failure to replicate, not a reversal.**
+
+## Abort safety — commanded advance at a WITHDRAWING human
+
+| arm | advance median mm | advance worst mm |
+|---|---|---|
+| `P0 [sep,closing]` | 1.46 | 19.75 |
+| `knn [p0]` | 2.72 | 25.65 |
+
+**Volume-matched control floor** (8 draws, training composition varied at fixed volume, LOSO preserved): the paired KMP−k-NN difference moves **1.37 mm (median)** and **15.31 mm (worst)** across draws.
+⚑ **The decisive statistic is the ORDERING, not the spread:** the KMP comes out safer on **6/8** draws by median and **5/8** by worst case.
+
+## Does the KMP earn its place when demonstrations are SCARCE? (W-LOWDATA)
+
+* **Arm A (person curve)** — endpoints k = 1 → 7 move 2.1–7.0 pts against a **k=1 within-fold draw spread of 58.4 / 41.6 pts**: **8–20× inside the floor.** The frozen STOP RULE fires — a NULL.
+* **Arm C1 (within-person scarcity)** — pre-registered prediction `FIRES: false`; every gap negative (max -0.91), and gaps WIDEN as m rises.
+* **Arm C2 (cross-person, 7/14/21 takes total)** — KMP behind in **12/12** cells (-17.81 … -10.23 pts), **all inside their own paired within-fold spread**.
+
+⛔ **No cell in any arm clears its own floor in the KMP's favour.** Scarcity is not a regime where the KMP overtakes the k-NN on D3.
+
 ## Provenance
 
 | artifact | file |
 |---|---|
+| abort_control | `notes/d3/abort_control_recut.json` |
+| abort_frontier | `notes/d3/abort_frontier_recut.json` |
+| amp_floor | `notes/d3/amp_floor_recut.json` |
+| amplification | `notes/d3/amplification_recut.json` |
 | contact_envelope | `notes/d3/contact_envelope_recut.json` |
 | endpoint_decomp_n8 | `notes/d3/endpoint_decomp_n8_recut.json` |
 | knn_k_sweep | `notes/d3/knn_k_sweep_recut.json` |
 | loso_n8 | `notes/d3/loso_n8_recut.json` |
 | loto | `notes/d3/loto_recut.json` |
 | loto_control | `notes/d3/loto_control_recut.json` |
+| lowdata_cross | `notes/d3/lowdata_cross_recut.json` |
+| lowdata_curve | `notes/d3/lowdata_curve_recut.json` |
+| lowdata_read | `notes/d3/lowdata_read_recut.json` |
 | take_qc | `notes/d3/take_qc_recut.json` |
 | terminal_apex | `notes/d3/terminal_apex_recut.json` |
 

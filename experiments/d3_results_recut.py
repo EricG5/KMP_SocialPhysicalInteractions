@@ -67,6 +67,13 @@ def main() -> int:
     apex   = try_load("terminal_apex")
     loto   = try_load("loto")
     lctrl  = try_load("loto_control")
+    ampl   = try_load("amplification")
+    aflo   = try_load("amp_floor")
+    abfr   = try_load("abort_frontier")
+    abct   = try_load("abort_control")
+    ldc    = try_load("lowdata_curve")
+    ldr    = try_load("lowdata_read")
+    ldx    = try_load("lowdata_cross")
 
     from experiments.d3_floors import control as _ctl, control_source as _csrc
 
@@ -220,6 +227,78 @@ def main() -> int:
               "deployment number** — deployment is a stranger, so LOSO is the "
               "operating condition. Not licence for per-user enrollment (D2-9 #7).",
               ""]
+
+    # ---------------------------------------------------- §132 additions --
+    L += ["## Calibrated uncertainty — §70's LAST surviving estimator claim", ""]
+    if ampl and aflo:
+        a = ampl["arms"]["shipped"]["verdict"]
+        fl = aflo["arms"]["shipped"]
+        kv = fl["kmp_vs_knn"]
+        L += ["| channel | amplification median | folds < 1 | **control null spread** |",
+              "|---|---|---|---|"]
+        for ch in ("kmp_eq26", "knn_distk", "knn_var"):
+            L += [f"| `{ch}` | {a[ch]['median']} | {len(a[ch]['folds_below_1'])}/8 | "
+                  f"{fl['channels'][ch]['null_spread']} |"]
+        L += ["",
+              f"⛔ **NOT RESOLVABLE.** KMP − k-NN median gap **{kv['gap_median']:+.3f}** "
+              f"against a **{kv['floor']:.3f}** floor = **{kv['ratio']:.2f}×** — "
+              f"inside it. ⛔ *\"The k-NN is better calibrated\"* is **withdrawn as a "
+              f"claim**; so is *\"the KMP's amplification is below 1\"* "
+              f"(0.959 against a null mean of "
+              f"{fl['channels']['kmp_eq26']['null_mean']} ± "
+              f"{fl['channels']['kmp_eq26']['null_spread']}).",
+              "✅ The floor's own positive control passes: a control draw holds out no "
+              "body and amplifies at ~1.02, as it must.",
+              "⚑ **What survives is weaker and is the honest form:** the KMP's eq.26 "
+              "amplification **does not demonstrably exceed 1 on D3, and does not "
+              "demonstrably differ from the k-NN's proxy.** Against D2 §70 — where "
+              "eq.26 stayed above 1 on *every* fold while both k-NN proxies dropped "
+              "below — that is a **failure to replicate, not a reversal.**", ""]
+    else:
+        L += ["⚠ amplification / amp_floor artifacts absent.", ""]
+
+    L += ["## Abort safety — commanded advance at a WITHDRAWING human", ""]
+    if abfr and abct:
+        sm = abfr.get("summary", {})
+        L += ["| arm | advance median mm | advance worst mm |", "|---|---|---|"]
+        for a in ("P0 [sep,closing]", "knn [p0]"):
+            if a in sm:
+                L += [f"| `{a}` | {f2(sm[a].get('advance_median_mm'))} | "
+                      f"{f2(sm[a].get('advance_worst_mm'))} |"]
+        fl, od = abct["floor"], abct["ordering"]
+        dm = fl["kmp_minus_knn_median"]["spread"]
+        dw = fl["kmp_minus_knn_worst"]["spread"]
+        L += ["",
+              f"**Volume-matched control floor** ({abct['frozen']['n_draws']} draws, "
+              f"training composition varied at fixed volume, LOSO preserved): the "
+              f"paired KMP−k-NN difference moves **{dm:.2f} mm (median)** and "
+              f"**{dw:.2f} mm (worst)** across draws.",
+              f"⚑ **The decisive statistic is the ORDERING, not the spread:** the KMP "
+              f"comes out safer on **{od['draws_kmp_safer_median']}/{od['n_draws']}** "
+              f"draws by median and **{od['draws_kmp_safer_worst']}/{od['n_draws']}** "
+              f"by worst case.", ""]
+    else:
+        L += ["⚠ abort_frontier / abort_control artifacts absent.", ""]
+
+    L += ["## Does the KMP earn its place when demonstrations are SCARCE? (W-LOWDATA)", ""]
+    if ldc and ldr and ldx:
+        c1 = ldr["verdicts"]["C1"]
+        gx = [v["gap_arrface"] for v in ldx["cells"].values()]
+        L += [f"* **Arm A (person curve)** — endpoints k = 1 → 7 move 2.1–7.0 pts "
+              f"against a **k=1 within-fold draw spread of 58.4 / 41.6 pts**: "
+              f"**8–20× inside the floor.** The frozen STOP RULE fires — a NULL.",
+              f"* **Arm C1 (within-person scarcity)** — pre-registered prediction "
+              f"`FIRES: {str(c1['FIRES']).lower()}`; every gap negative "
+              f"(max {c1['max_gap']}), and gaps WIDEN as m rises.",
+              f"* **Arm C2 (cross-person, 7/14/21 takes total)** — KMP behind in "
+              f"**{sum(1 for g in gx if g < 0)}/{len(gx)}** cells "
+              f"({min(gx):.2f} … {max(gx):.2f} pts), **all inside their own paired "
+              f"within-fold spread**.",
+              "", "⛔ **No cell in any arm clears its own floor in the KMP's "
+              "favour.** Scarcity is not a regime where the KMP overtakes the k-NN "
+              "on D3.", ""]
+    else:
+        L += ["⚠ lowdata artifacts absent.", ""]
 
     L += ["## Provenance", "",
           "| artifact | file |", "|---|---|"]

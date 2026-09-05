@@ -196,10 +196,15 @@ def decisions(st: dict) -> dict:
                 "defensible values, which is admissible; a fitted one would "
                 "not be."),
             residual_risk=(
-                "The 14 % pool growth is small against the band the selection "
-                "rule ranged over (k=21..100, a 4.8x span, arrival flat "
-                "throughout at 1.6 pts against a 3.59 floor), so both candidate "
-                "k sit inside the flat region as measured at 7 bodies. That is "
+                "The pool CHANGE (-19.4 % at the §127 re-cut, not the +14 % "
+                "this field asserted while the store was built on the retired "
+                "cut) is small against the band the selection rule ranged over "
+                "(k=21..100, a 4.8x span, arrival flat throughout). "
+                "⛔ The '3.59 floor' this field used to cite is a STALE "
+                "MEASUREMENT — the re-measured conjunction floor is 8.33 median "
+                "/ 16.67 max (§128.9), and a LARGER floor only widens the flat "
+                "region, so the conclusion is unchanged and better supported. "
+                "Both candidate k sit inside it as measured at 7 bodies. That is "
                 "an argument the choice does not matter much -- NOT evidence "
                 "that it does not matter, which would need the sweep this "
                 "decision declines to run.")),
@@ -311,8 +316,15 @@ eight folds and lost to its own fixed default by 4.7 points.
 ## DECISION 1 — k on an 8-body store
 
 k = 100 was selected on LOSO folds trained on 7 bodies. The deployed store has
-all 8, a pool **14 % larger**, so k = 100 is a smaller *fraction* of stored
-frames than it was when selected. The manifest carries the exact arithmetic.
+all 8. ⛔ **THE POOL ARITHMETIC CHANGED SIGN AT THE §127 RE-CUT AND THIS
+PARAGRAPH USED TO SAY THE OPPOSITE.** The store shipped before 2026-09-05 was
+built on the RETIRED contact cut and held 65 339 frames; on the frozen combined
+force+spatial cut the same 8 bodies give **52 669** frames — **-19.4 %**, almost
+entirely per-take shortening, because the retired cut ran past contact into the
+dwell. So k = 100 is now a **LARGER** fraction of the store, not a smaller one.
+⚑ **The manifest carries the exact arithmetic and is the authority; this prose
+is not.** §126.1's "14 % larger pool / smaller fraction" reasoning was computed
+on the retired cut and no longer describes this artifact.
 
 **Adopted: k = 100, absolute.** Recorded as considered and not taken: the
 fraction-preserving **k = 114**.

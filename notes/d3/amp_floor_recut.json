@@ -1,0 +1,107 @@
+{
+ "test": "D3 \u2014 control floor for the eq.26 amplification gate (\u00a7132.6)",
+ "status": "MEASUREMENT \u2014 a floor, not a result. No fit; derived from d3_amplification's OWN volume-matched control draws.  |  RE-CUT at the frozen combined force+spatial contact instant",
+ "frozen": {
+  "source": "notes/d3/amplification.json",
+  "construction": "leave-one-control-out amplification over the existing volume-matched control draws",
+  "formula": "amp = (uncertainty / control_mean) / (error / control_mean)",
+  "read": "PEAK-TO-PEAK spread of the null draws (\u00a797)",
+  "covers": "training- and test-composition noise, NOT body identity \u2014 which is the effect amplification exists to measure",
+  "caveat": "knn_var's controls are ~1e-6; a ratio on a near-zero denominator is unstable and its null is expected to be wide"
+ },
+ "arms": {
+  "shipped": {
+   "n_controls": 8,
+   "channels": {
+    "kmp_eq26": {
+     "null_mean": 1.0218,
+     "null_spread": 0.6657,
+     "null_sd": 0.2552,
+     "observed_median": 0.959,
+     "observed_min": 0.305,
+     "n_folds_below_1": 4
+    },
+    "knn_distk": {
+     "null_mean": 1.0073,
+     "null_spread": 0.3968,
+     "null_sd": 0.1181,
+     "observed_median": 1.14,
+     "observed_min": 0.651,
+     "n_folds_below_1": 3
+    },
+    "knn_var": {
+     "null_mean": 1.0122,
+     "null_spread": 0.606,
+     "null_sd": 0.2075,
+     "observed_median": 0.953,
+     "observed_min": 0.505,
+     "n_folds_below_1": 5
+    }
+   },
+   "kmp_vs_knn": {
+    "gap_median": -0.181,
+    "floor": 0.6657,
+    "ratio": 0.272,
+    "resolvable": false,
+    "reading": "the KMP's amplification median MINUS the k-NN distance proxy's, against the wider of the two control nulls"
+   }
+  },
+  "invariant": {
+   "n_controls": 8,
+   "channels": {
+    "kmp_eq26": {
+     "null_mean": 1.0242,
+     "null_spread": 1.2226,
+     "null_sd": 0.4464,
+     "observed_median": 0.597,
+     "observed_min": 0.533,
+     "n_folds_below_1": 5
+    },
+    "knn_distk": {
+     "null_mean": 1.0046,
+     "null_spread": 0.2849,
+     "null_sd": 0.0993,
+     "observed_median": 1.104,
+     "observed_min": 0.631,
+     "n_folds_below_1": 3
+    },
+    "knn_var": {
+     "null_mean": 1.0066,
+     "null_spread": 0.4345,
+     "null_sd": 0.1356,
+     "observed_median": 0.884,
+     "observed_min": 0.469,
+     "n_folds_below_1": 6
+    }
+   },
+   "kmp_vs_knn": {
+    "gap_median": -0.507,
+    "floor": 1.2226,
+    "ratio": 0.415,
+    "resolvable": false,
+    "reading": "the KMP's amplification median MINUS the k-NN distance proxy's, against the wider of the two control nulls"
+   }
+  }
+ },
+ "cut": {
+  "instrument": "experiments/d3_contact_cut.py",
+  "frozen": {
+   "rule": "t_contact = min(t_FT_rate_onset, t_fist_deepest), gated on an F/T impulse > 8 N",
+   "ft_threshold_n": 8.0,
+   "ft_source": "export README \u00a70 (280/280 non-A, 0/28 aborts)",
+   "axis": "demonstrated prop +z at the SHIPPED t*; the fist closes along -n",
+   "min_frames": 3,
+   "frozen_on": "2026-09-04",
+   "gates": {
+    "G2_fist_closing_pct": 100.0,
+    "G3_ee_backoff_pct": 0.0,
+    "G4_truncation_p90_mm": 5.0,
+    "G5_sep_band_mm": [
+     50.0,
+     90.0
+    ]
+   }
+  },
+  "shipped_comparator": "notes/d3/amp_floor.json"
+ }
+}

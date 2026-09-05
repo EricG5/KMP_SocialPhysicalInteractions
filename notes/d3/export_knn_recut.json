@@ -56,7 +56,7 @@
   "diagnostic": "mean neighbour distance, published every cycle. \u26d4 UNCALIBRATED: publish, do not gate, and do not claim it means anything until it is scored against the support proxies (\u00a7110: the KMP's own covariance tracked support at only rho=+0.24).",
   "safety_scope": "\u26d4 OUT OF SCOPE HERE BY DESIGN. Velocity/accel/jerk limits, workspace cages, force limits and E-stop logic belong to the robot workspace and its independent envelope. The node reports commanded speed and mean neighbour distance; it clamps nothing, because silently clipping is how COMMANDED and EXECUTED drift apart.",
   "commanded_not_executed": "\u00a778 -- nothing in this artifact measures executed behaviour. That is hardware checks 1 and 2.",
-  "source_git_sha": "ed6158b2b4fd5093e4ba990d9d71a1004696476d",
+  "source_git_sha": "0a4376d0ee746e3ca4f935900f26c7c72fa7fc02",
   "provenance": "built by experiments.d3_export_knn on data/D3_corpus_20260825. \u26d4 Nothing is fitted, swept or tuned here: k, the metric, the weighting and the input are frozen by \u00a7118-\u00a7124, and TAU/GATE_C are carried from the D1 fit through D2 and D3 unchanged.",
   "expected_performance": {
    "note": "LOSO over 8 bodies -- what a NEW person should look like. The deployed store trains on all 8, so it should do no worse.",
@@ -96,7 +96,7 @@
    "k_fraction_deployed": 0.0018986500598074769,
    "k_fraction_preserving_exact": 114.28571428571429,
    "reasoning": "\u00a7121.7 established that NEITHER the absolute k NOR k/pool is invariant across volume, so there is no free answer and no principled interpolation between the two. The absolute value is the one that was actually selected and scored; the fraction-preserving value was never scored at any volume. \u26d4 Re-sweeping k on the 8-body store to choose between them is test-set tuning with no held-out data left, so it was NOT done. This is a DECLARED ARBITRARY CHOICE between two defensible values, which is admissible; a fitted one would not be.",
-   "residual_risk": "The 14 % pool growth is small against the band the selection rule ranged over (k=21..100, a 4.8x span, arrival flat throughout at 1.6 pts against a 3.59 floor), so both candidate k sit inside the flat region as measured at 7 bodies. That is an argument the choice does not matter much -- NOT evidence that it does not matter, which would need the sweep this decision declines to run."
+   "residual_risk": "The pool CHANGE (-19.4 % at the \u00a7127 re-cut, not the +14 % this field asserted while the store was built on the retired cut) is small against the band the selection rule ranged over (k=21..100, a 4.8x span, arrival flat throughout). \u26d4 The '3.59 floor' this field used to cite is a STALE MEASUREMENT \u2014 the re-measured conjunction floor is 8.33 median / 16.67 max (\u00a7128.9), and a LARGER floor only widens the flat region, so the conclusion is unchanged and better supported. Both candidate k sit inside it as measured at 7 bodies. That is an argument the choice does not matter much -- NOT evidence that it does not matter, which would need the sweep this decision declines to run."
   },
   "decision_2": {
    "question": "Should the deployed store be curated, as \u00a7121.5's bounds-selected 14 takes suggested for the KMP?",
