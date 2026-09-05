@@ -154,6 +154,13 @@ _LOAD_CALLS = [0]
 # a cached artifact.  Each needs a reason; ⛔ never add one to silence the gate.
 CACHE_ONLY = {
     "d3_terminal_apex": "runs off contact_velocity_d3_recut.json, no fit",
+    # ⚑ Reader over `lowdata_thin.json` (redirected to its `_recut` sibling); no
+    # fit and no loader of its own.  ⚠ It also DEFINES `CROSS =
+    # notes/d3/lowdata_cross.json` at module scope and never reads it -- checked,
+    # line 31 is its only occurrence.  ⛔ If that constant is ever wired up, this
+    # module must not run until `lowdata_cross_recut.json` exists, or it will mix
+    # a re-cut thin arm with a shipped-cut cross arm.
+    "d3_lowdata_read": "reader over lowdata_thin (redirected), no fit",
 }
 
 
@@ -183,7 +190,12 @@ def main() -> int:
         print(f"[recut] {name}: loader declared in "
               f"experiments/{LOAD_IN[name]}.py", flush=True)
 
-    if not hasattr(loader_mod, "load_d3"):
+    # ⚑ A DECLARED CACHE_ONLY module legitimately has no loader at all -- it
+    # reads artifacts that are themselves redirected to their `_recut` siblings.
+    # Requiring `load_d3` here refused exactly the readers the redirect map is
+    # designed to serve.  The reachability gate below still applies: it just
+    # expects ZERO calls for these, and prints the declared reason.
+    if not hasattr(loader_mod, "load_d3") and name not in CACHE_ONLY:
         print(f"{name}: no module-level load_d3 to patch — "
               f"this driver cannot re-cut it safely")
         return 2
@@ -226,7 +238,8 @@ def main() -> int:
     if not no_out:
         temp_out = final_out.with_name(final_out.name + ".partial")
         mod.OUT = temp_out
-    loader_mod.load_d3 = _patched_load
+    if hasattr(loader_mod, "load_d3"):
+        loader_mod.load_d3 = _patched_load
 
     # ⚑ RESUME PRESERVATION.  Three modules (`gap_scale_nested`,
     # `lowdata_curve`, `lowdata_cross`) support `--resume` by reading their own

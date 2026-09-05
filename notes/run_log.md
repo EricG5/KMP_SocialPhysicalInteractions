@@ -1282,3 +1282,24 @@ tasks that launched them were reaped, and a relaunch briefly produced **two proc
 the same `.partial`**. ✅ No artifact was corrupted — temp-then-rename meant the real files were
 never touched, and the duplicate died during corpus load. **Launch long runs detached
 (`setsid nohup`), and check for an existing process before relaunching.**
+
+### ⚑ ARM C1 RE-READ (same session): the pre-registered prediction does NOT fire
+
+`d3_lowdata_read` run under the harness as a **declared `CACHE_ONLY` reader** — it has no
+loader of its own, and the pre-flight was refusing exactly the readers the redirect map exists
+to serve, so `CACHE_ONLY` modules no longer need a `load_d3`. ⚑ **The redirect that made this
+correct is tonight's pathlib fix**: `lowdata_thin.json → lowdata_thin_recut.json` fired through
+`Path.read_text()`, the call shape that was silently bypassing the map before (§132.3a).
+✅ Verified it genuinely re-read: the output differs from the shipped `lowdata_read.json`.
+
+**C1 predicted** *"the paired KMP−kNN gap on `arr∧face` turns POSITIVE at some m ≤ 12, beyond
+its paired within-fold spread"*. ⛔ **`FIRES: false`.** Every gap is NEGATIVE at every m and
+every rule (**−0.91 … −14.37 pts**; `max_gap` −0.91, `max_frac_kmp_ahead` 0.25), and **the
+trend runs against the hypothesis** — gaps widen as m rises (m=3 −0.91…−8.13 → m=18
+−5.90…−14.37). **Scarcity does not turn the KMP into the better estimator on D3.**
+⚑ C2's curation ordering **partially survives**: `bounds` is best for the KMP at m = 3/5/8
+(`bounds − random` +8.03/+8.17/+5.70) but not at m = 12, and for the k-NN it fails from m = 8.
+⚠ `d3_lowdata_read` defines `CROSS = notes/d3/lowdata_cross.json` at module scope and **never
+reads it** (line 31 is its only occurrence) — checked before running, because if it were wired
+up it would have mixed a re-cut thin arm with a shipped-cut cross arm. **Flagged in
+`CACHE_ONLY`'s reason so the next person does not have to re-derive it.**

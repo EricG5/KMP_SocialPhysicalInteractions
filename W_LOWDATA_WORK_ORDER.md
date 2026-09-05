@@ -18,9 +18,25 @@
 > consistent with §128's envelope finding.
 > ⚑ One DIRECTION worth logging and not claiming: at these volumes the KMP is markedly
 > smoother than `knn k=100` (`jerk60` ~149 vs 222–381).
-> ⛔ **Arms C1/C2 (`lowdata_thin`, `lowdata_cross`) are re-cut but NOT yet re-read here** —
-> §120/§121's conclusions still rest on the retired-cut artifacts until someone reads the
-> `_recut` siblings. **Do not quote them from this file.**
+> ✅ **ARM C1 IS NOW RE-CUT AND RE-READ, AND ITS PRE-REGISTERED PREDICTION DOES NOT FIRE.**
+> `lowdata_thin_recut.json` (22 cells, gates G8/G9 both PASS) read through
+> `d3_lowdata_read` → `lowdata_read_recut.json`. C1 predicted *"the paired KMP−kNN gap on
+> `arr∧face` turns POSITIVE at some m ≤ 12, beyond its paired within-fold spread"*.
+> ⛔ **`FIRES: false`, and not marginally: every gap is NEGATIVE at every m and every rule**,
+> from **−0.91 to −14.37 pts** (`max_gap` −0.91, `max_frac_kmp_ahead` 0.25).
+> ⚑ **And the sign of the trend is against the hypothesis** — the gaps get *more* negative as
+> m rises (m=3: −0.91…−8.13; m=18: −5.90…−14.37), i.e. the KMP is behind the k-NN at every
+> scarcity level and is *least* behind at the very smallest m. **Scarcity does not turn the
+> KMP into the better estimator on D3.**
+> ⚑ **C2 (the curation-rule ordering) partially survives:** `bounds` is the best rule for the
+> KMP at m = 3/5/8 (`bounds − random` **+8.03 / +8.17 / +5.70** pts) but **not at m = 12**,
+> and for the k-NN it already fails at m = 8. The predicted
+> *bounds ≥ stratified > random > clustered at every m* is **not** clean.
+> ⛔ **Arm C2's CROSS-PERSON cell (`lowdata_cross`) was still running at hand-off** — its
+> `_recut` artifact does not exist yet. **Do not quote the cross arm from this file.**
+> ⚠ §120/§121 were written on the retired cut; C1's re-read supersedes §121's within-person
+> comparison, and **§121.5's "curated 14 takes beat all 253 for the KMP" is NOT re-tested by
+> this run** (it is a full-volume contrast, not a thin cell).
 
 > **STATUS: RUN AND CLOSED 2026-09-01. Results in `kmp_development.md` §120 (Arm A) and §121
 > (Arms C1/C2).** Arm B as specified in §2.2 was **superseded by Arm C**, which asks the same
