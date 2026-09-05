@@ -25,7 +25,24 @@ five being served at run time was post-contact dwell, the frames that taught the
 advancing into a fist that is no longer there.
 
 Rebuilt and verified on the re-cut: the deployment store, the 8 LOSO fold stores, the KMP
-runtime store (`--folds`), **both replay fixtures**, and **both preflight packs**.
+runtime store (`--folds`), **both replay fixtures**, **both preflight packs**, and — added
+2026-09-05 — **both deployment gate suites re-run against the new artifact**.
+
+✅ **G0–G5 all PASS on the store you will ship**, and three numbers improve materially:
+
+| gate | retired cut | **re-cut (ship this)** |
+|---|---|---|
+| G1 streaming | 2.22e-16 m, 48/48 takes | **2.22e-16 m, 48/48** |
+| G3 p99 latency | 0.0771 ms (1.85 % of cycle) | **0.0705 ms (1.69 %)** |
+| ⚑ G3 **worst** query | **5.276 ms — OVER the 4.167 ms budget** | **0.131 ms** |
+| G5 worst commanded speed | 7.105 m/s | **4.801 m/s** |
+| G5 median % frames over clamp | 16.17 | **9.81** |
+
+⚑ **The worst-case latency is the one to notice** — the old store had a query costing 5.276 ms
+against a 4.167 ms budget, a real-time overrun the p99-keyed gate did not fail on. The smaller
+store removes it (0.131 ms, 40× inside budget).
+⚠ **G5 is still reported-not-pass/fail and `frac_takes_over_clamp` is still 1.0** — every take
+crosses the 0.3 m/s clamp at some point. This is *less* exposure, not *no* exposure.
 ⛔ The two `replay_d3/` trees are **NOT interchangeable** — each arm has its own builder and its
 own `expect_ee`. Never copy one over the other.
 

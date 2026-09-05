@@ -1459,3 +1459,36 @@ estimators. ✅ Restored from `exports/_backup_retired_cut/`, regenerated with t
 builder, and both builders are now declared in `NO_OUT` with a warning not to copy one over the
 other. ⚑ **The backup taken before touching `exports/` is what made this a five-minute
 recovery.**
+
+### ✅ THE DEPLOYMENT GATES RE-RUN ON THE RE-CUT ARTIFACT — all pass, and the numbers IMPROVE
+
+⛔ **Found while answering "is anything left tonight": both §126 deployment gates were dated
+2026-09-04 10:18 — before the 13:52 cut freeze — so the node's streaming, latency, refusal and
+clamp evidence had been measured on an artifact that no longer exists.** A streaming gate that
+passed on a different store is not evidence about this one. Declared in `CACHE_ONLY` (they read
+the exported artifact and replay fixture, both already rebuilt, and no `notes/d3` input) and
+re-run.
+
+**k-NN arm (deployed) — G0–G5 all PASS**, and three numbers move materially:
+
+| gate | retired cut | **re-cut (deployed)** |
+|---|---|---|
+| G1 streaming worst Δ | 2.22e-16 m, 48/48 takes | **2.22e-16 m, 48/48** (unchanged) |
+| G2 determinism | byte-identical, 23 650 frames | **byte-identical, 22 220 frames** |
+| G3 p99 latency | 0.0771 ms (1.85 % of cycle) | **0.0705 ms (1.69 %)** |
+| ⚑ G3 **worst** query | **5.276 ms — OVER the 4.167 ms budget** | **0.131 ms** |
+| G3 load time | 28.6 ms | 22.2 ms |
+| G5 worst commanded speed | 7.105 m/s | **4.801 m/s** |
+| G5 median % frames over clamp | 16.17 | **9.81** |
+| G5 worst take % over clamp | 27.08 | **20.65** |
+| G4 refusal paths | 3 asserted / 1 declared robot-side | unchanged |
+
+⚑ **THE G3 WORST-CASE IS THE ONE TO NOTICE: the retired-cut store had a single query costing
+5.276 ms against a 4.167 ms budget — a real-time overrun that the p99-keyed gate did not fail
+on.** On the re-cut store the worst query is **0.131 ms**, 40× inside budget. The 19.4 % smaller
+store removes the pathological neighbourhood as well as the post-contact frames.
+⚑ **G5 says the deployed command stream is materially calmer**: worst commanded speed −32 %,
+median take max speed **3.18 → 1.61 m/s**, and clamp exposure roughly halved. ⚠ `frac_takes_over
+_clamp` is still **1.0** — every take crosses the 0.3 m/s clamp at some point, unchanged — so
+this is *less* exposure, not *no* exposure, and G5 remains reported-not-pass/fail.
+✅ **The KMP arm's Check 0 also passes on the re-cut artifact.**

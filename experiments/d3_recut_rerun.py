@@ -173,6 +173,13 @@ CACHE_ONLY = {
     # ⚑ Derives the amplification NULL from d3_amplification's own control
     # draws (§132.6). No fit — the measurement already existed; this reads it.
     "d3_amp_floor": "derives the amplification null from amplification.json (redirected), no fit",
+    # ⚑ Deployment gates: they read the EXPORTED artifact and the replay
+    # fixture (both already rebuilt on the frozen cut) and no notes/d3 input,
+    # so they have no loader of their own.  ⛔ They MUST be re-run whenever
+    # the store is rebuilt — a streaming gate that passed on a different
+    # artifact is not evidence about this one.
+    "d3_knn_pipeline_gate": "gates the exported k-NN artifact + replay fixture, no fit",
+    "d3_pipeline_gate": "gates the exported KMP artifact + replay fixture, no fit",
 }
 
 
