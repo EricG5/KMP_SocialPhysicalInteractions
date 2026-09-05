@@ -1031,3 +1031,30 @@ REACHABILITY GATE to `d3_recut_rerun.py`.
   estimator. §129.2's verdict re-tested and ROBUST (withdrawn under both).
 * ⛔ NEXT AND BLOCKING: a volume-matched control draw spread AT LOTO FOLD SIZE.
   Until it exists §130.3 is a direction, not a measurement.
+
+## 2026-09-05 (cont.) — LOTO volume-matched control (§130.7)
+
+`d3_loto_control.py`: 8 draws, K=10 random within-subject folds (train ~36 = LOTO
+volume), order-invariant builder ASSERTED in code, 64 loader calls. 16 min.
+
+Floor (peak-to-peak): rmse 0.54 | place 0.43 | along 1.09 | on_face 1.6 |
+arr^face 2.2 | accept 2.5 | never 0.0188 | v* 0.005 | apex 4.17 | backoff 0.41 |
+jerk60 5.8.
+
+READ (Δ = LOTO − LOSO, paired on all 320 takes):
+  CLEARS  v* 11.8x | backoff 9.1x | rmse 8.4x | apex 6.5x | place 6.2x | along 2.5x
+  MARGINAL jerk60 1.9x | arr^face 1.1x
+  INSIDE  on_face 0.6x
+
+=> The TERMINAL-PHASE result survives and as a PAIR (§127.20). The CONTACT-RATE
+   gains do not: "LOTO lands better" is NOT claimable, "LOTO arrives with
+   velocity" is.
+
+Deliberately NOT using knn_k_sweep's LOSO control column: it varies the TEST set,
+but this contrast is paired on all 320 takes, so test-draw noise is absent. The
+LOTO control varies training composition only. Residual caveat: the LOSO arm's
+own training-composition noise is unpriced in a paired-compatible form, so the
+ratios are optimistic.
+
+§129.3's two flips robust BY DIRECTION: the correct floor (17.5) is larger than
+the imported one (8.33/16.67) and both verdicts were toward null.
