@@ -19,7 +19,7 @@
 > came from, banners intact. Only the index's *file* column changed. ⛔ **Numbering stays global
 > and permanent**; the `file` column below is the only place that says where a `§NN` lives.
 
-## §-INDEX — all 129 sections, their status, and which of FOUR files holds them
+## §-INDEX — all 130 sections, their status, and which of FOUR files holds them
 
 > **Read this before resolving any `§NN`.** Numbering is **global and permanent across all four
 > files** — a section keeps its number wherever it lives, and new work **appends to `kmp_development_D3.md`, from §126 onward**. Never renumber: `CLAUDE.md`, `notes/`, the commit history and the
@@ -159,6 +159,7 @@
 | **§127** | **D3** | **LIVE** | ⚑ **W-FT-CUT — the contact cut was landing AFTER the bump.** The shipped cut is a 3-D closest approach on a marker ~64 mm behind the face (D2 §84), so it lands at the END of the contact dwell — **34 %** of admitted bumps carry > 200 ms of post-contact frames, violating D2-9 #11. New FROZEN instrument `d3_contact_cut.py`: `t = min(t_FT_onset, t_fist_deepest)` gated on an F/T impulse > 8 N, 5/5 gates. ⛔ **NEITHER channel alone works** — F/T alone leaves P4 receding, spatial alone cannot separate aborts. ⚑ **HEADLINE: the demonstration does NOT back off** — retreating **27.8 % → 0.3 %**, `v*` **0.145 → 0.234 m/s**, `v_peak` unchanged. ⛔ And the models are indicted: `v*` goes **NEGATIVE** (KMP −0.032, k-NN −0.051), retreating **61 %/59 %** — §92's phase fault WIDENS and `frac_of_demo_v_star` is no longer a fraction. ⚑ LOSO re-fit (harness gate 288 @ 2.1e-09): **nothing improved** — RMSE fell for `hold` too, margin over the null **−9.8 mm**, `frac_err` flat-to-worse, `never_arrives` **58 %** (new reference, NOT differenced, §82), on-face deltas INSIDE a control spread that doubled to 12.5 pts. ⛔ **§117's closing-axis distinction DIES** (KMP↔k-NN `along_mm` gap 6.96 → 0.44 mm; `reached_pct` an exact tie). ⚑ Pre-registration **FALSIFIED** — cleaning training did NOT help, so the retreat is intrinsic to the map. ⚑ Re-cut makes `correspondence_gmr_reference`'s order floor WORSE (cov −0.744); the covariance rise is real only on `invariant` (0.227 → **0.546**) — the one result the re-cut strengthens  ⚑ **DEFINITIVE RE-RUN DONE 2026-09-04 (§127.15): strict 4-gate pool 309/352, train 288, ALL 8 GATES PASS — and the pre-registered prediction FAILS A SECOND TIME.** Both models arrive with **NEGATIVE** `v*` (KMP −0.039, k-NN −0.045) retreating **~60 %** against the demonstration's **+0.234 / 0.3 %**, so **the retreat is INTRINSIC to the map, not taught by the excluded takes**. RMSE falls only because the window shortened (`hold` −13.3 mm vs KMP −3.9; `frac_err` **worse**). Both stop-and-look controls clean (`hold` and demo on-face unmoved). ⛔ The KMP's +0.6 pt gain is INSIDE its 2.5-pt order floor. ⚑ **§127.18–§127.20 audit the metric itself:** conditioning on ARRIVAL makes `v*` WORSE (the retreat is real, not lag); it is a **PHASE** fault (every model's `v_peak` EXCEEDS the human's while survival is NEGATIVE; the human contacts at **98 %** of its own peak); and the honest physical description is **"peaks ~60 ms early, eases back ~6 mm"**, not "arrives retreating" — so **`apex_lead_ms` + `backoff_mm` become PRIMARY and `v*` is DEMOTED to continuity** |
 | **§128** | **D3** | **LIVE** | ⚑ **THE CONTACT METRICS WERE MIS-REFERENCED — raised by Eric, and the metric set is REDEFINED.** The **demonstration** failed its own arrival bar on **21 %** of takes while gate G1 proves an F/T impulse on **280/280** — both cannot be true. Failures are a **THRESHOLD** (median 6.48 mm short, continuous −29→+24 mm, **no bimodality**), not a miss. ⛔ **`arr∧face` scores its two halves against two DIFFERENT references** — `on-face` on the per-subject LATCH, `arrival` on a corpus-mean DEMO-DERIVED one (D2 §82 forbids swapping; this uses **both at once**). ⚑ **The LATCH reference is ACCURATE and that is why it scores 50 %** (`min_gap` median **−0.22 mm** — an instrument validation); the shipped reference reads 79 % only by being **~13 mm biased generous**. ⛔ *"Make the demo read 100 %"* is reachable only by bias or by the circular oracle — **a positive control true by construction is not a control**. ⚑ **`on-face %` REWARDS CENTRAL TENDENCY:** the KMP has a larger median margin **and a smaller spread (7.34 vs 8.57)** than the demonstrations it was fitted to — arithmetic, not skill — so it **structurally cannot rank a model against its own ground truth**. ⛔ Hypothesis FALSIFIED: `eval_instant`'s two-branch rule is **not** asymmetric (demo −0.31 pts) — but the demonstration crosses the face plane on only **55.94 %** of takes, so 91.25 % is ~54 % landings + ~37 % argmin rescues. ✅ **THE FIX — a per-person contact ENVELOPE from force-verified contacts:** the static press **does not predict the dynamic bump** (centroid **−11.1 mm vertical, same sign on all 8 subjects**, eating **44 %** of a ±25 mm axis); **the stated bounds are CONSERVATIVE on 3 of 4** scorable subjects, so `accept %` 56.9 is the band's fault; scatter is **within-person** (9.8/8.5) not between (3.1/7.1). LOTO coverage 75.9/88.1/95.9/97.5 at k=1.5/2/2.5/3, and ⚑ **THE ORDERING IS RESTORED AT EVERY k** (k=2.5: **demo 95.6**, kmp 78.4, knn 74.7, `dist` 53.4, `hold` 23.8) with the KMP **17.2 pts BELOW the human**. ⚑ **ASYMMETRIC DECISION: the envelope REPLACES placement and RETIRES the arrival rate** — on the normal axis there is **no offset to remove** (median −1.13 mm) and the residual is **pure dispersion** (sd 13, tail +35), so no rate can work there. ⛔ **§127.12's constant sweep was ONE INSTANCE, NOT THE CLASS** — stale measured floors remain in `d3_person_arrival`, `d3_knn_gap`, `d3_lowdata_curve` and **`d3_phase_volume` itself**, so every "inside the floor" verdict is judged on the retired cut. ⚠ Bug: `crossing_time`'s **boundary-exact** `g <= 0.0` silently censors **44/320** takes. **Authorises a RE-EVALUATION (44 scripts, 63 artifacts, 54 citations) with `k = 2` frozen by convention, order floors RE-MEASURED first, and D2 comparability accepted as DEAD**. ⚑ **§128.8 fixes the REPORTED SET** — `place_mm` (signed pair, not the magnitude), `along_mm` (an UPPER BOUND on lag, with `short_pct` **70 %** attached), jerk (**60 AND 240 Hz**, and COMMANDED-not-executed), terminal velocity (`apex_lead_ms` + `backoff_mm` as a PAIR), and the envelope — kept because it is the **ONLY** one of them on which the **DEMONSTRATION can be scored**. ⚑ **§128.9 MEASURES THE ORDER FLOOR for that set** (8 folds × 6 fits): ⛔ *"models beat the human on on-face"* is **3.75 pts against a 5.00 max floor — never resolvable in EITHER direction**, so the floor retires it independently of §128.3's mechanism; ⚠ **`jerk240`'s floor is large** (1971/3077) — ⛔ **but §128.9's first reading, *"unusable"*, was WRONG and is corrected in place: it judged the floor without computing the effect (§77 inside the section that catalogues §77). Measured, the gap **4307.9 CLEARS the 3076.7 floor at 1.40×**; ⚠ **`apex_lead_ms`'s max floor 58.3 ms EQUALS §127.20's 58.3 ms effect** — pooled only, never per fold; ⚑ the stale `place_mm` floor 3.45 was **over-conservative** (true 1.69/3.60) so old nulls **move in both directions**. ✅ Robust: `survival`, `v_star`, `backoff_mm`, `along_mm`-vs-zero and the **envelope gap 18.1 pts at the frozen k=2**. ⛔ **No KMP-vs-k-NN placement or closing-axis claim clears any floor**. ⚑ **§128.10 — a MATCHED low-pass is REFUSED, and the demonstration's own column proves it:** filtered identically across every arm, the unfitted demonstration's `j60` goes **24.3 → 17.5 → 12.7 → 21.8 → 25.8** — it FALLS then **RISES**, so **below ~12 Hz the filter ADDS jerk** and the statistic measures the filter. Best gap/floor under any cutoff (1.52 @ 20 Hz) ≈ unfiltered (1.40/1.55), so filtering buys nothing. ✅ **Unfiltered, BOTH bands clear** (`j60` 1.55×, `j240` 1.40×) — pooled only. ⚑ Smoothing would have made the model look **worse** (ratio 5.49 → 6.29), and had §91 been broken by smoothing only the model, 8 Hz would have read as a dramatic win that is **pure artifact** |
 | **§129** | **D3** | **LIVE** | ⚑ **THE RE-EVALUATION AS RUN — not one fit moved, and a properly measured floor WITHDREW the smoothness claim.** 29 artifacts + LOSO re-fit, ALL 8 GATES PASS, every job `rc=0`. ⚑ **Exactly 7 JSON artifacts changed; every other one is BYTE-IDENTICAL to the pre-run commit** — pool, builder and per-take predictions all unchanged — so **the run's ENTIRE effect is the floor constants**, and no verdict below is confounded with a re-fit. ⛔ **It therefore produces no new number about the robot and cannot be cited for any model claim.** ⚑ **HEADLINE: `d3_knn_k_sweep` flips to "smoothness claim WITHDRAWN on D3"** — and **a LARGER floor is what withdrew it**: §128.9 moved `arr∧face` 3.59 → **8.33 pts**, which pulls `knn k=6400` (Δ `arr∧face` −4.7, Δ `place` +2.92) INSIDE the matched criterion, where it beats the KMP on jerk at **BOTH** rates (**62.1 vs 139.8** @60 Hz, **1845.3 vs 5824.2** @240 Hz). **Two arms clear it (k=3200, 6400)**, so it is not a grid-edge artifact. ⚠ **The qualification the script's verdict omits:** the criterion is `arr∧face`+`place` and excludes `on-face %`, where k=6400 is **80.9 vs 95.3 — 14.4 pts, ~2.9× its own floor, resolvably WORSE**. "Matched accuracy" is **criterion-dependent** (§94, §90.6) — **report the withdrawal WITH the on-face column**. ⚑ Consequence: after §91 took the behavioural wins, **contribution 3 rests on §110's support self-report ALONE**, not smoothness — `WRITE_UP_PLAN.md` still leans on it. ⛔ The **demonstration stays far smoother than everything** (24.2 / 828.9): both estimators are rough, one less so. ⚑ **Two further flips, both toward NULL, both from the same stale floors:** the gap-feedback "HARDWARE REQUIREMENT" bounds **largely dissolve** (gain now inside 8.33 at nearly every cell), and `gap_scale_nested` goes null (floor 6.8 → **16.67**, all inner spreads inside). ⛔ **THE LOWDATA FAMILY WAS NEVER RE-RUN** — `d3_lowdata_curve`/`_cell` are absent from the driver's hand-maintained `SCRIPTS` list, so their **1 September** artifacts are on the RETIRED cut AND stale floors; `W_LOWDATA_WORK_ORDER.md` is unquotable as it stands. ⚑ **A batch driver must assert its own COVERAGE** (§123.7's rule, earned again). ⚑ **§129.6 — three self-referential checks failed in-session, all §77's shape:** a waiter matched a **stale** `DONE` from the previous run, an exit audit swept **both** runs and blamed this one for an old failure, and a liveness `pgrep` **matched its own command line** and could never exit. **STANDING RULE: an append-only log is HISTORY, not STATE — scope every read to the current run's marker, and never let a liveness check match itself.** ⛔ §129.7 — the envelope was first re-scored by running the script **directly** (the §127.11 trap); harmless (byte-identical) but it exposed that `d3_contact_envelope.py` **hard-codes `loso_n8_recut.json`**, so run bare it mixes shipped-cut demos with re-cut predictions (§127.17). **A stated exemption for one read is not a licence for the next** |
+| **§130** | **D3** | **LIVE** | ⚑ **W-LOTO — within-participant leave-one-trajectory-out, and the ORDER FLOOR CAME BACK ZERO for a reason that indicts how §128.9's floors were APPLIED.** ⛔ No within-participant LOTO existed on D3 at all: `d3_phase_within` is **K=5 cell-stratified folds**, a different estimator of a different quantity (~32 train takes vs LOTO's ~39). Built as a HARNESS over it (`d3_loto.py`) reusing its gated arms incl. the closed-loop `gap` arms. ⚑ **The smoke test caught a SILENT DATA-LOSS bug:** `for kf in range(K_FOLDS)` with K_FOLDS=5 means patching `cell_folds` alone visits only folds 0–4 — **35 of ~40 takes per subject silently dropped, artifact looking complete** (§129.5's class). ⛔ **THE FIRST RUN WAS ON THE SHIPPED CUT AND EVERY GATE PASSED** — `d3_loto` loads *through* `d3_phase_within`, so the harness patched a name nothing read; `v*` came back **POSITIVE +0.020** vs the re-cut's negative and `arr∧face` **76.6 vs 39.4**, while `G1_loso_reproduction` passed at **0.000e+00 because it compares to `loso_n8.json`, ALSO shipped-cut — a green gate on the wrong data.** ✅ **Fixed in the harness, not by care:** `d3_recut_rerun.py` now COUNTS re-cut loader calls and **REFUSES + DELETES** the artifact at zero (`CACHE_ONLY` allowlist for cache-fed modules); the old check tested `hasattr` — **presence, not reachability**. The correct run reports **48 loader calls** and its LOSO row reproduces `phase_within_recut.json` EXACTLY. ⚑ **RESULT — within participant the arm STOPS ARRIVING RETREATING:** `v*` **+0.0417 vs LOSO −0.0171**, and the §127.20 PAIR agrees rather than `v*` alone — `apex_lead_ms` **20.83 vs 58.3**, `backoff_mm` **1.77 vs 5.91**; RMSE 16.16 vs 20.67, `place` 13.50 vs 16.18, `arr∧face` 41.9 vs 39.4, jerk@60 **128.6 vs 139.8 (SMOOTHER** — an earlier 'LOTO is rougher' reading was the shipped-cut smoke run and is WITHDRAWN). **That is §97's phase-misaligned-averaging direction.** ✅ Gap arms as pre-registered: `gap x1` `arr∧face` **40.6 vs 41.9 — no gain at ~36 takes**. ⚑ **§130.4 — THE ORDER FLOOR IS EXACTLY 0.0000 ON ALL 11 METRICS, AND THAT IS CORRECT:** `d3_phase_within` uses `input_sorted_gmr_reference`, the **ORDER-INVARIANT** builder (§104), so nothing can move — a **passing positive control**. ⛔ **But `d3_order_floor_v2` ASSERTS `correspondence_gmr_reference`, and `d3_knn_k_sweep` / `d3_gap_scale_nested` / `d3_gap_feedback_robustness` / `d3_hold_sweep` all use the ORDER-INVARIANT one — so §129 read floors from a DIFFERENT ESTIMATOR into analyses whose true order floor is ZERO.** ⚑ `knn_k_sweep` measures its own control spread — `arr∧face` **17.5** vs imported **8.33**, `place` **4.34** vs **3.599** — and uses the imported floors for ACCURACY while using its own for JERK: **two axes, two standards, §91 violated inside the script carrying §129's headline.** ✅ **§129.2 RE-TESTED, NOT ASSUMED: WITHDRAWN under BOTH** (8 matched arms vs 10; `k=3200` and `k=6400` beat P0 at both jerk rates either way). ⛔ **§130.5 — §130.3 IS NOT YET READABLE:** a zero ORDER floor does not mean a zero RESOLUTION floor — it means order is not the nuisance variable, so the floor must be a **volume-matched control draw spread AT LOTO FOLD SIZE**, read against its spread over multiple draws (§97). **That control does not exist yet.** Borrowing `knn_k_sweep`'s LOSO `v_star` spread (0.0551, which +0.059 clears by a hair) would be §128.9's stale-constant error in a third costume. ⛔ **Until then §130.3 is a DIRECTION, not a measurement, and must NOT be cited in W-TERMINAL-PHASE as support for arm C.** ⛔ LOTO is the CEILING a per-person model could reach, never a deployment number, never licence for per-user enrollment (D2-9 #7), and COMMANDED not executed |
 
 ---
 
@@ -6099,3 +6100,138 @@ gap-feedback bounds and the nested scale result are **null** at the corrected fl
 lowdata conclusion (never re-run); any promotion of `k = 6400` to a comparator; and — as
 always — any claim that these commanded numbers are what the arm executes. **§71/§78 stand:
 the hardware check outranks every jerk figure above.**
+
+---
+
+## §130 — W-LOTO: within-participant leave-one-trajectory-out, and the FLOOR came back ZERO for a reason that indicts how §128.9's floors were applied
+
+**Run 2026-09-05**, on Eric's request that every participant's data also be scored
+within-participant alongside LOSO. Pre-registered in `W_LOTO_WORK_ORDER.md` before running.
+
+### §130.1 — What was built, and why a harness rather than a script
+
+⛔ **No within-participant LOTO existed on D3 at all.** The nearest thing,
+`d3_phase_within`, runs **K = 5 cell-stratified folds** — it trains on ~32 takes where LOTO
+trains on ~39, and is scoped to the phase-input question. **K-fold is a different estimator
+of a different quantity**; an earlier note in this session that called it LOTO was wrong and
+is corrected here.
+
+`experiments/d3_loto.py` patches exactly three globals of that script — `cell_folds` → true
+leave-one-out, `terminal` → adds `apex_lead_ms`, `agg` → surfaces the §127.20 pair — and
+reuses its already-gated arm machinery including the closed-loop `gap` arms.
+⛔ **Declared limitation: `d3_phase_within` builds only the 60 Hz window, so jerk here is
+60 Hz ONLY.** §115.1 requires both rates; `jerk_rms_240hz` is written as an explicit `null`.
+
+⚑ **THE SMOKE TEST CAUGHT A SILENT DATA-LOSS BUG AND IT IS THE REASON TO ALWAYS RUN ONE.**
+`d3_phase_within` iterates `for kf in range(K_FOLDS)` with `K_FOLDS = 5`. Patching
+`cell_folds` alone gives every take its own fold *number* while the loop still visits only
+0–4, so **35 of ~40 takes per subject would have been silently dropped and the artifact would
+have looked complete** — §129.5's exact failure class. One subject, 101 s, and it would
+otherwise have produced a plausible LOTO table built on an eighth of the data.
+
+### §130.2 — ⛔ THE FIRST RUN WAS ON THE SHIPPED CUT, AND EVERY GATE PASSED
+
+`d3_loto` gets its data *through* `d3_phase_within`, so `d3_recut_rerun` patched a name
+nothing read. The run reported success with **`v*` POSITIVE (+0.020)** where the re-cut gives
+negative, and **`arr∧face` 76.6 %** against the re-cut table's 39.4 %.
+
+⚑ **All three gates PASSED — including `G1_loso_reproduction` at 0.000e+00 — because that
+gate compares against `loso_n8.json`, which is ALSO on the shipped cut. A green gate on the
+wrong data.** Caught only by cross-checking the LOSO row against `phase_within_recut.json`.
+
+✅ **FIXED IN THE HARNESS, not by care.** `d3_recut_rerun.py` now counts calls to the
+re-cutting loader and **REFUSES and DELETES** the artifact if the count is zero, with a
+declared `CACHE_ONLY` allowlist for modules that legitimately run off a cache. The old
+pre-flight tested `hasattr(mod, "load_d3")` — **presence, not reachability**. ⚑ The correct
+run reports `reachability OK: 48 re-cut loader calls`, and its LOSO row reproduces
+`phase_within_recut.json` **exactly**, which is what licenses everything below.
+
+### §130.3 — The result: within participant, the arm STOPS ARRIVING RETREATING
+
+KMP `P0 [sep,closing]`, identical takes and scorer under both modes (n = 320):
+
+| metric | **LOTO** | LOSO | Δ |
+|---|---|---|---|
+| `rmse_approach_mm` | **16.16** | 20.67 | −4.51 |
+| `place_mm` | **13.50** | 16.18 | −2.68 |
+| `along_mm` | **−15.28** | −17.97 | +2.69 |
+| `on-face %` | 96.2 | 95.3 | +0.9 |
+| `arr∧face %` | 41.9 | 39.4 | +2.5 |
+| **`v_star`** | **+0.0417** | **−0.0171** | **+0.059** |
+| `apex_lead_ms` | **20.83** | — | — |
+| `backoff_mm` | **1.77** | — | — |
+| `jerk@60 Hz` | 128.6 | 139.8 | −11.2 |
+
+⚑ **The pre-registered prediction REPLICATED.** `v*` goes positive on the very cut where §127
+showed every model arrives retreating, and the §127.20 PAIR agrees rather than merely `v*`
+alone: `apex_lead_ms` **20.83 ms** against the LOSO arm's 58.3, and `backoff_mm` **1.77 mm**
+against 5.91. **That is the direction §97's phase-misaligned-averaging mechanism predicts** —
+pool across bodies whose contact instants differ and the terminal slope attenuates.
+⚑ An earlier reading in this session that LOTO was *rougher* (jerk 421) came from the
+shipped-cut smoke run and is **withdrawn**: on the re-cut it is slightly smoother.
+
+✅ **The gap arms behaved as pre-registered**: `gap x1` gives `arr∧face` **40.6 vs P0's 41.9**
+— **no gain on the primary conjunction at ~36 takes**, which is what `phase_volume`'s
+volume-dependence predicted. ⚠ It does move `v*` (0.0599) and jerk (87.6), but those are not
+the criterion and the floor question below applies to them too.
+
+### §130.4 — ⚑ THE ORDER FLOOR IS EXACTLY ZERO, AND THAT IS CORRECT
+
+`experiments/d3_loto_floor.py`, 6 runs varying **only** the order of training demonstrations:
+**spread 0.0000 on every one of the eleven metrics.**
+
+⛔ **This is not a broken shuffle. `d3_phase_within` uses `input_sorted_gmr_reference` — the
+ORDER-INVARIANT builder (§104) — so there is nothing for a permutation to move.** The
+all-zero column is a **passing positive control**.
+
+⚑ **AND THAT INDICTS HOW §128.9's FLOORS WERE APPLIED.** `d3_order_floor_v2` *asserts*
+`correspondence_gmr_reference` — the order-**dependent** default. But the analyses §129 read
+those floors into do not use it:
+
+| script | builder | its true order floor |
+|---|---|---|
+| `d3_knn_k_sweep` | `input_sorted_gmr_reference` | **0 by construction** |
+| `d3_gap_scale_nested` | `input_sorted_gmr_reference` | **0** |
+| `d3_gap_feedback_robustness` | `input_sorted_gmr_reference` | **0** |
+| `d3_hold_sweep` | `input_sorted_gmr_reference` | **0** |
+| `d3_conj_floor` *(source of 8.33)* | `correspondence_gmr_reference` | order-dependent |
+| `d3_order_floor_v2` *(source of 3.599)* | `correspondence_gmr_reference` | order-dependent |
+
+⛔ **A training-order floor measured on an order-dependent builder is the WRONG INSTRUMENT for
+an analysis that uses an order-invariant one.** It is not conservative-but-safe; it is a
+number imported from a different estimator.
+
+⚑ **`d3_knn_k_sweep` measures its OWN control spread and it is much larger** — `arr∧face`
+**17.5** vs the imported 8.33, `place_mm` **4.34** vs 3.599 — yet it uses the imported order
+floors for **accuracy** while using its own control spread for **jerk** and `v_star`.
+⛔ **Two axes judged by two different standards is §91's rule, violated inside the script that
+carries §129's headline.**
+
+✅ **§129.2's VERDICT IS ROBUST TO THIS AND WAS RE-TESTED, NOT ASSUMED.** Recomputing the
+matched set under both definitions: order floors (8.33 / 3.599) → 8 matched arms; in-script
+control spread (17.5 / 4.34) → 10 matched arms; **`knn k=3200` and `knn k=6400` beat P0 at
+BOTH jerk rates in both cases. The smoothness withdrawal stands under either floor.**
+
+### §130.5 — ⛔ WHAT THIS MEANS FOR READING §130.3, AND IT IS A REFUSAL
+
+**The LOTO numbers in §130.3 are NOT YET READABLE, and the zero floor is why.** An order floor
+of zero does not mean the resolution floor is zero — it means **training order is not the
+nuisance variable here**, so the floor must come from somewhere else: a **volume-matched
+control draw spread at LOTO fold size**, read against its SPREAD over multiple draws (§97 —
+one draw returned the opposite verdict on D2). That control **does not exist yet**.
+
+⚠ For scale, `knn_k_sweep`'s **LOSO** control spread for `v_star` is **0.0551** against
+§130.3's **+0.059** effect — it would clear by a hair. ⛔ **But that is a LOSO-fold-size
+control and LOTO trains on ~36 takes, so it is the wrong number too.** Quoting it would be
+§128.9's stale-constant error in a third costume.
+
+⛔ **Until a LOTO-sized control exists, §130.3 is a DIRECTION, not a measurement**, and the
+`v*` result must not be cited in W-TERMINAL-PHASE as support for arm C.
+
+### §130.6 — Scope, unchanged
+
+⛔ **A within-participant result is not a deployment result.** Deployment is a stranger, so
+LOSO remains the operating condition and LOTO is the **CEILING** a per-person model could
+reach. ⛔ It is not licence for per-user enrollment (D2-9 #7) — the body still reaches the
+model through one channel. ⛔ And every number here is **COMMANDED, not executed**: §71/§78
+stand, and the hardware check outranks all of it.

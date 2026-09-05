@@ -1,6 +1,6 @@
-[guard] slot 1 of 14
+[guard] exclusive lock held
 [guard] mem ceiling 4G, swap off, BLAS=1 thread, nice 10
-[guard] free before: 11813 MB available
+[guard] free before: 9040 MB available
 [recut] gate redirected: notes/d3/take_qc.json -> notes/d3/take_qc_recut.json
   D3_P1_Session: 40 takes
   D3_P2_Session: 40 takes
@@ -22,7 +22,7 @@ GATE PASS  worst |Δ| 0.000e+00 over 3200 values
 wrote notes/d3/terminal_apex_recut.json
 
 [recut] wrote notes/d3/terminal_apex_recut.json  (shipped comparator: notes/d3/terminal_apex.json)
-[guard] Elapsed (wall clock) time (h:mm:ss or m:ss): 1:08.19
-[guard] Maximum resident set size (kbytes): 588656
-[guard] free after: 11809 MB available
+[guard] Elapsed (wall clock) time (h:mm:ss or m:ss): 1:08.45
+[guard] Maximum resident set size (kbytes): 568256
+[guard] free after: 9055 MB available
 [guard] exit 0 after 68s

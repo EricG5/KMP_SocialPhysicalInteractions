@@ -50,6 +50,18 @@ EXCLUDED: dict[str, str] = {
     "d3_jerk_filter":         "§128.10 one-off: matched low-pass, verdict was DO NOT FILTER",
     # -- preconditions: run BEFORE the batch, by design, never inside it
     "d3_order_floor_v2":      "§128.9 precondition: measures the floors the batch READS",
+    # -- ⛔ NEEDS ITS OWN HARNESS: d3_recut_rerun patches <module>.load_d3 and
+    #    <module>.OUT, but the lowdata family splits them across TWO modules --
+    #    OUT lives in d3_lowdata_curve, load_d3 in d3_lowdata_cell.  The generic
+    #    driver REFUSES it ("cannot re-cut it safely"), which is correct.
+    #    ⚑ Precedent for the fix: d3_loso_recut.py.  Until that exists the family
+    #    stays on the RETIRED cut and W_LOWDATA_WORK_ORDER.md is bannered
+    #    UNQUOTABLE (§129.5).
+    "d3_lowdata_curve":       "BLOCKED: needs a d3_lowdata_recut.py harness (OUT and load_d3 in different modules)",
+    "d3_lowdata_cross":       "BLOCKED: same lowdata pipeline, same harness gap",
+    "d3_lowdata_read":        "BLOCKED: same lowdata pipeline, same harness gap",
+    "d3_lowdata_stage0":      "BLOCKED: same lowdata pipeline, same harness gap",
+    "d3_lowdata_thin":        "BLOCKED: same lowdata pipeline, same harness gap",
     # -- superseded
     "d3_loso":                "superseded by d3_loso_recut (driver stage 2) on the n=8 pool",
     # -- reports / figures, regenerated in stage 3 or by hand

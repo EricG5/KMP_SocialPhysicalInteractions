@@ -1007,3 +1007,27 @@ re-fit.
 `DONE` matched from a previous run, an exit audit that swept both runs and blamed this
 one for an old failure, and a `pgrep` liveness check that matched its own command line
 and could never exit. STANDING RULE: an append-only log is HISTORY, not STATE.
+
+## 2026-09-05 (cont.) — W-LOTO (§130)
+
+Built `d3_loto.py` (harness over `d3_phase_within`), `d3_loto_floor.py`, and added a
+REACHABILITY GATE to `d3_recut_rerun.py`.
+
+* ⛔ `d3_phase_within` is K=5 folds, NOT leave-one-out. No LOTO existed on D3.
+* ⚑ Smoke test caught `for kf in range(K_FOLDS)` capping the loop at 5 — would have
+  silently dropped 35 of ~40 takes per subject with the artifact looking complete.
+* ⛔ First LOTO run was on the SHIPPED cut (loads *through* another module, so the
+  harness patched a name nothing read). All gates PASSED because G1 compares to
+  `loso_n8.json`, also shipped-cut. Fixed: the harness now counts loader calls and
+  REFUSES + DELETES at zero. Correct run = 48 calls, LOSO row reproduces exactly.
+* RESULT: within participant `v*` +0.0417 vs LOSO −0.0171; `apex_lead_ms` 20.83 vs
+  58.3; `backoff_mm` 1.77 vs 5.91; RMSE 16.16 vs 20.67; jerk@60 128.6 vs 139.8.
+  The §127.20 pair agrees with `v*`, which is §97's predicted direction.
+* ⚑ ORDER FLOOR = 0.0000 on all 11 metrics — CORRECT: `d3_phase_within` uses
+  `input_sorted_gmr_reference` (order-invariant). A passing positive control.
+* ⛔ Which indicts §128.9's application: `d3_order_floor_v2` asserts the
+  order-DEPENDENT builder, but knn_k_sweep / gap_scale_nested / gap_feedback /
+  hold_sweep all use the order-INVARIANT one. §129 read floors from a different
+  estimator. §129.2's verdict re-tested and ROBUST (withdrawn under both).
+* ⛔ NEXT AND BLOCKING: a volume-matched control draw spread AT LOTO FOLD SIZE.
+  Until it exists §130.3 is a direction, not a measurement.

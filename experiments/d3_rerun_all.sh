@@ -63,8 +63,7 @@ d3_gap_feedback_robustness d3_gap_scale d3_abort_battery d3_knn_gap
 d3_gap_input d3_overshoot_closing d3_person_arrival d3_miss_direction
 d3_hold_sweep d3_cross_corpus d3_kmp d3_conj_floor d3_order_dependence
 d3_ref_construction d3_endpoint_decomp d3_contact_velocity d3_prop_face
-d3_closing_latch d3_face_squareness d3_instrument_check d3_contact_annotation
-d3_lowdata_curve d3_lowdata_cell"
+d3_closing_latch d3_face_squareness d3_instrument_check d3_contact_annotation"
 
 run_one() {
   local m="$1" out="notes/d3/${1#d3_}_recut.json"

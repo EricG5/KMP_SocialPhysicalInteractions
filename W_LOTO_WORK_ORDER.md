@@ -27,11 +27,21 @@ it is never quoted without `v_peak` (§92 — a ratio hides the axis it was norm
 
 | script | LOTO | subjects | gap |
 |---|---|---|---|
-| `d3_phase_within.py` | yes | **8/8** | scoped to the phase-input frontier; jerk **single-rate**; **no `apex_lead_ms`/`backoff_mm`** |
+| `d3_phase_within.py` | ⛔ **NO — K=5 cell-stratified folds, not leave-one-out** | 8/8 | trains on ~32 takes, LOTO on ~39; scoped to the phase-input frontier; jerk **60 Hz only**; **no `apex_lead_ms`** |
 | `d3_kmp.py` (W5) | yes | **1** (P2) | one-subject probe |
 | `d3_gap_input.py` | yes | 3, one at a time | declared EXPLORATORY, one subject |
 
-⛔ **No systematic within-participant LOTO on the frozen set exists.** That is this order.
+⛔ **No within-participant LOTO exists on D3 AT ALL** — the nearest thing is K-fold, which is
+a different estimator of a different quantity. That is this order.
+
+⚑ **BUILT 2026-09-05: `experiments/d3_loto.py`**, a HARNESS over `d3_phase_within` rather than a
+new script — it patches exactly three module globals (`cell_folds` → true LOTO, `terminal` →
+adds `apex_lead_ms`, `agg` → surfaces the pair) and reuses that script's already-gated arm
+machinery, including the closed-loop `gap` arms. ⛔ **KNOWN GAP, declared not discovered:
+`d3_phase_within` builds only the 60 Hz window, so jerk in this artifact is 60 Hz ONLY.**
+§115.1 requires both rates; the 240 Hz grid is a follow-up. **Never quote its jerk without
+"@60 Hz" attached** — the field is renamed `jerk_rms_60hz` and `jerk_rms_240hz` is written as
+`null` so no reader can mistake one for the pair.
 
 ---
 

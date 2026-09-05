@@ -1,0 +1,238 @@
+{
+ "test": "D3 W-LOTO \u2014 training-order floor for leave-one-trajectory-out",
+ "status": "MEASUREMENT \u2014 a floor, not a result  |  RE-CUT at the frozen combined force+spatial contact instant",
+ "frozen": {
+  "n_shuffles": 6,
+  "seed": 20260905,
+  "arm": "P0 [sep,closing]",
+  "varies": "the ORDER of training demonstrations ONLY",
+  "read": "against the SPREAD across shuffles, never a single draw (\u00a797)",
+  "scope": "training order ONLY \u2014 not the contact reference, not the frozen cut, not the admission pool",
+  "why_not_loso_floors": "LOSO folds train on ~250 takes, LOTO on ~36; the reference grid is built over the CONCATENATED index, so the floor scales with training size (\u00a797, \u00a7128.9)",
+  "excluded": "k-NN / hold / dist are unfitted or order-invariant and have no order floor by construction"
+ },
+ "floor": {
+  "rmse_approach_mm": {
+   "loader_order": 16.16,
+   "spread": 0.0,
+   "sd": 0.0
+  },
+  "place_mm": {
+   "loader_order": 13.5,
+   "spread": 0.0,
+   "sd": 0.0
+  },
+  "along_mm": {
+   "loader_order": -15.28,
+   "spread": 0.0,
+   "sd": 0.0
+  },
+  "on_face_pct": {
+   "loader_order": 96.2,
+   "spread": 0.0,
+   "sd": 0.0
+  },
+  "arrives_and_on_face_pct": {
+   "loader_order": 41.9,
+   "spread": 0.0,
+   "sd": 0.0
+  },
+  "accept_pct": {
+   "loader_order": 76.2,
+   "spread": 0.0,
+   "sd": 0.0
+  },
+  "never_arrives_rate": {
+   "loader_order": 0.5719,
+   "spread": 0.0,
+   "sd": 0.0
+  },
+  "v_star_mps": {
+   "loader_order": 0.0417,
+   "spread": 0.0,
+   "sd": 0.0
+  },
+  "apex_lead_ms": {
+   "loader_order": 20.83,
+   "spread": 0.0,
+   "sd": 0.0
+  },
+  "backoff_mm": {
+   "loader_order": 1.77,
+   "spread": 0.0,
+   "sd": 0.0
+  },
+  "jerk_rms_60hz": {
+   "loader_order": 128.6,
+   "spread": 0.0,
+   "sd": 0.0
+  }
+ },
+ "runs": [
+  {
+   "n": 320,
+   "rmse_approach_mm": 16.16,
+   "frac_err": 0.317,
+   "on_face_pct": 96.2,
+   "accept_pct": 76.2,
+   "n_accept_scored": 160,
+   "never_arrives_rate": 0.5719,
+   "arrives_and_on_face_pct": 41.9,
+   "place_mm": 13.5,
+   "along_mm": -15.28,
+   "overshoot_over_10mm_pct": 9.4,
+   "overshoot_p90_mm": 8.8,
+   "short_over_10mm_pct": 60.9,
+   "v_star_mps": 0.0417,
+   "v_peak_mps": 0.291,
+   "stalled_pct": 8.4,
+   "retreating_pct": 25.9,
+   "jerk_rms": 128.6,
+   "apex_lead_ms": 20.83,
+   "backoff_mm": 1.77,
+   "jerk_rms_60hz": 128.6,
+   "jerk_rms_240hz": null
+  },
+  {
+   "n": 320,
+   "rmse_approach_mm": 16.16,
+   "frac_err": 0.317,
+   "on_face_pct": 96.2,
+   "accept_pct": 76.2,
+   "n_accept_scored": 160,
+   "never_arrives_rate": 0.5719,
+   "arrives_and_on_face_pct": 41.9,
+   "place_mm": 13.5,
+   "along_mm": -15.28,
+   "overshoot_over_10mm_pct": 9.4,
+   "overshoot_p90_mm": 8.8,
+   "short_over_10mm_pct": 60.9,
+   "v_star_mps": 0.0417,
+   "v_peak_mps": 0.291,
+   "stalled_pct": 8.4,
+   "retreating_pct": 25.9,
+   "jerk_rms": 128.6,
+   "apex_lead_ms": 20.83,
+   "backoff_mm": 1.77,
+   "jerk_rms_60hz": 128.6,
+   "jerk_rms_240hz": null
+  },
+  {
+   "n": 320,
+   "rmse_approach_mm": 16.16,
+   "frac_err": 0.317,
+   "on_face_pct": 96.2,
+   "accept_pct": 76.2,
+   "n_accept_scored": 160,
+   "never_arrives_rate": 0.5719,
+   "arrives_and_on_face_pct": 41.9,
+   "place_mm": 13.5,
+   "along_mm": -15.28,
+   "overshoot_over_10mm_pct": 9.4,
+   "overshoot_p90_mm": 8.8,
+   "short_over_10mm_pct": 60.9,
+   "v_star_mps": 0.0417,
+   "v_peak_mps": 0.291,
+   "stalled_pct": 8.4,
+   "retreating_pct": 25.9,
+   "jerk_rms": 128.6,
+   "apex_lead_ms": 20.83,
+   "backoff_mm": 1.77,
+   "jerk_rms_60hz": 128.6,
+   "jerk_rms_240hz": null
+  },
+  {
+   "n": 320,
+   "rmse_approach_mm": 16.16,
+   "frac_err": 0.317,
+   "on_face_pct": 96.2,
+   "accept_pct": 76.2,
+   "n_accept_scored": 160,
+   "never_arrives_rate": 0.5719,
+   "arrives_and_on_face_pct": 41.9,
+   "place_mm": 13.5,
+   "along_mm": -15.28,
+   "overshoot_over_10mm_pct": 9.4,
+   "overshoot_p90_mm": 8.8,
+   "short_over_10mm_pct": 60.9,
+   "v_star_mps": 0.0417,
+   "v_peak_mps": 0.291,
+   "stalled_pct": 8.4,
+   "retreating_pct": 25.9,
+   "jerk_rms": 128.6,
+   "apex_lead_ms": 20.83,
+   "backoff_mm": 1.77,
+   "jerk_rms_60hz": 128.6,
+   "jerk_rms_240hz": null
+  },
+  {
+   "n": 320,
+   "rmse_approach_mm": 16.16,
+   "frac_err": 0.317,
+   "on_face_pct": 96.2,
+   "accept_pct": 76.2,
+   "n_accept_scored": 160,
+   "never_arrives_rate": 0.5719,
+   "arrives_and_on_face_pct": 41.9,
+   "place_mm": 13.5,
+   "along_mm": -15.28,
+   "overshoot_over_10mm_pct": 9.4,
+   "overshoot_p90_mm": 8.8,
+   "short_over_10mm_pct": 60.9,
+   "v_star_mps": 0.0417,
+   "v_peak_mps": 0.291,
+   "stalled_pct": 8.4,
+   "retreating_pct": 25.9,
+   "jerk_rms": 128.6,
+   "apex_lead_ms": 20.83,
+   "backoff_mm": 1.77,
+   "jerk_rms_60hz": 128.6,
+   "jerk_rms_240hz": null
+  },
+  {
+   "n": 320,
+   "rmse_approach_mm": 16.16,
+   "frac_err": 0.317,
+   "on_face_pct": 96.2,
+   "accept_pct": 76.2,
+   "n_accept_scored": 160,
+   "never_arrives_rate": 0.5719,
+   "arrives_and_on_face_pct": 41.9,
+   "place_mm": 13.5,
+   "along_mm": -15.28,
+   "overshoot_over_10mm_pct": 9.4,
+   "overshoot_p90_mm": 8.8,
+   "short_over_10mm_pct": 60.9,
+   "v_star_mps": 0.0417,
+   "v_peak_mps": 0.291,
+   "stalled_pct": 8.4,
+   "retreating_pct": 25.9,
+   "jerk_rms": 128.6,
+   "apex_lead_ms": 20.83,
+   "backoff_mm": 1.77,
+   "jerk_rms_60hz": 128.6,
+   "jerk_rms_240hz": null
+  }
+ ],
+ "cut": {
+  "instrument": "experiments/d3_contact_cut.py",
+  "frozen": {
+   "rule": "t_contact = min(t_FT_rate_onset, t_fist_deepest), gated on an F/T impulse > 8 N",
+   "ft_threshold_n": 8.0,
+   "ft_source": "export README \u00a70 (280/280 non-A, 0/28 aborts)",
+   "axis": "demonstrated prop +z at the SHIPPED t*; the fist closes along -n",
+   "min_frames": 3,
+   "frozen_on": "2026-09-04",
+   "gates": {
+    "G2_fist_closing_pct": 100.0,
+    "G3_ee_backoff_pct": 0.0,
+    "G4_truncation_p90_mm": 5.0,
+    "G5_sep_band_mm": [
+     50.0,
+     90.0
+    ]
+   }
+  },
+  "shipped_comparator": "notes/d3/loto_floor.json"
+ }
+}

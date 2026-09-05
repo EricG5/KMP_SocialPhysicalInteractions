@@ -64,7 +64,20 @@ REDIRECT = {"notes/d3/endpoint_decomp_n8.json":
             "notes/d3/phase_eval.json": "notes/d3/phase_eval_recut.json"}
 
 
+# ⛑ REACHABILITY COUNTER (added 2026-09-05).  See the REACHABILITY GATE below:
+# presence of a ``load_d3`` attribute does NOT mean the module reads it.
+_LOAD_CALLS = [0]
+
+
+# ⛔ Modules that legitimately NEVER call load_d3 because they run entirely off
+# a cached artifact.  Each needs a reason; ⛔ never add one to silence the gate.
+CACHE_ONLY = {
+    "d3_terminal_apex": "runs off contact_velocity_d3_recut.json, no fit",
+}
+
+
 def _patched_load(subject, *a, **k):
+    _LOAD_CALLS[0] += 1
     return recut(*_load(subject, *a, **k))
 
 
@@ -105,6 +118,36 @@ def main() -> int:
         rc = mod.main()
     finally:
         builtins.open = real_open
+
+    # ------------------------------------------------- REACHABILITY GATE --
+    # ⛑ WHY (2026-09-05).  The pre-flight check above tests only that the module
+    # HAS a ``load_d3`` attribute -- not that it READS it.  A module that gets
+    # its data indirectly (e.g. through another module) passes that check, gets
+    # a name patched that nothing consumes, and runs on the SHIPPED cut while
+    # reporting success.
+    # ⛔ THAT HAPPENED: ``d3_loto`` produced v_star POSITIVE (+0.020) where the
+    # re-cut gives NEGATIVE, and arr^face 76.6 % against the re-cut table's
+    # 39.4 %.  Every gate PASSED, because the reproduction gate compared against
+    # ``loso_n8.json`` -- which is ALSO on the shipped cut.  A green gate on the
+    # wrong data.
+    # ⚑ Leakage of un-re-cut trials changes the admission pool and flatters every
+    # arm, so this is refused, not warned about.
+    if _LOAD_CALLS[0] == 0 and name not in CACHE_ONLY:
+        print(f"\n[recut] ⛔ REFUSED: {name} never called the re-cutting loader "
+              f"({_LOAD_CALLS[0]} calls).\n"
+              f"         Its data did NOT come through d3_contact_cut.recut, so "
+              f"the artifact would be on the SHIPPED cut.\n"
+              f"         Fix the module to read a module-level `load_d3`, or "
+              f"declare it in CACHE_ONLY with a reason.")
+        if Path(mod.OUT).exists():
+            Path(mod.OUT).unlink()
+            print(f"         removed {mod.OUT} so it cannot be quoted.")
+        return 3
+    if name in CACHE_ONLY and _LOAD_CALLS[0] == 0:
+        print(f"[recut] {name}: 0 loader calls, DECLARED cache-only "
+              f"({CACHE_ONLY[name]})")
+    else:
+        print(f"[recut] reachability OK: {_LOAD_CALLS[0]} re-cut loader calls")
 
     if Path(mod.OUT).exists():
         doc = json.loads(Path(mod.OUT).read_text())
