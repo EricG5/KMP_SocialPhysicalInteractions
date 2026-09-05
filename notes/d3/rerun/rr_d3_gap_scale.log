@@ -1,6 +1,6 @@
-[guard] slot 9 of 14
+[guard] slot 10 of 14
 [guard] mem ceiling 4G, swap off, BLAS=1 thread, nice 10
-[guard] free before: 11740 MB available
+[guard] free before: 8519 MB available
 [recut] gate redirected: notes/d3/take_qc.json -> notes/d3/take_qc_recut.json
   gap x0.25 done
   gap x0.5 done
@@ -19,7 +19,7 @@ gap x4           42.2%   87.8%   0.541   23.04   17.46  -19.36   0.0017   1.00  
 wrote notes/d3/gap_scale_recut.json
 
 [recut] wrote notes/d3/gap_scale_recut.json  (shipped comparator: notes/d3/gap_scale.json)
-[guard] Elapsed (wall clock) time (h:mm:ss or m:ss): 15:21.55
-[guard] Maximum resident set size (kbytes): 606992
-[guard] free after: 5896 MB available
-[guard] exit 0 after 921s
+[guard] Elapsed (wall clock) time (h:mm:ss or m:ss): 15:18.22
+[guard] Maximum resident set size (kbytes): 581948
+[guard] free after: 2259 MB available
+[guard] exit 0 after 919s

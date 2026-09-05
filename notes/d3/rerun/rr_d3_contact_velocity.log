@@ -1,6 +1,6 @@
 [guard] slot 14 of 14
 [guard] mem ceiling 4G, swap off, BLAS=1 thread, nice 10
-[guard] free before: 4858 MB available
+[guard] free before: 1900 MB available
 [recut] gate redirected: notes/d3/take_qc.json -> notes/d3/take_qc_recut.json
 [recut] gate redirected: notes/d3/endpoint_decomp_n8.json -> notes/d3/endpoint_decomp_n8_recut.json
 
@@ -46,7 +46,7 @@ D2 (§92): demo v_star 0.16, kmp 0.009, stalled 50.0 %, retreating 42.0 %
 wrote notes/d3/contact_velocity_d3_recut.json
 
 [recut] wrote notes/d3/contact_velocity_d3_recut.json  (shipped comparator: notes/d3/contact_velocity_d3.json)
-[guard] Elapsed (wall clock) time (h:mm:ss or m:ss): 5:09.59
-[guard] Maximum resident set size (kbytes): 588360
-[guard] free after: 4731 MB available
-[guard] exit 0 after 309s
+[guard] Elapsed (wall clock) time (h:mm:ss or m:ss): 5:02.28
+[guard] Maximum resident set size (kbytes): 585012
+[guard] free after: 1948 MB available
+[guard] exit 0 after 303s

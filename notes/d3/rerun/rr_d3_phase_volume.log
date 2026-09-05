@@ -1,6 +1,6 @@
-[guard] slot 6 of 14
+[guard] slot 7 of 14
 [guard] mem ceiling 4G, swap off, BLAS=1 thread, nice 10
-[guard] free before: 11744 MB available
+[guard] free before: 8527 MB available
 [recut] gate redirected: notes/d3/take_qc.json -> notes/d3/take_qc_recut.json
   P1: P0  10.0 (sd 10.2)   gap  11.2 (sd 12.3)   Δ  +1.2
   P2: P0  76.2 (sd  4.1)   gap  76.2 (sd  3.8)   Δ  +0.0
@@ -18,7 +18,7 @@ mean Δ (volume-matched, 30 takes) = +0.08 pts   draw sd 8.85   improved 4/8
 wrote notes/d3/phase_volume_recut.json
 
 [recut] wrote notes/d3/phase_volume_recut.json  (shipped comparator: notes/d3/phase_volume.json)
-[guard] Elapsed (wall clock) time (h:mm:ss or m:ss): 19:00.04
-[guard] Maximum resident set size (kbytes): 606676
-[guard] free after: 8056 MB available
-[guard] exit 0 after 1140s
+[guard] Elapsed (wall clock) time (h:mm:ss or m:ss): 19:01.51
+[guard] Maximum resident set size (kbytes): 580488
+[guard] free after: 5878 MB available
+[guard] exit 0 after 1142s

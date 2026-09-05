@@ -63,7 +63,8 @@ d3_gap_feedback_robustness d3_gap_scale d3_abort_battery d3_knn_gap
 d3_gap_input d3_overshoot_closing d3_person_arrival d3_miss_direction
 d3_hold_sweep d3_cross_corpus d3_kmp d3_conj_floor d3_order_dependence
 d3_ref_construction d3_endpoint_decomp d3_contact_velocity d3_prop_face
-d3_closing_latch d3_face_squareness d3_instrument_check d3_contact_annotation"
+d3_closing_latch d3_face_squareness d3_instrument_check d3_contact_annotation
+d3_lowdata_curve d3_lowdata_cell"
 
 run_one() {
   local m="$1" out="notes/d3/${1#d3_}_recut.json"
@@ -89,6 +90,19 @@ experiments/run_guarded.sh --mem 4G --slots "$SLOTS" \
   python3 experiments/d3_loso_recut.py > "$LOGDIR/rr_d3_loso_n8.log" 2>&1
 echo "RERUN d3_loso_n8_REFIT rc=$? $(( $(date +%s) - t0 ))s" | tee -a "$LOG"
 
+# ---- stage 2b: artifacts that DEPEND on stage 1 / stage 2 outputs and so
+# ---- CANNOT run inside the parallel block (§129.5 / §127.17 ordering hazard).
+# ----   d3_terminal_apex     reads contact_velocity_d3_recut.json  (stage 1)
+# ----   d3_contact_envelope  reads loso_n8_recut.json              (stage 2)
+# ---- ⛔ Run inside stage 1 they would silently read the PREVIOUS run's file.
+echo "=== stage 2b: dependent artifacts ===" | tee -a "$LOG"
+for m in d3_terminal_apex d3_contact_envelope; do
+  t0=$(date +%s)
+  experiments/run_guarded.sh --mem 4G --slots "$SLOTS" \
+    python3 experiments/d3_recut_rerun.py "$m" > "$LOGDIR/rr_$m.log" 2>&1
+  echo "RERUN $m rc=$? $(( $(date +%s) - t0 ))s" | tee -a "$LOG"
+done
+
 # ---- stage 3: the figures, from the final pool.
 echo "=== stage 3: figures ===" | tee -a "$LOG"
 python3 experiments/d3_commit_frame_interactive.py >> "$LOG" 2>&1
@@ -96,5 +110,7 @@ python3 experiments/d3_trajectory_figure.py        >> "$LOG" 2>&1
 
 # ---- stage 4: gates.  READ THESE -- a green batch is not a correct batch.
 echo "=== stage 4: GATES ===" | tee -a "$LOG"
+python3 experiments/d3_rerun_coverage.py 2>&1 | tee -a "$LOG"
+echo "COVERAGE rc=$?" | tee -a "$LOG"
 python3 experiments/d3_rerun_gates.py 2>&1 | tee -a "$LOG"
 echo "DONE $(date -Is)" | tee -a "$LOG"

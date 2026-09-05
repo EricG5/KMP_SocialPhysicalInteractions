@@ -72181,8 +72181,12 @@
  "span": {
   "on_face_pct": 2.81,
   "rmse_mm": 1.52,
-  "floor_on_face_pct": 4.8,
-  "floor_rmse_mm": 4.43,
+  "floor_on_face_pct": 5.0,
+  "floor_rmse_mm": 8.2875,
+  "floor_source": {
+   "on_face_pct": "order_floor_v2_recut.json",
+   "rmse_approach_mm": "order_floor_v2_recut.json"
+  },
   "resolved": false,
   "reading": "if `resolved` is false the ladder is INSIDE the order floor and the honest answer is 'still unresolved, keep 10 Hz' (\u00a7100.5)"
  },

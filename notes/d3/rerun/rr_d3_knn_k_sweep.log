@@ -1,6 +1,6 @@
-[guard] slot 1 of 14
+[guard] slot 4 of 14
 [guard] mem ceiling 4G, swap off, BLAS=1 thread, nice 10
-[guard] free before: 11803 MB available
+[guard] free before: 8533 MB available
 [recut] gate redirected: notes/d3/take_qc.json -> notes/d3/take_qc_recut.json
   P1: 258 takes, 47510 frames, 11 k values, 40 test takes
   P2: 253 takes, 45432 frames, 11 k values, 40 test takes
@@ -45,19 +45,21 @@ knn k=12800                      0.276   27.5%   21.56   24.59   77.2%  0.662   
 knn k=N_train (global mean)          —    5.6%   35.06   35.34   68.4%  0.934      0.0       0.0  -0.0000  -58.65
 
 ⚑ NEW FLOORS (8 volume-matched draws, §97): jerk@60Hz 47.8   jerk@240Hz 1306.3   v* 0.0551
-   (accuracy floors, §105.2: arr^face 3.59 pts, place 3.45 mm)
+   (accuracy floors, §105.2: arr^face 8.33 pts, place 3.599 mm)
 
 --- matched set [two_sided] ---
-  matched k: ['knn k=25', 'knn k=50', 'knn k=100', 'knn k=200']
-  beats P0 on jerk @60hz beyond the floor: (none)
-  beats P0 on jerk @240hz beyond the floor: (none)
-  BRANCH B1 — smoothness SURVIVES — writable only WITH THE GRID ATTACHED, never as 'smoother than a k-NN' unqualified
+  matched k: ['knn k=25', 'knn k=50', 'knn k=100', 'knn k=200', 'knn k=400', 'knn k=800', 'knn k=3200', 'knn k=6400']
+  beats P0 on jerk @60hz beyond the floor: ['knn k=3200', 'knn k=6400']
+  beats P0 on jerk @240hz beyond the floor: ['knn k=3200', 'knn k=6400']
+  BRANCH B2 — ⛔ smoothness claim WITHDRAWN on D3 — a matched-accuracy k is smoother at BOTH rates. The estimator's case reduces to §110's narrow support self-report.
+  smoothest matched: knn k=6400
 
 --- matched set [one_sided] ---
-  matched k: ['knn k=10', 'knn k=25', 'knn k=50', 'knn k=100', 'knn k=200']
-  beats P0 on jerk @60hz beyond the floor: (none)
-  beats P0 on jerk @240hz beyond the floor: (none)
-  BRANCH B1 — smoothness SURVIVES — writable only WITH THE GRID ATTACHED, never as 'smoother than a k-NN' unqualified
+  matched k: ['knn k=10', 'knn k=25', 'knn k=50', 'knn k=100', 'knn k=200', 'knn k=400', 'knn k=800', 'knn k=3200', 'knn k=6400']
+  beats P0 on jerk @60hz beyond the floor: ['knn k=3200', 'knn k=6400']
+  beats P0 on jerk @240hz beyond the floor: ['knn k=3200', 'knn k=6400']
+  BRANCH B2 — ⛔ smoothness claim WITHDRAWN on D3 — a matched-accuracy k is smoother at BOTH rates. The estimator's case reduces to §110's narrow support self-report.
+  smoothest matched: knn k=6400
 
 --- §91: the gate applied to the k-NN (phase_eval does NOT) ---
   worst jerk@60Hz shift from gating the k-NN: 0.40  (floor 47.8)
@@ -82,7 +84,7 @@ wrote notes/d3/knn_k_sweep_recut.json
 ⛔ COMMANDED, not executed (§78, §115.2).
 
 [recut] wrote notes/d3/knn_k_sweep_recut.json  (shipped comparator: notes/d3/knn_k_sweep.json)
-[guard] Elapsed (wall clock) time (h:mm:ss or m:ss): 13:43.23
-[guard] Maximum resident set size (kbytes): 609436
-[guard] free after: 11823 MB available
-[guard] exit 0 after 823s
+[guard] Elapsed (wall clock) time (h:mm:ss or m:ss): 22:51.23
+[guard] Maximum resident set size (kbytes): 575428
+[guard] free after: 7433 MB available
+[guard] exit 0 after 1372s

@@ -1,6 +1,6 @@
-[guard] slot 13 of 14
+[guard] slot 12 of 14
 [guard] mem ceiling 4G, swap off, BLAS=1 thread, nice 10
-[guard] free before: 11728 MB available
+[guard] free before: 8506 MB available
 [recut] gate redirected: notes/d3/take_qc.json -> notes/d3/take_qc_recut.json
 fitting 8 folds x 3 arms ...
   P1: 258 train, 40 test
@@ -50,7 +50,7 @@ wrote notes/d3/gap_feedback_recut.json
 ⛔ W-F narrows the hardware question; it does NOT answer it (§78, §115.2). Checks 1 and 2 still need the arm.
 
 [recut] wrote notes/d3/gap_feedback_recut.json  (shipped comparator: notes/d3/gap_feedback.json)
-[guard] Elapsed (wall clock) time (h:mm:ss or m:ss): 46:55.44
-[guard] Maximum resident set size (kbytes): 606832
-[guard] free after: 11305 MB available
-[guard] exit 0 after 2815s
+[guard] Elapsed (wall clock) time (h:mm:ss or m:ss): 49:21.76
+[guard] Maximum resident set size (kbytes): 581524
+[guard] free after: 8516 MB available
+[guard] exit 0 after 2962s

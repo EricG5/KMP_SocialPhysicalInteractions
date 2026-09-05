@@ -1,6 +1,6 @@
-[guard] slot 1 of 14
+[guard] slot 2 of 14
 [guard] mem ceiling 4G, swap off, BLAS=1 thread, nice 10
-[guard] free before: 5683 MB available
+[guard] free before: 2492 MB available
 /home/eric/.local/lib/python3.10/site-packages/numpy/core/fromnumeric.py:3504: RuntimeWarning: Mean of empty slice.
   return _methods._mean(a, axis=axis, dtype=dtype,
 /home/eric/.local/lib/python3.10/site-packages/numpy/core/_methods.py:129: RuntimeWarning: invalid value encountered in scalar divide
@@ -16,7 +16,7 @@ dist                         20.9     0.427         31.3     74.3     -3.9
 wrote notes/d3/kmp_w5_recut.json
 
 [recut] wrote notes/d3/kmp_w5_recut.json  (shipped comparator: notes/d3/kmp_w5.json)
-[guard] Elapsed (wall clock) time (h:mm:ss or m:ss): 1:56.27
-[guard] Maximum resident set size (kbytes): 478324
-[guard] free after: 4691 MB available
-[guard] exit 0 after 117s
+[guard] Elapsed (wall clock) time (h:mm:ss or m:ss): 1:52.15
+[guard] Maximum resident set size (kbytes): 476616
+[guard] free after: 1370 MB available
+[guard] exit 0 after 112s

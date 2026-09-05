@@ -1,6 +1,6 @@
-[guard] slot 2 of 14
+[guard] slot 13 of 14
 [guard] mem ceiling 4G, swap off, BLAS=1 thread, nice 10
-[guard] free before: 6284 MB available
+[guard] free before: 2923 MB available
 [recut] gate redirected: notes/d3/take_qc.json -> notes/d3/take_qc_recut.json
   P1 n=40 kmp 95.0
   P2 n=40 kmp 100.0
@@ -30,7 +30,7 @@ taller face (half-height mm) ->  25  30  35  40  45
 wrote notes/d3/miss_direction_recut.json
 
 [recut] wrote notes/d3/miss_direction_recut.json  (shipped comparator: notes/d3/miss_direction.json)
-[guard] Elapsed (wall clock) time (h:mm:ss or m:ss): 3:47.68
-[guard] Maximum resident set size (kbytes): 600776
-[guard] free after: 4732 MB available
-[guard] exit 0 after 228s
+[guard] Elapsed (wall clock) time (h:mm:ss or m:ss): 4:11.09
+[guard] Maximum resident set size (kbytes): 598248
+[guard] free after: 1741 MB available
+[guard] exit 0 after 251s

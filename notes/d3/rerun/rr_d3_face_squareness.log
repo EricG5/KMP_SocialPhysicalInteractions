@@ -1,6 +1,6 @@
-[guard] slot 2 of 14
+[guard] slot 14 of 14
 [guard] mem ceiling 4G, swap off, BLAS=1 thread, nice 10
-[guard] free before: 4854 MB available
+[guard] free before: 1867 MB available
 
 === contacts  (n=320)
   pooled: gap = +4.09 -0.2142·vert +0.3244·lat   R² 0.140  resid sd 10.01 mm
@@ -30,7 +30,7 @@
 wrote notes/d3/face_squareness_recut.json
 
 [recut] wrote notes/d3/face_squareness_recut.json  (shipped comparator: notes/d3/face_squareness.json)
-[guard] Elapsed (wall clock) time (h:mm:ss or m:ss): 0:28.54
-[guard] Maximum resident set size (kbytes): 495840
-[guard] free after: 4857 MB available
-[guard] exit 0 after 29s
+[guard] Elapsed (wall clock) time (h:mm:ss or m:ss): 0:27.19
+[guard] Maximum resident set size (kbytes): 494532
+[guard] free after: 1871 MB available
+[guard] exit 0 after 27s

@@ -1,6 +1,6 @@
 [guard] exclusive lock held
 [guard] mem ceiling 4G, swap off, BLAS=1 thread, nice 10
-[guard] free before: 11803 MB available
+[guard] free before: 8542 MB available
 admitted 309/352 — rejected 12.2 % all takes; 13.1 % on the 320 BUMP takes (D2, no abort cell: 11.4 %)
 
 per gate:
@@ -26,7 +26,7 @@ contact-gate reference sensitivity: 28 fail under latch, 51 under demo-LOO, 63 t
 wrote notes/d3/take_qc_recut.json
 
 [recut] wrote notes/d3/take_qc_recut.json  (shipped comparator: notes/d3/take_qc.json)
-[guard] Elapsed (wall clock) time (h:mm:ss or m:ss): 0:17.70
-[guard] Maximum resident set size (kbytes): 518628
-[guard] free after: 11772 MB available
-[guard] exit 0 after 18s
+[guard] Elapsed (wall clock) time (h:mm:ss or m:ss): 0:16.88
+[guard] Maximum resident set size (kbytes): 518104
+[guard] free after: 8558 MB available
+[guard] exit 0 after 17s

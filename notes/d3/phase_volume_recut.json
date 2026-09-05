@@ -465,7 +465,8 @@
   "mean_within_fold_draw_sd_pts": 8.85,
   "reference_full_volume_delta_pts": 3.4,
   "reference_full_volume_source": "notes/d3/phase_input_recut.json",
-  "reference_within_subject_delta_pts": 0.62,
+  "reference_within_subject_delta_pts": 4.82,
+  "reference_within_subject_source": "conj_floor.json",
   "reading": "If mean_delta_pts is comfortably ABOVE the draw spread, the channel is learnable at 30 takes and the within-subject null is NOT a volume artifact -> TRANSFER confirmed. If it collapses toward the within-subject delta (0.62), the LOSO gain is a VOLUME effect and W-P1's reading is WITHDRAWN."
  },
  "cut": {

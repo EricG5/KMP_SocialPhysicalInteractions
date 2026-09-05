@@ -1,5 +1,13 @@
 # W-LOWDATA — does the KMP earn its place when demonstrations are SCARCE?
 
+> ⛔ **UNQUOTABLE AS IT STANDS (added 2026-09-05, §129.5).** `d3_lowdata_curve` and
+> `d3_lowdata_cell` are **absent from `experiments/d3_rerun_all.sh`'s `SCRIPTS` list** and were
+> **never re-run**. Their artifacts are dated **1 September** — before the contact re-cut
+> (§127) and before the re-measured order floors (§128.9). ⚑ The re-cut moves the
+> demonstration's `v*` from **+0.145 to +0.234** and drives both models **negative**, so every
+> conclusion below rests on a **retired cut AND stale floors**. **This family needs its own
+> re-run before anything in it is cited.**
+
 > **STATUS: RUN AND CLOSED 2026-09-01. Results in `kmp_development.md` §120 (Arm A) and §121
 > (Arms C1/C2).** Arm B as specified in §2.2 was **superseded by Arm C**, which asks the same
 > within-person question at 3–18 takes instead of 4–27 and adds the cross-person extreme-scarcity

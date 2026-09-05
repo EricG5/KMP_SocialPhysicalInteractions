@@ -1,6 +1,6 @@
-[guard] slot 12 of 14
+[guard] slot 2 of 14
 [guard] mem ceiling 4G, swap off, BLAS=1 thread, nice 10
-[guard] free before: 5145 MB available
+[guard] free before: 1370 MB available
 [recut] gate redirected: notes/d3/take_qc.json -> notes/d3/take_qc_recut.json
 P1 (tr 258 te 42)  rmse_approach_mm: spread 2.102  on_face_pct: spread 7.200  cov_median: spread 0.079  never_arrives_rate: spread 4.000
 P2 (tr 253 te 41)  rmse_approach_mm: spread 1.092  on_face_pct: spread 2.500  cov_median: spread 0.688  never_arrives_rate: spread 5.263
@@ -19,7 +19,7 @@ resolution floor (max spread across folds):
 wrote notes/d3/order_dependence_n8_recut.json
 
 [recut] wrote notes/d3/order_dependence_n8_recut.json  (shipped comparator: notes/d3/order_dependence_n8.json)
-[guard] Elapsed (wall clock) time (h:mm:ss or m:ss): 17:39.65
-[guard] Maximum resident set size (kbytes): 599256
-[guard] free after: 9790 MB available
-[guard] exit 0 after 1060s
+[guard] Elapsed (wall clock) time (h:mm:ss or m:ss): 17:50.79
+[guard] Maximum resident set size (kbytes): 598240
+[guard] free after: 6924 MB available
+[guard] exit 0 after 1071s

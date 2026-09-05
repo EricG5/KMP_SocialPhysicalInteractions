@@ -265,8 +265,20 @@ it.**
 
 * ⛔ `hold_drift_mm` (creep) — **non-discriminating**. Gated, every arm is **0.00** (§91).
 * ⛔ launch timing — gated, the **k-NN is better** (−25.0 vs −33.3 ms) (§91).
-* ⚠️ smoothness — survives only as a **direction**. Swept over the same `k` grid, `k=2000` is
-  **11 % smoother for +0.08 mm** of RMSE, inside the 0.5 mm noise floor (§91).
+* ⛔ smoothness — **WITHDRAWN ON D3 (§129.2), not merely narrowed.** The D2 reading below is
+  retained for provenance: on D2 it survived as a *direction* only (swept over the same `k`
+  grid, `k=2000` is **11 % smoother for +0.08 mm** of RMSE, inside the 0.5 mm noise floor,
+  §91). ⚑ **On D3 it does not survive at all.** Once `arr∧face`'s order floor is measured
+  properly (3.59 → **8.33 pts**, §128.9), `knn k=6400` enters the pre-registered
+  matched-accuracy set and is smoother than the KMP at **both** rates — **62.1 vs 139.8**
+  @60 Hz and **1845.3 vs 5824.2** @240 Hz, two arms clearing it (k=3200, 6400).
+  ⚑ **A LARGER floor is what withdrew the claim** — admitting more uncertainty about
+  accuracy admitted a far smoother arm. ⚠ **Quote it with the on-face column attached:** the
+  criterion excludes `on-face %`, where k=6400 is **80.9 vs 95.3**, 14.4 pts and ~2.9× its
+  own floor — resolvably worse. "Matched accuracy" is criterion-dependent (§94, §90.6).
+  ⛔ **Consequence: contribution 3 rests on §110's narrow support self-report ALONE.**
+  The demonstration remains far smoother than every arm (24.2 / 828.9) — the honest framing
+  is *both estimators are rough and one is less so*, never *the KMP is smooth*.
 * ⛔ "the learned KMP beats non-learned alternatives" — it beats `dist`, and `dist` is
   **near-optimal for its class** (within 0.6 % of the irreducible 1-D bound, §68), so the margin
   measures *what a scalar-keyed lookup cannot do*, not what learning buys.

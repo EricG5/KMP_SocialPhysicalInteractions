@@ -1,6 +1,6 @@
-[guard] slot 10 of 14
+[guard] slot 13 of 14
 [guard] mem ceiling 4G, swap off, BLAS=1 thread, nice 10
-[guard] free before: 11734 MB available
+[guard] free before: 8507 MB available
 [recut] gate redirected: notes/d3/take_qc.json -> notes/d3/take_qc_recut.json
 [resume] ablation loaded from notes/d3/abort_battery_recut.json
 [resume] safety loaded from notes/d3/abort_battery_recut.json
@@ -24,7 +24,7 @@
 wrote notes/d3/abort_battery_recut.json
 
 [recut] wrote notes/d3/abort_battery_recut.json  (shipped comparator: notes/d3/abort_battery.json)
-[guard] Elapsed (wall clock) time (h:mm:ss or m:ss): 0:59.99
-[guard] Maximum resident set size (kbytes): 601176
-[guard] free after: 5280 MB available
-[guard] exit 0 after 60s
+[guard] Elapsed (wall clock) time (h:mm:ss or m:ss): 1:02.08
+[guard] Maximum resident set size (kbytes): 574444
+[guard] free after: 2642 MB available
+[guard] exit 0 after 62s

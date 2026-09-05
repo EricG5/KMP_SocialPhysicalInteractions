@@ -49,11 +49,17 @@
    "never_arrives_rate"
   ],
   "floors": {
-   "arr_face_pts": 3.59,
-   "arr_face_pts_per_fold": 19.05,
-   "place_mm": 3.45,
-   "jerk": 210.2,
-   "v_star": 0.0517
+   "arr_face_pts": 8.33,
+   "arr_face_pts_per_fold": 16.67,
+   "place_mm": 3.599,
+   "jerk": 70.2808,
+   "v_star": 0.0967,
+   "_source": {
+    "arr_face_pts": "conj_floor_recut.json",
+    "place_mm": "order_floor_v2_recut.json",
+    "jerk60": "order_floor_v2_recut.json",
+    "v_star": "order_floor_v2_recut.json"
+   }
   },
   "floor_note": "a per-fold floor and a pooled floor are DIFFERENT quantities (\u00a7117.1) \u2014 never read one against the other",
   "paired": "every comparison paired, read against the spread OF THE PAIRING (\u00a7120.3), not against per-arm nulls",

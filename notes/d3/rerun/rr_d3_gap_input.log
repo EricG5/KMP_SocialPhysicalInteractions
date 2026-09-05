@@ -1,6 +1,6 @@
-[guard] slot 12 of 14
+[guard] slot 11 of 14
 [guard] mem ceiling 4G, swap off, BLAS=1 thread, nice 10
-[guard] free before: 11729 MB available
+[guard] free before: 8511 MB available
   take 1/44 (seg 0, cell Z)
   take 2/44 (seg 1, cell X-vert)
   take 3/44 (seg 2, cell P)
@@ -58,7 +58,7 @@ hold                                    -0.0000   0.0000  100.0%    0.0%   55.24
 wrote notes/d3/gap_input_P8.json
 
 [recut] wrote notes/d3/gap_input_recut.json  (shipped comparator: notes/d3/gap_input.json)
-[guard] Elapsed (wall clock) time (h:mm:ss or m:ss): 2:25.24
-[guard] Maximum resident set size (kbytes): 412032
-[guard] free after: 5146 MB available
-[guard] exit 0 after 145s
+[guard] Elapsed (wall clock) time (h:mm:ss or m:ss): 2:27.03
+[guard] Maximum resident set size (kbytes): 398244
+[guard] free after: 1859 MB available
+[guard] exit 0 after 147s

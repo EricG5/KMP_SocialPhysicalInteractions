@@ -1,6 +1,6 @@
 [guard] slot 14 of 14
 [guard] mem ceiling 4G, swap off, BLAS=1 thread, nice 10
-[guard] free before: 11725 MB available
+[guard] free before: 8500 MB available
 [recut] gate redirected: notes/d3/take_qc.json -> notes/d3/take_qc_recut.json
   P1: 258 train, 40 test
   P2: 253 train, 40 test
@@ -35,7 +35,7 @@ wrote notes/d3/overshoot_closing_recut.json
 ⛔ COMMANDED, not executed (§78, §115.2).
 
 [recut] wrote notes/d3/overshoot_closing_recut.json  (shipped comparator: notes/d3/overshoot_closing.json)
-[guard] Elapsed (wall clock) time (h:mm:ss or m:ss): 5:37.65
-[guard] Maximum resident set size (kbytes): 703880
-[guard] free after: 4859 MB available
-[guard] exit 0 after 337s
+[guard] Elapsed (wall clock) time (h:mm:ss or m:ss): 5:39.04
+[guard] Maximum resident set size (kbytes): 677152
+[guard] free after: 1887 MB available
+[guard] exit 0 after 339s

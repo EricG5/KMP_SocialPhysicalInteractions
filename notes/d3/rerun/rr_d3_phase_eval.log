@@ -1,6 +1,6 @@
-[guard] slot 7 of 14
+[guard] slot 6 of 14
 [guard] mem ceiling 4G, swap off, BLAS=1 thread, nice 10
-[guard] free before: 11743 MB available
+[guard] free before: 8530 MB available
 [recut] gate redirected: notes/d3/take_qc.json -> notes/d3/take_qc_recut.json
 
 === reference builder: invariant ===
@@ -48,7 +48,7 @@ knn k=100          22.23   93.1%   73.1%   38.4%  0.600  16.46  -17.58    6.6%  
 wrote notes/d3/phase_eval_recut.json
 
 [recut] wrote notes/d3/phase_eval_recut.json  (shipped comparator: notes/d3/phase_eval.json)
-[guard] Elapsed (wall clock) time (h:mm:ss or m:ss): 18:20.15
-[guard] Maximum resident set size (kbytes): 606768
-[guard] free after: 7516 MB available
-[guard] exit 0 after 1100s
+[guard] Elapsed (wall clock) time (h:mm:ss or m:ss): 18:20.93
+[guard] Maximum resident set size (kbytes): 580072
+[guard] free after: 5330 MB available
+[guard] exit 0 after 1101s

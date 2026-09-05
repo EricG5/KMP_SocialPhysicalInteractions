@@ -22,8 +22,8 @@
   "jerk_rates": "240 Hz (the node's own) and 60 Hz, BOTH reported \u2014 \u00a7115.1, a derivative-order metric carries its sampling rate or it carries nothing",
   "accuracy_grid": "the shipped SUB=4 (60 Hz) windowed grid, unchanged, so the reproduction gate is exact",
   "floors": {
-   "arr_face_pts": 3.59,
-   "place_mm": 3.45,
+   "arr_face_pts": 8.33,
+   "place_mm": 3.599,
    "jerk": "MEASURED HERE \u2014 no control spread on jerk exists anywhere in the record",
    "v_star": "MEASURED HERE \u2014 likewise"
   },
@@ -144640,18 +144640,50 @@
     "knn k=25",
     "knn k=50",
     "knn k=100",
-    "knn k=200"
+    "knn k=200",
+    "knn k=400",
+    "knn k=800",
+    "knn k=3200",
+    "knn k=6400"
    ],
    "beats_p0_on_jerk_beyond_floor": {
-    "60hz": [],
-    "240hz": []
+    "60hz": [
+     "knn k=3200",
+     "knn k=6400"
+    ],
+    "240hz": [
+     "knn k=3200",
+     "knn k=6400"
+    ]
    },
-   "branch": "B1",
+   "branch": "B2",
    "vacuous": false,
    "vacuity_warning": null,
-   "verdict": "smoothness SURVIVES \u2014 writable only WITH THE GRID ATTACHED, never as 'smoother than a k-NN' unqualified",
-   "smoothest_matched": null,
-   "no_promotion": null
+   "verdict": "\u26d4 smoothness claim WITHDRAWN on D3 \u2014 a matched-accuracy k is smoother at BOTH rates. The estimator's case reduces to \u00a7110's narrow support self-report.",
+   "smoothest_matched": {
+    "arm": "knn k=6400",
+    "row": {
+     "n": 320,
+     "rmse_approach_mm": 22.43,
+     "frac_err": 0.417,
+     "on_face_pct": 80.9,
+     "accept_pct": 52.5,
+     "n_accept_scored": 160,
+     "never_arrives_rate": 0.5875,
+     "arrives_and_on_face_pct": 34.7,
+     "place_mm": 19.1,
+     "along_mm": -15.79,
+     "overshoot_over_10mm_pct": 14.4,
+     "v_star_mps": -0.0006,
+     "v_peak_mps": 0.2952,
+     "stalled_pct": 30.9,
+     "retreating_pct": 31.6,
+     "backoff_median_mm": 0.88,
+     "jerk_rms_60hz": 62.1,
+     "jerk_rms_240hz": 1845.3
+    }
+   },
+   "no_promotion": "\u26d4 this k is NOT thereby 'the comparator' \u2014 \u00a7117.5's identification bar applies to shipping one, and that is out of scope here"
   },
   "one_sided": {
    "matched": [
@@ -144659,18 +144691,50 @@
     "knn k=25",
     "knn k=50",
     "knn k=100",
-    "knn k=200"
+    "knn k=200",
+    "knn k=400",
+    "knn k=800",
+    "knn k=3200",
+    "knn k=6400"
    ],
    "beats_p0_on_jerk_beyond_floor": {
-    "60hz": [],
-    "240hz": []
+    "60hz": [
+     "knn k=3200",
+     "knn k=6400"
+    ],
+    "240hz": [
+     "knn k=3200",
+     "knn k=6400"
+    ]
    },
-   "branch": "B1",
+   "branch": "B2",
    "vacuous": false,
    "vacuity_warning": null,
-   "verdict": "smoothness SURVIVES \u2014 writable only WITH THE GRID ATTACHED, never as 'smoother than a k-NN' unqualified",
-   "smoothest_matched": null,
-   "no_promotion": null
+   "verdict": "\u26d4 smoothness claim WITHDRAWN on D3 \u2014 a matched-accuracy k is smoother at BOTH rates. The estimator's case reduces to \u00a7110's narrow support self-report.",
+   "smoothest_matched": {
+    "arm": "knn k=6400",
+    "row": {
+     "n": 320,
+     "rmse_approach_mm": 22.43,
+     "frac_err": 0.417,
+     "on_face_pct": 80.9,
+     "accept_pct": 52.5,
+     "n_accept_scored": 160,
+     "never_arrives_rate": 0.5875,
+     "arrives_and_on_face_pct": 34.7,
+     "place_mm": 19.1,
+     "along_mm": -15.79,
+     "overshoot_over_10mm_pct": 14.4,
+     "v_star_mps": -0.0006,
+     "v_peak_mps": 0.2952,
+     "stalled_pct": 30.9,
+     "retreating_pct": 31.6,
+     "backoff_median_mm": 0.88,
+     "jerk_rms_60hz": 62.1,
+     "jerk_rms_240hz": 1845.3
+    }
+   },
+   "no_promotion": "\u26d4 this k is NOT thereby 'the comparator' \u2014 \u00a7117.5's identification bar applies to shipping one, and that is out of scope here"
   }
  },
  "gating_effect": {

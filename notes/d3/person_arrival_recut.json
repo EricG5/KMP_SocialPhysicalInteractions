@@ -44,10 +44,15 @@
   "note": "+2.9 is INSIDE the 3.59 pooled floor \u2014 consistent with flat AND with an unsampled curve"
  },
  "floors": {
-  "arr_face_pooled_pts": 3.59,
-  "arr_face_per_fold_pts": 19.05,
-  "place_mm": 3.45,
-  "v_star_mps": 0.0517,
+  "arr_face_pooled_pts": 8.33,
+  "arr_face_per_fold_pts": 16.67,
+  "place_mm": 3.599,
+  "v_star_mps": 0.0967,
+  "_source": {
+   "arr_face_pts": "conj_floor_recut.json",
+   "place_mm": "order_floor_v2_recut.json",
+   "v_star": "order_floor_v2_recut.json"
+  },
   "never_arrives": "PER FOLD only \u2014 a paired, single-reference statistic (\u00a782); never compared across test sets"
  },
  "scope": "D3 only \u2014 D2 is NOT reportable.  \u00a778: COMMANDED not executed; every arrival number is scored against a FROZEN partner, so it is an UPPER BOUND on the residual, not a simulation.",

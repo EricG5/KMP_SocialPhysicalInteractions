@@ -1,6 +1,6 @@
-[guard] slot 2 of 14
+[guard] slot 14 of 14
 [guard] mem ceiling 4G, swap off, BLAS=1 thread, nice 10
-[guard] free before: 4855 MB available
+[guard] free before: 1848 MB available
 subject           repro_med  repro_max  >3mm  relorient_t  over_sess   dz_t  dz_over
 D3_P1_Session          0.42       2.80     0         4.85      12.2°  -0.14    -2.5mm
 D3_P2_Session          0.53       3.35     1        -1.51      -2.8°  -0.54    -3.5mm
@@ -14,7 +14,7 @@ D3_P8_Session          0.99       2.36     0         1.05       1.9°   0.05    
 wrote notes/d3/contact_annotation_recut.json
 
 [recut] wrote notes/d3/contact_annotation_recut.json  (shipped comparator: notes/d3/contact_annotation.json)
-[guard] Elapsed (wall clock) time (h:mm:ss or m:ss): 0:27.05
-[guard] Maximum resident set size (kbytes): 481284
-[guard] free after: 4850 MB available
-[guard] exit 0 after 27s
+[guard] Elapsed (wall clock) time (h:mm:ss or m:ss): 0:24.24
+[guard] Maximum resident set size (kbytes): 480028
+[guard] free after: 3532 MB available
+[guard] exit 0 after 24s

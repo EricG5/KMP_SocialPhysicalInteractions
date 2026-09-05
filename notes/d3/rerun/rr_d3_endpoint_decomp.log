@@ -1,6 +1,6 @@
-[guard] slot 2 of 14
+[guard] slot 14 of 14
 [guard] mem ceiling 4G, swap off, BLAS=1 thread, nice 10
-[guard] free before: 4730 MB available
+[guard] free before: 1885 MB available
 arm            pos@contact   place   vert    lat   along  along ms  short%  place%
 kmp gated             30.2    15.7    8.2   10.8   -20.6        88    70.0    93.4
 knn k=100             30.6    16.2    8.2   11.2   -20.8        96    63.7    93.1
@@ -16,7 +16,7 @@ along fraction of pos@contact — 'never placement at all' (D2: 62-69 %):
 wrote notes/d3/endpoint_decomp_n8_recut.json
 
 [recut] wrote notes/d3/endpoint_decomp_n8_recut.json  (shipped comparator: notes/d3/endpoint_decomp_n8.json)
-[guard] Elapsed (wall clock) time (h:mm:ss or m:ss): 2:19.86
-[guard] Maximum resident set size (kbytes): 615520
-[guard] free after: 4875 MB available
-[guard] exit 0 after 140s
+[guard] Elapsed (wall clock) time (h:mm:ss or m:ss): 2:31.51
+[guard] Maximum resident set size (kbytes): 591996
+[guard] free after: 1903 MB available
+[guard] exit 0 after 151s

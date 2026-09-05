@@ -1,6 +1,6 @@
-[guard] slot 2 of 14
+[guard] slot 14 of 14
 [guard] mem ceiling 4G, swap off, BLAS=1 thread, nice 10
-[guard] free before: 4874 MB available
+[guard] free before: 1950 MB available
 prop axis convention (verified on all 132 takes, D2's expectation):
   prop +x -> base [0.9998, 0.0136, -0.0154]  1.18° from expected
   prop +y -> base [-0.0147, -0.0599, -0.9981]  3.54° from expected
@@ -42,7 +42,7 @@ demo minus latch, in-face (D2: 5-14 mm, read as scatter):
 wrote notes/d3/prop_face_recut.json
 
 [recut] wrote notes/d3/prop_face_recut.json  (shipped comparator: notes/d3/prop_face.json)
-[guard] Elapsed (wall clock) time (h:mm:ss or m:ss): 0:27.44
-[guard] Maximum resident set size (kbytes): 518296
-[guard] free after: 4850 MB available
-[guard] exit 0 after 27s
+[guard] Elapsed (wall clock) time (h:mm:ss or m:ss): 0:28.35
+[guard] Maximum resident set size (kbytes): 531112
+[guard] free after: 1873 MB available
+[guard] exit 0 after 28s

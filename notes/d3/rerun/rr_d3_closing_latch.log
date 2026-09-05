@@ -1,6 +1,6 @@
-[guard] slot 2 of 14
+[guard] slot 14 of 14
 [guard] mem ceiling 4G, swap off, BLAS=1 thread, nice 10
-[guard] free before: 4851 MB available
+[guard] free before: 1870 MB available
 subj  n_op n_cl  opening v  closing v   drift  demo-open drift/off
 P1       3    0       69.5        nan    +nan      -17.4       nan
 P2       3    0       69.5        nan    +nan       -9.7       nan
@@ -18,7 +18,7 @@ VERDICT: the reference drifts by a median -2.6 mm across the session — same di
 wrote notes/d3/closing_latch_recut.json
 
 [recut] wrote notes/d3/closing_latch_recut.json  (shipped comparator: notes/d3/closing_latch.json)
-[guard] Elapsed (wall clock) time (h:mm:ss or m:ss): 0:27.12
-[guard] Maximum resident set size (kbytes): 454624
-[guard] free after: 4854 MB available
+[guard] Elapsed (wall clock) time (h:mm:ss or m:ss): 0:26.52
+[guard] Maximum resident set size (kbytes): 453828
+[guard] free after: 1868 MB available
 [guard] exit 0 after 27s

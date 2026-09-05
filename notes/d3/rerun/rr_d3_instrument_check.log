@@ -1,6 +1,6 @@
-[guard] slot 2 of 14
+[guard] slot 14 of 14
 [guard] mem ceiling 4G, swap off, BLAS=1 thread, nice 10
-[guard] free before: 4857 MB available
+[guard] free before: 1871 MB available
 3.1  d:  dX/dd = +0.949 (R² 0.565) pooled, cue controlled  |  export 0.95, D2 1.0  |  cell-N-only +0.940
 3.2  δ:  commanded ladder (design constant) vs REALIZED query separation
        D3_P1_Session    ladder   280 mm -> realized  212.0 mm (deriv frame; export 230)   model frame  72.7 mm
@@ -74,7 +74,7 @@
 wrote notes/d3/instrument_check_recut.json
 
 [recut] wrote notes/d3/instrument_check_recut.json  (shipped comparator: notes/d3/instrument_check.json)
-[guard] Elapsed (wall clock) time (h:mm:ss or m:ss): 0:30.68
-[guard] Maximum resident set size (kbytes): 492984
-[guard] free after: 4855 MB available
-[guard] exit 0 after 31s
+[guard] Elapsed (wall clock) time (h:mm:ss or m:ss): 0:36.52
+[guard] Maximum resident set size (kbytes): 492080
+[guard] free after: 1849 MB available
+[guard] exit 0 after 37s

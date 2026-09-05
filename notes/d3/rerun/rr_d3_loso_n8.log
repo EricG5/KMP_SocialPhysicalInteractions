@@ -1,6 +1,6 @@
 [guard] slot 1 of 14
 [guard] mem ceiling 4G, swap off, BLAS=1 thread, nice 10
-[guard] free before: 11855 MB available
+[guard] free before: 9040 MB available
 [recut] admission redirected: notes/d3/take_qc.json -> notes/d3/take_qc_recut.json
 [recut] admission redirected: notes/d3/take_qc.json -> notes/d3/take_qc_recut.json
 
@@ -37,7 +37,7 @@
 wrote notes/d3/loso_n8_recut.json
 
 
-D3 FULL-CORPUS LOSO — shipped cut vs FROZEN COMBINED CUT  (691s)
+D3 FULL-CORPUS LOSO — shipped cut vs FROZEN COMBINED CUT  (706s)
 
   reference builder: shipped
   arm          metric                   shipped    re-cut     delta
@@ -85,7 +85,7 @@ D3 FULL-CORPUS LOSO — shipped cut vs FROZEN COMBINED CUT  (691s)
     is pure bar movement. A model row must be read against it, never alone.
 
 wrote notes/d3/loso_n8_recut.json
-[guard] Elapsed (wall clock) time (h:mm:ss or m:ss): 11:32.15
-[guard] Maximum resident set size (kbytes): 601552
-[guard] free after: 11873 MB available
-[guard] exit 0 after 692s
+[guard] Elapsed (wall clock) time (h:mm:ss or m:ss): 11:47.18
+[guard] Maximum resident set size (kbytes): 600004
+[guard] free after: 8973 MB available
+[guard] exit 0 after 707s

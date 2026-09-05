@@ -19,7 +19,7 @@
 > came from, banners intact. Only the index's *file* column changed. ⛔ **Numbering stays global
 > and permanent**; the `file` column below is the only place that says where a `§NN` lives.
 
-## §-INDEX — all 128 sections, their status, and which of FOUR files holds them
+## §-INDEX — all 129 sections, their status, and which of FOUR files holds them
 
 > **Read this before resolving any `§NN`.** Numbering is **global and permanent across all four
 > files** — a section keeps its number wherever it lives, and new work **appends to `kmp_development_D3.md`, from §126 onward**. Never renumber: `CLAUDE.md`, `notes/`, the commit history and the
@@ -158,6 +158,7 @@
 | **§126** | **D3** | **LIVE** | ⚑ **W-KNN-NODE — the deployable k-NN node, its export artifact and six gates. BUILD + GATE; nothing evaluated, nothing adopted.** Ships `exports/knn_runtime/`: **289/352 admitted takes, 8 bodies, 65 339 stored frames, 3.66 MB, 28 ms load**. ⚑ **DECISION 1 — `k = 100` ABSOLUTE, declared arbitrary:** the pool grows **1.1429×**, so the fraction falls 0.0017491 → 0.0015305 and the fraction-preserving **k = 114** is recorded as not taken; ⛔ re-sweeping `k` on the 8-body store is test-set tuning with no held-out data left. ⚑ **DECISION 2 — ship the full corpus:** §121.5's curation gain is **ESTIMATOR-SPECIFIC** (KMP +9.1, k-NN flat). ⚑ **The raw metric's channel shares REPRODUCE §122.1 on a pool it never saw** (49.24/45.82/1.12/3.82) — corpus-lucky, shipped as such. **Six gates, coverage inside `passes`:** G0 estimator equivalence **0.000e+00**, G1 streaming **2.22e-16 m over 48/48 takes and 23 650/23 650 rows, symmetric difference ∅**, G2 byte-identical, G3 p99 **0.093 ms = 2.2 % of cycle**, G4 **3 of 4 paths, the 4th DECLARED not exercisable**, G5 reported-not-pass/fail. ⚑ **G4 FOUND A LIVE CRASH IN BOTH ARMS** — a non-finite fist pose **raises** inside the k-NN control loop and propagated NaN on the KMP; guarded above the estimator, KMP gate unchanged at 1.849e-14. ⚑ **G5's two halves rank the arms OPPOSITELY:** the k-NN crosses the clamp more often (16.2 vs 12.8 %) with a worst command **less than half** (7.11 vs 15.75 m/s). ⚑ **Preflight rebuilt — the declaring rule picks DIFFERENT takes (2 of 6 overlap)**; jerk ratio **×19.85 median / ×52.99 worst at 240 Hz**, ⛔ **§115.1's ×11.4/×41.6 do NOT transfer** and the deployed arm is the rougher one. ⚑ **An exact agreement with §118.3 was a WRONG CAVEAT, now a PASSING reproduction gate** |
 | **§127** | **D3** | **LIVE** | ⚑ **W-FT-CUT — the contact cut was landing AFTER the bump.** The shipped cut is a 3-D closest approach on a marker ~64 mm behind the face (D2 §84), so it lands at the END of the contact dwell — **34 %** of admitted bumps carry > 200 ms of post-contact frames, violating D2-9 #11. New FROZEN instrument `d3_contact_cut.py`: `t = min(t_FT_onset, t_fist_deepest)` gated on an F/T impulse > 8 N, 5/5 gates. ⛔ **NEITHER channel alone works** — F/T alone leaves P4 receding, spatial alone cannot separate aborts. ⚑ **HEADLINE: the demonstration does NOT back off** — retreating **27.8 % → 0.3 %**, `v*` **0.145 → 0.234 m/s**, `v_peak` unchanged. ⛔ And the models are indicted: `v*` goes **NEGATIVE** (KMP −0.032, k-NN −0.051), retreating **61 %/59 %** — §92's phase fault WIDENS and `frac_of_demo_v_star` is no longer a fraction. ⚑ LOSO re-fit (harness gate 288 @ 2.1e-09): **nothing improved** — RMSE fell for `hold` too, margin over the null **−9.8 mm**, `frac_err` flat-to-worse, `never_arrives` **58 %** (new reference, NOT differenced, §82), on-face deltas INSIDE a control spread that doubled to 12.5 pts. ⛔ **§117's closing-axis distinction DIES** (KMP↔k-NN `along_mm` gap 6.96 → 0.44 mm; `reached_pct` an exact tie). ⚑ Pre-registration **FALSIFIED** — cleaning training did NOT help, so the retreat is intrinsic to the map. ⚑ Re-cut makes `correspondence_gmr_reference`'s order floor WORSE (cov −0.744); the covariance rise is real only on `invariant` (0.227 → **0.546**) — the one result the re-cut strengthens  ⚑ **DEFINITIVE RE-RUN DONE 2026-09-04 (§127.15): strict 4-gate pool 309/352, train 288, ALL 8 GATES PASS — and the pre-registered prediction FAILS A SECOND TIME.** Both models arrive with **NEGATIVE** `v*` (KMP −0.039, k-NN −0.045) retreating **~60 %** against the demonstration's **+0.234 / 0.3 %**, so **the retreat is INTRINSIC to the map, not taught by the excluded takes**. RMSE falls only because the window shortened (`hold` −13.3 mm vs KMP −3.9; `frac_err` **worse**). Both stop-and-look controls clean (`hold` and demo on-face unmoved). ⛔ The KMP's +0.6 pt gain is INSIDE its 2.5-pt order floor. ⚑ **§127.18–§127.20 audit the metric itself:** conditioning on ARRIVAL makes `v*` WORSE (the retreat is real, not lag); it is a **PHASE** fault (every model's `v_peak` EXCEEDS the human's while survival is NEGATIVE; the human contacts at **98 %** of its own peak); and the honest physical description is **"peaks ~60 ms early, eases back ~6 mm"**, not "arrives retreating" — so **`apex_lead_ms` + `backoff_mm` become PRIMARY and `v*` is DEMOTED to continuity** |
 | **§128** | **D3** | **LIVE** | ⚑ **THE CONTACT METRICS WERE MIS-REFERENCED — raised by Eric, and the metric set is REDEFINED.** The **demonstration** failed its own arrival bar on **21 %** of takes while gate G1 proves an F/T impulse on **280/280** — both cannot be true. Failures are a **THRESHOLD** (median 6.48 mm short, continuous −29→+24 mm, **no bimodality**), not a miss. ⛔ **`arr∧face` scores its two halves against two DIFFERENT references** — `on-face` on the per-subject LATCH, `arrival` on a corpus-mean DEMO-DERIVED one (D2 §82 forbids swapping; this uses **both at once**). ⚑ **The LATCH reference is ACCURATE and that is why it scores 50 %** (`min_gap` median **−0.22 mm** — an instrument validation); the shipped reference reads 79 % only by being **~13 mm biased generous**. ⛔ *"Make the demo read 100 %"* is reachable only by bias or by the circular oracle — **a positive control true by construction is not a control**. ⚑ **`on-face %` REWARDS CENTRAL TENDENCY:** the KMP has a larger median margin **and a smaller spread (7.34 vs 8.57)** than the demonstrations it was fitted to — arithmetic, not skill — so it **structurally cannot rank a model against its own ground truth**. ⛔ Hypothesis FALSIFIED: `eval_instant`'s two-branch rule is **not** asymmetric (demo −0.31 pts) — but the demonstration crosses the face plane on only **55.94 %** of takes, so 91.25 % is ~54 % landings + ~37 % argmin rescues. ✅ **THE FIX — a per-person contact ENVELOPE from force-verified contacts:** the static press **does not predict the dynamic bump** (centroid **−11.1 mm vertical, same sign on all 8 subjects**, eating **44 %** of a ±25 mm axis); **the stated bounds are CONSERVATIVE on 3 of 4** scorable subjects, so `accept %` 56.9 is the band's fault; scatter is **within-person** (9.8/8.5) not between (3.1/7.1). LOTO coverage 75.9/88.1/95.9/97.5 at k=1.5/2/2.5/3, and ⚑ **THE ORDERING IS RESTORED AT EVERY k** (k=2.5: **demo 95.6**, kmp 78.4, knn 74.7, `dist` 53.4, `hold` 23.8) with the KMP **17.2 pts BELOW the human**. ⚑ **ASYMMETRIC DECISION: the envelope REPLACES placement and RETIRES the arrival rate** — on the normal axis there is **no offset to remove** (median −1.13 mm) and the residual is **pure dispersion** (sd 13, tail +35), so no rate can work there. ⛔ **§127.12's constant sweep was ONE INSTANCE, NOT THE CLASS** — stale measured floors remain in `d3_person_arrival`, `d3_knn_gap`, `d3_lowdata_curve` and **`d3_phase_volume` itself**, so every "inside the floor" verdict is judged on the retired cut. ⚠ Bug: `crossing_time`'s **boundary-exact** `g <= 0.0` silently censors **44/320** takes. **Authorises a RE-EVALUATION (44 scripts, 63 artifacts, 54 citations) with `k = 2` frozen by convention, order floors RE-MEASURED first, and D2 comparability accepted as DEAD**. ⚑ **§128.8 fixes the REPORTED SET** — `place_mm` (signed pair, not the magnitude), `along_mm` (an UPPER BOUND on lag, with `short_pct` **70 %** attached), jerk (**60 AND 240 Hz**, and COMMANDED-not-executed), terminal velocity (`apex_lead_ms` + `backoff_mm` as a PAIR), and the envelope — kept because it is the **ONLY** one of them on which the **DEMONSTRATION can be scored**. ⚑ **§128.9 MEASURES THE ORDER FLOOR for that set** (8 folds × 6 fits): ⛔ *"models beat the human on on-face"* is **3.75 pts against a 5.00 max floor — never resolvable in EITHER direction**, so the floor retires it independently of §128.3's mechanism; ⚠ **`jerk240`'s floor is large** (1971/3077) — ⛔ **but §128.9's first reading, *"unusable"*, was WRONG and is corrected in place: it judged the floor without computing the effect (§77 inside the section that catalogues §77). Measured, the gap **4307.9 CLEARS the 3076.7 floor at 1.40×**; ⚠ **`apex_lead_ms`'s max floor 58.3 ms EQUALS §127.20's 58.3 ms effect** — pooled only, never per fold; ⚑ the stale `place_mm` floor 3.45 was **over-conservative** (true 1.69/3.60) so old nulls **move in both directions**. ✅ Robust: `survival`, `v_star`, `backoff_mm`, `along_mm`-vs-zero and the **envelope gap 18.1 pts at the frozen k=2**. ⛔ **No KMP-vs-k-NN placement or closing-axis claim clears any floor**. ⚑ **§128.10 — a MATCHED low-pass is REFUSED, and the demonstration's own column proves it:** filtered identically across every arm, the unfitted demonstration's `j60` goes **24.3 → 17.5 → 12.7 → 21.8 → 25.8** — it FALLS then **RISES**, so **below ~12 Hz the filter ADDS jerk** and the statistic measures the filter. Best gap/floor under any cutoff (1.52 @ 20 Hz) ≈ unfiltered (1.40/1.55), so filtering buys nothing. ✅ **Unfiltered, BOTH bands clear** (`j60` 1.55×, `j240` 1.40×) — pooled only. ⚑ Smoothing would have made the model look **worse** (ratio 5.49 → 6.29), and had §91 been broken by smoothing only the model, 8 Hz would have read as a dramatic win that is **pure artifact** |
+| **§129** | **D3** | **LIVE** | ⚑ **THE RE-EVALUATION AS RUN — not one fit moved, and a properly measured floor WITHDREW the smoothness claim.** 29 artifacts + LOSO re-fit, ALL 8 GATES PASS, every job `rc=0`. ⚑ **Exactly 7 JSON artifacts changed; every other one is BYTE-IDENTICAL to the pre-run commit** — pool, builder and per-take predictions all unchanged — so **the run's ENTIRE effect is the floor constants**, and no verdict below is confounded with a re-fit. ⛔ **It therefore produces no new number about the robot and cannot be cited for any model claim.** ⚑ **HEADLINE: `d3_knn_k_sweep` flips to "smoothness claim WITHDRAWN on D3"** — and **a LARGER floor is what withdrew it**: §128.9 moved `arr∧face` 3.59 → **8.33 pts**, which pulls `knn k=6400` (Δ `arr∧face` −4.7, Δ `place` +2.92) INSIDE the matched criterion, where it beats the KMP on jerk at **BOTH** rates (**62.1 vs 139.8** @60 Hz, **1845.3 vs 5824.2** @240 Hz). **Two arms clear it (k=3200, 6400)**, so it is not a grid-edge artifact. ⚠ **The qualification the script's verdict omits:** the criterion is `arr∧face`+`place` and excludes `on-face %`, where k=6400 is **80.9 vs 95.3 — 14.4 pts, ~2.9× its own floor, resolvably WORSE**. "Matched accuracy" is **criterion-dependent** (§94, §90.6) — **report the withdrawal WITH the on-face column**. ⚑ Consequence: after §91 took the behavioural wins, **contribution 3 rests on §110's support self-report ALONE**, not smoothness — `WRITE_UP_PLAN.md` still leans on it. ⛔ The **demonstration stays far smoother than everything** (24.2 / 828.9): both estimators are rough, one less so. ⚑ **Two further flips, both toward NULL, both from the same stale floors:** the gap-feedback "HARDWARE REQUIREMENT" bounds **largely dissolve** (gain now inside 8.33 at nearly every cell), and `gap_scale_nested` goes null (floor 6.8 → **16.67**, all inner spreads inside). ⛔ **THE LOWDATA FAMILY WAS NEVER RE-RUN** — `d3_lowdata_curve`/`_cell` are absent from the driver's hand-maintained `SCRIPTS` list, so their **1 September** artifacts are on the RETIRED cut AND stale floors; `W_LOWDATA_WORK_ORDER.md` is unquotable as it stands. ⚑ **A batch driver must assert its own COVERAGE** (§123.7's rule, earned again). ⚑ **§129.6 — three self-referential checks failed in-session, all §77's shape:** a waiter matched a **stale** `DONE` from the previous run, an exit audit swept **both** runs and blamed this one for an old failure, and a liveness `pgrep` **matched its own command line** and could never exit. **STANDING RULE: an append-only log is HISTORY, not STATE — scope every read to the current run's marker, and never let a liveness check match itself.** ⛔ §129.7 — the envelope was first re-scored by running the script **directly** (the §127.11 trap); harmless (byte-identical) but it exposed that `d3_contact_envelope.py` **hard-codes `loso_n8_recut.json`**, so run bare it mixes shipped-cut demos with re-cut predictions (§127.17). **A stated exemption for one read is not a licence for the next** |
 
 ---
 
@@ -5921,3 +5922,180 @@ entirely filter artifact.*
 ⛔ **SCOPE, unchanged and larger than any of this:** every number here is **COMMANDED**, and the
 demonstration's is **EXECUTED**. A filter cannot close that gap — only the hardware check can, and
 it still outranks every jerk number in the record (§71, §78).
+
+---
+
+## §129 — THE RE-EVALUATION AS RUN: not one fit moved, and a properly measured floor WITHDREW the KMP's smoothness claim
+
+**Run 2026-09-05.** §128 authorised the re-evaluation and cleared its two preconditions
+(order floors re-measured, the ten stale constants replaced by the live resolver
+`experiments/d3_floors.py`). This is the run itself: `experiments/d3_rerun_all.sh --slots 14`,
+29 stage-1 artifacts + the LOSO re-fit + figures + 8 gates, ~1 h 20 m wall, **every job
+`rc=0`, zero skips, ALL 8 GATES PASS**.
+
+### §129.1 — The re-run moved no fit at all, and that is the cleanest thing about it
+
+**Exactly 7 JSON artifacts changed. Every other artifact is BYTE-IDENTICAL to the
+pre-run commit** (`179b597`), including `loso_n8_recut.json`'s per-take predictions and
+`contact_envelope_recut.json` in full.
+
+⚑ **So the re-run's entire effect is the FLOOR CONSTANTS.** The pool is unchanged
+(309/352 admitted, train 288), the builder is unchanged, the predictions are unchanged.
+The seven that moved are precisely the scripts §128.7 identified as carrying stale
+measured floors — `d3_person_arrival`, `d3_knn_gap`, `d3_knn_k_sweep`,
+`d3_gap_feedback_robustness`, `d3_gap_scale_nested`, `d3_hold_sweep`, `d3_phase_volume`.
+
+**This is worth stating positively rather than as an absence.** It means every verdict
+change below is attributable to *how uncertainty was measured*, with the estimator, the
+data and the fit held fixed. Nothing here is confounded with a re-fit.
+
+⛔ **And it means the re-run cannot be cited as evidence for any model claim.** It
+re-decided which existing differences are readable. It produced no new number about the
+robot.
+
+### §129.2 — HEADLINE: the smoothness claim is WITHDRAWN on D3, and a LARGER floor is what withdrew it
+
+`d3_knn_k_sweep`'s verdict flips from *"smoothness SURVIVES — writable only with the grid
+attached"* to:
+
+> ⛔ **smoothness claim WITHDRAWN on D3 — a matched-accuracy `k` is smoother at BOTH
+> rates. The estimator's case reduces to §110's narrow support self-report.**
+
+| arm | RMSE | `place_mm` | `on-face %` | `arr∧face %` | **`jerk60`** | **`jerk240`** |
+|---|---|---|---|---|---|---|
+| *demonstration* | *0* | *0* | *91.2* | *74.1* | ***24.2*** | ***828.9*** |
+| **P0 KMP `[sep,closing]`** | 20.67 | 16.18 | **95.3** | 39.4 | **139.8** | **5824.2** |
+| `knn k=100` | 22.23 | 16.46 | 93.1 | 38.4 | 374.4 | 11054.8 |
+| `knn k=3200` | 20.96 | 18.14 | 83.8 | 31.2 | 87.3 | 2661.6 |
+| **`knn k=6400`** | 22.43 | 19.10 | 80.9 | 34.7 | **62.1** | **1845.3** |
+
+⚑ **THE MECHANISM IS COUNTER-INTUITIVE AND MUST BE WRITTEN, NOT BURIED: the claim fell
+because the floor got BIGGER.** The pre-registered matched criterion is
+`|Δ arr∧face| ≤ floor` **and** `|Δ place_mm| ≤ floor`. §128.9 moved `arr∧face`'s floor
+**3.59 → 8.33 pts**. At `k = 6400` the deltas are `arr∧face` **−4.7** and `place`
+**+2.92** — both were *outside* the old floors and are *inside* the new ones. Admitting
+more uncertainty about accuracy admitted a far smoother arm into the matched set, and it
+beats the KMP on jerk at **both** rates beyond the jerk floor (2.25× at 60 Hz, 3.2× at
+240 Hz).
+
+**Two arms clear it, not one** (`k = 3200` and `k = 6400`, at both rates), so this is not
+a single-cell artifact at the edge of the grid.
+
+⚑ **THE QUALIFICATION THE SCRIPT'S OWN VERDICT DOES NOT CARRY, and a reviewer will find
+it.** The criterion is `arr∧face` + `place_mm`. It does **not** include `on-face %`, and
+on that metric `k = 6400` is **80.9 vs 95.3 — a 14.4 pt deficit, ~2.9× its own 5.00-pt
+order floor, i.e. resolvably worse.** So *"matched accuracy"* is **criterion-dependent**:
+matched on the conjunction and on placement, resolvably worse on the landing test. This is
+§94's lesson in a new instance — *a metric outside the criterion flatters or penalises an
+arm* — and §90.6's, that `on-face %` is a landing test blind to how the landing was
+reached. **Report the withdrawal WITH the on-face column attached, or it overstates.**
+
+⛔ **`no_promotion` still binds and is unchanged:** `k = 6400` is **not** thereby "the
+comparator". §117.5's identification bar applies to shipping one and that is out of scope.
+
+⚑ **Consequence for the write-up.** §91 already withdrew the KMP's behavioural wins on D2
+and reduced its case to calibrated uncertainty. **On D3 the smoothness direction now goes
+the same way.** Contribution 3 must be written from §110's narrow support self-report
+alone — *not* from smoothness, which is what `notes/WRITE_UP_PLAN.md` still leans on.
+⛔ **The demonstration remains far smoother than everything** (24.2 / 828.9), which is the
+honest framing: this is not "the k-NN is smooth", it is "both estimators are rough and one
+is less so".
+
+### §129.3 — Two further flips, both toward NULL, both from the same cause
+
+* **`d3_gap_feedback_robustness`** — the feedback channel's `arr∧face` gain over P0 now
+  falls **INSIDE** the floor (3.59 → 8.33) at nearly every (τ, offset) cell; only
+  `gap ×1, τ=100 ms, offset=0 mm` remains outside. ⛔ **The "HARDWARE REQUIREMENT" bounds
+  therefore largely dissolve** — the requirement was derived from where the gain left a
+  floor that was too small. **Do not quote the delivery bounds as a hardware spec until
+  they are re-derived**; the artifact's own `read` string now names the 8.33 floor.
+* **`d3_gap_scale_nested`** — `measurement_floor_pts` **6.8 → 16.67**, and
+  `all_inner_spreads_below_floor` goes **false → true**. ⛔ The nested scale result is
+  **null**: every inner spread is inside the floor.
+
+**Both flips are in the same direction — toward "not resolvable" — because both were
+judged against the retired 3.59/6.8 floors.** §128.7's warning that stale floors put every
+*"inside the floor"* verdict on the retired cut is now a measurement.
+
+### §129.4 — `d3_hold_sweep`, `d3_person_arrival`, `d3_knn_gap`, `d3_phase_volume`: provenance, not verdicts
+
+These four changed only by gaining a `_source` / `floor_source` block naming which artifact
+each floor came from, plus the updated values (`hold_sweep`: `on_face` 4.8 → 5.0,
+`rmse` 4.43 → **8.2875**). No verdict moved. ⚑ **The provenance block is the durable part**
+— §128.7 existed because floors were unattributable numerals; they are now traceable to a
+file per metric.
+
+⚠ **One open provenance oddity:** `phase_volume_recut` records
+`reference_within_subject_source = conj_floor.json` — the **shipped**, not the `_recut`,
+conjunction floor, despite `d3_floors`' resolution order preferring `_recut`. That implies
+`conj_floor_recut.json` lacks the key. **Not resolved here; flagged.**
+
+### §129.5 — ⛔ THE LOWDATA FAMILY WAS NEVER RE-RUN, AND IS ENTIRELY PRE-RE-CUT
+
+⚑ **`d3_lowdata_curve` and `d3_lowdata_cell` are NOT in `d3_rerun_all.sh`'s `SCRIPTS`
+list.** Their artifacts are dated **1 September** — before the contact re-cut (§127) and
+before the floors (§128.9). Two of the nine scripts §128.7 patched were therefore never
+exercised.
+
+⛔ **Every conclusion in `W_LOWDATA_WORK_ORDER.md` rests on the RETIRED contact cut AND
+stale floors.** Given §127 showed the re-cut moves `v*` from +0.145 to +0.234 on the
+demonstration and drives both models negative, that family cannot be quoted as it stands.
+**It needs its own re-run, and it is not covered by this one.**
+
+⚑ **The general defect: the re-run driver's script list is HAND-MAINTAINED and has no
+completeness check against the artifact directory.** A script absent from the list fails
+silently and looks identical to a script that ran and did not change. **A batch driver must
+assert its own coverage** — the same rule §123.7 earned for reproduction gates, now earned
+again for re-run drivers.
+
+### §129.6 — Three self-referential checks failed IN THIS SESSION, and they are §77's shape
+
+Recorded because they are the same defect the whole of §128 is about — **a check that
+returns a confident answer without observing the thing it claims to observe** — and
+because two of the three were caught only by accident.
+
+1. **A completion waiter matched a STALE marker.** `grep -q "^DONE "` over
+   `notes/d3/rerun/rerun.log` fired **instantly**, matching the *previous* run's `DONE` at
+   line 53. The log is **appended across runs**; the check read history as current state.
+2. **An exit-code audit swept BOTH runs.** An `awk` scoped from the first `=== stage 1`
+   marker counted **58** jobs for a 29-job batch and reported `d3_cross_corpus` non-zero —
+   a **previous** run's failure, attributed to this one. Correct scoping (`tail -n +$start`
+   from the **last** marker) gives 29 jobs, none non-zero.
+3. **A process waiter matched ITSELF.** `until ! pgrep -f "d3_rerun_all"` never exits: the
+   waiter's own command line contains the string, so it finds itself forever.
+
+⚑ **STANDING RULE, and it applies to every driver and log in this workspace:
+an append-only log is HISTORY, not STATE. Scope every read to the current run's marker,
+and never let a liveness check match its own command line.** All three would have reported
+success or hung silently — the failure modes are indistinguishable from the happy path,
+which is exactly what makes them dangerous unattended.
+
+### §129.7 — And one process failure worth the same treatment
+
+⛔ **`d3_contact_envelope.py` was first re-scored by running it DIRECTLY**, which uses the
+**shipped** contact cut — the §127.11 trap the record already names ("launch via
+`d3_recut_rerun.py`, NEVER directly"). It wrote `contact_envelope.json` and left
+`contact_envelope_recut.json` untouched; caught only because the artifact's mtime had not
+moved and it was byte-identical to the commit. Re-run through the harness, the re-cut
+result is **byte-identical anyway** — a true null, but established by the right path.
+
+⚑ **It exposed a REAL defect in that script, which is the useful part.**
+`d3_contact_envelope.py` **hard-codes** a read of `notes/d3/loso_n8_recut.json` (line 154).
+Run bare it therefore scores **shipped-cut demonstration contacts against RE-CUT model
+predictions** — two cuts in one table. That is the `phase_eval.json` cross-cut
+contamination class (§127.17), in a script written the day before. ⛔ **The comment at the
+`accept_band.json` read correctly argues that band is cut-independent; the `loso` read
+carries no such guard and needs one.** **A stated exemption for one read is not a licence
+for the next read down.**
+
+### §129.8 — What this run does and does not license
+
+✅ **Licensed:** that the D3 fits are stable and reproducible; that `arr∧face`'s floor is
+8.33 pts and the previously-quoted 3.59 was too small; that on the pre-registered matched
+criterion **the KMP's smoothness advantage over a k-NN does not survive on D3**; that the
+gap-feedback bounds and the nested scale result are **null** at the corrected floors.
+
+⛔ **NOT licensed:** any statement that the models improved (nothing was re-fitted); any
+lowdata conclusion (never re-run); any promotion of `k = 6400` to a comparator; and — as
+always — any claim that these commanded numbers are what the arm executes. **§71/§78 stand:
+the hardware check outranks every jerk figure above.**

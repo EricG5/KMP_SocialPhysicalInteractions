@@ -1,6 +1,6 @@
-[guard] slot 2 of 14
+[guard] slot 1 of 14
 [guard] mem ceiling 4G, swap off, BLAS=1 thread, nice 10
-[guard] free before: 4849 MB available
+[guard] free before: 2492 MB available
 D2_to_D3: train 290 takes / 5 bodies -> test 320   on-face kmp 92.2 % (demo 91.2, dist 78.1)   RMSE 20.8 mm   cov 0.143
 D3_to_D2: train 352 takes / 8 bodies -> test 290   on-face kmp 81.7 % (demo 93.4, dist 27.6)   RMSE 23.8 mm   cov 0.0372
 
@@ -22,7 +22,7 @@ per test subject:
 wrote notes/d3/cross_corpus_recut.json
 
 [recut] wrote notes/d3/cross_corpus_recut.json  (shipped comparator: notes/d3/cross_corpus.json)
-[guard] Elapsed (wall clock) time (h:mm:ss or m:ss): 10:04.12
-[guard] Maximum resident set size (kbytes): 737556
-[guard] free after: 8734 MB available
-[guard] exit 0 after 605s
+[guard] Elapsed (wall clock) time (h:mm:ss or m:ss): 13:42.01
+[guard] Maximum resident set size (kbytes): 729052
+[guard] free after: 2770 MB available
+[guard] exit 0 after 822s

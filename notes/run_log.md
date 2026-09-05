@@ -972,3 +972,38 @@ shape, committed inside the section that catalogues §77. Measured: the demo-to-
 ⚑ And smoothing would not have flattered the model: at every valid cutoff the ratio **rises**
 (5.49 → 6.29), i.e. the model looks worse. ⛔ Scope unchanged and larger than all of it: these are
 **COMMANDED** and the demonstration is **EXECUTED** — only the hardware check closes that.
+
+## 2026-09-05 — THE FULL RE-EVALUATION (§129)
+
+`experiments/d3_rerun_all.sh --slots 14`. 29 stage-1 artifacts + LOSO re-fit + figures
++ 8 gates. ~1 h 20 m wall. Every job `rc=0`, zero skips, **ALL 8 GATES PASS**.
+Pre-run commit `179b597` is the recoverable point.
+
+**Not one fit moved.** Exactly 7 JSON artifacts changed; everything else — including
+`loso_n8_recut.json`'s per-take predictions and `contact_envelope_recut.json` in full —
+is byte-identical to the commit. Pool 309/352, train 288, builder unchanged. So the
+run's entire effect is the FLOOR CONSTANTS, and no verdict change is confounded with a
+re-fit.
+
+**Verdict flips (all three from the corrected floors, none from new data):**
+* `knn_k_sweep` — smoothness claim **WITHDRAWN on D3**. `arr∧face` floor 3.59 → 8.33
+  pulls `knn k=6400` into the matched set, where it beats the KMP at both jerk rates
+  (62.1 vs 139.8 @60 Hz; 1845.3 vs 5824.2 @240 Hz). A LARGER floor withdrew it.
+  ⚠ Criterion excludes `on-face %`, where k=6400 is 14.4 pts worse (~2.9× its floor).
+* `gap_feedback` — the "HARDWARE REQUIREMENT" bounds largely dissolve (gain now inside
+  the floor at nearly every cell).
+* `gap_scale_nested` — null (floor 6.8 → 16.67; all inner spreads inside).
+
+**Gaps found, not fixed:**
+* ⛔ `d3_lowdata_curve` / `d3_lowdata_cell` are **absent from the driver's SCRIPTS list**
+  and were never re-run — artifacts still dated 1 Sept, on the retired cut AND stale
+  floors. `W_LOWDATA_WORK_ORDER.md` is unquotable until they run.
+* ⚠ `phase_volume_recut` resolves its floor to `conj_floor.json`, not the `_recut`
+  sibling — implies `conj_floor_recut.json` lacks the key.
+* ⚠ `d3_contact_envelope.py` hard-codes `loso_n8_recut.json`, so run bare it mixes
+  shipped-cut demos with re-cut predictions (§127.17 class).
+
+**Three self-referential checks failed in-session (§129.6), all §77's shape** — a stale
+`DONE` matched from a previous run, an exit audit that swept both runs and blamed this
+one for an old failure, and a `pgrep` liveness check that matched its own command line
+and could never exit. STANDING RULE: an append-only log is HISTORY, not STATE.
