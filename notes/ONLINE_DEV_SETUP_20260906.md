@@ -71,11 +71,45 @@ own `expect_ee`. Never copy one over the other.
 * *"The KMP earns its place when data is scarce."* All three W-LOWDATA arms fail; **no cell in
   any arm clears its own floor in the KMP's favour**.
 
-⚑ **The net position: the k-NN choice is not threatened by anything measured, and the KMP has
-no surviving demonstrated advantage on D3 — not smoothness (§129.2), not behaviour (§91), not
-calibration, not data efficiency.** That is a stronger basis for shipping the k-NN than the
-project had this morning, and it is a *negative* result about the alternative, not a positive
-one about the k-NN.
+### ⚑ THE DECIDING EVIDENCE — and it is the one property that needs NO floor
+
+⛔ **Both claims withdrawn above died the same way: an effect sitting inside its control
+spread. This one has no spread to sit inside.** `abort_envelope_recut.json` (§119.1, re-run on
+the frozen cut) measures how often each arm's command leaves the **convex hull of the
+demonstrated targets**:
+
+| window | KMP leaves the demonstrated envelope | worst excursion | **k-NN (k = 10 / 100 / 800)** |
+|---|---|---|---|
+| **abort** (n = 32) | **75.0 %** (65.6 % pre-re-cut) | **33.02 mm** | **0.0 %, 0.000 mm** |
+| **approach** (n = 320) | 7.8 % | **58.63 mm** | **0.0 %, 0.000 mm** |
+
+⚑ **A k-NN mean is a CONVEX COMBINATION of demonstrated targets, so it cannot leave their hull:
+the excursion is exactly `0.000e+00` by ALGEBRA, not by measurement.** It needs no floor, cannot
+be withdrawn by one, and holds identically at k = 10, 100 and 800 — a structural property of the
+estimator family, not a tuning outcome.
+⚑ Track A invariant 7 said it before any of this was measured: *a Gaussian kernel outside its
+training support extrapolates **smoothly, not correctly***. **The excursion IS the smoothness,
+arriving where it is not wanted.**
+⛔ **Scope, kept honest: bounded by the demonstrations is NOT bounded by a safety envelope**
+(§126). The demonstrations were performed, never certified.
+
+### ✅ What is genuinely in the KMP's favour — stated, not buried
+
+* At the **deployed** configuration the KMP's commanded stream is **smoother**: jerk ratio
+  **×7.60 median / ×16.23 max** @240 Hz against the k-NN k=100's **×12.76 / ×34.29**.
+  ⚠ §129.2 withdrew *"the KMP is smoother"* only in a **matched-accuracy** sense against high-`k`
+  arms — **at k = 100 the KMP is the smoother arm and that stands.**
+* At low data volume it is smoother again (`jerk60` ~149 vs 222–381).
+* On accuracy the two are **not separable** — "indistinguishable" is about accuracy only.
+
+⚑ **THE TRADE, IN ONE LINE: a smoothness ratio — COMMANDED, and hardware check 1 has not run —
+against a structural bound on leaving the demonstrated envelope in front of a withdrawing
+human. For a contact interaction the bound outranks the ratio.**
+
+⚑ **AND THE DECISION HAS A DEFINED TRIGGER FOR REVISION:** if check 1 shows the arm **cannot
+execute** the k-NN's ×12.76 commanded jerk while the KMP's ×7.60 **is** executable, that is a
+real reason to re-open the choice. ⛔ It is a **measurement to take tomorrow**, not an argument
+to have first.
 
 ---
 
