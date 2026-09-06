@@ -1,0 +1,145 @@
+{
+ "test": "D3 \u00a7135 \u2014 can eq.26 covariance gate the arm back to commit on an abort?",
+ "status": "EXPLORATORY, PRE-REGISTERED. Tests a MECHANISM; adopts nothing.  |  RE-CUT at the frozen combined force+spatial contact instant",
+ "frozen": {
+  "premise_corrected": "the shipped KMP has NO covariance fallback; the only fallback is the \u00a757 closing-speed gate, latched by cumsum",
+  "stage1_kill": "overlap > 0.5 => no threshold can work; report the null and STOP",
+  "rule2": "operating point must fire on < 5 % of ARMED approach samples",
+  "exactness": "post-hoc re-gate is EXACT because gap_scale=None is open-loop (corr[k] depends only on x[k]) \u2014 \u00a791's W9 mask pattern",
+  "caveat": "eq.26 amplification FAILED to replicate on D3 (\u00a7132.6/\u00a7134, 0.27\u20130.41x floor) and its magnitude is n_ref-conditional (\u00a7133.3). A working gate is a mechanism on an uncalibrated signal, NOT a vindication of \u00a770.",
+  "commanded_not_executed": "\u00a778, \u00a7115.2"
+ },
+ "stage1": {
+  "n_armed_samples": {
+   "approach": 121880,
+   "abort": 42143
+  },
+  "approach": {
+   "median": 0.17402555848636148,
+   "p90": 2.711377597342225,
+   "p99": 31.738061496927102
+  },
+  "abort": {
+   "median": 1.226802005986567,
+   "p90": 131.6464444562478,
+   "p99": 359.9651013889398
+  },
+  "overlap": 0.7132555889207173,
+  "auc_abort_above_approach": 0.6769641349816499,
+  "separates": false
+ },
+ "sweep": [
+  {
+   "pct": 50,
+   "thr": 0.17402555848636148,
+   "abort_advance_median_mm": 0.0,
+   "abort_advance_worst_mm": 0.6157311966844913,
+   "abort_advance_median_ungated_mm": 1.3418055084743439,
+   "abort_advance_worst_ungated_mm": 17.588856832021875,
+   "fires_frac_approach_samples": 0.4238959860047812,
+   "fires_frac_abort_samples": 0.6282344751151206,
+   "approach_endpoint_shift_median_mm": 66.51767018717482,
+   "approach_endpoint_shift_p90_mm": 112.39934947656015,
+   "meets_rule2": false
+  },
+  {
+   "pct": 75,
+   "thr": 0.6414322368689096,
+   "abort_advance_median_mm": 0.6746331821467482,
+   "abort_advance_worst_mm": 9.333079896821317,
+   "abort_advance_median_ungated_mm": 1.3418055084743439,
+   "abort_advance_worst_ungated_mm": 17.588856832021875,
+   "fires_frac_approach_samples": 0.18135687861094052,
+   "fires_frac_abort_samples": 0.496696868069554,
+   "approach_endpoint_shift_median_mm": 0.0,
+   "approach_endpoint_shift_p90_mm": 101.20103609687376,
+   "meets_rule2": false
+  },
+  {
+   "pct": 90,
+   "thr": 2.711377597342225,
+   "abort_advance_median_mm": 1.0706329897356124,
+   "abort_advance_worst_mm": 9.808935451809564,
+   "abort_advance_median_ungated_mm": 1.3418055084743439,
+   "abort_advance_worst_ungated_mm": 17.588856832021875,
+   "fires_frac_approach_samples": 0.03879321725549209,
+   "fires_frac_abort_samples": 0.22793082111816126,
+   "approach_endpoint_shift_median_mm": 0.0,
+   "approach_endpoint_shift_p90_mm": 0.0,
+   "meets_rule2": true
+  },
+  {
+   "pct": 95,
+   "thr": 4.613600061063005,
+   "abort_advance_median_mm": 1.2543407860557891,
+   "abort_advance_worst_mm": 11.847257113432178,
+   "abort_advance_median_ungated_mm": 1.3418055084743439,
+   "abort_advance_worst_ungated_mm": 17.588856832021875,
+   "fires_frac_approach_samples": 0.018497846833004625,
+   "fires_frac_abort_samples": 0.17197625599080105,
+   "approach_endpoint_shift_median_mm": 0.0,
+   "approach_endpoint_shift_p90_mm": 0.0,
+   "meets_rule2": true
+  },
+  {
+   "pct": 97.5,
+   "thr": 10.558002717368614,
+   "abort_advance_median_mm": 1.5330511802506075,
+   "abort_advance_worst_mm": 17.588856832021875,
+   "abort_advance_median_ungated_mm": 1.3418055084743439,
+   "abort_advance_worst_ungated_mm": 17.588856832021875,
+   "fires_frac_approach_samples": 0.008578803460690421,
+   "fires_frac_abort_samples": 0.12892994385702614,
+   "approach_endpoint_shift_median_mm": 0.0,
+   "approach_endpoint_shift_p90_mm": 0.0,
+   "meets_rule2": true
+  },
+  {
+   "pct": 99,
+   "thr": 31.738061496927102,
+   "abort_advance_median_mm": 1.5330511802506075,
+   "abort_advance_worst_mm": 17.588856832021875,
+   "abort_advance_median_ungated_mm": 1.3418055084743439,
+   "abort_advance_worst_ungated_mm": 17.588856832021875,
+   "fires_frac_approach_samples": 0.0023257734250544284,
+   "fires_frac_abort_samples": 0.07035135172985216,
+   "approach_endpoint_shift_median_mm": 0.0,
+   "approach_endpoint_shift_p90_mm": 0.0,
+   "meets_rule2": true
+  },
+  {
+   "pct": 99.5,
+   "thr": 39.61074419245433,
+   "abort_advance_median_mm": 1.5330511802506075,
+   "abort_advance_worst_mm": 17.588856832021875,
+   "abort_advance_median_ungated_mm": 1.3418055084743439,
+   "abort_advance_worst_ungated_mm": 17.588856832021875,
+   "fires_frac_approach_samples": 0.0006224210763915879,
+   "fires_frac_abort_samples": 0.04994424230755691,
+   "approach_endpoint_shift_median_mm": 0.0,
+   "approach_endpoint_shift_p90_mm": 0.0,
+   "meets_rule2": true
+  }
+ ],
+ "cut": {
+  "instrument": "experiments/d3_contact_cut.py",
+  "frozen": {
+   "rule": "t_contact = min(t_FT_rate_onset, t_fist_deepest), gated on an F/T impulse > 8 N",
+   "ft_threshold_n": 8.0,
+   "ft_source": "export README \u00a70 (280/280 non-A, 0/28 aborts)",
+   "axis": "demonstrated prop +z at the SHIPPED t*; the fist closes along -n",
+   "min_frames": 3,
+   "frozen_on": "2026-09-04",
+   "gates": {
+    "G2_fist_closing_pct": 100.0,
+    "G3_ee_backoff_pct": 0.0,
+    "G4_truncation_p90_mm": 5.0,
+    "G5_sep_band_mm": [
+     50.0,
+     90.0
+    ]
+   }
+  },
+  "shipped_comparator": "notes/d3/cov_gate.json"
+ }
+}
