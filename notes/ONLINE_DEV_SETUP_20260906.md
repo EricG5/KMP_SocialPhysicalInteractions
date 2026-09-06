@@ -73,6 +73,23 @@ own `expect_ee`. Never copy one over the other.
 
 ### ⚑ THE DECIDING EVIDENCE — and it is the one property that needs NO floor
 
+> ⛔ **AMENDED 2026-09-06 — READ §134 BEFORE USING THIS BLOCK. The numbers below all
+> reproduce exactly; their DIRECTION was never measured.** `excursion()` computed
+> `max(over, under)`, collapsing the sign. Split out: **24 of 24 KMP abort excursions are
+> RETREATS** past the training minimum on the closing axis (worst 33.02 mm); only 2 are
+> toward the fist and both are LATERAL (worst 3.17 mm). On approach, **25 of 25 are
+> retreats, zero over**. ⚑ **Corpus-wide the KMP never once left the envelope toward the
+> fist on the closing axis.**
+> ⛔ So the clause *"in front of a withdrawing human"* below is **not what was measured**,
+> and this **reconciles** the two safety instruments rather than leaving them in conflict:
+> §132.5's commanded advance also had the KMP nominally safer (1.46 vs 2.72 mm).
+> ✅ **The ALGEBRA is untouched** — a k-NN cannot leave the hull, a KMP can — but the
+> surviving argument is a **PRIOR** (a kernel regressor is unbounded off-support and could
+> extrapolate toward the human on data D3 lacks), **not a measured D3 hazard.**
+> ⚑ **THE RECOMMENDATION IS NOT CHANGED HERE.** It rested on this block, so it is a call to
+> re-take with §134 in hand — deliberately left to Eric, not edited in.
+
+
 ⛔ **Both claims withdrawn above died the same way: an effect sitting inside its control
 spread. This one has no spread to sit inside.** `abort_envelope_recut.json` (§119.1, re-run on
 the frozen cut) measures how often each arm's command leaves the **convex hull of the

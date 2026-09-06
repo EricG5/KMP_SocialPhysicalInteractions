@@ -90,9 +90,23 @@ def excursion(cmd_corr, lo, hi):
     under = np.maximum(lo[:, None] - cmd_corr, 0.0)
     out = np.maximum(over, under)
     per_sample = out.max(axis=0)
+    # ⚑ SIGN, added 2026-09-06.  `worst_mm` collapses `over` and `under` into one
+    # unsigned magnitude, so "commanded PAST every demonstration toward the fist"
+    # and "retreated further than any demonstration" scored IDENTICALLY.  On the
+    # abort window those are opposite hazards -- the first is the safety concern
+    # the whole envelope argument rests on, the second is benign -- and every one
+    # of the KMP's 24 abort excursions is on axis 0, the closing axis, so the
+    # question is not academic.  Reported per direction; `worst_mm` is unchanged
+    # so every published number still reproduces.
     return dict(frac_outside=float((per_sample > 1e-9).mean()),
                 worst_mm=float(1e3 * per_sample.max()),
-                worst_axis=int(out.max(axis=1).argmax()))
+                worst_axis=int(out.max(axis=1).argmax()),
+                worst_over_mm=float(1e3 * over.max()),
+                worst_under_mm=float(1e3 * under.max()),
+                worst_over_axis=int(over.max(axis=1).argmax()),
+                worst_under_axis=int(under.max(axis=1).argmax()),
+                frac_outside_over=float((over.max(axis=0) > 1e-9).mean()),
+                frac_outside_under=float((under.max(axis=0) > 1e-9).mean()))
 
 
 def main() -> int:
