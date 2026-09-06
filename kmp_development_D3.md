@@ -167,6 +167,7 @@
 | **§135** | **D3** | **LIVE** | ⚑ **THE COVARIANCE FALLBACK DOES NOT EXIST — and a gate lives in the TAIL, not the distribution.** ⛔ **Premise corrected (Eric):** the shipped KMP does **not** return to commit on unrecognised input. `commanded()`'s only fallback is the §57 closing-speed gate, **latched by cumsum so it never disarms**, while `var` (eq.26) is computed every step and **discarded** — so on an abort the gate is still armed from the approach and the arm follows the kernel (§134: backwards, 33 mm past the hull). ⚑ **The KMP's headline capability is absent from the command stream**, as §132.11 said of via-point conditioning; it is the one mechanism a k-NN cannot have (no calibrated scale on its distance proxy). ⛔ **§135.1 — the pre-registered kill FIRED and the criterion was the WRONG INSTRUMENT.** Rule 1 (*overlap > 0.5 ⇒ null and STOP*) fires at **0.713** — ⚑ but distributional overlap is wrong for a **one-sided threshold**, which needs only the **upper tail**: approach p90/p99 **2.71 / 31.7** against abort **131.6 / 360.0**, i.e. **~50× and ~11×**. **Recorded as a mis-specification; the sweep is therefore POST-HOC and must not be quoted as a validated gate.** ⚑ **§135.2 — and the sweep finds a clean operating point.** Re-gating is **EXACT with no refit** (open-loop at `gap_scale=None`, §91's W9 mask): at a **p90** threshold the worst commanded abort advance falls **17.59 → 9.81 mm (−44 %)** at **ZERO approach cost (median AND p90)**, firing on **3.9 %** of armed approach samples. ⛔ **A cliff sits immediately below:** p75 costs **101 mm** at the approach p90, p50 costs 66 mm median — **any operating point needs margin above p90, re-measured on any `n_ref` or input-spec change.** ⚠ **§135.3 — NOT a vindication of §70** (amplification failed to replicate, 0.27–0.41× floor; magnitude is `n_ref`-conditional per §133.3, so the threshold is tied to `n_ref` = 120 and does not transfer) and **NOT a reason to change the deployed arm today** — it says the KMP has an *unexercised* option, cheap and hardware-testable, not that the shipped arm is wrong |
 | **§136** | **D3** | **LIVE** | ✅ **MEAN COLLAPSE REFUTED — and D3 had NO MEAN ARM to ask with.** ⛔ The null set is `hold` (zero correction) and `dist` (a 1-D lookup that DOES vary with input); **neither is the constant-output regressor**, so §23's *constant-output regressor in costume* had never been tested here. D1 carried `const`; D3 dropped it — and CLAUDE.md predicts the exposure (EE ~92 mm against the fist's ~628 mm). ✅ **§136.1 HALF 1 — there IS something to explain:** demonstrated contact-endpoint sd **within subject** **23.97 / 15.85 / 16.04 mm** (ranges 226 / 124 / 134), and 16 mm of vertical sd is large against a face only **±25 mm** tall (§81), the axis every miss lives on. ⚑ **The model reproduces 70–85 % of that spread** (sd ratio 0.70 / 0.85 / 0.69) — a collapsed arm scores 0.00 by construction. ✅ **§136.2 HALF 2 — it beats the LEGITIMATE null decisively:** pooled, against the mean of the fold's TRAINING targets, model **36.3 mm** vs **78.3 mm**, **skill 0.785**; endpoint correlation 0.53 / 0.61 / 0.78. ⛔ **§136.3 — BUT the within-subject null is an ORACLE and my frozen criterion was OVER-STRONG:** it uses the **test** subject's own mean endpoint, which LOSO denies the model, so it is a **CEILING** comparison and *skill ≤ 0 ⇒ collapsed* does **not** apply to it (it does apply to the pooled arm). **Mis-specification recorded.** ⚑ **mean −0.134 but MEDIAN +0.129, 5 of 8 folds positive** — dragged by **P5 alone** (64.9 mm vs its own-mean 38.9); excluding P5 the mean is **+0.101**. ⛔ **§89's rule binds: one fold fails and it must be NAMED, not averaged.** ⚠ **P5 is NOT flagged by the covariance** (fold `cov_median` 0.1, mid-range) — §105.6's pattern, *the worst fold on contact is not the least certain*. **Honest statement: against an oracle knowing the held-out person's average contact point the model is at PARITY on 5 of 8 bodies and fails on one — so D3's adaptation is largely BETWEEN-person (recovered from the fist trajectory alone under LOSO, which IS the cross-user claim) plus partial within-person tracking.** ⛔ **GUARD NAMED NOT REMOVED (§23): the demonstrated endpoint is ~where the fist was at contact because they met — these numbers show the output TRACKS THE INPUT, and are NOT evidence of anticipation or reactive content** |
 | **§137** | **D3** | **LIVE** | ⛔ **TWO LIVE CUT HAZARDS IN `exports/`, both found by LISTING THE DIRECTORY, not by reading a script.** §132.4 rebuilt the deployed artifacts and **did not catch these.** ⛔ **§137.1 — `exports/knn_ros2/` was the RETIRED-CUT store** (**65 339** frames / 289 takes against the certified **52 669** / 288), hand-assembled 09-04 **09:40**, i.e. **before the 13:52 cut freeze** — the store carrying the **5.276 ms** query against a 4.167 ms budget. ⚑ **Nothing in `experiments/` referenced it**: `d3_knn_pipeline_gate.py` sets `ARTIFACTS = exports/knn_runtime`, so **every G0–G5 pass ever reported was about the OTHER tree.** ⚑ **It was the most dangerous tree present because it looked the most ready** — the only one carrying the ROS2 node code beside a store, i.e. what a hurried copy grabs. ✅ **Resolved by removing the choice:** node code moved to `knn_runtime/node/`, `knn_ros2` quarantined under `DO_NOT_SHIP.md`. ⛔ **§137.2 — the D3 KMP export shared a directory with the D2 PILOT stores** (`kmp_d2_*`, 08-21): a loader globbing `*.npz` matched **both corpora** and `kmp_d2_deployment.npz` **sorts first**. Quarantined; ⚑ and `kmp_runtime` **had no HANDOFF at all** — the non-deployed arm was the undocumented one, which is backwards since its bench role (check 1 on both arms, the two open forks) is what needs explaining. ✅ **§137.3 — `exports/SHIP_THIS.md` is the copy index; both trees now carry `docs/`** (hardware checks, setup brief, live-trial protocol, results table) so a number is checkable at the bench without the repo. **G0–G5 re-run on the consolidated tree: ALL PASS** (G3 p99 **0.0845 ms = 2.0 %** of cycle, worst 0.1165). ⚠ G4 is **3 of 4** — IK feasibility is robot-side, **DECLARED not exercised, never assumed passed**; ⚠ G5 stays **reported-not-pass/fail** (48/48 takes cross the 0.3 m/s clamp, worst 4.801 m/s — **less exposure, not none**). ⛔ **`replay_d3/`/`preflight/` are NOT interchangeable between arms** — `expect_ee` is computed AT the arm's hyperparameters (the failure that produced two packs reporting identical jerk on 09-05); now stated in both HANDOFFs. ⛑ **STANDING RULE — §133.5 generalised past JSON: a DEPLOYED TREE is part of the artifact surface and goes stale like a constant or a citation. Enumerate `exports/` and re-check every tree's provenance whenever the cut moves — a gate that names one path proves NOTHING about the directory beside it.** |
+| **§138** | **D3** | **LIVE** | ✅ **W-FRAME ON D3 — §90 REPLICATES ON CITABLE DATA, ⛔ but the PRE-REGISTERED HEADLINE STATISTIC IS A NULL.** ⛑ **Two gates first:** `check_frames` **352/352** — un-framing returns the EE to **2.7e-09 µm** across all nine (in,out) pairs, and *that* is what licenses the comparison (RMSE differences are MODEL differences, not coordinate ones) — and F1 reproduces `loso_n8_recut` at **\|dev\| 6.6e-11 mm on 8/8**. ⛔ **A PORT BUG NEARLY SOLD AS A RESULT: the first run returned `origin→origin` 967.59 mm / `base→base` 778.52** against D2's 50.46/52.23 — ⚑ a ~1 m *"result"* pointing exactly the way the hypothesis wanted. `d3_loso._fold` un-frames the PREDICTION correctly so it LOOKS frame-agnostic, but the `hold` baseline and the §57 gate's fallback are **frame-dependent constants valid only in the commit frame** — zero means *the origin of the output frame*, i.e. the floor-projected TORSO in `origin`, ~1 m away, across a hold that is half the segment. ✅ Fixed by holding **the commit pose expressed in the output frame** (reduces exactly to shipped code where that vector is zero — **F1 came back bit-identical**, proving the fix touched only non-commit arms). ⛑ **`d2_frame_ablation.py` documents this trap at its own line 228 and the port walked into it anyway** — §77: the formula was right, the CONSTANT came from the wrong frame. ⛔ **§138.2 — IDENTITY COST (LOSO−control) IS INSIDE ITS OWN FLOOR ON EVERY ARM** (0.01×–0.23×), read against each arm's **own** 8 draws, never a borrowed floor (§130.5): bad frames swing violently with training composition (`origin→origin` draws **41.6→173.4**, `commit→origin` **122.9→675.8**). ⚑ **The tell: going 5→8 control draws moved `commit→origin`'s id cost from +142.83 to +1.29** — a statistic that moves 110× on the number of null draws is measuring the null. **The cross-user PENALTY is NOT resolvable on D3 and must not carry the claim.** ✅ **§138.3 — WHAT RESOLVES IS THE PAIRED PER-FOLD COMPARISON, §90's own fix:** vs F1 on the same 8 folds — `origin→origin` **+77.23, 8/8 worse**; `base→base` **+26.46, 8/8**; `commit→origin` **+276.56, 8/8**; `origin→commit` +4.67, 7/8. **8/8 is a sign test at p = 0.0078.** ⚑ **The OUTPUT frame carries it — output-only +276.56 vs input-only +4.67, ~59×** — replicating §25/§90 without §25's pinned-reference caveat. ⚑ **BEYOND D2: the torso frame is WORSE THAN NO NORMALISATION** (98.40 vs 47.63; paired +50.77, **6/8**) where D2 had them level — it **manufactures** cross-person variance (§25's yaw-through-a-lever); ⚠ but 6/8 not 8/8, driven by **P6 (+150.8) and P8 (+129.9)** — name them, do not average (§89). ⚠ **§138.4 SCOPE: the alternatives are worse WITHIN one body too** (within 44.41/39.83/94.96 vs commit's 17.13), so the paired result is about **absolute LOSO LEVEL, not specifically cross-user transfer**. The mechanism signal is **LOSO÷within** — commit **1.24**, base **1.20**, `origin→origin` **2.22**, `commit→origin` **3.14**: torso-anchored frames degrade disproportionately when the BODY changes while base is uniformly bad — ⛔ but `within` trains on ~32 takes vs ~250 and is **NOT volume-matched**, so it is **a direction, not a measurement**. ⛔ `on-face %` again cannot rank frames (§90.6): `base→base` **90.3 %** while 2.25× worse on RMSE. ⛔ Frame and derived commit stay ONE mechanism — **claim the STRUCTURE** |
 
 ---
 
@@ -7047,3 +7048,96 @@ on 2026-09-05, and it is now stated in both HANDOFFs.
 artifact surface and goes stale like a constant or a citation. Enumerate `exports/` and check every
 tree's provenance whenever the cut moves — a gate that names one path proves nothing about the
 directory next to it.**
+
+---
+
+## §138 — W-FRAME ON D3: §90 REPLICATES ON CITABLE DATA, BUT THE HEADLINE STATISTIC I CHOSE IS A NULL
+
+**2026-09-06.** The alternative-frame comparator ported to D3 as
+`experiments/d3_frame_ablation.py` (⛔ sibling; `d2_frame_ablation.py` and `d3_loso.py` are
+untouched). Re-cut only, 40 re-cut loader calls.
+
+### ⛑ §138.1 — TWO GATES, AND A PORT BUG THE FIRST RUN NEARLY SOLD AS A RESULT
+
+✅ **Frame gate:** `check_frames` on **352/352** takes — registration reproduces `up_base` to
+3.5e-15, cross-body round-trip 1.4e-08 µm, and **un-framing returns the EE to 2.7e-09 µm across all
+nine (in,out) pairs.** That last one licenses the comparison: RMSE differences are **model**
+differences, not coordinate differences.
+✅ **F1 gate:** `commit→commit` reproduces `loso_n8_recut`'s invariant arm at **|dev| = 6.6e-11 mm
+on 8/8 folds** — the reported fit, not a lookalike.
+
+⛔ **THE FIRST FULL RUN RETURNED `origin→origin` AT 967.59 mm AND `base→base` AT 778.52**, against
+D2 §90's 50.46 / 52.23. ⚑ **A ~1 m "result", pointing exactly the way the hypothesis wanted.**
+Cause: `d3_loso._fold` un-frames the PREDICTION correctly and so *looks* frame-agnostic, but two of
+its quantities are frame-dependent constants valid only in the commit frame — the `hold` baseline
+(a zero vector) and the §57 gate's pre-arm fallback. **Zero means "the origin of the output
+frame"**: the commit pose in the commit frame, and the floor-projected TORSO in `origin`, about a
+metre away — across a hold that is half the segment.
+✅ Fixed by holding **the commit pose expressed in the output frame**, which reduces exactly to the
+shipped code where that vector is zero. **F1 came back bit-identical**, which is the proof the fix
+touched only the non-commit arms.
+⛑ **`d2_frame_ablation.py` documents this trap at its own line 228 and the port walked into it
+anyway** — §77's shape: the formula was right, the CONSTANT was drawn from the wrong frame.
+
+### ⛔ §138.2 — THE IDENTITY COST IS A NULL ON EVERY ARM. THE PRE-REGISTERED HEADLINE WAS THE WRONG STATISTIC
+
+The work order named **identity cost = LOSO − control** the headline, *"not the LOSO level"*.
+Measured against **each arm's own 8 control draws** — ⛔ never a borrowed floor (§130.5):
+
+| arm | LOSO | control µ | **id cost** | **own ctrl sd** | **id ÷ own floor** |
+|---|---|---|---|---|---|
+| `commit→commit` | 21.17 | 21.09 | +0.08 | 3.28 | **0.02×** |
+| `origin→origin` | 98.40 | 87.20 | +11.21 | **49.77** | **0.23×** |
+| `base→base` | 47.63 | 47.03 | +0.60 | 5.78 | **0.10×** |
+| `origin→commit` | 25.84 | 26.05 | −0.21 | 8.08 | **−0.03×** |
+| `commit→origin` | 297.73 | 296.44 | +1.29 | **222.28** | **0.01×** |
+
+⛔ **Every arm sits inside its own floor.** The badly-behaved frames have enormous control spreads —
+`origin→origin` draws run **41.6 → 173.4**, `commit→origin` **122.9 → 675.8** — because a bad frame
+is violently sensitive to training composition.
+⚑ **The tell, caught before publication: going from 5 to 8 control draws moved `commit→origin`'s id
+cost from +142.83 to +1.29.** A statistic that moves 110× on the number of null draws is measuring
+the null. ⛑ **The cross-user PENALTY specifically is NOT resolvable on D3, and the claim must not
+be carried by it.**
+
+### ✅ §138.3 — WHAT DOES RESOLVE: THE PAIRED PER-FOLD COMPARISON, WHICH IS §90's OWN FIX
+
+§90 hit this and solved it by **pairing** — *"unpaired, the control-draw spread swallows every
+input-side difference."* Same 8 bodies, same folds, only the frame changes:
+
+| arm vs F1 | mean Δ | median Δ | **folds worse** | sd of Δ |
+|---|---|---|---|---|
+| `origin→origin` | **+77.23** | +50.31 | **8/8** | 66.04 |
+| `base→base` | **+26.46** | +26.24 | **8/8** | 8.89 |
+| `origin→commit` | +4.67 | +3.54 | 7/8 | 5.26 |
+| `commit→origin` | **+276.56** | +169.43 | **8/8** | 234.46 |
+
+**8/8 is a sign test at p = 0.0078.** ⚑ **The OUTPUT frame carries it — output-only +276.56 against
+input-only +4.67, roughly 59×** — replicating §25/§90 on citable data and without §25's
+pinned-reference caveat.
+
+⚑ **A FINDING BEYOND D2: the torso frame is WORSE THAN NO NORMALISATION AT ALL** — 98.40 vs 47.63,
+paired **+50.77 mean, worse on 6/8 folds**. On D2 the two were level (50.46 vs 52.23). It is not
+merely failing to cancel body geometry; it is **manufacturing** cross-person variance — track C
+§25's yaw-through-a-lever mechanism. ⚠ **6/8, not 8/8**, and driven by **P6 (+150.8) and P8
+(+129.9)**, with two folds reversing. **Name them, do not average them** (§89).
+
+### ⚠ §138.4 — THE HONEST SCOPE: THIS IS ABOUT LEVEL, NOT MECHANISM
+
+⛔ **The alternative frames are worse WITHIN one body too** — within 44.41 / 39.83 / 94.96 against
+commit's 17.13 — so the paired LOSO result is a statement about **absolute LOSO level**, not
+specifically about cross-user transfer. The suggestive decomposition is the **LOSO ÷ within** ratio:
+`commit` **1.24**, `base` **1.20**, `origin→origin` **2.22**, `commit→origin` **3.14** — the
+**torso-anchored** frames degrade disproportionately when the body changes, while the base frame is
+uniformly bad *without* an extra body penalty. ⚑ That is the mechanism the claim wants, and it is
+consistent with a per-person landmark carrying body-specific error.
+⛔ **But `within` trains on ~32 takes against LOSO's ~250 and is NOT volume-matched**, so the ratio
+conflates volume with body-crossing: **a direction, not a measurement.**
+
+⛔ **`on-face %` again cannot rank frames** (§90.6): `base→base` scores **90.3 %** while being 2.25×
+worse than commit on approach RMSE.
+⛔ **Frame and derived commit remain ONE mechanism — claim the STRUCTURE.** The derivation is
+separately justified as live per-person **placement**, which is an argument, not a measurement.
+⚠ Minor, recorded: control draws and within-fold splits share one RNG, so changing `N_CONTROL`
+perturbs the within folds (16.79 → 17.13). Harmless at these effect sizes, but they should be
+independent seeded streams.
