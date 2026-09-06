@@ -43,6 +43,16 @@ mechanism.* **That carries to D3 unchanged**, because the commit frame is *defin
 commit pose. ⚑ Eric's own wording — *"the structure of the approach"* — is already the correct
 claim. **A reviewer will press anyone who says "the frame".**
 
+⚑ **AND THE CONFOUND IS LESS DAMAGING THAN IT LOOKS (Eric, 2026-09-06), because the commit
+derivation is justified on its OWN terms, independently of any frame choice.** The commit rule
+places the prop **live, per person**, at a height and standoff derived from that person's observed
+body — it earns its place as *good physical placement for this individual*, and it would be the
+right thing to do whatever frame the model were then expressed in. ⛑ **So the two halves of the
+structure are separately motivated even though this corpus cannot separate them statistically:**
+the derivation is defended by **placement**, the frame by **the ablation below**.
+⛔ That is an argument, not a measurement, and it must be labelled as one — but it means a reviewer
+who presses the confound gets a principled answer rather than a shrug.
+
 ✅ **But the grid DOES buy a partial decomposition, and it is the strongest part of §90:**
 `origin→commit` scores **23.76** (near commit→commit's 21.43) while `commit→origin` scores
 **80.54**. **The OUTPUT frame carries the effect; the input frame barely matters** — the within-D2
@@ -105,6 +115,23 @@ both, because they are different claims and the second is the contribution.**
 Add `origin→commit` and `commit→origin`. Pre-registered: the **output** frame carries the effect.
 This is the mechanism half and it is what makes §1.2's confound survivable.
 
+### ⚑ STAGE 2b — THE LOSO CURVE OVER NUMBER OF TRAINING BODIES, PER FRAME (~40 min)
+
+**Required (Eric).** `k` = 1…7 training bodies, LOSO, **for each of the three structures**, so the
+claim *performance holds as bodies are added* is shown to be a property of **this** structure and
+not of the task. Reuse `d2_ntrain_curve.py`'s design (natural + volume-matched arms), which the D3
+lowdata driver already wraps.
+
+⛔ **AND IT MUST CARRY ITS FLOOR, per §1.3.** §132.7 measured the k = 1 within-fold draw spread on
+D3 at **58.4 / 41.6 pts** — so a *flat* curve is expected for **every** frame and proves nothing on
+its own. ⚑ **The readable statistic is the SEPARATION BETWEEN CURVES at matched `k`, against that
+same spread** — not the flatness of any one of them. If the three curves are indistinguishable at
+every `k`, the honest report is *"no resolvable frame effect in the low-body regime"*, and the
+Stage-1 identity cost carries the claim alone.
+⚠ Draw the per-frame curves **with the floor band drawn on the figure**, and per §89's rule, **no
+error bars that would show fold identity while looking like sampling noise** — per-subject lines
+instead.
+
 ### STAGE 3 — is it ESTIMATOR-AGNOSTIC? (~free, no fits)
 
 Repeat the Stage-1 diagonal with **`knn k=100`**. A k-NN needs no fit, so this is a query-time
@@ -150,8 +177,9 @@ D2's 5 and a corrected contact cut, so this is not a formality.**
 | 0 port gate | 8 | ~15 min |
 | 1 diagonal | ~168 | ~30 min |
 | 2 output localisation | ~112 | ~15 min |
+| **2b LOSO curve over bodies, per frame** | ~330 | **~40 min** |
 | 3 k-NN | 0 | ~5 min |
 
-⚑ **Roughly one hour of machine time, and it is entirely off the hardware critical path** — it
+⚑ **Roughly one hour forty of machine time, and it is entirely off the hardware critical path** — it
 touches no deployment artifact, no store, no fixture. **Run it while the hardware session is
 happening, not before it.**
