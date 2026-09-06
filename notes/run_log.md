@@ -1492,3 +1492,57 @@ median take max speed **3.18 → 1.61 m/s**, and clamp exposure roughly halved. 
 _clamp` is still **1.0** — every take crosses the 0.3 m/s clamp at some point, unchanged — so
 this is *less* exposure, not *no* exposure, and G5 remains reported-not-pass/fail.
 ✅ **The KMP arm's Check 0 also passes on the re-cut artifact.**
+
+### §132.11 — "IF THEY ARE INDISTINGUISHABLE, WHY NOT THE KMP?" (Eric). The answer is the one property that needs NO floor
+
+⚑ **A fair challenge, and it forced the right framing: the arms are NOT symmetric, so
+"indistinguishable" was my word about ACCURACY only and it under-described the situation.**
+
+✅ **CONCEDED — two things are genuinely in the KMP's favour and are not withdrawn:**
+* At the **deployed** configuration the KMP's commanded stream is **smoother**: jerk ratio
+  **×7.60 median / ×16.23 max** at 240 Hz against the k-NN k=100's **×12.76 / ×34.29**.
+  ⚠ §129.2 withdrew *"the KMP is smoother"* only in a **matched-accuracy** sense against
+  high-`k` arms; at `k = 100` the KMP is the smoother arm and that stands.
+* At low data volume it is smoother again (§132.7: `jerk60` ~149 vs 222–381).
+
+⛔ **BUT THE THREE CITED ADVANTAGES DO NOT SURVIVE CONTACT WITH THIS CORPUS:**
+
+1. **Covariance / calibrated uncertainty — TESTED TONIGHT AND IT FAILS TO REPLICATE.** eq.26
+   amplification median **0.959**, below 1 on **4–5 of 8 folds**, and **not distinguishable
+   from the k-NN's own distance proxy** (gap 0.27×/0.41× its floor). ⛔ Deploying *because of*
+   the covariance would be deploying on an **untested premise** — and §105.6 already found P6
+   the **worst fold on contact and the LEAST uncertain**, which is the wrong direction for a
+   calibrated estimator. ⚑ Note the k-NN is not without a competence signal: `knn_distk` sits
+   at 1.140.
+2. **Via-point / endpoint conditioning — a real KMP capability that this architecture does not
+   use.** §32 gives the DMP the approach, the **commit-relative frame** does the conditioning
+   (§90: the output frame is worth **14×** the input frame), and contact ends the segment.
+   An unexercised capability is not a deployed advantage.
+3. ⛔ **Smooth extrapolation — INVERTS. In this application, leaving the training support IS
+   the hazard**, and it is measured, not argued (`abort_envelope_recut.json`, §119.1 re-run on
+   the frozen cut):
+
+| window | KMP: takes leaving the demonstrated envelope | worst excursion | k-NN (k = 10 / 100 / 800) |
+|---|---|---|---|
+| abort (n=32) | **75.0 %** (was 65.6 % pre-re-cut) | **33.02 mm** | **0.0 %, 0.000 mm** |
+| approach (n=320) | 7.8 % | **58.63 mm** | **0.0 %, 0.000 mm** |
+
+⚑ **THIS IS WHY IT DECIDES, AND WHY IT IS DIFFERENT IN KIND FROM EVERYTHING WITHDRAWN TONIGHT:
+a k-NN mean is a CONVEX COMBINATION of demonstrated targets, so it cannot leave their convex
+hull. The excursion is exactly 0.000e+00 — algebra, not a measurement — so it needs NO FLOOR
+and cannot be withdrawn by one.** It holds identically at k = 10, 100 and 800.
+⛔ Both claims that died tonight died because an effect sat inside its control spread. **This
+one has no control spread to sit inside.** ⚑ And track A invariant 7 said it before any of this
+was measured: *a Gaussian kernel outside its training support extrapolates **smoothly, not
+correctly*** — the excursion is the smoothness, arriving where it is not wanted.
+⛔ **Scope, kept honest:** bounded by the demonstrations is **not** bounded by a safety envelope
+(§126). The demonstrations were performed, never certified.
+
+✅ **RECOMMENDATION UNCHANGED: ship the k-NN, k = 100.** ⚑ **The trade is now stateable in one
+line — a smoothness ratio (COMMANDED, and hardware check 1 has not run) against a structural
+bound on leaving the demonstrated envelope in front of a withdrawing human.** For a contact
+interaction the bound outranks the ratio.
+⚑ **AND THE DECISION NOW HAS A DEFINED TRIGGER FOR REVISION:** if hardware check 1 shows the
+arm **cannot execute** the k-NN's ×12.76 commanded jerk while the KMP's ×7.60 is executable,
+that is a real reason to re-open — and it is a *measurement to take tomorrow*, not an argument
+to have tonight.
