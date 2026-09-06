@@ -1,6 +1,33 @@
 # W-FRAME — does the STRUCTURE buy cross-user transfer? The alternative-frame comparator
 
-**Written 2026-09-06 (Eric's ask).** ⛔ **Not started. Nothing below has been run on D3.**
+**Written 2026-09-06 (Eric's ask).**
+
+> ## ✅ STAGE 0 IS RUN AND IT PASSES — 2026-09-06
+>
+> **`check_frames` on ALL 352 D3 takes, re-cut: 0 failures.** The frame machinery ports from D2
+> **unmodified**; D3 carries `p_Observed_Torso`/`q_Observed_Torso` and their `p_mocap_*` twins, so
+> both alternative frames are constructible.
+>
+> | check | worst over 352 takes | bar |
+> |---|---|---|
+> | registration reproduces `meta['up_base']` | **3.5e-15** | < 1e-9 |
+> | cross-body round-trip (Hand, not Torso) | **1.4e-08 µm** | < 1 µm |
+> | orthonormality / right-handedness, all frames | **2.4e-15** | < 1e-9 |
+> | ⚑ **un-framing round-trip, all 9 (in,out) pairs** | **2.7e-09 µm** | < 1 µm |
+>
+> ⚑ **The fourth is the one that licenses the comparison:** un-framing is exact, so RMSE differences
+> between frames are **model** differences, not coordinate differences. **The D2-4 floor-plane trap
+> (base +X is up, so a base-frame floor passes through the robot) is cleared by measurement, not by
+> assumption.**
+>
+> ⛔ **STILL OPEN in Stage 0: the F1 reproduction gate** — `commit→commit` must reproduce
+> `loso_n8_recut`'s invariant arm **fold-for-fold at |dev| = 0.0**. That needs the runner port
+> below, and **without it the ablation is a lookalike, not the reported fit** (§133.2).
+>
+> **NEXT, and it is the real work:** `d2_frame_ablation.py` is D2-bound — it imports
+> `dataset_d2.load_d2`/`SUBJECTS`, `d2_prop_face` and D2's admission. The port needs D3's loader,
+> `d3_admission.sets`, the frozen re-cut and D3's prop-face scorer. **Estimated half a day; it is a
+> sibling, and `d2_frame_ablation.py` must NOT be edited** (every D2 number stays reproducible).
 
 > **THE ASK.** Contribution 1 is *the structure of the approach is what creates cross-user
 > performance* — commit-pose definition, estimator-agnostic, LOSO steady across training bodies.
