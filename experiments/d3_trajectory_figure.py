@@ -4,11 +4,22 @@
 tables cannot: *how uniform are the human approaches*, and *what did the
 robot-side coverage structure actually buy*.
 
-Reads ``experiments.dataset_d3.load_corpus`` directly, then filters through
-:func:`experiments.d3_admission.sets` — **the single source of truth for who
-trains and who is scored** — so what is drawn is exactly the take set the models
-see.  ``--all`` draws the unfiltered 352 instead, for looking at what the gate
-removed.
+Reads ``experiments.dataset_d3.load_corpus`` directly, applies the **FROZEN
+combined force+spatial contact cut** (:mod:`experiments.d3_contact_cut`), then
+filters through :func:`experiments.d3_admission.sets` against the re-cut QC pool
+(``take_qc_recut.json``) — **the single source of truth for who trains and who is
+scored** — so what is drawn is exactly the take set the models see.  ``--all``
+draws the unfiltered 352 instead, for looking at what the gate removed.
+
+⛔ **The re-cut is not cosmetic here (§127.3).**  Until 2026-09-06 this figure
+rendered the RETIRED cut while its interactive companion rendered the frozen one,
+so the two disagreed on the thing they exist to show.  The shipped cut is
+``argmin ||p_EE - p_hand||``, which lands at the END of the contact dwell — the
+marker sits ~64 mm behind the contact face — so most takes carried post-contact
+frames (D3_P1: 38 of 44, median 19 frames, up to 80) and the worst endpoint sat
+**78 mm** behind its own deepest point.  Those frames are the outward-then-curl
+CA endpoints; they are what §127.13's ``no_post_arrival_retreat`` gate exists for.
+``--shipped-cut`` restores the old behaviour for comparison ONLY.
 
 Four panels, two frames, deliberately paired:
 
@@ -43,6 +54,7 @@ import numpy as np
 from mpl_toolkits.mplot3d import Axes3D          # noqa: F401  (registers '3d')
 
 from experiments.d3_admission import sets as admission_sets
+from experiments.d3_contact_cut import recut as _recut
 from experiments.dataset_d3 import ROOT, _registration, load_d3, subjects
 from frames.commitrel import commit_frame_d2
 
@@ -57,7 +69,7 @@ SUBJ_COLOURS = ["#0072B2", "#D55E00", "#009E73", "#CC79A7",
                 "#56B4E9", "#8A6D00", "#7C4DBE", "#333333"]
 
 
-def gather(admitted_only: bool = True):
+def gather(admitted_only: bool = True, use_recut: bool = True):
     """``rows`` — one dict per take, both frames, plus per-subject bookkeeping.
 
     With ``admitted_only`` (the default) only the ADMITTED set is returned — the
@@ -71,6 +83,8 @@ def gather(admitted_only: bool = True):
         rec = json.loads((Path(ROOT) / subject / "takes.json").read_text())
         reg = {int(t["segment_idx"]): _registration(t) for t in rec["takes"]}
         segs, meta = load_d3(subject)
+        if use_recut:
+            segs, meta = _recut(segs, meta)
         for s, m in zip(segs, meta):
             R_bm, t_bm = reg[m["segment_idx"]]
             to_room = lambda P: R_bm.inv().apply(np.asarray(P) - t_bm)   # noqa: E731
@@ -87,7 +101,16 @@ def gather(admitted_only: bool = True):
             keep.append(m)
     if not admitted_only:
         return rows, len(rows)
-    idx = set(admission_sets(keep)["train"])
+    import builtins as _bi
+    _ro = _bi.open
+    if use_recut and Path("notes/d3/take_qc_recut.json").exists():
+        _bi.open = lambda f, *a, **k: _ro(
+            "notes/d3/take_qc_recut.json" if str(f).endswith(
+                "notes/d3/take_qc.json") else f, *a, **k)
+    try:
+        idx = set(admission_sets(keep)["train"])
+    finally:
+        _bi.open = _ro
     return [r for i, r in enumerate(rows) if i in idx], len(rows)
 
 
@@ -132,8 +155,10 @@ def _style(ax, title, sub, labels, *, equal_pts=None):
 
 
 def main(argv=None) -> int:
-    admitted = "--all" not in (argv or sys.argv[1:])
-    rows, n_total = gather(admitted_only=admitted)
+    args = argv or sys.argv[1:]
+    admitted = "--all" not in args
+    rows, n_total = gather(admitted_only=admitted,
+                           use_recut="--shipped-cut" not in args)
     subs = subjects()
     colours = {s: SUBJ_COLOURS[i % len(SUBJ_COLOURS)] for i, s in enumerate(subs)}
     n = len(rows)

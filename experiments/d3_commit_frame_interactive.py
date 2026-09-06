@@ -1,8 +1,13 @@
 """Emit an interactive (drag-to-rotate) view of the D3 commit-frame trajectories.
 
 Companion to :mod:`experiments.d3_trajectory_figure`, which renders the same two
-commit-frame panels (C and D) statically.  **Same loader, same frame, same
-subject colours**, so the two cannot disagree — this one just turns.
+commit-frame panels (C and D) statically.  **Same cut, same frame, same subject
+colours**, so the two cannot disagree — this one just turns.
+
+⚠ That was ASPIRATIONAL until 2026-09-06: the static companion never applied the
+re-cut, so it drew the retired one.  Fixed there, not here.  If you touch the cut
+or the admission pool, change BOTH — the claim above is an invariant to maintain,
+not one the code enforces.
 
 Reads ``experiments.dataset_d3.load_corpus``, then filters through
 :func:`experiments.d3_admission.sets` — **the single source of truth for who
