@@ -113,6 +113,88 @@ to have first.
 
 ---
 
+## 2a. ⚑ OPEN DECISION: `k` = 100 or `k` = 800? — gated on check 1
+
+⛔ **The estimator FAMILY is settled (§2). The value of `k` is not, and it was never chosen on
+D3 evidence with the current floors.** Raised 2026-09-05 while auditing the k-NN comparison for
+cherry-picking. **The audit came back clean** — every reported table uses `knn k=100` for every
+metric, no per-metric `k` selection exists anywhere in the code, and `k=100` was inherited from
+D2 §69 *before D3 existed*, so it is not fitted to this corpus. **But that same property is the
+problem: an inherited constant is not a justified one.**
+
+### The artifact states its own selection rule, and the rule's inputs have since changed
+
+`knn_d3_deployment.json` carries `selection_rule`:
+
+> *"Select the smoothest `k` within the band where arrival is inside floor of its maximum."*
+
+and `selection_rule_evidence`, which cites **two floors that were later corrected**:
+
+| floor used to select `k = 100` | corrected to | effect on the rule |
+|---|---|---|
+| `arr∧face` **3.59** (§117.1 pooled) | **8.33** (§128.9) → **17.5** (§130.4, same-builder control) | band **WIDENS** → admits larger `k` |
+| jerk@60 Hz **210.2** (§118.0) | **47.8** (§130.4 / §131.2) | more `k` are **resolvably** smoother |
+
+⚑ **Both corrections push the same way — toward a larger `k`.** This is §128.9's stale-constant
+class landing in the **deployed artifact's own rationale**, and it is the twelfth instance.
+⛔ Not an error in `k = 100`: it is a *k* selected under superseded floors, which is a different
+and weaker statement than a *k* selected under the right ones.
+
+### What the re-cut grid says, every metric against its own live floor
+
+Every `k` is fitted and scored as a whole unit in `knn_k_sweep_recut.json`. Deltas **vs the
+deployed `k = 100`** (negative = better for RMSE/place/jerk, positive = better for the rates):
+
+| Δ vs k=100 | RMSE | `place` | `arr∧face` | on-face | jerk@60 | jerk@240 |
+|---|---|---|---|---|---|---|
+| *floor* | 3.39 | 4.34 | 17.5 | 12.5 | 47.8 | 1306 |
+| k = 200 | −0.9 | +0.1 | −1.2 | +0.7 | **−94.8** | **−3371** |
+| **k = 800** | −1.2 | +1.0 | −4.6 | −2.5 | **−219.3 (4.6× floor)** | **−6499 (5.0× floor)** |
+| k = 12800 | +2.4 | **+5.1 ⛔** | −10.9 | **−15.9 ⛔** | −331.5 | −10013 |
+
+**`k = 800` sits inside all four accuracy floors of `k = 100` and is ~2.4× smoother at both
+rates, far beyond floor.** ⚑ This is **not** a decimal-places decision (§78 forbids those): the
+accuracy axis genuinely does not resolve, and the smoothness axis genuinely does.
+
+### Four guards before acting on it
+
+1. ⛔ **The rule is NOT "maximise `k`".** The drift is monotone, so "inside the floor at each
+   step" **accumulates** — by `k = 12800` both `place` and `on-face` are resolvably **worse**.
+   §77's shape: a per-step null does not license a cumulative claim.
+2. ⚑ **`on-face` gives a natural stopping point.** `k = 800` lands at **90.6 %** against the
+   **demonstration's 91.2 %**. Past it (`k` ≥ 1600) the arm falls below the human it imitates,
+   which §128.3 says is where a fitted model is measuring central tendency rather than skill.
+3. ⚠ **`arr∧face` falls monotonically 38.4 → 33.8** across the band. Inside its floor, but it is
+   the **strict conjunction** and the primary — so the trade is *smoothness bought with arrival*,
+   and arrival is the axis §125 says the k-NN wins on. Read it as a cost, not as free.
+4. ✅ **Two things do NOT change with `k`.** The envelope bound holds identically at
+   `k = 10 / 100 / 800` (0.0 %, `0.000e+00` — it is algebraic, §119.1), and cost stays trivial
+   (`k = 800`: **0.14 ms median / 0.2025 p99 = 4.9 % of the cycle**).
+
+### How to switch, if check 1 says to
+
+⚑ **`k` is a QUERY parameter, not a store property.** The `.npz` is `store_x (52669×4)` +
+`store_y (52669×3)` and contains no `k`; `k` lives only in the JSON manifest. So the change is
+one field — **but the derived fixtures are not free**:
+
+⛔ **`preflight/` and `replay_d3/`'s `expect_ee` are computed AT `k`.** Changing the manifest
+without regenerating them leaves fixtures that certify a different estimator than the one
+running — the exact failure mode that produced two packs reporting *identical* jerk on
+2026-09-05. Regenerate with `d3_export_knn.py`, `d3_export_replay_knn.py`, `d3_preflight_pack_knn.py`,
+then re-run G0–G5.
+
+### The decision rule, frozen here
+
+* **Check 1 says the k-NN's ×12.76 commanded jerk IS executable** → **keep `k = 100`.** The
+  smoothness gain buys nothing the hardware needed, and `k = 100` costs the least arrival.
+* **Check 1 says it is NOT executable** → ⚑ **go to `k = 800` before going to the KMP.** It buys
+  ~2.4× smoothness *while keeping the structural envelope bound* that §2 chose the family for.
+  The KMP's ×7.60 gives up that bound; `k = 800` does not.
+* ⛔ **Do not tune `k` live, and do not tune it per participant** (`k_frozen`, §117.5). Pick once,
+  from check 1, before the first participant.
+
+---
+
 ## 3. First hour, no participant in the room
 
 Run `notes/HARDWARE_CHECKS_FIRST_HOUR.md` — **read its new banner first**, the check-1 target
@@ -124,6 +206,9 @@ has changed.
    plot by DISCARDING the command** — read jerk and tracking error **together**.
    ⛔ Certify the **k-NN**, not the KMP: the deployed arm is the rougher one (12.76 vs 7.60), so
    certifying the KMP certifies the easier arm.
+   ⚑ **Check 1 now decides TWO things, not one** — whether the family changes (§2's trigger) and
+   whether `k` changes (**§2a**). Record the *tracking error* alongside the jerk verdict: §2a's
+   fork needs to know whether the command was followed, not just whether the plot looked smooth.
 2. **Check 2 — does the commanded behaviour at an abort survive a compliant arm?**
    `preflight/check2_abort.npz`, 32 aborts. Commanded median **2.72 mm**, worst **25.65**.
 3. **Check 0 — streaming/state gate** against the artifact the node will actually load.
@@ -156,6 +241,29 @@ has changed.
 * **The 240 Hz jerk grid for LOTO is not built** (§132.9): `d3_phase_within`'s `t_a` is also
   60 Hz, so it needs a full-rate prediction path **plus** a LOTO-volume floor. §115.1 remains
   unsatisfied for that arm. **Not on the deployment path.**
+* ⚑ **`k` = 100 vs `k` = 800 is OPEN and gated on check 1 (§2a).** `k = 100` is inherited from
+  D2 §69 and the artifact's own `selection_rule_evidence` cites **two floors since corrected**
+  (`arr∧face` 3.59 → 17.5, jerk@60 210.2 → 47.8) — **both corrections point at a larger `k`.**
+  `k = 800` is inside every accuracy floor of `k = 100`, ~2.4× smoother at both rates, and keeps
+  the §119.1 envelope bound. ⛔ Switching requires regenerating the preflight and replay fixtures,
+  which bake in `expect_ee` at `k`.
+* ✅ **`n_ref` is CLOSED — audited and NULL (§133).** Both prior D3 sweeps (§104 test A, §121.6)
+  ran under the **retired** reference builder, leaving the shipped configuration without
+  neighbours. `experiments/d3_nref_sweep.py` filled the row under the **reported** builder
+  (`input_sorted_gmr_reference`), 8 folds × `n_ref` ∈ {60, 120, 240, 480}, one fit per cell
+  because the order floor is exactly 0.000 there. **Worst movement across an 8× range: 0.25 ×
+  its floor** (`arr∧face`; on-face 0.08×, RMSE 0.18×). ⛑ The `n_ref` = 120 cell reproduces
+  `loso_n8_recut`'s invariant arm fold-for-fold at **|dev| = 0.0**, so this is the reported
+  fit, not a lookalike. **`n_ref` = 120 stands and was never a risk to the online work** —
+  the KMP is not the deployed arm and the k-NN has no `n_ref`.
+  ⚠ **One channel does move and it has NO floor, so it carries NO verdict:** `cov_median`
+  falls with `n_ref` on 6 of 8 folds (pooled 0.300 → 0.163; P2 0.580 → 0.125). ⛔ Consequence
+  to carry, not to act on: eq.26 **magnitude** is `n_ref`-sensitive, so §110's support
+  self-report and §132.6's amplification are `n_ref`-**conditional**. Amplification is a ratio
+  of ratios, so a *uniform* shift cancels — **but this shift is not uniform** (P2 ~4.6×, P8
+  ~1.6× and non-monotone), so immunity is **assumed, not tested**.
+  ⛔ And raising `n_ref` is not free regardless: the projected p99 goes **19.3 % → 77.1 %** of
+  the 240 Hz cycle from 120 to 480.
 * ⚑ **What would actually change the estimator choice:** a *resolvable* between-arm difference
   on safety or calibration. Both were tested tonight and both are inside their floors, so the
   next move is not another offline re-read — it is **hardware checks 1 and 2**, and then the

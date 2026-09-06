@@ -48,6 +48,7 @@ EXCLUDED: dict[str, str] = {
     "d3_demo_arrival_probe":  "§128.2 one-off: five-reference probe, superseded by the envelope",
     "d3_eval_instant_audit":  "§128.4 one-off: tested and FALSIFIED the eval_instant hypothesis",
     "d3_jerk_filter":         "§128.10 one-off: matched low-pass, verdict was DO NOT FILTER",
+    "d3_nref_sweep":          "§133 one-off: n_ref audit under the REPORTED builder; produced ON the re-cut via the harness (LOAD_IN -> d3_loso_n8) and gated fold-for-fold against loso_n8's invariant arm. Outside the standing batch because it varies a hyperparameter the batch holds FIXED — but if the cut is ever re-frozen it must be re-run like everything else",
     # -- preconditions: run BEFORE the batch, by design, never inside it
     "d3_order_floor_v2":      "§128.9 precondition: measures the floors the batch READS",
     # -- FLOORS (§132). Measurements, not results: they bound effects the batch

@@ -126,6 +126,10 @@ LOAD_IN: dict[str, str] = {
     "d3_lowdata_cross":  "d3_lowdata_cell",
     "d3_lowdata_stage0": "d3_lowdata_cell",
     "d3_lowdata_thin":   "d3_lowdata_cell",
+    # d3_nref_sweep reuses d3_loso_n8._load so the POOL is provably identical
+    # to the reported set's -- which is what makes its reproduction gate a real
+    # gate. The consequence is that `load_d3` lives in d3_loso_n8's namespace.
+    "d3_nref_sweep":     "d3_loso_n8",
 }
 
 

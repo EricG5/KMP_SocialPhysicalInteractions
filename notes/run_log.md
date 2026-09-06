@@ -1546,3 +1546,42 @@ interaction the bound outranks the ratio.
 arm **cannot execute** the k-NN's ×12.76 commanded jerk while the KMP's ×7.60 is executable,
 that is a real reason to re-open — and it is a *measurement to take tomorrow*, not an argument
 to have tonight.
+
+## 2026-09-05 (late) — §133: `n_ref` audited (NULL); the deployed `k` found to be inherited
+
+Two hyperparameter fairness questions raised against the shipped configuration.
+
+**Q1 — `n_ref`.** Both prior D3 sweeps (§104 test A, §121.6) ran under the RETIRED
+`correspondence_gmr_reference`; the reported configuration had no neighbours. Built
+`experiments/d3_nref_sweep.py` (registered: harness `LOAD_IN -> d3_loso_n8`, coverage EXCLUDED
+with reason). 8 folds x n_ref {60,120,240,480}, one fit per cell (order floor is exactly 0.000
+under the invariant builder), floors read LIVE from `knn_k_sweep_recut`.
+
+    experiments/run_guarded.sh --mem 6G --slots 4 \
+        python3 experiments/d3_recut_rerun.py d3_nref_sweep
+    -> notes/d3/nref_sweep_recut.json   rc=0, 13m31s, 47 redirects armed, 8 loader calls
+
+RESULT: NULL. Worst movement across an 8x range = 0.25x its floor (`arr∧face`; RMSE 0.18x,
+on-face 0.08x). Reproduction gate PASSES at |dev| = 0.0 on 8/8 folds against
+`loso_n8_recut`'s invariant arm -- the n_ref=120 cell IS the reported fit.
+`n_ref` = 120 stands; it was never a risk to the online work (the KMP is not deployed and the
+k-NN has no `n_ref`).
+
+Caveat recorded, not acted on: `cov_median` falls with n_ref on 6/8 folds (pooled 0.300 ->
+0.163). NO floor exists for it, so NO verdict. Consequence is a scope condition -- eq.26's
+magnitude is n_ref-sensitive, so §110 and §132.6 are n_ref-CONDITIONAL, and the ratio-of-ratios
+immunity is assumed not tested because the shift is non-uniform across folds.
+
+**Q2 — is the k-NN compared fairly?** Verified in code, three ways: every k is fitted and
+scored as a whole unit; no per-metric k selection exists anywhere; every reported table uses
+`knn k=100` for every metric (and on D3 that is the k-NN's best only on `place_mm`).
+THE COMPARISON IS CLEAN.
+
+But the audit found the twelfth stale constant, and the first in a DEPLOYED artifact's own
+rationale: `knn_d3_deployment.json`'s `selection_rule_evidence` cites `arr∧face` 3.59 (now 17.5)
+and jerk@60 210.2 (now 47.8) -- both corrections point at a LARGER k. On the re-cut grid
+`k = 800` is inside all four accuracy floors of `k = 100` and ~2.4x smoother at both rates.
+NOT DECIDED: written into `notes/ONLINE_DEV_SETUP_20260906.md` §2a, gated on hardware check 1.
+
+Also logged: `pkill -f "kill -0 <pid>"` matched its own command line and killed the enclosing
+shell -- §129.6's trap, live, in this session.
