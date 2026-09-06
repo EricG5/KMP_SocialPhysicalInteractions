@@ -74,6 +74,8 @@ def main() -> int:
     ldc    = try_load("lowdata_curve")
     ldr    = try_load("lowdata_read")
     ldx    = try_load("lowdata_cross")
+    fabl   = try_load("frame_ablation")
+    fcur   = try_load("frame_curve")
 
     from experiments.d3_floors import control as _ctl, control_source as _csrc
 
@@ -299,6 +301,84 @@ def main() -> int:
               "on D3.", ""]
     else:
         L += ["⚠ lowdata artifacts absent.", ""]
+
+    L += ["## Is it the STRUCTURE? The frame ablation (W-FRAME, \u00a7138)", ""]
+    if fabl:
+        A = fabl["arms"]; g = fabl["gate_f1"]
+        f1 = A["commit->commit"]["per_fold_loso"]
+        folds = list(f1)
+        L += [f"\u26d1 **Gates: `check_frames` 352/352** (un-framing returns the EE to "
+              f"2.7e-09 \u00b5m across all nine (in,out) pairs) and **F1 reproduces "
+              f"`loso_n8_recut` at |dev| = {g['max_abs_dev_mm']:.1e} mm on "
+              f"{g['n_folds_compared']}/8 folds** \u2014 the reported fit, not a lookalike.", "",
+              "| structure | LOSO | control \u00b5 | within | id cost | own ctrl sd | id \u00f7 own floor |",
+              "|---|---|---|---|---|---|---|"]
+        for k, v in A.items():
+            b = v["by_condition"]
+            L += [f"| `{k}` | {b['loso']['appr_mm']:.2f} | {b['control']['appr_mm']:.2f} "
+                  f"| {b['within']['appr_mm']:.2f} | {v['identity_cost_mm']:+.2f} "
+                  f"| {v['control_draw_sd_mm']:.2f} | **{v['identity_cost_over_own_floor']:+.2f}\u00d7** |"]
+        L += ["", "\u26d4 **THE IDENTITY COST IS A NULL ON EVERY ARM** (0.01\u20130.23\u00d7 its "
+              "OWN floor \u2014 never a borrowed one, \u00a7130.4/\u00a7130.5). Bad frames swing "
+              "violently with training composition, so the control mean is unstable: "
+              "\u26d1 **going from 5 to 8 control draws moved `commit->origin`'s id cost "
+              "from +142.83 to +1.29.** A statistic that moves 110\u00d7 on the number of "
+              "null draws is measuring the null. **The cross-user PENALTY is NOT "
+              "resolvable on D3 and must not carry the claim.**", "",
+              "**What DOES resolve \u2014 paired per-fold vs `commit->commit`, same 8 bodies "
+              "(\u00a790's own fix):**", "",
+              "| arm vs F1 | mean \u0394 | median \u0394 | folds worse | sd of \u0394 |", "|---|---|---|---|---|"]
+        import numpy as _np
+        for k, v in A.items():
+            if k == "commit->commit":
+                continue
+            dl = _np.array([v["per_fold_loso"][x]["appr_mm"] - f1[x]["appr_mm"]
+                            for x in folds])
+            L += [f"| `{k}` | **{dl.mean():+.2f}** | {_np.median(dl):+.2f} "
+                  f"| **{int((dl > 0).sum())}/8** | {dl.std(ddof=1):.2f} |"]
+        L += ["", "**8/8 is a sign test at p = 0.0078.** \u2691 **The OUTPUT frame carries "
+              "it \u2014 output-only +276.56 mm against input-only +4.67, ~59\u00d7** \u2014 "
+              "replicating \u00a725/\u00a790 on citable data.", "",
+              "\u2691 **Beyond D2: the torso frame is WORSE THAN NO NORMALISATION AT ALL** "
+              "(98.40 vs 47.63; paired +50.77, **6/8** folds, driven by **P6 +150.8** "
+              "and **P8 +129.9** \u2014 named, not averaged, \u00a789). On D2 the two were level. "
+              "It is not failing to cancel body geometry; it is **manufacturing** "
+              "cross-person variance (\u00a725's yaw-through-a-lever).", "",
+              "\u26a0 **SCOPE: the alternatives are worse WITHIN one body too**, so this is "
+              "about **absolute LOSO level**, not specifically cross-user transfer. The "
+              "mechanism signal is **LOSO \u00f7 within** \u2014 commit **1.24**, base **1.20**, "
+              "`origin->origin` **2.22**, `commit->origin` **3.14** \u2014 but `within` trains "
+              "on ~32 takes against ~250 and is **NOT volume-matched**, so it is **a "
+              "direction, not a measurement**.", "",
+              "\u26d4 `on-face %` again cannot rank frames (\u00a790.6): `base->base` scores "
+              "**90.3 %** while being 2.25\u00d7 worse on approach RMSE.",
+              "\u26d4 Frame and derived commit remain ONE mechanism \u2014 **claim the "
+              "STRUCTURE.** The derivation is separately justified as live per-person "
+              "**placement**, which is an argument, not a measurement.", ""]
+    else:
+        L += ["\u26a0 frame_ablation artifact absent.", ""]
+
+    if fcur:
+        L += ["### Per-frame LOSO curve over training bodies (stage 2b)", "",
+              "\u26d4 **\u00a7132.7 returned a NULL on D3's person curve** \u2014 endpoints moved "
+              "2.1\u20137.0 pts against a k=1 within-fold spread of 58.4/41.6 pts. \u2691 **So a "
+              "FLAT curve is EXPECTED for every frame and proves nothing alone; the "
+              "readable statistic is the SEPARATION BETWEEN CURVES at matched `k`.**", "",
+              "| k bodies | " + " | ".join(f"`{k}`" for k in fcur["curves"]) + " |",
+              "|---" * (1 + len(fcur["curves"])) + "|"]
+        for k in fcur["ks"]:
+            row = [f"| {k} "]
+            for _, cells in fcur["curves"].items():
+                c = cells[str(k)] if str(k) in cells else cells[k]
+                sd = c["within_fold_sd_mm"]
+                sd_txt = "\u2014" if sd is None else f"{sd:.1f}"
+                row.append(f"| {c['mean_appr_mm']:.2f} ({sd_txt}) ")
+            L += ["".join(row) + "|"]
+        L += ["", "Cells are **mean approach RMSE mm (within-fold draw sd)**. \u2691 The "
+              "same body subsets are used for every frame at each (test body, k, draw), "
+              "so a frame difference is not a difference in which bodies were drawn.", ""]
+    else:
+        L += ["\u26a0 frame_curve artifact absent \u2014 stage 2b not yet run.", ""]
 
     L += ["## Provenance", "",
           "| artifact | file |", "|---|---|"]

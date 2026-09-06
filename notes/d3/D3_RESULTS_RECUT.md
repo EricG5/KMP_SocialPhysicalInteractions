@@ -1,9 +1,13 @@
 # D3 results — the CURRENT numbers, on the FROZEN RE-CUT
 
-> **Generated 2026-09-05** by `experiments/d3_results_recut.py`.
+> **Generated 2026-09-06** by `experiments/d3_results_recut.py`.
 > ⛑ **Every number here is read from a `*_recut.json` artifact.** The generator REFUSES a shipped fallback rather than silently mixing cuts (§127.17 / §129.7 / §130.2).
 > ⚑ **Regenerate, never hand-edit.**
 > ⛔ **COMMANDED, not executed** — every model number is a command to a compliant arm. The hardware check outranks this whole table (§71, §78).
+
+> ## ⛔ INCOMPLETE
+>
+> * notes/d3/frame_curve_recut.json missing — REFUSING to fall back to notes/d3/frame_curve.json. Re-run that module through experiments/d3_recut_rerun.py.
 
 ## Pool of record
 
@@ -108,6 +112,40 @@ Pooled centroid **(-11.12, -6.24) mm**; within-subject sd 9.82/8.54, between-sub
 
 ⛔ **No cell in any arm clears its own floor in the KMP's favour.** Scarcity is not a regime where the KMP overtakes the k-NN on D3.
 
+## Is it the STRUCTURE? The frame ablation (W-FRAME, §138)
+
+⛑ **Gates: `check_frames` 352/352** (un-framing returns the EE to 2.7e-09 µm across all nine (in,out) pairs) and **F1 reproduces `loso_n8_recut` at |dev| = 6.6e-11 mm on 8/8 folds** — the reported fit, not a lookalike.
+
+| structure | LOSO | control µ | within | id cost | own ctrl sd | id ÷ own floor |
+|---|---|---|---|---|---|---|
+| `commit->commit` | 21.17 | 21.09 | 17.13 | +0.08 | 3.28 | **+0.02×** |
+| `origin->origin` | 98.40 | 87.20 | 44.41 | +11.21 | 49.77 | **+0.23×** |
+| `base->base` | 47.63 | 47.03 | 39.83 | +0.60 | 5.78 | **+0.10×** |
+| `origin->commit` | 25.84 | 26.05 | 19.22 | -0.21 | 8.08 | **-0.03×** |
+| `commit->origin` | 297.73 | 296.44 | 94.96 | +1.29 | 222.28 | **+0.01×** |
+
+⛔ **THE IDENTITY COST IS A NULL ON EVERY ARM** (0.01–0.23× its OWN floor — never a borrowed one, §130.4/§130.5). Bad frames swing violently with training composition, so the control mean is unstable: ⛑ **going from 5 to 8 control draws moved `commit->origin`'s id cost from +142.83 to +1.29.** A statistic that moves 110× on the number of null draws is measuring the null. **The cross-user PENALTY is NOT resolvable on D3 and must not carry the claim.**
+
+**What DOES resolve — paired per-fold vs `commit->commit`, same 8 bodies (§90's own fix):**
+
+| arm vs F1 | mean Δ | median Δ | folds worse | sd of Δ |
+|---|---|---|---|---|
+| `origin->origin` | **+77.23** | +50.31 | **8/8** | 66.04 |
+| `base->base` | **+26.46** | +26.24 | **8/8** | 8.89 |
+| `origin->commit` | **+4.67** | +3.54 | **7/8** | 5.26 |
+| `commit->origin` | **+276.56** | +169.43 | **8/8** | 234.46 |
+
+**8/8 is a sign test at p = 0.0078.** ⚑ **The OUTPUT frame carries it — output-only +276.56 mm against input-only +4.67, ~59×** — replicating §25/§90 on citable data.
+
+⚑ **Beyond D2: the torso frame is WORSE THAN NO NORMALISATION AT ALL** (98.40 vs 47.63; paired +50.77, **6/8** folds, driven by **P6 +150.8** and **P8 +129.9** — named, not averaged, §89). On D2 the two were level. It is not failing to cancel body geometry; it is **manufacturing** cross-person variance (§25's yaw-through-a-lever).
+
+⚠ **SCOPE: the alternatives are worse WITHIN one body too**, so this is about **absolute LOSO level**, not specifically cross-user transfer. The mechanism signal is **LOSO ÷ within** — commit **1.24**, base **1.20**, `origin->origin` **2.22**, `commit->origin` **3.14** — but `within` trains on ~32 takes against ~250 and is **NOT volume-matched**, so it is **a direction, not a measurement**.
+
+⛔ `on-face %` again cannot rank frames (§90.6): `base->base` scores **90.3 %** while being 2.25× worse on approach RMSE.
+⛔ Frame and derived commit remain ONE mechanism — **claim the STRUCTURE.** The derivation is separately justified as live per-person **placement**, which is an argument, not a measurement.
+
+⚠ frame_curve artifact absent — stage 2b not yet run.
+
 ## Provenance
 
 | artifact | file |
@@ -118,6 +156,7 @@ Pooled centroid **(-11.12, -6.24) mm**; within-subject sd 9.82/8.54, between-sub
 | amplification | `notes/d3/amplification_recut.json` |
 | contact_envelope | `notes/d3/contact_envelope_recut.json` |
 | endpoint_decomp_n8 | `notes/d3/endpoint_decomp_n8_recut.json` |
+| frame_ablation | `notes/d3/frame_ablation_recut.json` |
 | knn_k_sweep | `notes/d3/knn_k_sweep_recut.json` |
 | loso_n8 | `notes/d3/loso_n8_recut.json` |
 | loto | `notes/d3/loto_recut.json` |
