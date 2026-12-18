@@ -74,14 +74,18 @@ KEYS = ("rmse_approach_mm", "on_face_pct", "cov_median")
 
 
 def input_sorted_gmr_reference(train_demos, input_fn, target_fn, *,
-                               n_states=8, n_ref=100):
+                               n_states=8, n_ref=100, relative_regularization=False):
     """``correspondence_gmr_reference`` with an ORDER-INVARIANT reference pick.
 
-    The only change is which columns become reference inputs: a linspace over
+    By default, the only change is which columns become reference inputs: a linspace over
     the samples sorted lexicographically by their INPUT values, rather than over
     their position in the concatenated array.  ⚠ The choice of sort key is
     itself a design decision — this tests whether order-invariance removes the
     spread, not that lexicographic order is the best selector.
+
+    ``relative_regularization`` is an experimental opt-in: train and condition
+    in training-standardized joint coordinates, then restore output units.
+    This makes all covariance regularizers fractions of training variance.
     """
     I = input_fn(train_demos[0]).shape[0]
     O = target_fn(train_demos[0]).shape[0]
@@ -94,15 +98,24 @@ def input_sorted_gmr_reference(train_demos, input_fn, target_fn, *,
     order = np.hstack(order)
     Data = np.vstack([Xin, Xout])
 
-    model = em_gmm(Data, _init_gmm_ordered(Data, order, n_states))
+    from kmp_core.gmm_gmr import training_variance
+    sd = np.sqrt(training_variance(Data)) if relative_regularization else np.ones(I + O)
+    if relative_regularization:
+        Data = Data / sd[:, None]
+    scale = np.ones(I + O) if relative_regularization else None
+    model = em_gmm(Data, _init_gmm_ordered(
+        Data, order, n_states, diag_reg=1e-8 if scale is None else 1e-8 * scale),
+        variance_scale=scale)
 
     # ---- the one changed line ----
     rank = np.lexsort(tuple(Xin[i] for i in range(I - 1, -1, -1)))
     idx = rank[np.linspace(0, rank.size - 1, n_ref).round().astype(int)]
 
     ref_in = Xin[:, idx]
-    out_mean, out_cov = gmr(model, ref_in, in_idx=list(range(I)),
+    out_mean, out_cov = gmr(model, ref_in / sd[:I, None], in_idx=list(range(I)),
                             out_idx=list(range(I, I + O)))
+    out_mean *= sd[I:, None]
+    out_cov *= sd[I:, None, None] * sd[None, I:, None]
     ref = [dict(s=ref_in[:, n].copy(), mu=out_mean[:, n].copy(),
                 sigma=out_cov[:, :, n].copy()) for n in range(n_ref)]
     return ref, dict(I=I, O=O, ref_inputs=ref_in, n_states=n_states, n_ref=n_ref)

@@ -116,7 +116,7 @@ def _ref_builder():
 
 
 def _fold(demos_tr, demos_ex, demos_sc, feats, meta, segs_sc, tr, te, r_bar,
-          refs, subj, shuffle_seed=None):
+          refs, subj, shuffle_seed=None, fitted_model=None):
     """Fit on ``tr``, score every take in ``te`` through all three metric
     families.  ``shuffle_seed`` permutes the training demo ORDER only — the
     degenerate cell, where the result must not move."""
@@ -125,8 +125,11 @@ def _fold(demos_tr, demos_ex, demos_sc, feats, meta, segs_sc, tr, te, r_bar,
         np.random.default_rng(shuffle_seed).shuffle(tr)
     tr_demos = [demos_tr[i] for i in tr]
 
-    kmp, _ = fit_reactive_kmp(tr_demos, in_sep_close, _tgt, with_var=True,
-                              **KMP_KW)
+    if fitted_model is None:
+        kmp, _ = fit_reactive_kmp(tr_demos, in_sep_close, _tgt, with_var=True,
+                                  **KMP_KW)
+    else:
+        kmp = fitted_model
     X = np.hstack([in_sep_close(d) for d in tr_demos]).T
     Y = np.hstack([_tgt(d) for d in tr_demos]).T
     tree = cKDTree(X)

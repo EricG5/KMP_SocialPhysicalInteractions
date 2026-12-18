@@ -168,6 +168,8 @@
 | **§136** | **D3** | **LIVE** | ✅ **MEAN COLLAPSE REFUTED — and D3 had NO MEAN ARM to ask with.** ⛔ The null set is `hold` (zero correction) and `dist` (a 1-D lookup that DOES vary with input); **neither is the constant-output regressor**, so §23's *constant-output regressor in costume* had never been tested here. D1 carried `const`; D3 dropped it — and CLAUDE.md predicts the exposure (EE ~92 mm against the fist's ~628 mm). ✅ **§136.1 HALF 1 — there IS something to explain:** demonstrated contact-endpoint sd **within subject** **23.97 / 15.85 / 16.04 mm** (ranges 226 / 124 / 134), and 16 mm of vertical sd is large against a face only **±25 mm** tall (§81), the axis every miss lives on. ⚑ **The model reproduces 70–85 % of that spread** (sd ratio 0.70 / 0.85 / 0.69) — a collapsed arm scores 0.00 by construction. ✅ **§136.2 HALF 2 — it beats the LEGITIMATE null decisively:** pooled, against the mean of the fold's TRAINING targets, model **36.3 mm** vs **78.3 mm**, **skill 0.785**; endpoint correlation 0.53 / 0.61 / 0.78. ⛔ **§136.3 — BUT the within-subject null is an ORACLE and my frozen criterion was OVER-STRONG:** it uses the **test** subject's own mean endpoint, which LOSO denies the model, so it is a **CEILING** comparison and *skill ≤ 0 ⇒ collapsed* does **not** apply to it (it does apply to the pooled arm). **Mis-specification recorded.** ⚑ **mean −0.134 but MEDIAN +0.129, 5 of 8 folds positive** — dragged by **P5 alone** (64.9 mm vs its own-mean 38.9); excluding P5 the mean is **+0.101**. ⛔ **§89's rule binds: one fold fails and it must be NAMED, not averaged.** ⚠ **P5 is NOT flagged by the covariance** (fold `cov_median` 0.1, mid-range) — §105.6's pattern, *the worst fold on contact is not the least certain*. **Honest statement: against an oracle knowing the held-out person's average contact point the model is at PARITY on 5 of 8 bodies and fails on one — so D3's adaptation is largely BETWEEN-person (recovered from the fist trajectory alone under LOSO, which IS the cross-user claim) plus partial within-person tracking.** ⛔ **GUARD NAMED NOT REMOVED (§23): the demonstrated endpoint is ~where the fist was at contact because they met — these numbers show the output TRACKS THE INPUT, and are NOT evidence of anticipation or reactive content** |
 | **§137** | **D3** | **LIVE** | ⛔ **TWO LIVE CUT HAZARDS IN `exports/`, both found by LISTING THE DIRECTORY, not by reading a script.** §132.4 rebuilt the deployed artifacts and **did not catch these.** ⛔ **§137.1 — `exports/knn_ros2/` was the RETIRED-CUT store** (**65 339** frames / 289 takes against the certified **52 669** / 288), hand-assembled 09-04 **09:40**, i.e. **before the 13:52 cut freeze** — the store carrying the **5.276 ms** query against a 4.167 ms budget. ⚑ **Nothing in `experiments/` referenced it**: `d3_knn_pipeline_gate.py` sets `ARTIFACTS = exports/knn_runtime`, so **every G0–G5 pass ever reported was about the OTHER tree.** ⚑ **It was the most dangerous tree present because it looked the most ready** — the only one carrying the ROS2 node code beside a store, i.e. what a hurried copy grabs. ✅ **Resolved by removing the choice:** node code moved to `knn_runtime/node/`, `knn_ros2` quarantined under `DO_NOT_SHIP.md`. ⛔ **§137.2 — the D3 KMP export shared a directory with the D2 PILOT stores** (`kmp_d2_*`, 08-21): a loader globbing `*.npz` matched **both corpora** and `kmp_d2_deployment.npz` **sorts first**. Quarantined; ⚑ and `kmp_runtime` **had no HANDOFF at all** — the non-deployed arm was the undocumented one, which is backwards since its bench role (check 1 on both arms, the two open forks) is what needs explaining. ✅ **§137.3 — `exports/SHIP_THIS.md` is the copy index; both trees now carry `docs/`** (hardware checks, setup brief, live-trial protocol, results table) so a number is checkable at the bench without the repo. **G0–G5 re-run on the consolidated tree: ALL PASS** (G3 p99 **0.0845 ms = 2.0 %** of cycle, worst 0.1165). ⚠ G4 is **3 of 4** — IK feasibility is robot-side, **DECLARED not exercised, never assumed passed**; ⚠ G5 stays **reported-not-pass/fail** (48/48 takes cross the 0.3 m/s clamp, worst 4.801 m/s — **less exposure, not none**). ⛔ **`replay_d3/`/`preflight/` are NOT interchangeable between arms** — `expect_ee` is computed AT the arm's hyperparameters (the failure that produced two packs reporting identical jerk on 09-05); now stated in both HANDOFFs. ⛑ **STANDING RULE — §133.5 generalised past JSON: a DEPLOYED TREE is part of the artifact surface and goes stale like a constant or a citation. Enumerate `exports/` and re-check every tree's provenance whenever the cut moves — a gate that names one path proves NOTHING about the directory beside it.** |
 | **§138** | **D3** | **LIVE** | ✅ **W-FRAME ON D3 — §90 REPLICATES ON CITABLE DATA, ⛔ but the PRE-REGISTERED HEADLINE STATISTIC IS A NULL.** ⛑ **Two gates first:** `check_frames` **352/352** — un-framing returns the EE to **2.7e-09 µm** across all nine (in,out) pairs, and *that* is what licenses the comparison (RMSE differences are MODEL differences, not coordinate ones) — and F1 reproduces `loso_n8_recut` at **\|dev\| 6.6e-11 mm on 8/8**. ⛔ **A PORT BUG NEARLY SOLD AS A RESULT: the first run returned `origin→origin` 967.59 mm / `base→base` 778.52** against D2's 50.46/52.23 — ⚑ a ~1 m *"result"* pointing exactly the way the hypothesis wanted. `d3_loso._fold` un-frames the PREDICTION correctly so it LOOKS frame-agnostic, but the `hold` baseline and the §57 gate's fallback are **frame-dependent constants valid only in the commit frame** — zero means *the origin of the output frame*, i.e. the floor-projected TORSO in `origin`, ~1 m away, across a hold that is half the segment. ✅ Fixed by holding **the commit pose expressed in the output frame** (reduces exactly to shipped code where that vector is zero — **F1 came back bit-identical**, proving the fix touched only non-commit arms). ⛑ **`d2_frame_ablation.py` documents this trap at its own line 228 and the port walked into it anyway** — §77: the formula was right, the CONSTANT came from the wrong frame. ⛔ **§138.2 — IDENTITY COST (LOSO−control) IS INSIDE ITS OWN FLOOR ON EVERY ARM** (0.01×–0.23×), read against each arm's **own** 8 draws, never a borrowed floor (§130.5): bad frames swing violently with training composition (`origin→origin` draws **41.6→173.4**, `commit→origin` **122.9→675.8**). ⚑ **The tell: going 5→8 control draws moved `commit→origin`'s id cost from +142.83 to +1.29** — a statistic that moves 110× on the number of null draws is measuring the null. **The cross-user PENALTY is NOT resolvable on D3 and must not carry the claim.** ✅ **§138.3 — WHAT RESOLVES IS THE PAIRED PER-FOLD COMPARISON, §90's own fix:** vs F1 on the same 8 folds — `origin→origin` **+77.23, 8/8 worse**; `base→base` **+26.46, 8/8**; `commit→origin` **+276.56, 8/8**; `origin→commit` +4.67, 7/8. **8/8 is a sign test at p = 0.0078.** ⚑ **The OUTPUT frame carries it — output-only +276.56 vs input-only +4.67, ~59×** — replicating §25/§90 without §25's pinned-reference caveat. ⚑ **BEYOND D2: the torso frame is WORSE THAN NO NORMALISATION** (98.40 vs 47.63; paired +50.77, **6/8**) where D2 had them level — it **manufactures** cross-person variance (§25's yaw-through-a-lever); ⚠ but 6/8 not 8/8, driven by **P6 (+150.8) and P8 (+129.9)** — name them, do not average (§89). ⚠ **§138.4 SCOPE: the alternatives are worse WITHIN one body too** (within 44.41/39.83/94.96 vs commit's 17.13), so the paired result is about **absolute LOSO LEVEL, not specifically cross-user transfer**. The mechanism signal is **LOSO÷within** — commit **1.24**, base **1.20**, `origin→origin` **2.22**, `commit→origin` **3.14**: torso-anchored frames degrade disproportionately when the BODY changes while base is uniformly bad — ⛔ but `within` trains on ~32 takes vs ~250 and is **NOT volume-matched**, so it is **a direction, not a measurement**. ⛔ `on-face %` again cannot rank frames (§90.6): `base→base` **90.3 %** while 2.25× worse on RMSE. ⛔ Frame and derived commit stay ONE mechanism — **claim the STRUCTURE** |
+| **§139** | **D3** | **LIVE** | Lateral kernel mechanism test: corrected uniform-rescale control is exact; relative reference raises lateral slope 0.545→0.702, whitening adds no recovery (0.700, 4/8). No adoption. |
+| **§140** | **D3** | **LIVE** | Relative reference LOSO: lateral gain transfers (7/8), but approach RMSE 21.17→22.24 mm, jerk +28%, P8 envelope −20 points. Gates pass; frozen adoption screen fails; later stages not run. |
 
 ---
 
@@ -7141,3 +7143,150 @@ separately justified as live per-person **placement**, which is an argument, not
 ⚠ Minor, recorded: control draws and within-fold splits share one RNG, so changing `N_CONTROL`
 perturbs the within folds (16.79 → 17.13). Harmless at these effect sizes, but they should be
 independent seeded streams.
+
+---
+
+## §139 — LATERAL COMPRESSION: THE CORRECTED NULL REMOVES THE APPARENT WHITENING BENEFIT
+
+**2026-09-08. Mechanism test only; no adoption.** Full table and scope:
+[`notes/d3/LATERAL_KERNEL_RESULTS.md`](notes/d3/LATERAL_KERNEL_RESULTS.md).
+Runner: `experiments/d3_lateral_kernel.py`; final artifact:
+`notes/d3/lateral_kernel_relative.json` (4,224 fits, 8 subjects × 44 held-out
+samples × 12 conditions). This retains the original 44-take-per-subject LOTO
+harness, not the admitted-training/scoring cross-user chain.
+
+**The first sweep was invalid:** uniform input rescaling changed absolute
+covariance regularization in the GMM reference. Initial covariance, EM and GMR
+now have an experimental relative-regularization path, calculated in standardized
+joint coordinates and restored to output units. Legacy defaults remain unchanged.
+Whitening scales are estimated from each training fold only.
+
+**Both reproduction checks pass.** Uniform x4 gives **0.0 mm maximum raw
+prediction difference on every subject**, against the frozen 1e-9 mm tolerance.
+The legacy absolute-regularization row exactly reproduces every stored metric
+of the original shipped A0 (the old harness stored rounded metrics only).
+The failed first sweep remains saved as `notes/d3/lateral_kernel.json`; passing
+the corrected controls does not make its whitening attribution valid.
+
+| Configuration | Reach slope | Lateral slope | Vertical slope | Lateral r | Endpoint RMSE mm |
+|---|---:|---:|---:|---:|---:|
+| Legacy shipped reference/kernel | 0.2990 | 0.5450 | 0.3850 | 0.8093 | 34.98 |
+| Relative reference, original kernel | 0.3908 | 0.7020 | 0.4381 | 0.7868 | 35.48 |
+| Relative reference, whitened kernel | 0.3477 | 0.6999 | 0.4072 | 0.7460 | 39.01 |
+| Relative reference, whitened kh x4 | 0.3090 | 0.5682 | 0.2530 | 0.7239 | 39.09 |
+
+**The reference change raises lateral slope on 7/8 bodies, without flattening
+the mean reach/vertical slopes; whitening then adds no mean lateral recovery
+and raises it on only 4/8.** Its opposing lateral effects include P5 +0.3061
+and P7 −0.2719. The kh sweep's highest mean lateral slope is 0.7033 (kh x0.5),
+only 3/8 higher than corrected A0. Neither ridge alternative recovers lateral
+consistently. The isotropic-kernel explanation is therefore **not supported
+by this corrected sweep**; upstream regularization is implicated. This is not
+proof against every possible anisotropic kernel, nor a decomposition of the
+reference's changed means versus changed covariances.
+
+Slopes here are **model-versus-demo**, whose fidelity target is 1; the human's
+**fist-versus-correction slope 0.75 is a different regression**. Correlation alone
+conceals the compression: the reference change improves slope while lateral r
+falls slightly. Endpoint RMSE also rises by 0.51 mm, so this is not a free accuracy
+improvement or a live-performance claim. Residual compression remains.
+
+**No winner is adopted.** Relative regularization is opt-in and no kernel runtime
+configuration changed. Any candidate must re-run distance-to-support, covariance
+gating and the person curve in its geometry (§89/§90.3). COMMANDED, not executed.
+All predictions now have per-fit disk checkpoints; interruption/restart is tested,
+and all 4,224 fits plus the final result are saved. The final restart reused
+3,828 fits and computed only the remaining 396.
+
+---
+
+## §140 — RELATIVE REGULARIZATION TRANSFERS LATERAL GAIN, BUT FAILS THE ADOPTION SCREEN
+
+**2026-09-08.** §139's within-subject mechanism finding is followed by the planned
+paired comparison under the original **re-cut/admitted/gated eight-person LOSO
+protocol**. Both arms use the input-sorted reference and identical kernel/input
+geometry. Only reference regularization changes. Full work order and report:
+`notes/d3/W_RELATIVE_REGULARIZATION_EVALUATION.md` and
+[`notes/d3/relative_reference_eval/RESULTS.md`](notes/d3/relative_reference_eval/RESULTS.md).
+
+**Reproduction first:** A reproduces all eight invariant `loso_n8_recut.json`
+folds, including the **21.1700 mm** mean approach RMSE. All eight B uniform-x4
+nulls pass (means at 1e-9 mm tolerance, predictive covariance at atol 1e-10 /
+rtol 1e-8). Reference input support is unchanged. Five training-order shuffles
+per arm/subject give maximum approach-RMSE spread **5.63e-10 mm** and zero envelope
+spread. These are numerical floors, not sampling uncertainty or physical limits.
+
+| Metric (mean subject summary) | Current reference A | Relative reference B |
+|---|---:|---:|
+| Lateral slope | 0.3669 | 0.4275 |
+| Reach slope | 0.4206 | 0.4741 |
+| Vertical slope | 0.4365 | 0.5517 |
+| Approach RMSE, mm | 21.1700 | 22.2414 |
+| Placement magnitude, mm | 16.1623 | 16.8054 |
+| Envelope coverage, % | 65.0000 | 64.0625 |
+| Commanded jerk, 60 Hz | 149.4614 | 191.6128 |
+| Commanded jerk, 240 Hz | 6282.6665 | 8036.5386 |
+| Backoff, mm | 5.0481 | 6.5921 |
+
+**The lateral consistency screen passes (7/8 closer to identity slope 1), but
+the frozen accuracy/motion screen FAILS.** Approach RMSE is worse on 5/8 folds;
+P6 worsens **19.17 → 23.55 mm** and P8 **21.14 → 25.43 mm**. P8's stronger lateral
+slope accompanies envelope coverage **27.5% → 7.5%**, **11 → 3 of 40 takes**.
+The pooled envelope difference hides this eight-take loss. Both jerk bands rise
+about 28%, and backoff increases 1.54 mm. `on-face` rises 95.31% → 97.50% while
+these metrics worsen; it remains retired and cannot reverse the decision.
+
+**Planned early stop: retain A.** The remaining support/error amplification,
+nested covariance-tail gate calibration, person curve and hardware stages are
+NOT RUN, not passed. No runtime/export changes. Further tuning or accepting a
+trade needs a separate work order. This rejects this configuration as an overall
+improvement, not every possible relative-regularization design. D3 remains an
+exploratory same-corpus follow-up; outputs are COMMANDED, not executed.
+
+All **104 models** (16 paired + 8 scaled + 80 order controls), **96 scored
+prediction/covariance checkpoints**, manifest, gates and final decision are saved
+under `notes/d3/relative_reference_eval/`. The guarded run completed in 38m26s;
+all eight loader calls were verified re-cut before final artifact promotion.
+
+---
+
+## §141 — LIGHT WITHIN-SUBJECT GMM COMPONENT PROBE
+
+2026-09-08, requested as a light screening test. Frozen before fitting: P2
+(historical clean first-fit subject) and P8 (previous alignment failure case),
+eight evenly spaced eligible scored bumps each, within-subject LOTO with
+admitted training. Sweep components 2/4/8/12; hold absolute regularization,
+input-sorted reference, kernel/ridge, n_ref=120 and gate fixed. Re-cut data only.
+80 fits including 16 default-eight reproduction controls; all controls return
+**0.0 mm** raw prediction difference. Runtime 40 seconds.
+
+Two components worsen alignment on both people. Four/twelve modestly improve
+P8: approach RMSE **15.40 → 14.60/14.33 mm**, placement magnitude
+**18.21 → 17.43/17.66 mm**. P2 is largely flat: approach **20.62 → 20.65/20.48**,
+placement **19.26 → 19.56/19.32**. No universal winner; count matters, but this
+small selected sample supports only a bounded follow-up. These are means over
+eight takes, not the full D3 headline. No on-face, envelope, jerk, cross-user or
+retargeting claim; no adoption. Full table and scope:
+[`notes/d3/GMM_COMPONENT_PROBE.md`](notes/d3/GMM_COMPONENT_PROBE.md), raw results
+`notes/d3/gmm_component_probe_recut.json`.
+
+### §141.1 — SAME LIGHT PROBE EXTENDED TO ALL EIGHT PEOPLE
+
+All 64 selected held-out takes scored at 2/4/8/12 components, 320 fits including
+64 default-eight controls. Every control has zero raw prediction difference;
+P2/P8 reproduce the original probe exactly. Runtime 2m52s, all results saved.
+
+| Components | Approach RMSE mm | Absolute lateral error mm | Absolute vertical error mm | Placement magnitude mm |
+|---|---:|---:|---:|---:|
+| 2 | 20.94 | 11.90 | 13.49 | 19.70 |
+| 4 | 19.60 | 9.94 | 11.00 | 16.49 |
+| 8 | 19.52 | 9.20 | 10.51 | 15.60 |
+| 12 | 19.36 | 8.96 | 10.71 | 15.62 |
+
+Two components worsen placement on all eight; four improves placement only on
+P8. Twelve improves lateral absolute error on 6/8 but trades −0.24 mm lateral
+for +0.20 mm vertical, with essentially unchanged placement (+0.02 mm, 4/8
+improve). No clear overall gain, no adoption and no broad grid expansion.
+This is still eight takes per person, not full LOTO, LOSO or an optimum test.
+Full per-person differences and preservation checks:
+[`notes/d3/GMM_COMPONENT_PROBE_ALL.md`](notes/d3/GMM_COMPONENT_PROBE_ALL.md).

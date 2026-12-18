@@ -1,0 +1,101 @@
+{
+  "summary": {
+    "2": {
+      "approach_rmse_mm": {
+        "mean": 20.940552482378223,
+        "mean_delta_vs8": 1.4182585338365508,
+        "n_subjects_improved": 2
+      },
+      "lateral_abs_mm": {
+        "mean": 11.901574993336741,
+        "mean_delta_vs8": 2.7015514305385113,
+        "n_subjects_improved": 2
+      },
+      "vertical_abs_mm": {
+        "mean": 13.49222738909706,
+        "mean_delta_vs8": 2.9841041976745912,
+        "n_subjects_improved": 0
+      },
+      "placement_mm": {
+        "mean": 19.70282658250123,
+        "mean_delta_vs8": 4.100623237263315,
+        "n_subjects_improved": 0
+      }
+    },
+    "4": {
+      "approach_rmse_mm": {
+        "mean": 19.595121953735294,
+        "mean_delta_vs8": 0.07282800519361898,
+        "n_subjects_improved": 3
+      },
+      "lateral_abs_mm": {
+        "mean": 9.93593280447335,
+        "mean_delta_vs8": 0.7359092416751191,
+        "n_subjects_improved": 2
+      },
+      "vertical_abs_mm": {
+        "mean": 11.004114831648987,
+        "mean_delta_vs8": 0.49599164022651754,
+        "n_subjects_improved": 2
+      },
+      "placement_mm": {
+        "mean": 16.486169699615655,
+        "mean_delta_vs8": 0.883966354377739,
+        "n_subjects_improved": 1
+      }
+    },
+    "8": {
+      "approach_rmse_mm": {
+        "mean": 19.522293948541677,
+        "mean_delta_vs8": 0.0,
+        "n_subjects_improved": 0
+      },
+      "lateral_abs_mm": {
+        "mean": 9.20002356279823,
+        "mean_delta_vs8": 0.0,
+        "n_subjects_improved": 0
+      },
+      "vertical_abs_mm": {
+        "mean": 10.50812319142247,
+        "mean_delta_vs8": 0.0,
+        "n_subjects_improved": 0
+      },
+      "placement_mm": {
+        "mean": 15.602203345237916,
+        "mean_delta_vs8": 0.0,
+        "n_subjects_improved": 0
+      }
+    },
+    "12": {
+      "approach_rmse_mm": {
+        "mean": 19.35967326004385,
+        "mean_delta_vs8": -0.1626206884978283,
+        "n_subjects_improved": 5
+      },
+      "lateral_abs_mm": {
+        "mean": 8.963337466027236,
+        "mean_delta_vs8": -0.23668609677099517,
+        "n_subjects_improved": 6
+      },
+      "vertical_abs_mm": {
+        "mean": 10.709211692308882,
+        "mean_delta_vs8": 0.20108850088641284,
+        "n_subjects_improved": 4
+      },
+      "placement_mm": {
+        "mean": 15.620534817897536,
+        "mean_delta_vs8": 0.018331472659620873,
+        "n_subjects_improved": 4
+      }
+    }
+  },
+  "verification": {
+    "subjects": 8,
+    "test_takes": 64,
+    "scored_candidate_fits": 256,
+    "default_control_fits": 64,
+    "all_controls_exact": true,
+    "prior_P2_P8_exact": true
+  },
+  "scope": "Light within-subject subset, eight selected held-out takes per person; not full LOTO or LOSO"
+}

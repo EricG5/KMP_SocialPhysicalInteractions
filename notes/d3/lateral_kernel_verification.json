@@ -1,0 +1,26 @@
+{
+  "degenerate_gate": {
+    "worst_abs_delta_mm": 0.0,
+    "per_subject_mm": {
+      "D3_P1_Session": 0.0,
+      "D3_P2_Session": 0.0,
+      "D3_P3_Session": 0.0,
+      "D3_P4_Session": 0.0,
+      "D3_P5_Session": 0.0,
+      "D3_P6_Session": 0.0,
+      "D3_P7_Session": 0.0,
+      "D3_P8_Session": 0.0
+    },
+    "tolerance": 1e-09,
+    "passes": true
+  },
+  "legacy_summary_metric_max_abs_delta": 0.0,
+  "relative_reference_slopes_above_legacy_n_subjects": {
+    "reach": 7,
+    "lateral": 7,
+    "vert": 6
+  },
+  "completed_fits": 4224,
+  "completed_cells": 96,
+  "scope": "Original 44-take-per-subject LOTO harness, not the admitted/scoring cross-user chain"
+}

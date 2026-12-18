@@ -85,12 +85,15 @@ def _fit(tr_demos):
 
 
 def _score_fold(demos_tr, demos_ex, demos_sc, feats, meta, segs_sc,
-                tr, te, r_bar, refs, shuffle_seed=None):
+                tr, te, r_bar, refs, shuffle_seed=None, fitted_model=None):
     """All §128.8 metrics for the KMP arm, plus the demo rows the envelope needs."""
     tr = list(tr)
     if shuffle_seed is not None:
         np.random.default_rng(shuffle_seed).shuffle(tr)
-    kmp, tree, Y = _fit([demos_tr[i] for i in tr])
+    if fitted_model is None:
+        kmp, tree, Y = _fit([demos_tr[i] for i in tr])
+    else:
+        kmp = fitted_model
 
     rec, demo_xy, kmp_xy = [], [], []
     for i in te:

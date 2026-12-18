@@ -130,6 +130,11 @@ LOAD_IN: dict[str, str] = {
     # to the reported set's -- which is what makes its reproduction gate a real
     # gate. The consequence is that `load_d3` lives in d3_loso_n8's namespace.
     "d3_nref_sweep":     "d3_loso_n8",
+    # d3_frame_curve imports _load from d3_frame_ablation (§138's sibling), so
+    # load_d3 lives THERE. Same shape as d3_nref_sweep above -- found the same
+    # way, by the reachability gate refusing a 0-call run after a 75-minute
+    # fit rather than silently shipping it on the retired cut.
+    "d3_frame_curve":    "d3_frame_ablation",
 }
 
 

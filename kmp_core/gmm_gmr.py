@@ -19,6 +19,14 @@ import numpy as np
 _REALMIN = np.finfo(float).tiny
 
 
+def training_variance(Data):
+    """Training-axis variance; constant axes require an explicit scale policy."""
+    v = np.var(Data, axis=1)
+    if not np.all(np.isfinite(v)) or np.any(v <= 0):
+        raise ValueError("Relative regularization requires finite nonconstant axes")
+    return v
+
+
 def gauss_pdf(Data: np.ndarray, Mu: np.ndarray, Sigma: np.ndarray) -> np.ndarray:
     """Port of ``gaussPDF.m``. ``Data`` is ``D x N``; returns ``(N,)`` likelihoods."""
     Data = np.atleast_2d(Data)
@@ -57,8 +65,22 @@ def init_gmm_time_based(Data: np.ndarray, nb_states: int,
 
 
 def em_gmm(Data: np.ndarray, model: dict, nb_min: int = 5, nb_max: int = 100,
-           max_diff_ll: float = 1e-4, diag_reg: float = 1e-4) -> dict:
-    """Port of ``EM_GMM.m`` (priors/mu/sigma all updated). Mutates and returns ``model``."""
+           max_diff_ll: float = 1e-4, diag_reg: float = 1e-4, *, variance_scale=None) -> dict:
+    """Update priors/mu/sigma in place, preserving MATLAB defaults.
+
+    With ``variance_scale``, diag_reg is a fraction of per-axis training
+    variance, also retained for GMR output regularization. The initializer
+    must use that same scale. This is opt-in: existing fitted configurations
+    and MATLAB parity retain absolute regularization.
+    """
+    if variance_scale is not None:
+        variance_scale = np.asarray(variance_scale, dtype=float)
+        if (variance_scale.shape != (Data.shape[0],)
+                or not np.all(np.isfinite(variance_scale))
+                or np.any(variance_scale <= 0)):
+            raise ValueError("variance_scale must be a positive finite vector, one per axis")
+        diag_reg = diag_reg * variance_scale
+        model["variance_scale"] = variance_scale.copy()
     nb_data = Data.shape[1]
     nb_states = model["nb_states"]
     nb_var = Data.shape[0]
@@ -92,7 +114,9 @@ def gmr(model: dict, DataIn: np.ndarray, in_idx, out_idx,
         diag_reg: float = 1e-8):
     """Port of ``GMR.m``. ``in_idx``/``out_idx`` are 0-based index arrays.
 
-    Returns ``(expData (Vo, T), expSigma (Vo, Vo, T))``.
+    Returns ``(expData (Vo, T), expSigma (Vo, Vo, T))``. When EM stored
+    ``variance_scale``, the output diagonal regularizer uses that training
+    variance (never query variance); otherwise MATLAB absolute units apply.
     """
     in_idx = np.atleast_1d(np.asarray(in_idx, dtype=int))
     out_idx = np.atleast_1d(np.asarray(out_idx, dtype=int))
@@ -102,6 +126,8 @@ def gmr(model: dict, DataIn: np.ndarray, in_idx, out_idx,
     nb_data = DataIn.shape[1]
     nb_states = model["nb_states"]
     nb_var_out = len(out_idx)
+    if "variance_scale" in model:
+        diag_reg = diag_reg * model["variance_scale"][out_idx]
 
     exp_data = np.zeros((nb_var_out, nb_data))
     exp_sigma = np.zeros((nb_var_out, nb_var_out, nb_data))
