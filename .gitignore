@@ -16,9 +16,24 @@ notes/**/*.html
 # Guarded-run logs (experiments/run_guarded.sh) — machine-local, regenerable
 notes/d3/_runs/
 
-# Model bundles exported TO the ROS2 workspace (d3_export_model.py / d3_export_knn.py)
-# — 62 MB of regenerable artifacts; the scripts that build them ARE tracked.
-exports/
+# Model bundles exported TO the ROS2 workspace — regenerable, see exports/REBUILD.md.
+# ⛔ Rebuild THROUGH experiments/d3_recut_rerun.py, or you get the retired cut.
+# The hand-written docs are tracked: no script writes them.
+exports/*
+!exports/SHIP_THIS.md
+!exports/REBUILD.md
+!exports/kmp_runtime/
+!exports/knn_runtime/
+exports/kmp_runtime/*
+exports/knn_runtime/*
+!exports/kmp_runtime/HANDOFF.md
+!exports/knn_runtime/HANDOFF.md
+!exports/kmp_runtime/preflight/
+!exports/knn_runtime/preflight/
+exports/kmp_runtime/preflight/*
+exports/knn_runtime/preflight/*
+!exports/kmp_runtime/preflight/README.md
+!exports/knn_runtime/preflight/README.md
 
 # in-flight re-cut artifacts (temp-then-rename, §131.5/§132.1) — a leftover
 # .partial means a run died; it is never a result.
