@@ -1,8 +1,0 @@
-[guard] exclusive lock held
-[guard] mem ceiling 4G, swap off, BLAS=1 thread, nice 10
-[guard] free before: 9054 MB available
-d3_lowdata_curve: no module-level load_d3/OUT to patch — this driver cannot re-cut it safely
-[guard] Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.68
-[guard] Maximum resident set size (kbytes): 98296
-[guard] free after: 9052 MB available
-[guard] exit 2 after 1s

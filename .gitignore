@@ -23,3 +23,35 @@ exports/
 # in-flight re-cut artifacts (temp-then-rename, §131.5/§132.1) — a leftover
 # .partial means a run died; it is never a result.
 notes/d3/*.partial
+
+# ---------------------------------------------------------------------------
+# Workspace scoped to D3 (2026-12-18). Earlier-corpus results stay in git
+# history (recover with `git show <commit>:<path>`) but are no longer tracked.
+# The CODE for D1/D2/fistbump stays tracked: D3 imports 22 of those modules.
+# ---------------------------------------------------------------------------
+notes/d1/
+notes/fistbump_qc/
+notes/fistbump_loso/
+
+# D2: untracked EXCEPT the results D3 scripts read as baselines/comparators
+notes/d2/*
+!notes/d2/causal_check.json
+!notes/d2/ntrain_curve.json
+!notes/d2/endpoint_decomp.json
+!notes/d2/loso.json
+!notes/d2/prop_face.json
+!notes/d2/body_covariates.json
+!notes/d2/contact_velocity.json
+!notes/d2/take_qc.json
+
+# D3 run logs and completion markers (d3_rerun_all.sh resumes from .stamp;
+# a fresh clone correctly re-runs everything)
+notes/d3/logs/
+notes/d3/rerun/
+
+# D3 resume caches / mid-run checkpoints — the final artifact of each run is tracked
+notes/d3/*_checkpoint.json
+notes/d3/lateral_kernel_checkpoints/
+notes/d3/gmr_figure_cache.pkl
+notes/d3/relative_reference_eval/progress.json
+notes/d3/relative_reference_eval/scores/
